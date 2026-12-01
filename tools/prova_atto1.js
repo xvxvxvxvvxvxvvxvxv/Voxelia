@@ -54,6 +54,12 @@ const PROVE=[
     for(let i=0;i<60;i++)passa(3);kill(b);passa(110);if(P.te!==2)throw new Error('vinta la fase segreta il vero finale non parte: te='+P.te);if(!ents.some(e=>e.k==='a1veste')&&!a1Fix().veste)throw new Error('non resta la veste del Ciambellano');DEV.god=0`],
   ['morte nella fase segreta',`${NUOVA}${OCCH}entraOcchio();finoA(4,PARTI);abbatti(['cult_adepto','cult_veggente']);passa(150);finoA(6,['abo_testa','abo_cuore','anima','cult_adepto']);DEV.god=0;die();try{cl()}catch(e){}await new Promise(r=>setTimeout(r,800));
     entraOcchio();if(!OCC||OCC.ph!==1)throw new Error('rientrando la battaglia non riparte dalla fase 1');finoA(4,PARTI);passa(10);if(!partAt('ciamb_occ').length)throw new Error('rientrando il Ciambellano non torna alla fase 4');DEV.god=0`],
+  ['giornale nel finale',`${NUOVA}P.te=1;SET.film=1;trueEnding();let el=null;for(let i=0;i<60&&!(el&&!el.hidden);i++){try{cineSkip()}catch(e){}await new Promise(r=>setTimeout(r,250));el=$('a1news')}
+    if(!el||el.hidden)throw new Error('la Gazzetta non compare nel finale');if(!/ARRESTATO IL RE ALDRIC|KING ALDRIC ARRESTED/.test(el.innerText))throw new Error('manca il titolo');if(el.querySelectorAll('article').length<5)throw new Error('articoli: '+el.querySelectorAll('article').length);if(!a1Fix().np)throw new Error('la Gazzetta non risulta letta');
+    el.querySelector('button').click();for(let i=0;i<60&&!started;i++){try{cineSkip()}catch(e){}await new Promise(r=>setTimeout(r,250))}if(!started)throw new Error('dopo la Gazzetta il finale non riprende');if(P.te!==2)throw new Error('te='+P.te)`],
+  ['giornale dal diario',`${NUOVA}P.te=2;a1Fix().np=1;save();const g=P.g,x=P.xp;newsShow(true);const el=$('a1news');if(!el||el.hidden)throw new Error('la Gazzetta non si apre dal diario');el.querySelector('button').click();await new Promise(r=>setTimeout(r,300));if(P.g!==g||P.xp!==x||P.te!==2)throw new Error('rileggere la Gazzetta cambia la partita');if(!started)throw new Error('il gioco resta fermo');
+    if(!secretsHTML().includes('newsShow(true)'))throw new Error('nel diario non c\u2019è la Gazzetta')`],
+  ['nessun arresto',`const re=/[Aa]rrest[^.]*Ciambellano|Con lui, il Ciambellano/;const L=[ENDC.map(s=>s.tx).join(' '),FILMS.verofinale.L.map(s=>s.tx||'').join(' '),JSON.stringify(QA.malakar),JSON.stringify(QA.aldric_p)];for(const s of L)if(re.test(s))throw new Error('il Ciambellano risulta ancora arrestato: '+s.match(re)[0])`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

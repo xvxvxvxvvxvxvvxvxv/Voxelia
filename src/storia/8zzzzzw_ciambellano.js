@@ -52,3 +52,40 @@ FILMS.ciamb_divorato={n:T88('Il Ciambellano dell\'Occhio','The Chamberlain of th
     act:[fA('ci',{n:'ciambellano',p:[11,12.5],f:'N'})]},
   {d:6,st:'culto',night:.95,tint:'rgba(90,0,0,.4)',cam:[[11,14,1.5],[11,12.5,1.9]],shake:lt=>lt>1.5&&lt<4?.3:0,
     tx:T88('L\'Occhio glielo dà. Lo prende tutto: il corpo, la voce, la faccia. Quando la nebbia si dirada, a guardarti c\'è il Ciambellano dell\'Occhio.','The Eye gives it to him. It takes all of him: the body, the voice, the face. When the fog clears, the Chamberlain of the Eye is looking at you.'),act:[]}]};
+
+/* ================= la Gazzetta di Aldoria =================
+   Nel vero finale, subito dopo l'arresto di Aldric, la prima pagina del giornale della città: si legge a schermo, poi
+   il finale continua. Si rilegge dal Diario (K): newsShow(true) non tocca la partita. */
+const NEWS1={testata:T88('LA GAZZETTA DI ALDORIA','THE ALDORIA GAZETTE'),motto:T88('Dal 312 della Corona · un soldo','Since the year 312 of the Crown · one penny'),
+  titolo:T88('ARRESTATO IL RE ALDRIC','KING ALDRIC ARRESTED'),
+  occhiello:T88('All\'alba le guardie lo portano via dalla sala del trono. Il popolo in piazza: «Vogliamo la verità»','At dawn the guards take him from the throne room. The people in the square: "We want the truth"'),
+  accuse:[T88('Aver fatto chiudere i cancelli di Aldoria Vecchia la notte della nebbia, con la gente ancora dentro','Having the gates of Old Aldoria shut on the night of the fog, with people still inside'),
+    T88('La scomparsa di più di mille cittadini, segnati per vent\'anni come «non ritrovati»','The disappearance of more than a thousand citizens, listed for twenty years as "not found"'),
+    T88('Aver nascosto al popolo ciò che dormiva sotto la città','Hiding from the people what slept beneath the city'),
+    T88('Aver comprato il silenzio delle guardie e rinchiuso chi voleva parlare','Buying the guards\' silence and locking up those who wanted to speak'),
+    T88('Aver incolpato il proprio fratello, il principe Malakar, per il suo stesso errore','Blaming his own brother, Prince Malakar, for his own mistake')],
+  pezzi:[[T88('Il Ciambellano Orsino è sparito','Chamberlain Orsino has vanished'),T88('Nessuno lo vede dalla notte scorsa. Nei suoi appartamenti le guardie hanno trovato solo candele nere spente e un armadio vuoto. Chi ha notizie si presenti alla Caserma.','No one has seen him since last night. In his apartments the guards found only snuffed black candles and an empty wardrobe. Anyone with news should report to the Barracks.')],
+    [T88('La Cripta di nuovo tranquilla','The Crypt is quiet again'),T88('Per la prima volta da anni la campana del cimitero non ha suonato a mezzanotte. La Sacerdotessa Lia invita tutti alla benedizione delle tombe, domenica.','For the first time in years the cemetery bell did not ring at midnight. Priestess Lia invites everyone to the blessing of the graves, on Sunday.')],
+    [T88('Mercato: il pane cala, il pesce sale','Market: bread down, fish up'),T88('Con la strada di Elmwood di nuovo sicura il grano arriva ogni giorno: il pane cala di un soldo. Al porto il pesce è caro, ma la Pescivendola Nella giura che è il più fresco del regno.','With the Elmwood road safe again grain arrives every day: bread is down a penny. At the harbour fish is dear, but Fishmonger Nella swears it\'s the freshest in the kingdom.')],
+    [T88('Il faro non si spegne più','The lighthouse no longer goes dark'),T88('Il Guardiano Anselmo ringrazia «l\'eroe senza paura del buio». Da una settimana la lanterna resta accesa tutta la notte.','Keeper Anselmo thanks "the hero who isn\'t afraid of the dark". For a week now the lantern has stayed lit all night.')],
+    [T88('Livio è tornato a dormire','Livio sleeps again'),T88('Il figlio del Veterano Bruno, tornato dai Picchi, ha dormito per la prima volta dopo un mese. Il padre offre da bere a tutta la caserma.','Veteran Bruno\'s son, back from the Peaks, has slept for the first time in a month. His father is buying drinks for the whole barracks.')]],
+  trafiletto:[T88('Candele nere nel Borgo','Black candles in the Borough'),T88('Stanotte, nel Borgo delle Ceneri, qualcuno ha acceso candele nere davanti a ogni porta. Nessuno ha visto chi. La Guardia invita a non toccarle.','Last night, in the Ash Borough, someone lit black candles in front of every door. No one saw who. The Guard advises not to touch them.')]};
+function newsShow(rivedi,then){let el=$('a1news');if(!el){el=document.createElement('div');el.id='a1news';document.body.appendChild(el)}const N0=NEWS1,day=P?Math.floor(gNow()/DAYM)+1:1;
+  el.innerHTML=`<div class="a1np"><header><h1>${esc(N0.testata)}</h1><small>${esc(N0.motto)} · ${esc(T88('Giorno {0}','Day {0}').replace('{0}',day))}</small></header>
+    <article class="a1np-big"><h2>${esc(N0.titolo)}</h2><p><i>${esc(N0.occhiello)}</i></p><h4>${esc(T88('Le accuse','The charges'))}</h4><ul>${N0.accuse.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></article>
+    <div class="a1np-col">${N0.pezzi.map(([t2,x])=>`<article><h3>${esc(t2)}</h3><p>${esc(x)}</p></article>`).join('')}<article class="a1np-tr"><h3>${esc(N0.trafiletto[0])}</h3><p>${esc(N0.trafiletto[1])}</p></article></div>
+    <button>${esc(rivedi?T88('Chiudi','Close'):T88('Continua','Continue'))}</button></div>`;
+  el.hidden=false;if(P&&!rivedi){a1Fix().np=1;try{save()}catch(_){}}tone(330,.15,'triangle');
+  el.querySelector('button').onclick=()=>{el.hidden=true;if(then)then()}}
+// nel vero finale: la prima parte del filmato, la Gazzetta, poi il resto
+FILMS.verofinale_a={n:FILMS.verofinale.n,mus:FILMS.verofinale.mus,L:FILMS.verofinale.L.slice(0,3)};
+FILMS.verofinale_b={n:FILMS.verofinale.n,mus:FILMS.verofinale.mus,L:FILMS.verofinale.L.slice(3)};
+{const c0=playCine;playCine=function(L,mus,cb){if(typeof ENDC!=='undefined'&&L===ENDC&&a1On()){filmPlay('verofinale_a',()=>newsShow(false,()=>filmPlay('verofinale_b',cb)));return}return c0(L,mus,cb)}}
+// nel Diario (K): la Gazzetta, da rileggere
+{const s0=secretsHTML;secretsHTML=function(){let h=s0();try{if(a1Fix().np)h+=`<h4>📰 ${esc(T88('La Gazzetta di Aldoria','The Aldoria Gazette'))}</h4><button onclick="newsShow(true)">${esc(T88('Leggi la prima pagina','Read the front page'))}</button>`}catch(_){}return h}}
+(function(){const st=document.createElement('style');st.textContent=`#a1news{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:#000c}#a1news[hidden]{display:none}
+.a1np{width:min(860px,94vw);max-height:92vh;overflow:auto;background:#efe6cf;color:#1e1a14;font-family:Georgia,serif;padding:18px 26px;box-shadow:0 10px 50px #000}
+.a1np header{text-align:center;border-bottom:3px double #1e1a14;margin-bottom:10px}.a1np h1{margin:0;font-size:38px;letter-spacing:3px}.a1np header small{font-style:italic}
+.a1np-big h2{font-size:34px;text-align:center;margin:8px 0;letter-spacing:1px}.a1np-big ul{margin:4px 0 12px 20px}.a1np-big{border-bottom:1px solid #1e1a1466;margin-bottom:10px}
+.a1np-col{columns:2 260px;column-gap:24px}.a1np-col article{break-inside:avoid;margin-bottom:10px}.a1np h3{margin:2px 0;font-size:17px}.a1np p{margin:2px 0;font-size:14px;line-height:1.45}
+.a1np-tr{border:1px dashed #1e1a14;padding:4px 8px}.a1np button{display:block;margin:12px auto 0;background:#1e1a14;color:#efe6cf;border:0;padding:8px 22px;font:bold 15px Georgia,serif;cursor:pointer}`;document.head.appendChild(st)})();

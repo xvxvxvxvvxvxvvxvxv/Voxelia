@@ -630,7 +630,7 @@ TRK.abominio={sng:1,bpm:56,root:45,sc:'phr',ld:'str',lv:.055,echo:1,bs:'long',bv
 // ---- il vero finale ----
 const ENDC=[{d:6,f:'abofall',tx:'L\'Abominio crolla su sé stesso. La nebbia si ritira, e per la prima volta da anni sotto Aldoria Vecchia c\'è silenzio. Un silenzio vero.'},
   {d:6,f:'ghostlight',tx:'Malakar compare accanto a te. La luce fredda che lo avvolgeva si scalda. Per la prima volta da quella notte, il suo volto non è grigio.'},
-  {d:7,f:'trial',tx:'All\'alba la città scopre la verità. Aldric viene arrestato per aver nascosto ciò che dormiva sotto Aldoria e per la morte di centinaia di cittadini. Con lui, il Ciambellano.'},
+  {d:7,f:'trial',tx:'All\'alba la città scopre la verità. Aldric viene arrestato per aver nascosto ciò che dormiva sotto Aldoria e per la morte di centinaia di cittadini. Il Ciambellano non fu mai trovato: della sua veste, laggiù, nessuno sa dire come ci sia arrivata.'},
   {d:7,f:'coronation',tx:'Aldoria cerca un nuovo re. Libero dalla maledizione dell\'Abominio, Malakar torna in vita, e il popolo gli posa la corona sul capo.'},
   {d:6,f:'dawn',tx:'La Corona di Voxel viene distrutta. Aldoria non avrà più un re invincibile. Avrà un re che sa la verità.'}];
 function trueEnding(){P.te=2;P.g+=10000;goldFly(10000);gainXP(6000);P.pot+=10;const it=item(Math.max(16,P.lv),3,'w');it.n='Lama dell\'Alba';it.cr=20;const it2=item(Math.max(16,P.lv),3,'h');it2.n='Diadema della Verità';it2.hp=150;

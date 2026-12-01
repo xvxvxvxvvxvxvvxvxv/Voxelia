@@ -18,6 +18,12 @@ async function fai(){const c=a1Cur();if(!c)throw new Error('nessun passo attivo 
   else if(T.t==='kill'||T.t==='col'){load(T.z,'town');try{cl()}catch(e){}for(let i=0;i<60&&a1Fix().s===s0;i++){const e=mk(T.e[i%T.e.length],P.px|0,P.py|0);ents.push(e);kill(e)}}
   if(a1Fix().s===s0)throw new Error('il passo '+s0+' ('+T.t+' '+(T.who||T.z)+') non va avanti')}
 async function entra(z,dg){load(z,'town');try{cl()}catch(e){}const po=ents.find(e=>e.k==='po'&&String(e.to).split('@')[0]===dg);if(!po)throw new Error('in '+z+' non c\u2019è l\u2019ingresso di '+dg);act(po);if(PM==='mal43')malGo(0);await attesa(1600);return Zk}`;
+// la battaglia dell'Occhio, fase per fase: si abbattono le parti della fase in corso
+const OCCH=`const passa=(n)=>{for(let i=0;i<n;i++){upd(1/30);P.hp=P.mx;if(OCC&&OCC.intro)OCC.intro=null}};
+function abbatti(L){for(const e of ents.filter(q=>q.k==='en'&&L.includes(q.t)))kill(e)}
+function finoA(ph,L){for(let i=0;i<120&&OCC&&OCC.ph<ph;i++){abbatti(L);passa(15)}if(!OCC||OCC.ph<ph)throw new Error('la battaglia non arriva alla fase '+ph+' (fase '+(OCC&&OCC.ph)+')')}
+const PARTI=['abo_braccio','abo_ventre','elara_ombra','anima'];
+function entraOcchio(){P.te=1;P.key=1;P.lv=30;recalc();DEV.god=1;load('occhio','culto');try{cl()}catch(e){}if(OCC&&OCC.intro)OCC.intro=null;passa(5)}`;
 const PROVE=[
   ['stato nuovo',`${NUOVA}if(a1Fix().s!==0)throw new Error('il passo non parte da 0: '+a1Fix().s);save();const s=LS.get(SAVEK,null);if(!s||!s.p||!s.p.a1x)throw new Error('a1x non è nel salvataggio')`],
   ['vecchio salvataggio',`const c0=localStorage.getItem('voxelia_crown80');LS.set(SAVEK,{v:4,df:1,p:{st:1,sh:['tana'],lv:9}});localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;begin(1,LS.get(SAVEK,null));
@@ -43,11 +49,16 @@ const PROVE=[
     load('tolomino','vecchia');try{cl()}catch(e){}for(let i=0;i<20;i++){upd(1/30);draw()}const c=dv3Check();if(c.bad.length)throw new Error(c.bad.join(' · '));const L=ents.filter(e=>e.k==='a1tol');if(L.length!==TOL1.length||TOL1.length!==6)throw new Error('segreti nel palazzo: '+L.length);
     d=bfs(P.px|0,P.py|0);for(const e of L.concat(ents.filter(e=>e.k==='po'))){const x=e.px|0,y=e.py|0;if(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>d[(y+b)*N+x+a]>=0))throw new Error('nel palazzo non si arriva a '+(e.id||e.to))}`],
   ['verità invariata',`${NUOVA}P.vdug=1;load('tolomino','vecchia');try{cl()}catch(e){}const g0=P.g;for(const e of ents.filter(e=>e.k==='a1tol'))act(e);try{cl()}catch(e){}if(Object.keys(a1Fix().tol).length!==6)throw new Error('i segreti letti non si contano');if(P.g<g0+800)throw new Error('niente premio per tutti i segreti');if(truthDone())throw new Error('i segreti di Tolomino contano per la verità')`],
+  ['fase segreta',`${NUOVA}${OCCH}entraOcchio();finoA(4,PARTI);passa(10);const cu=ents.filter(e=>e.k==='en'&&String(e.t).startsWith('cult_'));if(cu.length!==5)throw new Error('alla fase 4 i membri del culto sono '+cu.length);if(!partAt('ciamb_occ').length)throw new Error('alla fase 4 manca il Ciambellano');
+    abbatti(['cult_adepto','cult_veggente']);passa(150);if(partAt('ciamb_occ').length)throw new Error('il Ciambellano non viene divorato');finoA(6,['abo_testa','abo_cuore','anima','cult_adepto']);passa(10);const b=partAt('abo_orsino')[0];if(!b)throw new Error('nella fase 6 manca il Ciambellano dell\u2019Occhio');
+    for(let i=0;i<60;i++)passa(3);kill(b);passa(110);if(P.te!==2)throw new Error('vinta la fase segreta il vero finale non parte: te='+P.te);if(!ents.some(e=>e.k==='a1veste')&&!a1Fix().veste)throw new Error('non resta la veste del Ciambellano');DEV.god=0`],
+  ['morte nella fase segreta',`${NUOVA}${OCCH}entraOcchio();finoA(4,PARTI);abbatti(['cult_adepto','cult_veggente']);passa(150);finoA(6,['abo_testa','abo_cuore','anima','cult_adepto']);DEV.god=0;die();try{cl()}catch(e){}await new Promise(r=>setTimeout(r,800));
+    entraOcchio();if(!OCC||OCC.ph!==1)throw new Error('rientrando la battaglia non riparte dalla fase 1');finoA(4,PARTI);passa(10);if(!partAt('ciamb_occ').length)throw new Error('rientrando il Ciambellano non torna alla fase 4');DEV.god=0`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;
-  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));
+  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));if(process.env.AV)p.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log('  [console] '+m.text().slice(0,300))});
     await p.goto(FILE);await p.waitForTimeout(1200);
     try{await p.evaluate('(async()=>{'+code+'})()')}catch(e){err.push(e.message.split('\n')[0])}
     if(err.length){ko=1;console.log('✗ '+n+' — '+err.join(' | '))}else console.log('✓ '+n);await p.close()}

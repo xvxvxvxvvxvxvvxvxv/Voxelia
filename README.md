@@ -288,12 +288,16 @@ mushrooms, corals or boulders in the reality's colors, and the sky (day, sunset,
 ## Story Mode
 
 King Aldric entrusts the hero with the quest to recover the **six shards of the Voxel Crown**, guarded by the dungeon
-lords. Then there's the **Void Citadel**, where the Lich King Malakar waits. Aldoria also hides secrets, diary pages, a
+lords. Then there's the **Void Citadel**, where the Lich King Malakar waits. Since 8.18 the road goes through **Act I · The Voices of Aldoria**:
+seven chapters with the people of the city, and each dungeon opens when you finish the chapter before it. There are the
+three legends (the cult of the Eye, the Void, the war of the Founders), the **Cult of the Eye** watching you in every
+chapter, the **Palace of Tolomino** in Old Aldoria and, in the final battle, the secret phase of the **Chamberlain of the
+Eye**. Aldoria also hides secrets, diary pages, a
 walled-up quarter and more than one ending: the true ending is won beneath Old Aldoria, against the **Abomination**, in
 a five-phase battle.
 
 - **Cutscenes** shot in the game's real locations, with the characters and the hero wearing their own gear. The
-  **prologue** tells the story of the Crown in fourteen scenes. Every cutscene can be skipped with "Skip" and rewatched
+  **prologue** tells the story of the Crown in eleven scenes. Every cutscene can be skipped with "Skip" and rewatched
   from the menu.
 - **Choices**: the dungeon bosses surrender and you decide whether to spare them or finish them off. Your path (mercy,
   sword or balance) changes prices, allies and the epilogue. Every day the Wanderer in the square brings a dilemma.
@@ -950,6 +954,10 @@ a translation of their own. The game's logic never sees the translation.
 | `combattimento/8zzzzr_notti.js` | Dangerous nights and invasions of Aldoria's quarters (8.6) |
 | `storia/8zzzzs_atto2.js` | Act II · The Buried City (8.8): Eldora, four dungeons, creatures, four bosses with phases, characters, dialogue, Memory Stones and cutscenes |
 | `sistemi/8zzzzt_dev86.js` | The developer panel's "☠ Threat and Act II" tab (8.6) |
+| `storia/8zzzzzu_atto1.js` | Act I · The Voices of Aldoria (8.18): the seven chapters, the locked dungeons, the three legends, the cult's apparitions, the arrival cutscene, games from before 8.18 |
+| `storia/8zzzzzv_tolomino.js` | The Palace of Tolomino in Old Aldoria and its six secrets (8.18) |
+| `storia/8zzzzzw_ciambellano.js` | The cult and the Chamberlain in the final battle, the secret phase, the rewritten true ending and the Aldoria Gazette (8.18) |
+| `sistemi/8zzzzzx_dev118.js` | The developer panel's "📖 Act I" tab (8.18) |
 | `combattimento/8zzzzk_bilancio.js` | Balancing: Champions per floor, Crypt, Forge, Jade Temple, Tomorrow at high levels (8.1); enemies, Champions and prices that follow your level (8.3) |
 | `corona/8zzzzh_corona80.js` | The Reunited Crown: the six shards, the Heart of the Crown and the Album |
 | `corona/8zzzzu_cuore89.js` | The Heart of the Crown remade (8.9): the six puzzle rooms, the Echo as a guide, the seventh fragment and its cutscene |
@@ -983,6 +991,7 @@ sh build.sh             # regenerates src/9_changelog.js and voxelia.html, and c
 node server.js          # to try it with the server (or open voxelia.html in the browser)
 sh tools/verifica.sh    # the full check: build, syntax, versions and a test server
 node tools/prova.js     # the modes, the saves after a restart and two players online
+node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
 node tools/bilancia.js  # a robot plays the dungeons and reports how much health each enemy costs ("storia" for Story only)
 ```
 

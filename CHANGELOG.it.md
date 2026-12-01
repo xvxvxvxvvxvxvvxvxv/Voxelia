@@ -5,6 +5,21 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.18.0 — Atto I · Le voci di Aldoria (2 dicembre 2026)
+
+**La Storia ricomincia da zero.** Le partite della Storia di prima della 8.18 non si possono più continuare: aprendole parte una partita nuova, con un avviso. Le schegge della Corona, Tomorrow e i mondi di Studio restano.
+
+- **Sette capitoli prima del Re Lich.** Dopo il giuramento la Storia non è più «vai a prendere sei frammenti»: ogni dungeon si apre finendo il capitolo che lo precede, con i personaggi della città. La strada del sud (il Ciambellano Orsino e il Capitano Marcus, i carri che spariscono, i goblin pagati con monete di Aldoria) → Le campane della notte (la Sacerdotessa Lia, la veglia al cimitero, il Moreau, la Vecchia Ada) → Le stelle di Khem (l'Astronomo Tolomeo, l'Archivista Oreste e i registri «riordinati», l'astrolabio) → Chi torna dal Vuoto (il Veterano Bruno e suo figlio Livio, Ilva) → Il metallo che pensa (Ettore, Borin, l'ingranaggio che si muove da solo e il nome di Tolomino) → La ballata dei Fondatori (Viola, il faro spento di Anselmo, l'Ammiraglio Corvo) → La Corona riforgiata (il Ciambellano vuole i frammenti; l'ultima storia di Aldric).
+- **Le tre leggende.** Aldric, il Moreau, Ada, Oreste, Tolomeo e Bruno rispondono a domande nuove: il culto dell'Occhio del Ciambellano («voci di strada»), il Vuoto («sciocchezze, giusto?») e la guerra dei Fondatori, che costruirono la Corona.
+- **Il Culto dell'Occhio ti osserva.** In ogni capitolo un incappucciato ti guarda da lontano e sparisce, oppure lascia qualcosa: una candela nera con un biglietto, pagine strappate, cera nera sul faro.
+- **Il Palazzo di Tolomino**, ad Aldoria Vecchia: l'inventore della tecnologia eldoriana. Sei segreti raccontano le sue macchine, il portale e come il culto ha trovato il modo di cambiare la storia, con un uomo senza nome.
+- **La fase segreta.** Nella battaglia contro l'Abominio, alla fase 4, entrano il Ciambellano e cinque membri del culto. Quando il culto cade l'Abominio divora vivo Orsino e, dopo il cuore, si rialza con il suo volto: il Ciambellano dell'Occhio. Di Orsino resta solo la veste.
+- **Il vero finale riscritto e la Gazzetta di Aldoria.** Aldric viene arrestato da solo; il Ciambellano non si trova più. Dopo l'arresto si legge la prima pagina del giornale: le accuse contro il Re e le altre notizie della città. Si rilegge dal Diario (K).
+- **Pannello sviluppatore:** la scheda «📖 Atto I» per scegliere e finire i passi, aprire e chiudere i dungeon, far partire le apparizioni, andare al palazzo, cominciare dalla fase segreta e leggere la Gazzetta. Corrette le etichette del settimo cuore e della verità.
+- Per chi sviluppa: `docs/STORIA.md` è la timeline della storia; `node tools/prova_atto1.js` prova tutto l'Atto I.
+
+---
+
 ## 8.17.1 — La levetta sinistra funziona sempre (1 dicembre 2026)
 
 - **Corretto: la levetta sinistra poteva restare spenta per tutta la partita.** Il browser fa vedere un controller solo dopo il suo primo input, e il gioco prendeva la primissima posizione di ogni levetta come la sua posizione di riposo. Se svegliavi il controller spingendo la levetta sinistra (succede spesso col Pro Controller di Nintendo Switch), il gioco credeva che «tutta spinta» fosse la levetta ferma, e la levetta non faceva niente finché non ricaricavi la pagina. Capitava con ogni tipo di controller; premendo prima un pulsante funzionava. Ora le levette dei controller standard riposano sempre al centro, e nei controller generici imparano il riposo solo gli assi in più (i grilletti letti come assi), correggendosi da soli se sbagliano.

@@ -1,6 +1,6 @@
 # Voxelia — La timeline della storia
 
-Ricostruita dal codice della 8.17.1 (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
+Ricostruita dal codice della 8.17.1, aggiornata alla 8.18.0 (Atto I · Le voci di Aldoria) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
 successo e in che ordine, e avere dei "posti liberi" numerati dove aggiungere eventi nuovi.
 
 Il documento ha quattro parti:
@@ -25,6 +25,7 @@ M-130 diventa M-125, senza rinumerare niente.
 | Codice | Evento | Da dove viene |
 |---|---|---|
 | M-010 | I Fondatori camminano nel tempo e viaggiano da un mondo all'altro. Il fuoco è il loro primo dono. | Cuore della Corona, frasi dell'Eco (`corona/8zzzzu_cuore89.js`) |
+| M-015 | **La guerra dei Fondatori** (8.18): i Fondatori, che costruirono la Corona (le sei gemme), si fanno la guerra; alcune civiltà finiscono in rovina, altre crescono sulle loro macerie. Perché fecero la Corona non si sa. | Aldric, Oreste, Tolomeo, la ballata di Viola |
 | M-020 | "Sei luci per i sei regni del mondo." La settima luce non ha colore e non ha regno: chi la trova "non la porta, ne è portato" e apre la porta di una realtà che gli occhi non sanno guardare. | Pietra della Memoria, la più antica (`storia/8zzzzs_atto2.js`) |
 
 ### Era 1 · Eldora, la città degli scribi (più di mille anni prima del gioco)
@@ -52,6 +53,7 @@ M-130 diventa M-125, senza rinumerare niente.
 
 | Codice | Evento | Da dove viene |
 |---|---|---|
+| M-290 | Tolomino, inventore di Aldoria Vecchia, crea la tecnologia eldoriana (magia e scienza) e un portale che porta "in un momento". Il culto lo perseguita per il portale; un uomo senza nome arriva dal portale spento, il culto lo segue e trova il modo di cambiare la storia. Tolomino fugge. (8.18) | Palazzo di Tolomino |
 | M-300 | Aldoria cresce: "mille anni di mercati, di campane e di pane caldo". Nasce un culto che adora l'Occhio e gli porta doni. | Prologo, Malakar |
 | M-310 | La costellazione dell'Occhio sorge una volta ogni cento anni. | Segreto e7 |
 
@@ -97,11 +99,12 @@ Qui la cronologia del mondo e l'ordine di gioco coincidono: i dettagli sono nell
 | Codice | Evento |
 |---|---|
 | M-700 | L'eroe arriva ad Aldoria dalla strada del sud. |
+| M-705 | **Atto I · Le voci di Aldoria** (8.18): sette capitoli con i personaggi della città; il Culto dell'Occhio lo osserva. |
 | M-710 | Ritrova le sei schegge, la Corona viene riforgiata e Aldric la indossa: gli occhi gli brillano di rosso. |
 | M-720 | Malakar cade nella Cittadella. Aldric nomina l'eroe Campione di Aldoria. |
 | M-730 | L'eroe scopre la verità e trova il settimo cuore. Aldric lo fa arrestare. |
-| M-740 | Il fantasma di Malakar libera l'eroe. L'Abominio cade, e con lui l'ombra di Elara viene liberata. |
-| M-750 | Aldric e il Ciambellano vengono arrestati, Malakar torna in vita e viene incoronato. La Corona di Voxel viene distrutta. |
+| M-740 | Il fantasma di Malakar libera l'eroe. Nella battaglia entrano il Ciambellano e il culto; l'Abominio divora Orsino e si rialza con il suo volto (il Ciambellano dell'Occhio). Elara viene liberata, l'Abominio cade; di Orsino resta solo la veste. (8.18) |
+| M-750 | Aldric viene arrestato (la Gazzetta di Aldoria ne riporta le accuse); il Ciambellano non si trova più. Malakar torna in vita e viene incoronato. La Corona di Voxel viene distrutta. (8.18) |
 | M-760 | *In qualsiasi momento dal livello 10:* a Thalassa la Regina Nerea è scomparsa nel Tempio di Giada; l'eroe la libera, poi ritrova la Perla rubata da Scirocco. |
 
 ### Era 8 · Atto II, la città sepolta (dopo il vero finale)
@@ -145,7 +148,23 @@ Come il giocatore vive la storia. Codici: `P` prologo, `A1` Atto I, `V` la verit
 |---|---|---|
 | P-10 | Aldoria e le sue campane → Aldric il Primo e la Corona → i due fratelli → Malakar davanti alla Corona → la notte della nebbia → la Corona in pezzi → le schegge cadono nei boschi, a Khem, tra i ghiacci → il quartiere murato e il Re Lich → l'eroe arriva dalla strada del sud. | `storia/8zzzzzs_filmati814.js` (8.14) |
 
-### A1 · Atto I: i sei frammenti (la linea principale)
+### A1 · Atto I · Le voci di Aldoria (dalla 8.18)
+
+Variabile: **`P.a1x`** (`s` il passo su tutti i capitoli, `ch` capitoli finiti, `cu` apparizioni, `leg` leggende, `tol` segreti di Tolomino, `np` Gazzetta letta). File: `storia/8zzzzzu_atto1.js`. Comincia dopo il giuramento (`P.st >= 1`); ogni capitolo dal 2 aspetta il frammento del dungeon prima.
+
+| Codice | Capitolo | Personaggi | Apre | Culto |
+|---|---|---|---|---|
+| A1-1 | La strada del sud | Ciambellano, Marcus | Tana | figura alla fontana (sera) |
+| A1-2 | Le campane della notte | Lia, Moreau, Ada | Cripta | candela nera al Tempio |
+| A1-3 | Le stelle di Khem | Tolomeo, Oreste | Piramide | pagine strappate all'Archivio |
+| A1-4 | Chi torna dal Vuoto | Bruno, Ilva, Livio | Caverne | figura nella neve |
+| A1-5 | Il metallo che pensa | Ettore, Borin | Fucina | ladro di notte in città |
+| A1-6 | La ballata dei Fondatori | Viola, Anselmo, Corvo | Abisso | cera nera sul faro |
+| A1-7 | La Corona riforgiata | Ciambellano, Aldric | Cittadella (la forgia) | incappucciato tra le guardie |
+
+Le leggende si aprono con i capitoli: il culto dopo A1-1, i Fondatori dopo A1-2, il Vuoto dopo A1-3.
+
+### A1 · I sei frammenti (la linea principale, `P.st`)
 
 Variabile: **`P.st`** (la fase della storia, da 0 a 5) e **`P.sh`** (le schegge trovate).
 
@@ -185,8 +204,9 @@ Variabili: **`P.sec`** (i segreti), **`P.tru`** (la verità), **`P.s7`** (il set
 | V-70 | Mostrarlo al Re: "È un falso. Arrestatelo!" | `P.st >= 5` | `P.te = 1`, `P.s7 = 2` | `arresto` |
 | V-80 | La cella; il fantasma di Malakar dà la chiave della porta di pietra | | `P.key = 1` | |
 | V-90 | Il varco, la stanza del culto, la porta di pietra | | | |
-| V-100 | **L'Abominio**, cinque fasi: le braccia, il ventre, l'ombra della Regina Elara (da liberare), la testa, il cuore | | | |
-| V-110 | **Il vero finale**: Aldric e il Ciambellano arrestati, Re Malakar, la Corona distrutta. Epilogo secondo la via. | Abominio battuto | `P.te = 2` | `verofinale` |
+| V-100 | **L'Abominio**, cinque fasi: le braccia, il ventre, l'ombra della Regina Elara (da liberare), la testa (entrano il Ciambellano e 5 membri del culto; caduto il culto, l'Abominio divora Orsino), il cuore | | | |
+| V-105 | **Fase segreta**: il Ciambellano dell'Occhio. Resta la veste. (`storia/8zzzzzw_ciambellano.js`) | dopo il cuore | | `ciamb_divorato` |
+| V-110 | **Il vero finale**: Aldric arrestato, la **Gazzetta di Aldoria** (accuse e notizie, si rilegge dal Diario), Re Malakar, la Corona distrutta. Epilogo secondo la via. | fase segreta vinta | `P.te = 2` | `verofinale` |
 | V-120 | Dopo: Re Malakar sul trono, Aldric il deposto in cella (si può parlare con tutti e due) | | | |
 
 **Sblocca:** la scheggia di Diamante e l'Atto II.
@@ -254,10 +274,10 @@ Questi punti vanno decisi prima di aggiungere eventi, perché ogni evento nuovo 
 6. **Due Aldric il Primo.** Il prologo racconta la versione ufficiale (fondatore della Corona per unire sei terre),
    l'Atto II quella vera (il Prefetto che ha seppellito Eldora). Va bene così, ma il prologo andrebbe riguardato
    dopo l'Atto II: per esempio un'ultima riga che cambia, o un "prologo vero" sbloccabile.
-7. **Etichette sbagliate nel pannello sviluppatore** (`sistemi/8zzzzn_dev3.js`, `DV3V`): `s7` si chiama "Capitolo dei
+7. ✅ *Corretto nella 8.18.* **Etichette sbagliate nel pannello sviluppatore** (`sistemi/8zzzzn_dev3.js`, `DV3V`): `s7` si chiama "Capitolo dei
    pirati" ma è il settimo cuore; `tru` si chiama "Tesoro del Capitano" ma è la verità su Aldoria Vecchia. Sono
    rimaste da versioni vecchie. Si correggono in un minuto.
-8. **Il README** dice che il prologo ha quattordici scene: dalla 8.14 sono undici.
+8. ✅ *Corretto nella 8.18.* **Il README** diceva che il prologo ha quattordici scene: dalla 8.14 sono undici.
 
 ---
 

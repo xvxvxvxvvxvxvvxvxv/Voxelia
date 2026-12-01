@@ -288,12 +288,15 @@ o massi con i colori della realtà, e il cielo (giorno, tramonto, notte o un sol
 ## La Modalità Storia
 
 Re Aldric affida all'eroe la missione di ritrovare i **sei frammenti della Corona di Voxel**, custoditi dai signori dei
-dungeon. Poi c'è la **Cittadella del Vuoto**, dove aspetta il Re Lich Malakar. Aldoria nasconde anche segreti, pagine di
+dungeon. Poi c'è la **Cittadella del Vuoto**, dove aspetta il Re Lich Malakar. Dalla 8.18 la strada passa dall'**Atto I · Le voci di Aldoria**:
+sette capitoli con i personaggi della città, e ogni dungeon si apre finendo il capitolo prima. Ci sono le tre leggende
+(il culto dell'Occhio, il Vuoto, la guerra dei Fondatori), il **Culto dell'Occhio** che ti osserva in ogni capitolo, il
+**Palazzo di Tolomino** ad Aldoria Vecchia e, nella battaglia finale, la fase segreta del **Ciambellano dell'Occhio**. Aldoria nasconde anche segreti, pagine di
 diario, un quartiere murato e più di un finale: il vero finale si conquista sotto Aldoria Vecchia, contro l'**Abominio**,
 in una battaglia in cinque fasi.
 
 - **Filmati** girati nei luoghi veri del gioco, con i personaggi e l'eroe con il suo equipaggiamento. Il **prologo**
-  racconta in quattordici scene la storia della Corona. Ogni filmato si salta con «Salta» e si rivede dal menu.
+  racconta in undici scene la storia della Corona. Ogni filmato si salta con «Salta» e si rivede dal menu.
 - **Le scelte**: i boss dei dungeon si arrendono e tu decidi se risparmiarli o finirli. La tua via (misericordia, spada o
   equilibrio) cambia i prezzi, gli alleati e l'epilogo. Ogni giorno il Viandante in piazza porta un dilemma.
 - **Thalassa**, il regno oltre il mare: dal livello 10 la Capitana Marina, al Porto, ci porta l'eroe. È un capitolo
@@ -954,6 +957,10 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `combattimento/8zzzzr_notti.js` | Le notti pericolose e le invasioni dei quartieri di Aldoria (8.6) |
 | `storia/8zzzzs_atto2.js` | Atto II · La città sepolta (8.8): Eldora, quattro dungeon, creature, quattro boss a fasi, personaggi, dialoghi, Pietre della Memoria e filmati |
 | `sistemi/8zzzzt_dev86.js` | La scheda «☠ Minaccia e Atto II» del pannello sviluppatore (8.6) |
+| `storia/8zzzzzu_atto1.js` | Atto I · Le voci di Aldoria (8.18): i sette capitoli, i dungeon chiusi, le tre leggende, le apparizioni del culto, il filmato dell'arrivo, le partite di prima della 8.18 |
+| `storia/8zzzzzv_tolomino.js` | Il Palazzo di Tolomino ad Aldoria Vecchia e i suoi sei segreti (8.18) |
+| `storia/8zzzzzw_ciambellano.js` | Il culto e il Ciambellano nella battaglia finale, la fase segreta, il vero finale riscritto e la Gazzetta di Aldoria (8.18) |
+| `sistemi/8zzzzzx_dev118.js` | La scheda «📖 Atto I» del pannello sviluppatore (8.18) |
 | `combattimento/8zzzzk_bilancio.js` | Il bilanciamento: Campioni per piano, Cripta, Fucina, Tempio di Giada, Tomorrow ai livelli alti (8.1); nemici, Campioni e prezzi che seguono il tuo livello (8.3) |
 | `corona/8zzzzh_corona80.js` | La Corona Riunita: i sei frammenti, il Cuore della Corona e l'Album |
 | `corona/8zzzzu_cuore89.js` | Il Cuore della Corona rifatto (8.9): le sei stanze degli enigmi, l'Eco come guida, il settimo frammento e il suo filmato |
@@ -975,6 +982,7 @@ sh build.sh             # rigenera src/9_changelog.js e voxelia.html, e controll
 node server.js          # per provarlo con il server (oppure apri voxelia.html nel browser)
 sh tools/verifica.sh    # la verifica completa: build, sintassi, versioni e un server di prova
 node tools/prova.js     # le modalità, i salvataggi dopo un riavvio e due giocatori in rete
+node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, culto, Tolomino, fase segreta, Gazzetta
 node tools/bilancia.js  # un robot gioca i dungeon e dice quanta vita costa ogni nemico ("storia" per la sola Storia)
 ```
 

@@ -6,6 +6,21 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.18.0 — Act I · The Voices of Aldoria (December 2, 2026)
+
+**The Story starts over.** Story games from before 8.18 can no longer be continued: opening one starts a new game, with a notice. The Crown splinters, Tomorrow and your Studio worlds are kept.
+
+- **Seven chapters before the Lich King.** After the oath the Story is no longer "go and fetch six splinters": each dungeon opens when you finish the chapter before it, with the people of the city. The Southern Road (Chamberlain Orsino and Captain Marcus, vanishing carts, goblins paid with Aldorian coins) → The Bells of the Night (Priestess Lia, the cemetery vigil, the Moreau, Old Ada) → The Stars of Khem (Astronomer Tolomeo, Archivist Oreste and the "reordered" registers, the astrolabe) → Those Who Return from the Void (Veteran Bruno and his son Livio, Ilva) → The Thinking Metal (Ettore, Borin, the cogwheel that moves by itself and the name of Tolomino) → The Ballad of the Founders (Viola, Anselmo's darkened lighthouse, Admiral Corvo) → The Reforged Crown (the Chamberlain wants the splinters; Aldric's last story).
+- **The three legends.** Aldric, the Moreau, Ada, Oreste, Tolomeo and Bruno answer new questions: the Chamberlain's cult of the Eye ("street rumours"), the Void ("nonsense, right?") and the war of the Founders, who built the Crown.
+- **The Cult of the Eye is watching you.** In every chapter a hooded figure watches you from afar and vanishes, or leaves something behind: a black candle with a note, torn pages, black wax on the lighthouse.
+- **The Palace of Tolomino**, in Old Aldoria: the inventor of Eldorian technology. Six secrets tell of his machines, the portal and how the cult found a way to change history, with a man who has no name.
+- **The secret phase.** In the battle against the Abomination, at phase 4, the Chamberlain and five cult members come in. When the cult falls the Abomination devours Orsino alive and, after the heart, rises again with his face: the Chamberlain of the Eye. Only Orsino's robe remains.
+- **The true ending rewritten and the Aldoria Gazette.** Aldric is arrested alone; the Chamberlain is nowhere to be found. After the arrest you read the newspaper's front page: the charges against the King and the other news of the city. It can be read again from the Journal (K).
+- **Developer panel:** the "📖 Act I" tab to pick and finish steps, open and close dungeons, trigger the apparitions, go to the palace, start from the secret phase and read the Gazette. The labels of the seventh heart and the truth are fixed.
+- For developers: `docs/STORIA.md` is the story timeline; `node tools/prova_atto1.js` tests all of Act I.
+
+---
+
 ## 8.17.1 — The left stick always works (December 1, 2026)
 
 - **Fixed: the left stick could stay dead for the whole game.** The browser only shows a controller after its first input, and the game took the very first position of each stick as its resting position. If you woke the controller by pushing the left stick (very common with the Nintendo Switch Pro Controller), the game thought "pushed all the way" was the stick at rest, and the stick did nothing until you reloaded the page. It happened with every kind of controller; pressing a button first worked. Now the sticks of standard controllers always rest at the centre, and on generic controllers only the extra axes (triggers read as axes) learn their resting position, correcting themselves if they were wrong.

@@ -187,7 +187,7 @@ function fpGL(gl){FP.gl=gl;if(X3.gl!==gl)x3GL(gl);
   FP.vao=gl.createVertexArray();for(const k of['db','fb','lb','kb','vb','wb','sb','qb','tb','ob'])FP[k]=gl.createBuffer();
   const tx=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
-  FP.ut=0;FP.uok=0;FP.utx=tx();FP.atx=tx();FP.ast=0;FP.wk='';FP.sk='';fpVig(gl)}
+  FP.ut=0;FP.uok=0;FP.utx=tx();FP.atx=tx();FP.ast=0;FP.ak=null;FP.wk='';FP.sk='';fpVig(gl)}
 // vertici a colori: 16 byte (x,y,z float + r,g,b,a byte), lo stesso formato del diorama
 const FPB={b:new ArrayBuffer(1<<16)};
 function fpBuf(n){if(FPB.b.byteLength<n){let s=FPB.b.byteLength;while(s<n)s*=2;FPB.b=new ArrayBuffer(s)}FPB.F=new Float32Array(FPB.b);FPB.U=new Uint8Array(FPB.b);return FPB}
@@ -241,13 +241,18 @@ function fpSprites(){const L=[],near=(e,r)=>Math.abs(e.px-P.px)<r&&Math.abs(e.py
   if(SET.dmg)for(const p of pop)if(Math.abs(p.x-P.px)<FR&&Math.abs(p.y-P.py)<FR)L.push({p,z:44,tx:p.s,c:p.c,w:.5,pop:1});
   L.sort((a,b)=>{const A=a.p||a.e,B=b.p||b.e;return Math.hypot((A.px??A.x)-P.px,(A.py??A.y)-P.py)-Math.hypot((B.px??B.x)-P.px,(B.py??B.y)-P.py)});
   return L.slice(0,32)}
+// 8.15.8: le scritte si ridisegnano e si ricaricano sulla scheda video solo quando cambiano (testo, colore, barra della vita);
+// prima l'atlante di 1024×512 pixel si rifaceva 15 volte al secondo anche fermo
+const fpSprK=L=>{let k='';for(const s of L)k+=(s.tx||'')+'\u0001'+(s.bar!=null?Math.round(s.bar*160):'')+'\u0001'+(s.mk||'')+'\u0001'+(s.c||'')+'\u0001'+(s.bc||'')+'\u0002';return k};
 function fpAtlas(gl){let c=FP.atl;if(!c){c=FP.atl=document.createElement('canvas');c.width=1024;c.height=512}
-  const q=c.getContext('2d'),L=fpSprites();q.clearRect(0,0,1024,512);q.textAlign='center';q.lineJoin='round';
-  L.forEach((s,i)=>{const x=(i&3)*256,y=(i>>2)*64;s.u=[x/1024,y/512,(x+256)/1024,(y+64)/512];let ty=y+(s.bar!=null?40:44);
+  const L=fpSprites();L.forEach((s,i)=>{const x=(i&3)*256,y=(i>>2)*64;s.u=[x/1024,y/512,(x+256)/1024,(y+64)/512]});FP.spr=L;
+  const key=fpSprK(L);if(key===FP.ak)return;FP.ak=key;
+  const q=c.getContext('2d');q.clearRect(0,0,1024,512);q.textAlign='center';q.lineJoin='round';
+  L.forEach((s,i)=>{const x=(i&3)*256,y=(i>>2)*64;let ty=y+(s.bar!=null?40:44);
     if(s.bar!=null){q.fillStyle='#000a';q.fillRect(x+48,y+46,160,12);q.fillStyle=s.bc;q.fillRect(x+48,y+46,160*Math.max(0,Math.min(1,s.bar)),12)}
     if(s.mk){q.font='bold 34px Georgia,serif';q.lineWidth=6;q.strokeStyle='#000';q.fillStyle=s.mc;const mx=s.tx?x+22:x+128;q.strokeText(s.mk,mx,y+44);q.fillText(s.mk,mx,y+44)}
     if(s.tx){q.font=(s.pop?'bold 30px':'bold 22px')+' Georgia,serif';q.lineWidth=5;q.strokeStyle='#000';q.fillStyle=s.c||'#fff';const t=String(s.tx).slice(0,28);q.strokeText(t,x+128,ty,248);q.fillText(t,x+128,ty,248)}});
-  FP.spr=L;gl.bindTexture(gl.TEXTURE_2D,FP.atx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D)}
+  gl.bindTexture(gl.TEXTURE_2D,FP.atx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D)}
 // rettangolo rivolto verso la testa (u: [u0,v0,u1,v1]), 5 float per vertice
 function fpQuad(A,o,c,r,up,w,h,u){const p=(sx,sy)=>[c[0]+r[0]*sx*w/2+up[0]*sy*h/2,c[1]+r[1]*sx*w/2+up[1]*sy*h/2,c[2]+r[2]*sx*w/2+up[2]*sy*h/2];
   for(const[sx,sy,uu,vv]of[[-1,1,u[0],u[1]],[1,1,u[2],u[1]],[1,-1,u[2],u[3]],[-1,1,u[0],u[1]],[1,-1,u[2],u[3]],[-1,-1,u[0],u[3]]]){const q=p(sx,sy);A[o++]=q[0];A[o++]=q[1];A[o++]=q[2];A[o++]=uu;A[o++]=vv}return o}
@@ -278,9 +283,15 @@ function fpFrame(gl){if(FP.gl!==gl)fpGL(gl);
   const t0=performance.now();for(const k of vis.concat(near))if(!X3.ch.has(k)){x3Chunk(gl,k);if(performance.now()-t0>4)break}
   if(vis.length){const k=vis[X3.rr++%vis.length];if(X3.ch.has(k))x3Chunk(gl,k)}
   FP.vis=vis;FP.R=R;
+  // 8.15.8: i pezzi di mondo lontani (oltre due pezzi dal raggio di vista) si liberano: prima restavano tutti nella memoria
+  // della scheda video finché non si cambiava zona, e camminando a lungo in una mappa grande si accumulavano
+  if(FP.fid%60===0){const lim=R+2*X3CS;for(const[k,c]of X3.ch){const qx=clamp(P.px,(k%nc)*X3CS,(k%nc+1)*X3CS),qy=clamp(P.py,(k/nc|0)*X3CS,((k/nc|0)+1)*X3CS);
+    if(Math.hypot(qx-P.px,qy-P.py)>lim){if(c.buf)gl.deleteBuffer(c.buf);X3.ch.delete(k)}}}
   const B=x3Rec(()=>{
     for(const k of vis){const c=X3.ch.get(k);if(c)for(let i=0;i<c.D.length;i+=2)fObj(c.D[i],c.D[i+1])}
-    for(const e of ents.concat(NET.list)){if(!e||e.px==null)continue;const far=e.k==='ship'?R+12:R+1.5;if(Math.abs(e.px-P.px)>far||Math.abs(e.py-P.py)>far)continue;X3G.globalAlpha=1;try{ent(e)}catch(_){}}
+    // 8.15.8: come i pezzi di mondo, anche personaggi e oggetti alle spalle (oltre 3 caselle dietro la testa, così anche i boss grandi non spariscono di lato) non si preparano
+    for(const L of[ents,NET.list])for(const e of L){if(!e||e.px==null)continue;const far=e.k==='ship'?R+12:R+1.5,dx=e.px-P.px,dy=e.py-P.py;if(Math.abs(dx)>far||Math.abs(dy)>far)continue;
+      if(e.k!=='ship'&&(dx*f[0]+dy*f[1])/fl<-3)continue;X3G.globalAlpha=1;try{ent(e)}catch(_){}}
     for(const p of PJ)box(p.x-.08,p.y-.08,18,.16,.16,8,p.c,1.2);if(typeof PPJ!=='undefined'&&PPJ.length)ppjDraw()},0);
   {const n=x3Size(B),vb=x3Need(n);x3Emit(B,vb,0);gl.bindBuffer(gl.ARRAY_BUFFER,FP.db);gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(vb,0,n),gl.STREAM_DRAW);FP.dn=n>>4}
   // avvisi dei boss (cerchio rosso), anelli e scoppi: dischi trasparenti sul pavimento, come le ellissi del gioco
@@ -291,13 +302,13 @@ function fpFrame(gl){if(FP.gl!==gl)fpGL(gl);
     FP.fn=fpUp(gl,FP.fb,o,1)}
   // scritte (15 volte al secondo) e loro posizione (a ogni fotogramma)
   const now=performance.now();if(now-FP.ast>66){FP.ast=now;fpAtlas(gl)}
-  {const L=FP.spr,A=new Float32Array(L.length*30+30);let o=0;
+  {const L=FP.spr,nA=L.length*30+30;if(!FP.sa||FP.sa.length<nA)FP.sa=new Float32Array(Math.max(nA,32*30+30));const A=FP.sa;let o=0;
     for(const s of L){const e=s.e,p=s.p,x=p?p.x:e.px,y=p?p.y:e.py;if(e&&!(ents.includes(e)||NET.list.includes(e)))continue;if(p&&!(p.t>0))continue;
       const z=s.z+(p?(1-p.t)*28:0),c=fpRef(x,y,z),d=Math.hypot(c[0]-FP.hp[0],c[1]-FP.hp[1],c[2]-FP.hp[2]),k=Math.max(1,d/5),w=s.w*k;
       o=fpQuad(A,o,c,fpFace(c),[0,1,0],w,w/4,s.u)}
     gl.bindBuffer(gl.ARRAY_BUFFER,FP.tb);gl.bufferData(gl.ARRAY_BUFFER,A.subarray(0,o),gl.STREAM_DRAW);FP.spn=o/5}
   // pannello dell'interfaccia (più uno sfondo scuro dietro le finestre) e raggi dei controller
-  {const p=XR.pan,ok=fpUi(gl),A=new Float32Array(30);FP.pn=0;FP.pw=0;
+  {const p=XR.pan,ok=fpUi(gl),A=FP.qa||(FP.qa=new Float32Array(30));FP.pn=0;FP.pw=0;
     if(ok&&p&&(p.n[0]||p.n[1]||p.n[2])){fpQuad(A,0,p.c,p.r,p.u,p.w,p.h,[0,0,1,1]);FP.pn=6;FP.pw=FP.win?1:0;gl.bindBuffer(gl.ARRAY_BUFFER,FP.qb);gl.bufferData(gl.ARRAY_BUFFER,A,gl.STREAM_DRAW)}
     const rays=[...XR.src.values()].filter(st=>st.ray),K=[245,186,66];fpBuf(rays.length*8*16+6*16*2+16);let o=0;
     if(FP.pw){const q=(sx,sy)=>[p.c[0]+p.r[0]*sx*p.w/2+p.u[0]*sy*p.h/2-p.n[0]*.01,p.c[1]+p.r[1]*sx*p.w/2+p.u[1]*sy*p.h/2-p.n[1]*.01,p.c[2]+p.r[2]*sx*p.w/2+p.u[2]*sy*p.h/2-p.n[2]*.01];
@@ -331,11 +342,11 @@ function fpView(gl,v){const pc=FP.pc,pt=FP.pt,U=pc.u,P4=v.projectionMatrix,V4=v.
   gl.useProgram(pc.p);gl.uniformMatrix4fv(U.P,false,P4);gl.uniformMatrix4fv(U.V,false,V4);gl.uniform1f(U.A,1);gl.uniform1f(U.NK,SKY[Zk]?NK:0);
   // cielo (intorno alla testa, senza profondità)
   const fog=FP.fog||[0,0,0];gl.uniform3f(U.F,fog[0],fog[1],fog[2]);gl.uniform2f(U.FD,1e5,2e5);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);
-  const T=new Float32Array(FPI);T[12]=FP.hp[0];T[13]=FP.hp[1];T[14]=FP.hp[2];col(FP.kb,FP.kn,T);
+  const T=FP.T4||(FP.T4=new Float32Array(16));T.set(FPI);T[12]=FP.hp[0];T[13]=FP.hp[1];T[14]=FP.hp[2];col(FP.kb,FP.kn,T);
   gl.enable(gl.DEPTH_TEST);gl.depthMask(true);const R=FP.R*FPS;gl.uniform2f(U.FD,R*.55,R*.95);
   for(const k of FP.vis){const c=X3.ch.get(k);if(c)col(c.buf,c.n,FP.mdl)}
   col(FP.db,FP.dn,FP.mdl);
-  gl.uniform2f(U.FD,1e5,2e5);const M4=new Float32Array(16);
+  gl.uniform2f(U.FD,1e5,2e5);const M4=FP.M4||(FP.M4=new Float32Array(16));
   if(FP.grip.right){fpMul(FP.grip.right,FPWA,M4);if(FP.wn)col(FP.wb,FP.wn,M4);if(FP.an)col(FP.ab,FP.an,M4)}
   if(FP.grip.left){if(FP.an)col(FP.ab,FP.an,fpMul(FP.grip.left,FPWA,M4));if(FP.sn)col(FP.sb,FP.sn,fpMul(FP.grip.left,FPSA,M4))}
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform2f(U.FD,R*.55,R*.95);
@@ -351,7 +362,7 @@ function fpView(gl,v){const pc=FP.pc,pt=FP.pt,U=pc.u,P4=v.projectionMatrix,V4=v.
   gl.useProgram(pc.p);
   if(FP.ln){gl.uniformMatrix4fv(U.Mdl,false,FPI);gl.bindBuffer(gl.ARRAY_BUFFER,FP.lb);gl.vertexAttribPointer(0,3,gl.FLOAT,false,16,0);gl.vertexAttribPointer(1,4,gl.UNSIGNED_BYTE,true,16,12);gl.drawArrays(gl.LINES,FP.lb0,FP.ln)}
   // vignetta, negli occhi (V = identità: i vertici sono già nello spazio dell'occhio)
-  if(FP.vig&&FP.vv>.02){const L=FPVL[FP.vig|0]||FPVL[1],k=FP.vv,S=new Float32Array(FPI);S[0]=S[5]=1-k*L.s;gl.uniformMatrix4fv(U.V,false,FPI);gl.uniform1f(U.A,Math.min(1,k*1.4)*L.a);col(FP.vb,FP.vn,S)}
+  if(FP.vig&&FP.vv>.02){const L=FPVL[FP.vig|0]||FPVL[1],k=FP.vv,S=FP.S4||(FP.S4=new Float32Array(16));S.set(FPI);S[0]=S[5]=1-k*L.s;gl.uniformMatrix4fv(U.V,false,FPI);gl.uniform1f(U.A,Math.min(1,k*1.4)*L.a);col(FP.vb,FP.vn,S)}
   if(FP.ca>.01){gl.uniformMatrix4fv(U.V,false,FPI);gl.uniform1f(U.A,FP.ca);col(FP.ob,6,FPI)}
   gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.bindVertexArray(null)}
 

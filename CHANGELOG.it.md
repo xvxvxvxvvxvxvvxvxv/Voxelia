@@ -5,6 +5,17 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.15.8 — VR: più fluida nelle partite lunghe (1 dicembre 2026)
+
+- **Meno fotogrammi persi nel visore.** L'interfaccia HTML (HUD, finestre, menu) viene «fotografata» più volte al secondo per mostrarla sui pannelli della VR, e ogni foto si portava dietro tutti i fogli di stile della pagina: più di 2000 regole, circa 239 kB, quasi tutte per finestre chiuse e icone che non si vedono. Ora ogni foto ha solo le regole che possono valere per quello che c'è sullo schermo (circa 20 kB): la foto costa un terzo in meno da preparare, molto meno da ridisegnare, e le finestre restano identiche, pixel per pixel.
+- **Meno rifiuti, meno pause.** Nel visore simulato, in una partita di 15 minuti attraverso 15 zone, la memoria usata dalla pagina saliva fino a 209 MB e poi scendeva (ogni discesa è una pausa per fare pulizia); ora resta sotto i 90 MB.
+- **Cose che crescevano senza limite.** I colori del mondo 3D si ricordavano per sempre (da circa 350 a più di 1200 in 15 minuti, e continuavano a crescere); i pezzi di mondo già attraversati restavano nella memoria della scheda video fino al cambio di zona. Ora tutti e due hanno un limite: i pezzi lontani si liberano e si ricostruiscono quando torni.
+- **Meno lavoro a ogni fotogramma in prima persona.** Il canvas piatto del gioco, che in prima persona non si vede, veniva comunque caricato sulla scheda video a ogni fotogramma; i nomi e le barre della vita sospesi si ridisegnavano 15 volte al secondo anche fermi; i personaggi alle spalle si preparavano anche se non si vedono; l'interfaccia sotto lo sguardo (vita, monete, orologio) ora si aggiorna 5 volte al secondo invece che fino a 11. Le finestre aperte restano pronte come prima.
+- **Risultato.** Stesso percorso di 7 minuti nel visore simulato: fotogrammi oltre gli 11 ms (quelli che il Quest 3 rischia di perdere a 72 Hz) da 4,5–6,6% a circa il 2%, e il 5% più lento da 11–12 ms a meno di 9 ms. L'interfaccia sotto lo sguardo fa il 20% di foto in meno.
+- Fuori dalla VR non cambia niente.
+
+---
+
 ## 8.15.7 — Una nuova icona: l'eroe con la spada alzata (27 novembre 2026)
 
 - **Il gioco ha un'icona nuova.** Al posto del cubo giallo e verde nella scheda del browser c'è l'eroe con l'aspetto predefinito (capelli castani, tunica blu) che alza al cielo la spada di partenza, con un bagliore di luce sulla punta, su uno sfondo blu notte con la cornice d'oro. È disegnata con il modello dell'eroe del gioco, lo stesso che vedi quando giochi.

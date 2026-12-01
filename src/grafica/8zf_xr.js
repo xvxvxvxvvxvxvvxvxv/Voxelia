@@ -49,6 +49,8 @@ function xrProg(vs,fs){const gl=XR.gl,p=gl.createProgram();for(const[t,c]of[[gl.
 function xrGL(){const gl=XR.gl;
   XR.pq=xrProg('uniform mat4 P,V;in vec3 a;in vec2 u;out vec2 v;void main(){v=u;gl_Position=P*V*vec4(a,1.);}','uniform sampler2D T;in vec2 v;out vec4 o;void main(){o=texture(T,v);}');
   XR.lq=xrProg('uniform mat4 P,V;in vec3 a;void main(){gl_Position=P*V*vec4(a,1.);}','uniform vec4 C;out vec4 o;void main(){o=C;}');
+  XR.u={pP:gl.getUniformLocation(XR.pq,'P'),pV:gl.getUniformLocation(XR.pq,'V'),pa:gl.getAttribLocation(XR.pq,'a'),pu:gl.getAttribLocation(XR.pq,'u'),
+    lP:gl.getUniformLocation(XR.lq,'P'),lV:gl.getUniformLocation(XR.lq,'V'),lC:gl.getUniformLocation(XR.lq,'C'),la:gl.getAttribLocation(XR.lq,'a')};XR.ln=new Float32Array(48);
   XR.pb=gl.createBuffer();XR.lb=gl.createBuffer();
   XR.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,XR.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
@@ -120,19 +122,23 @@ function xrFrame(n,fr){const s=XR.s;if(!s)return;s.requestAnimationFrame(xrFrame
   // il gioco si disegna a ogni fotogramma del visore; se il canvas costa troppo (oltre ~9 ms) un fotogramma sì e uno no:
   // lo schermo virtuale resta comunque fermo e fluido, perché la testa la segue il visore
   const gl=XR.gl;if(++XR.skip>=XR.div){XR.skip=0;const t0=performance.now(),l0=last;frame(n);
-    if(last!==l0){if(typeof xrUiDraw==='function')xrUiDraw(G0);xrCursor();gl.bindTexture(gl.TEXTURE_2D,XR.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D)}
+    // 8.15.8: senza schermo sospeso (prima persona) il canvas non si vede: niente cursore e niente texture da ricaricare,
+    // l'interfaccia prepara solo la sua foto per i pannelli
+    if(last!==l0){if(typeof xrUiDraw==='function')xrUiDraw(G0);if(!XR.noPan){xrCursor();gl.bindTexture(gl.TEXTURE_2D,XR.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D)}}
     XR.cost=XR.cost*.9+(performance.now()-t0)*.1;XR.div=XR.cost>9?2:XR.cost<6?1:XR.div}
   const L=s.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,L.framebuffer);gl.clearColor(.063,.075,.102,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   // il raggio si vede solo quando punta lo schermo
-  const lines=[];for(const st of XR.src.values())if(st.ray&&st.ray.h&&st.ray.h.in){const r=st.ray,e=v3(r.o,r.d,r.h.t);lines.push(...r.o,...e)}
-  gl.bindBuffer(gl.ARRAY_BUFFER,XR.lb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(lines),gl.STREAM_DRAW);
+  // (8.15.8: indirizzi degli shader letti una volta sola e un unico array per i raggi, senza allocare a ogni fotogramma)
+  const LN=XR.ln,U=XR.u;let nl=0;
+  if(!XR.noPan){for(const st of XR.src.values())if(st.ray&&st.ray.h&&st.ray.h.in&&nl<LN.length){const r=st.ray,e=v3(r.o,r.d,r.h.t);LN.set(r.o,nl);LN.set(e,nl+3);nl+=6}
+    if(nl){gl.bindBuffer(gl.ARRAY_BUFFER,XR.lb);gl.bufferData(gl.ARRAY_BUFFER,LN.subarray(0,nl),gl.STREAM_DRAW)}}
   for(const v of pose.views){const vp=L.getViewport(v);gl.viewport(vp.x,vp.y,vp.width,vp.height);
-    if(!XR.noPan){gl.bindVertexArray(null);gl.useProgram(XR.pq);gl.uniformMatrix4fv(gl.getUniformLocation(XR.pq,'P'),false,v.projectionMatrix);gl.uniformMatrix4fv(gl.getUniformLocation(XR.pq,'V'),false,v.transform.inverse.matrix);
-    gl.bindBuffer(gl.ARRAY_BUFFER,XR.pb);let a=gl.getAttribLocation(XR.pq,'a'),u=gl.getAttribLocation(XR.pq,'u');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(u);
+    if(!XR.noPan){gl.bindVertexArray(null);gl.useProgram(XR.pq);gl.uniformMatrix4fv(U.pP,false,v.projectionMatrix);gl.uniformMatrix4fv(U.pV,false,v.transform.inverse.matrix);
+    gl.bindBuffer(gl.ARRAY_BUFFER,XR.pb);const a=U.pa,u=U.pu;gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(u);
     gl.vertexAttribPointer(a,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(u,2,gl.FLOAT,false,20,12);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,XR.tex);gl.drawArrays(gl.TRIANGLES,0,6);gl.disableVertexAttribArray(u)}
     if(typeof xr3dDraw==='function')xr3dDraw(gl,v,XR);
-    if(lines.length&&!XR.noPan){gl.bindVertexArray(null);gl.useProgram(XR.lq);gl.uniformMatrix4fv(gl.getUniformLocation(XR.lq,'P'),false,v.projectionMatrix);gl.uniformMatrix4fv(gl.getUniformLocation(XR.lq,'V'),false,v.transform.inverse.matrix);
-      gl.uniform4f(gl.getUniformLocation(XR.lq,'C'),.96,.73,.26,1);gl.bindBuffer(gl.ARRAY_BUFFER,XR.lb);const a=gl.getAttribLocation(XR.lq,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,12,0);gl.drawArrays(gl.LINES,0,lines.length/3)}}}
+    if(nl&&!XR.noPan){gl.bindVertexArray(null);gl.useProgram(XR.lq);gl.uniformMatrix4fv(U.lP,false,v.projectionMatrix);gl.uniformMatrix4fv(U.lV,false,v.transform.inverse.matrix);
+      gl.uniform4f(U.lC,.96,.73,.26,1);gl.bindBuffer(gl.ARRAY_BUFFER,XR.lb);const a=U.la;gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,12,0);gl.drawArrays(gl.LINES,0,nl/3)}}}
 /* ---- punti d'aggancio per gli altri moduli VR (ognuno nel suo file, facoltativo):
    xrUiDraw(g)       disegna l'interfaccia HTML del gioco sul canvas g, prima che diventi la texture dello schermo
    xr3dDraw(gl,v,XR) disegna altro nella scena, per ogni occhio v (XRView), con il contesto WebGL 2 della sessione

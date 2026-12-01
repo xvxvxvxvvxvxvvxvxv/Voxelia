@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-140 versions, newest first.
+141 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.15.8](voxelia_v8.15.8.html) | December 1, 2026 | VR: smoother over long sessions (lighter photos of the interface, fewer texture uploads, no more caches growing without limit; half as many slow frames in the simulated headset) | 4,151 KB |
 | [8.15.7](voxelia_v8.15.7.html) | November 27, 2026 | A new icon: the hero with the sword raised and a burst of light, in place of the yellow and green cube | 4,142 KB |
 | [8.15.6](voxelia_v8.15.6.html) | November 26, 2026 | Maintenance: Tomorrow's contracts and names in English (the contract board, monsters, leaders, dungeons and villagers no longer half in Italian; chimera items; "l'artiglio" in the commissions; the admin panel's world time) | 4,128 KB |
 | [8.15.5](voxelia_v8.15.5.html) | November 25, 2026 | Maintenance: the world events in English (dragon, meteor and merchant in the quarters no longer half in Italian; "Fields and Trades" everywhere) | 4,117 KB |

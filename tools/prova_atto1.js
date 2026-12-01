@@ -38,6 +38,11 @@ const PROVE=[
   ['apparizione',`${NUOVA}P.st=1;P.gt=Math.floor(gNow()/DAYM)*DAYM+19*60;load('town','in_castle');try{cl()}catch(e){}for(let i=0;i<40;i++)upd(1/30);const f=ents.find(e=>e.k==='a1cu');if(!f)throw new Error('al tramonto nessuno ti osserva');
     P.px=f.px+1;P.py=f.py;for(let i=0;i<20;i++)upd(1/30);if(ents.includes(f))throw new Error('la figura non sparisce');if(!a1Fix().cu[f.id])throw new Error('l\u2019apparizione non è segnata come vista')`],
   ['apparizione non blocca',`${NUOVA}${FAI}P.st=1;P.sh=['tana'];const o=a1Fix();o.ch.c1=1;o.s=A1C[0].passi.length;for(let i=0;i<20&&!o.ch.c2;i++)await fai();if(!o.ch.c2)throw new Error('il capitolo 2 non si chiude');if(!A1CU.some(c=>c.cap==='c2'))throw new Error('nessuna apparizione nel capitolo 2')`],
+  ['palazzo',`${NUOVA}P.vdug=1;load('vecchia','town');try{cl()}catch(e){}const po=ents.find(e=>e.k==='po'&&e.to==='tolomino');if(!po)throw new Error('ad Aldoria Vecchia manca l\u2019ingresso del Palazzo di Tolomino');
+    let d=bfs(P.px|0,P.py|0);if(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>d[((po.py|0)+b)*N+(po.px|0)+a]>=0))throw new Error('l\u2019ingresso del palazzo non si raggiunge');
+    load('tolomino','vecchia');try{cl()}catch(e){}for(let i=0;i<20;i++){upd(1/30);draw()}const c=dv3Check();if(c.bad.length)throw new Error(c.bad.join(' · '));const L=ents.filter(e=>e.k==='a1tol');if(L.length!==TOL1.length||TOL1.length!==6)throw new Error('segreti nel palazzo: '+L.length);
+    d=bfs(P.px|0,P.py|0);for(const e of L.concat(ents.filter(e=>e.k==='po'))){const x=e.px|0,y=e.py|0;if(![[0,0],[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>d[(y+b)*N+x+a]>=0))throw new Error('nel palazzo non si arriva a '+(e.id||e.to))}`],
+  ['verità invariata',`${NUOVA}P.vdug=1;load('tolomino','vecchia');try{cl()}catch(e){}const g0=P.g;for(const e of ents.filter(e=>e.k==='a1tol'))act(e);try{cl()}catch(e){}if(Object.keys(a1Fix().tol).length!==6)throw new Error('i segreti letti non si contano');if(P.g<g0+800)throw new Error('niente premio per tutti i segreti');if(truthDone())throw new Error('i segreti di Tolomino contano per la verità')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

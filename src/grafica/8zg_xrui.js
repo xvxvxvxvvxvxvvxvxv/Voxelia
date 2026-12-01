@@ -7,17 +7,39 @@
    Coordinate: pixel CSS della pagina, le stesse che usano i clic dei controller (document.elementFromPoint). */
 const XU={v:0,sc:0,rc:0,mo:null,dirty:1,busy:0,t:0,min:90,img:null,c:null,w:0,h:0,live:[],hov:null,ok:new WeakMap(),src:new Map(),css:'',cssK:''};
 
-// tutti i fogli di stile della pagina, con :hover reso anche come classe (l'elemento puntato dal controller la riceve)
-function xuCss(){const sh=[...document.styleSheets],k=sh.length+':'+[...document.querySelectorAll('style')].reduce((n,s)=>n+s.textContent.length,0);
-  if(k===XU.cssK)return XU.css;let t='';
-  for(const s of sh){let r='';try{r=[...s.cssRules].map(x=>x.cssText).join('\n')}catch(e){r=s.ownerNode&&s.ownerNode.textContent||''}t+=r+'\n'}
-  XU.cssK=k;return XU.css=t.replace(/:hover\b/g,'.xrh')+'\nbody{background:transparent!important;margin:0!important;overflow:hidden!important}video{visibility:hidden!important}'+
-    // nella foto le animazioni ripartirebbero da zero (finestre trasparenti): si mostrano già concluse
-    XUFIN}
 // animazioni CSS già concluse e ferme, nella foto e (durante la VR) anche nella pagina vera: nel visore il browser non disegna la pagina
 // e il suo orologio delle animazioni può restare fermo all'inizio (finestre ancora rimpicciolite e spostate), così le posizioni vere
 // dei pulsanti (clic e contorni gialli) non coinciderebbero più con quelle della foto
 const XUFIN='*,*::before,*::after{animation-delay:-60s!important;animation-play-state:paused!important;transition:none!important}';
+// i fogli di stile della pagina, con :hover reso anche come classe (l'elemento puntato dal controller la riceve).
+// 8.16.1: la pagina ha più di 2000 regole (circa 230 kB, quasi tutte per finestre chiuse e icone non mostrate) e il browser
+// doveva rileggerle tutte a ogni foto, più volte al secondo. Ora ogni regola si ricorda le classi, gli id e gli attributi che
+// il suo selettore richiede, e nella foto entrano solo quelle che possono valere per gli elementi fotografati (XU.tk).
+const XUEND='\nbody{background:transparent!important;margin:0!important;overflow:hidden!important}video{visibility:hidden!important}'+
+  // nella foto le animazioni ripartirebbero da zero (finestre trasparenti): si mostrano già concluse
+  XUFIN;
+// i selettori separati dalle virgole (non quelle dentro le parentesi di :is(), :not()...)
+function xuSplit(sel){const o=[];let d=0,a=0;for(let i=0;i<sel.length;i++){const c=sel[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;else if(c===','&&!d){o.push(sel.slice(a,i));a=i+1}}o.push(sel.slice(a));return o}
+// quello che un selettore richiede: '.classe', '#id', '[attr=valore]'; null = vale comunque (nessun requisito sicuro)
+function xuNeed(sel){if(!sel||/\\/.test(sel))return null;const B=[];
+  for(let b of xuSplit(sel)){let p;do{p=b;b=b.replace(/:[\w-]+\([^()]*\)/g,'')}while(b!==p);  // :not(), :is(), :has()... non sono requisiti
+    const T=[];b=b.replace(/\[\s*([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([\w-]+))\s*\]/g,(m,n,v1,v2,v3)=>{const v=v1??v2??v3;if(v.length<64)T.push('['+n+'='+v+']');return''}).replace(/\[[^\]]*\]/g,'');
+    for(const m of b.matchAll(/([.#])((?:[\w-]|[^\x00-\x7f])+)/g))T.push(m[1]+m[2]);if(!T.length)return null;B.push(T)}
+  return B.length?B:null}
+function xuRules(){const sh=[...document.styleSheets],k=sh.length+':'+[...document.querySelectorAll('style')].reduce((n,s)=>n+s.textContent.length,0);
+  if(k===XU.cssK)return XU.rules;const R=[];
+  const walk=(L,wrap)=>{for(const r of L){
+      if(r.selectorText!==undefined&&r.style){R.push({t:wrap(r.cssText.replace(/:hover\b/g,'.xrh')),b:xuNeed(r.selectorText)});continue}
+      // @media e @supports: le regole dentro si scelgono una per una, ognuna con la sua condizione
+      if(r.cssRules&&r.conditionText!==undefined){const hd=r.cssText.slice(0,r.cssText.indexOf('{'));walk(r.cssRules,t=>wrap(hd+'{'+t+'}'));continue}
+      R.push({t:wrap(r.cssText),b:null})}};
+  for(const s of sh){let L=null;try{L=s.cssRules}catch(e){}if(L)walk(L,t=>t);else if(s.ownerNode&&s.ownerNode.textContent)R.push({t:s.ownerNode.textContent.replace(/:hover\b/g,'.xrh'),b:null})}
+  XU.cssK=k;return XU.rules=R}
+function xuCss(){const R=xuRules(),T=XU.tk,o=[];
+  for(const r of R){const b=r.b;if(b&&T){let ok=0;for(const q of b){let a=1;for(const x of q)if(!T.has(x)){a=0;break}if(a){ok=1;break}}if(!ok)continue}o.push(r.t)}
+  return XU.css=o.join('\n')+XUEND}
+// classi, id e attributi di un elemento della foto (per scegliere le regole che servono)
+function xuTok(el){const T=XU.tk;if(el.id)T.add('#'+el.id);for(const c of el.classList)T.add('.'+c);for(const a of el.attributes)if(a.name!=='style'&&a.name!=='class'&&a.name!=='id'&&a.value.length<64)T.add('['+a.name+'='+a.value+']')}
 
 // immagini non incorporate (per esempio blob: o file del server): una foto SVG non può caricarle, quindi diventano data URL
 function xuSrc(im){const u=im.currentSrc||im.src||'';if(!u||u.startsWith('data:'))return u;if(XU.src.has(u))return XU.src.get(u);
@@ -37,13 +59,13 @@ function xuClone(el,hov){const t=el.tagName;
   if(XU.skip&&XU.skip(el)||el.classList.contains('fly'))return null;
   if(t==='SCRIPT'||t==='STYLE'||t==='LINK'||t==='TEMPLATE'||t==='VIDEO'||t==='AUDIO'||t==='IFRAME'||el===cv)return null;
   if(el.hidden||t!=='OPTION'&&t!=='OPTGROUP'&&!el.getClientRects().length)return null;
-  if(t==='CANVAS'){const r=el.getBoundingClientRect(),k=el.cloneNode(false);
+  if(t==='CANVAS'){const r=el.getBoundingClientRect(),k=el.cloneNode(false);xuTok(el);
     // visibile: copia vuota (trasparente) e il canvas vero si disegna sopra; coperto in parte: una foto ferma del suo contenuto
     if(xuLive(el,r)){XU.live.push({c:el,x:r.left+el.clientLeft,y:r.top+el.clientTop,w:el.clientWidth||r.width,h:el.clientHeight||r.height});return k}
     if(!XU.ok.get(el))return k;const im=document.createElementNS('http://www.w3.org/1999/xhtml','img');
     for(const a of['id','class','style'])if(el.hasAttribute(a))im.setAttribute(a,el.getAttribute(a));
     try{im.setAttribute('src',el.toDataURL())}catch(e){return k}im.style.width=r.width+'px';im.style.height=r.height+'px';return im}
-  const k=el.cloneNode(false);xuPin(el,k);
+  const k=el.cloneNode(false);xuPin(el,k);xuTok(el);
   if(t==='IMG'){const s=xuSrc(el);if(s)k.setAttribute('src',s);else k.removeAttribute('src');k.removeAttribute('srcset')}
   else if(t==='INPUT'){if(el.type==='checkbox'||el.type==='radio'){if(el.checked)k.setAttribute('checked','');else k.removeAttribute('checked')}else k.setAttribute('value',el.value)}
   else if(t==='OPTION'){if(el.selected)k.setAttribute('selected','');else k.removeAttribute('selected')}
@@ -70,8 +92,10 @@ function xuSnap(){const w=W,h=H;if(!w||!h)return;XU.busy=1;XU.dirty=0;XU.t=perfo
   // il pulsante puntato non entra nella foto: lo evidenzia xuHi dal vivo, così muovere il raggio non costa una foto nuova
   const hov=null;
   const b=document.createElementNS('http://www.w3.org/1999/xhtml','body');b.className=document.body.className;
-  const st=document.createElementNS('http://www.w3.org/1999/xhtml','style');st.textContent=xuCss();b.appendChild(st);
+  const st=document.createElementNS('http://www.w3.org/1999/xhtml','style');b.appendChild(st);
+  XU.tk=new Set();xuTok(document.documentElement);xuTok(document.body);
   for(let n=document.body.firstChild;n;n=n.nextSibling){if(n.nodeType===1){const c=xuClone(n,hov);if(c)b.appendChild(c)}else if(n.nodeType===3&&n.nodeValue.trim())b.appendChild(n.cloneNode(false))}
+  st.textContent=xuCss();
   // il corpo è largo quanto l'area vera della pagina (senza l'eventuale barra di scorrimento), come gli elementi fissi della pagina
   const de0=document.documentElement;b.setAttribute('style',`width:${de0.clientWidth||w}px;height:${de0.clientHeight||h}px`);
   const de=document.documentElement,at=['lang','class','data-theme','style'].map(a=>de.hasAttribute(a)?` ${a}="${de.getAttribute(a).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"`:'').join('');
@@ -105,8 +129,12 @@ function xuHi(x,k,L=xuHiL()){if(!L.length)return;x.save();x.setTransform(k,0,0,k
 function xrUiDraw(g){if(!XR.s){xuUnwatch();return}xuWatch();
   const now=performance.now();
   if(XU.w!==W||XU.h!==H||now-XU.t>2000)XU.dirty=1;
-  if(XU.dirty&&!XU.busy&&now-XU.t>=XU.min)xuSnap();
-  if(!XU.c||!XU.w)return;
+  // 8.16.1: in prima persona, senza finestre aperte, si vede solo l'interfaccia sotto lo sguardo (vita, monete, orologio...):
+  // le basta una foto ogni 200 ms; con una finestra aperta (che si usa col raggio) resta più pronta
+  const mn=XR.noPan&&typeof FP!=='undefined'&&!FP.win?Math.max(XU.min,200):XU.min;
+  if(XU.dirty&&!XU.busy&&now-XU.t>=mn)xuSnap();
+  // senza schermo sospeso (prima persona) la foto va solo sui pannelli (src/8zi_xrfp.js): non si disegna sul canvas del gioco
+  if(!XU.c||!XU.w||XR.noPan)return;
   g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none';g.imageSmoothingEnabled=true;
   g.drawImage(XU.c,0,0,g.canvas.width,g.canvas.height);
   g.setTransform(DPR,0,0,DPR,0,0);

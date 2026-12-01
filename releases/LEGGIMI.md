@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-142 versions, newest first.
+143 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.17.0](voxelia_v8.17.0.html) | December 1, 2026 | Play with any controller (Xbox, PlayStation, Nintendo, generic), menus with the controller, and every button and keyboard key can be changed | 4,352 KB |
 | [8.16.1](voxelia_v8.16.1.html) | December 1, 2026 | VR: smoother over long sessions (lighter photos of the interface, fewer texture uploads, no more caches growing without limit; half as many slow frames in the simulated headset) | 4,310 KB |
 | [8.16.0](voxelia_v8.16.0.html) | December 1, 2026 | Anonymous performance data with Glitchless (frame times, errors, dungeons, ping), with a switch in Settings → Performance to turn it off | 4,301 KB |
 | [8.15.7](voxelia_v8.15.7.html) | November 27, 2026 | A new icon: the hero with the sword raised and a burst of light, in place of the yellow and green cube | 4,142 KB |

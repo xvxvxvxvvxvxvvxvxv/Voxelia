@@ -5,6 +5,17 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.17.0 — Si gioca col controller, e i tasti sono tuoi (1 dicembre 2026)
+
+- **Funziona qualunque controller.** Xbox, PlayStation, Nintendo Switch Pro e quelli generici, via USB o Bluetooth, anche senza la disposizione standard (i loro pulsanti sono numerati e la croce può essere una «hat»). Collegalo e premi un pulsante: un avviso ti dice che è collegato.
+- **In partita.** La levetta sinistra muove l'eroe nella direzione in cui la spingi sullo schermo (anche in 3D, seguendo la telecamera); la levetta destra gira la telecamera in 3D e fa lo zoom in 2D. A/✕ colpisce (tenuto premuto: il colpo caricato), B/○ schiva, X/□ interagisce, Y/△ fa l'affondo, dorsali e grilletti sono le quattro abilità, la croce dà pozione, menu rapido, zaino e missioni, View/Create la mappa, Menu/Options la pausa, L3 il cavallo e R3 la vista 3D. Pesca, nave, scavo e duelli funzionano tenendo premuto, come con la tastiera. Quando vieni colpito il controller vibra.
+- **I menu col controller.** Nel menu iniziale, nelle finestre, nei dialoghi, nelle impostazioni, sulla mappa e nella pausa un riquadro dorato indica il pulsante scelto: lo sposti con la levetta o la croce, A lo preme, B torna indietro, la levetta destra scorre. Cursori e menu a tendina cambiano con destra e sinistra. Il riquadro vede solo la finestra in primo piano e sparisce appena muovi il mouse. Il «menu rapido» porta il riquadro sulla ruota delle azioni, per aprire ogni finestra senza mouse.
+- **Ogni pulsante si cambia.** Impostazioni → Comandi → Controller elenca ogni azione con il suo pulsante, con i simboli giusti per il tuo controller (A/B/X/Y, ✕/○/□/△ o B/A/Y/X, oppure numeri). Premi «Cambia» e poi il pulsante: se era di un'altra azione, le due si scambiano. Lì i pulsanti si illuminano quando li premi, per provarli facilmente. In più: simboli a scelta, zona morta delle levette, velocità e verso della telecamera, levette scambiate, vibrazione e ripristino del controller. Ogni tipo di controller tiene i suoi pulsanti.
+- **I tasti della tastiera, come vuoi tu.** Impostazioni → Comandi → Tastiera fa lo stesso con la tastiera: ogni azione (movimento, combattimento, mondo, finestre) con il suo tasto, «Cambia» e poi il tasto, scambio se il tasto è già preso, tasti cambiati in dorato e «Ripristina la tastiera». Il tasto della ruota ora sta nello stesso elenco. Esc mette sempre in pausa e chiude. Chat, editor di Studio e menu ricevono sempre i tasti veri.
+- L'elenco dei comandi nel menu iniziale cita il controller, e il README ha la tabella del controller.
+
+---
+
 ## 8.16.1 — VR: più fluida nelle partite lunghe (1 dicembre 2026)
 
 - **Meno fotogrammi persi nel visore.** L'interfaccia HTML (HUD, finestre, menu) viene «fotografata» più volte al secondo per mostrarla sui pannelli della VR, e ogni foto si portava dietro tutti i fogli di stile della pagina: più di 2000 regole, circa 239 kB, quasi tutte per finestre chiuse e icone che non si vedono. Ora ogni foto ha solo le regole che possono valere per quello che c'è sullo schermo (circa 20 kB): la foto costa un terzo in meno da preparare, molto meno da ridisegnare, e le finestre restano identiche, pixel per pixel.

@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 8.16.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 8.17.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -152,6 +152,34 @@ build script are in [`client/`](client/README.md).
 **Tomorrow only:** **U** territory, conquest and settlements · **Y** factions · **T** make camp · **G** teleport gems.
 
 Each key opens and closes its own window, and only one window opens at a time.
+
+**Your own keys** (since 8.17): Settings → Controls → Keyboard lists every action with its key. Press **Change** and then
+the new key: if another action had it, the two swap. Changed keys are shown in gold, and **Reset the keyboard** brings
+back the ones above. Esc always pauses and closes.
+
+### Controller
+Any controller the browser can see works, over USB or Bluetooth: Xbox, PlayStation, Nintendo Switch Pro, and generic
+ones too, even without a standard layout (their buttons are numbered and the D-pad can be a "hat"). Plug it in and press
+a button.
+
+| Controller (Xbox · PlayStation) | Action |
+|---|---|
+| Left stick | Move (in menus: choose) |
+| Right stick | Turn the camera in 3D, zoom in 2D (in menus: scroll) |
+| **A** · **✕** | Strike (held: charged strike) · in menus: confirm |
+| **B** · **○** | Dodge · in menus: back |
+| **X** · **□** | Interact |
+| **Y** · **△** | Lunge |
+| **LB RB LT RT** · **L1 R1 L2 R2** | Skills 1 2 3 4 |
+| D-pad ↑ · ↓ · ← · → | Potion · quick menu (the action wheel) · Backpack · Quests |
+| **View** · **Create** | Map |
+| **Menu** · **Options** | Pause |
+| **L3** · **R3** | Horse · 3D view |
+
+In menus, windows, dialogues and the pause menu a gold frame shows the chosen button: move it with the stick or the
+D-pad and press A to use it. Every action can be moved to another button in Settings → Controls → Controller (press
+**Change** and then the button; the buttons light up there when you press them, to try them out), with the right symbols
+for your controller, the stick dead zone, camera speed and direction, swapped sticks and vibration when you're hit.
 
 ### Phones and tablets
 On touch devices you get the **joystick** (bottom left, it starts where you touch), the **Strike**, **Lunge**,

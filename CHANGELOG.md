@@ -6,6 +6,17 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.17.0 — Play with a controller, and your own keys (December 1, 2026)
+
+- **Any controller works.** Xbox, PlayStation, Nintendo Switch Pro and generic ones, over USB or Bluetooth, even those without a standard layout (their buttons are numbered and the D-pad can be a "hat"). Plug it in and press a button: a notice tells you it's connected.
+- **Playing.** The left stick moves the hero in the direction you push it on screen (in 3D too, following the camera); the right stick turns the camera in 3D and zooms in 2D. A/✕ strikes (held down: the charged strike), B/○ dodges, X/□ interacts, Y/△ lunges, the shoulder buttons and triggers are the four skills, the D-pad gives the potion, the quick menu, the backpack and the quests, View/Create the map, Menu/Options the pause, L3 the horse and R3 the 3D view. Fishing, the ship, digging and duels work by holding the button, as with the keyboard. You feel a vibration when you're hit.
+- **Menus with the controller.** In the main menu, windows, dialogues, settings, the map and the pause a gold frame shows the chosen button: move it with the stick or the D-pad, A presses it, B goes back, the right stick scrolls. Sliders and drop-down lists change with left and right. The frame only sees the window on top, and disappears as soon as you move the mouse. The "quick menu" puts the frame on the action wheel, to open every window without a mouse.
+- **Every button can be changed.** Settings → Controls → Controller lists every action with its button, with the right symbols for your controller (A/B/X/Y, ✕/○/□/△ or B/A/Y/X, or numbers). Press "Change" and then the button: if another action had it, the two swap. The buttons light up there when you press them, an easy way to try them. Also: symbols by hand, stick dead zone, camera speed, inverted camera, swapped sticks, vibration on or off, and resetting the controller. Each kind of controller keeps its own buttons.
+- **Your own keyboard keys.** Settings → Controls → Keyboard does the same for the keyboard: every action (moving, combat, the world, the windows) with its key, "Change" and then the key, swaps when a key is taken, changed keys in gold and "Reset the keyboard". The wheel key is in the same list now. Esc always pauses and closes. Chat, the Studio editor and menus still get the real keys.
+- The controls list in the main menu mentions the controller, and the README has the controller table.
+
+---
+
 ## 8.16.1 — VR: smoother over long sessions (December 1, 2026)
 
 - **Fewer dropped frames in the headset.** The HTML interface (HUD, windows, menus) is "photographed" several times a second to show it on the panels in VR, and every photo carried the page's whole style sheet: over 2,000 rules, about 239 kB, almost all for closed windows and icons not on screen. Now each photo only carries the rules that can apply to what's on screen (about 20 kB): the photo costs a third less to prepare, a lot less to redraw, and the windows look exactly the same, pixel for pixel.

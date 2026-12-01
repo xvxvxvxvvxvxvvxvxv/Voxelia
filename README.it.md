@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 8.16.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 8.17.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -151,6 +151,35 @@ lo script di build sono in [`client/`](client/README.it.md).
 teletrasporto.
 
 Ogni tasto apre e chiude la sua finestra, e si apre una finestra alla volta.
+
+**I tuoi tasti** (dalla 8.17): Impostazioni → Comandi → Tastiera elenca ogni azione con il suo tasto. Premi **Cambia** e
+poi il tasto nuovo: se era di un'altra azione, le due si scambiano. I tasti cambiati sono in dorato, e **Ripristina la
+tastiera** riporta quelli qui sopra. Esc mette sempre in pausa e chiude.
+
+### Controller
+Funziona qualunque controller che il browser vede, via USB o Bluetooth: Xbox, PlayStation, Nintendo Switch Pro e anche
+quelli generici, pure senza la disposizione standard (i loro pulsanti sono numerati e la croce può essere una «hat»).
+Collegalo e premi un pulsante.
+
+| Controller (Xbox · PlayStation) | Azione |
+|---|---|
+| Levetta sinistra | Muoversi (nei menu: scegliere) |
+| Levetta destra | Girare la telecamera in 3D, zoom in 2D (nei menu: scorrere) |
+| **A** · **✕** | Colpo (tenuto premuto: colpo caricato) · nei menu: conferma |
+| **B** · **○** | Schivata · nei menu: indietro |
+| **X** · **□** | Interagire |
+| **Y** · **△** | Affondo |
+| **LB RB LT RT** · **L1 R1 L2 R2** | Abilità 1 2 3 4 |
+| Croce ↑ · ↓ · ← · → | Pozione · menu rapido (la ruota delle azioni) · Zaino · Missioni |
+| **View** · **Create** | Mappa |
+| **Menu** · **Options** | Pausa |
+| **L3** · **R3** | Cavallo · vista 3D |
+
+Nei menu, nelle finestre, nei dialoghi e nella pausa un riquadro dorato indica il pulsante scelto: lo sposti con la
+levetta o la croce e lo premi con A. Ogni azione si sposta su un altro pulsante in Impostazioni → Comandi → Controller
+(premi **Cambia** e poi il pulsante; lì i pulsanti si illuminano quando li premi, per provarli), con i simboli giusti per il
+tuo controller, la zona morta delle levette, velocità e verso della telecamera, levette scambiate e vibrazione quando
+vieni colpito.
 
 ### Telefoni e tablet
 Sui dispositivi touch compaiono il **joystick** (in basso a sinistra, parte dal punto in cui tocchi), i pulsanti

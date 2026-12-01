@@ -60,6 +60,11 @@ const PROVE=[
   ['giornale dal diario',`${NUOVA}P.te=2;a1Fix().np=1;save();const g=P.g,x=P.xp;newsShow(true);const el=$('a1news');if(!el||el.hidden)throw new Error('la Gazzetta non si apre dal diario');el.querySelector('button').click();await new Promise(r=>setTimeout(r,300));if(P.g!==g||P.xp!==x||P.te!==2)throw new Error('rileggere la Gazzetta cambia la partita');if(!started)throw new Error('il gioco resta fermo');
     if(!secretsHTML().includes('newsShow(true)'))throw new Error('nel diario non c\u2019è la Gazzetta')`],
   ['nessun arresto',`const re=/[Aa]rrest[^.]*Ciambellano|Con lui, il Ciambellano/;const L=[ENDC.map(s=>s.tx).join(' '),FILMS.verofinale.L.map(s=>s.tx||'').join(' '),JSON.stringify(QA.malakar),JSON.stringify(QA.aldric_p)];for(const s of L)if(re.test(s))throw new Error('il Ciambellano risulta ancora arrestato: '+s.match(re)[0])`],
+  ['pannello',`${NUOVA}P.st=1;DEV.on=true;DEV.tab='a1';try{devOpen()}catch(e){}devRender();const el=$('devp');if(!el)throw new Error('il pannello non si apre');const bt=[...el.querySelectorAll('.dvt button')].find(b=>b.dataset.dva1);if(!bt)throw new Error('manca la scheda Atto I');
+    const B=[...el.querySelectorAll('#dvc button')].map(b=>b.getAttribute('onclick')).filter(Boolean);for(const k of['dv_a1Do','dv_a1Dg(1)','dv_a1Dg(0)','dv_a1Cu','dv_a1Tol','dv_a1Fin','newsShow'])if(!B.some(c=>c.includes(k)))throw new Error('manca il pulsante '+k);
+    const s0=a1Fix().s;dv_a1Do();if(a1Fix().s!==s0+1)throw new Error('«Finisci il passo» non va avanti');dv_a1Set(7);if(a1Fix().s!==7)throw new Error('il passo scelto non si imposta');dv_a1Dg(1);if(!A1C.every(C=>a1Open(C.dg)))throw new Error('i dungeon non si aprono');dv_a1Dg(0);if(a1Open('tana'))throw new Error('i dungeon non si chiudono');
+    dv_a1Cu('cu1');if(!ents.some(e=>e.k==='a1cu'))throw new Error('l\u2019apparizione non parte');dv_a1Tol();await new Promise(r=>setTimeout(r,1800));if(Zk!=='tolomino')throw new Error('non porta al palazzo: '+Zk);newsShow(true);$('a1news').querySelector('button').click();
+    dv_a1Fin();await new Promise(r=>setTimeout(r,1800));if(!OCC||OCC.ph!==6)throw new Error('la battaglia non parte dalla fase 6: '+(OCC&&OCC.ph));DEV.god=0`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

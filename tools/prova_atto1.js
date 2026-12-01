@@ -65,6 +65,7 @@ const PROVE=[
     const s0=a1Fix().s;dv_a1Do();if(a1Fix().s!==s0+1)throw new Error('«Finisci il passo» non va avanti');dv_a1Set(7);if(a1Fix().s!==7)throw new Error('il passo scelto non si imposta');dv_a1Dg(1);if(!A1C.every(C=>a1Open(C.dg)))throw new Error('i dungeon non si aprono');dv_a1Dg(0);if(a1Open('tana'))throw new Error('i dungeon non si chiudono');
     dv_a1Cu('cu1');if(!ents.some(e=>e.k==='a1cu'))throw new Error('l\u2019apparizione non parte');dv_a1Tol();await new Promise(r=>setTimeout(r,1800));if(Zk!=='tolomino')throw new Error('non porta al palazzo: '+Zk);newsShow(true);$('a1news').querySelector('button').click();
     dv_a1Fin();await new Promise(r=>setTimeout(r,1800));if(!OCC||OCC.ph!==6)throw new Error('la battaglia non parte dalla fase 6: '+(OCC&&OCC.ph));DEV.god=0`],
+  ['aspetto nella fase segreta',`${NUOVA}${OCCH}entraOcchio();finoA(4,PARTI);abbatti(['cult_adepto','cult_veggente']);passa(150);finoA(6,['abo_testa','abo_cuore','anima','cult_adepto']);if(OCCph()!==3)throw new Error('nella fase 6 il mostro si disegna come nella fase '+OCCph()+' (con le braccia)');DEV.god=0`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

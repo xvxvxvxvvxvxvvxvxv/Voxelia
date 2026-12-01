@@ -8,11 +8,27 @@ let chromium;try{({chromium}=require('playwright'))}catch(e){console.error('✗ 
 const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),FILTRO=process.argv[2]||'';
 // una partita nuova della Storia, senza filmati né giro guidato
 const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;SET.cine=0;begin(1,null);try{cl()}catch(e){}`;
+// esegue il passo attuale dell'Atto I con le azioni vere del gioco (parlare, andare, combattere, aspettare la notte)
+const FAI=`const attesa=ms=>new Promise(r=>setTimeout(r,ms));
+async function fai(){const c=a1Cur();if(!c)throw new Error('nessun passo attivo (s='+a1Fix().s+', st='+P.st+')');const T=A1C[c.c].passi[c.p],s0=a1Fix().s;
+  if(T.req&&!T.req())throw new Error('passo '+s0+' in attesa: '+a1Obj());
+  if(T.t==='talk'){load(T.z,'town');try{cl()}catch(e){}const e=ents.find(q=>q.k==='npc'&&q.nid===T.who);if(!e)throw new Error(T.who+' non è in '+T.z);npcMarks();if(e.qm!=='!')throw new Error('niente ! sopra '+T.who);PA=e;pn('npc');if(!/a1qb/.test($('pn').innerHTML))throw new Error(T.who+' non dice niente dell\u2019Atto I');a1Talk();try{cl()}catch(e){}}
+  else if(T.t==='go'){load(T.z,'town');try{cl()}catch(e){}}
+  else if(T.t==='notte'){P.gt=Math.floor(gNow()/DAYM)*DAYM+23*60;load(T.z,'town');try{cl()}catch(e){}for(let i=0;i<5;i++)upd(1/30)}
+  else if(T.t==='kill'||T.t==='col'){load(T.z,'town');try{cl()}catch(e){}for(let i=0;i<60&&a1Fix().s===s0;i++){const e=mk(T.e[i%T.e.length],P.px|0,P.py|0);ents.push(e);kill(e)}}
+  if(a1Fix().s===s0)throw new Error('il passo '+s0+' ('+T.t+' '+(T.who||T.z)+') non va avanti')}
+async function entra(z,dg){load(z,'town');try{cl()}catch(e){}const po=ents.find(e=>e.k==='po'&&String(e.to).split('@')[0]===dg);if(!po)throw new Error('in '+z+' non c\u2019è l\u2019ingresso di '+dg);act(po);if(PM==='mal43')malGo(0);await attesa(1600);return Zk}`;
 const PROVE=[
   ['stato nuovo',`${NUOVA}if(a1Fix().s!==0)throw new Error('il passo non parte da 0: '+a1Fix().s);save();const s=LS.get(SAVEK,null);if(!s||!s.p||!s.p.a1x)throw new Error('a1x non è nel salvataggio')`],
   ['vecchio salvataggio',`const c0=localStorage.getItem('voxelia_crown80');LS.set(SAVEK,{v:4,df:1,p:{st:1,sh:['tana'],lv:9}});localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;begin(1,LS.get(SAVEK,null));
     if(P.lv!==1||P.sh.length!==0)throw new Error('la partita vecchia si è aperta: livello '+P.lv+', frammenti '+P.sh.length);const el=$('a1old');if(!el||el.hidden||getComputedStyle(el).display==='none')throw new Error('manca l\\u2019avviso');
     if(localStorage.getItem('voxelia_crown80')!==c0)throw new Error('le schegge della Corona sono cambiate')`],
+  ['tana chiusa',`${NUOVA}${FAI}P.st=1;const z=await entra('forest','tana');if(z!=='forest')throw new Error('la Tana si apre senza il capitolo: '+z)`],
+  ['capitolo 1',`${NUOVA}${FAI}P.st=1;for(let i=0;i<20&&!a1Fix().ch.c1;i++)await fai();if(!a1Open('tana'))throw new Error('la Tana resta chiusa');const z=await entra('forest','tana');if(!String(z).startsWith('tana'))throw new Error('l\u2019ingresso porta in '+z)`],
+  ['ciclo dopo il frammento',`${NUOVA}${FAI}P.st=1;a1Fix().ch.c1=1;P.sh=['tana'];P.runs={tana:2};const z=await entra('forest','tana');if(!String(z).startsWith('tana'))throw new Error('al secondo ciclo la Tana è chiusa: '+z)`],
+  ['salva e ricarica a metà capitolo',`${NUOVA}${FAI}P.st=1;await fai();await fai();const s=a1Fix().s,T=A1C[a1Cur().c].passi[a1Cur().p];save();const sv=LS.get(SAVEK,null);toMenu();begin(1,sv);try{cl()}catch(e){}
+    if(a1Fix().s!==s)throw new Error('dopo il riavvio il passo è '+a1Fix().s+' invece di '+s);if(T.who){load(T.z,'town');npcMarks();const e=ents.find(q=>q.nid===T.who);if(!e||e.qm!=='!')throw new Error('dopo il riavvio niente ! sopra '+T.who)}`],
+  ['mondo condiviso',`${NUOVA}P.st=1;NET.tm=1;if(!a1Open('abisso'))throw new Error('nel mondo condiviso l\u2019Abisso è chiuso');NET.tm=null`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

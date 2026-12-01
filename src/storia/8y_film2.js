@@ -332,7 +332,7 @@ Object.assign(FILMS,{
       act:[fCab({p:[20.5,17.5],al:lt=>1-fMat(lt,1.4,4)}),fDoor(20.5,17.5,lt=>1-fSmooth((lt-.2)/.8)),fA('hero',{hero:1,go:[[19.5,19.6],[24.5,20.6]],v:.9,t0:5.6,f:'cab'})]},
     {d:6.5,st:'forest',night:.15,dusk:.45,tint:'rgba(255,170,100,.06)',cam:[[24.3,21.6,1.25],[23.8,23.6,.95]],tx:'Fine. Grazie per aver viaggiato con Voxelia Dimension.',title:'VOXELIA DIMENSION',big:1,tt:3.6,
       act:[fA('hero',{hero:1,go:[[24.5,20.6],[24.5,22.5],[27.5,26.5]],v:.9,t0:0})],fx:lt=>fFireflies(25,23,lt,6,4)}]}});
-const FLIST=()=>['giuramento',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','verofinale','tempesta','arrembaggio','tesoro'];
+const FLIST=()=>['giuramento','a1_arrivo',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','verofinale','tempesta','arrembaggio','tesoro'];
 
 /* ---- dove partono nella storia ---- */
 const _storyF=story;story=function(s){const st0=P?P.st:-1;_storyF(s);const back=()=>{if(PA&&PA.ti)pn('txt')};

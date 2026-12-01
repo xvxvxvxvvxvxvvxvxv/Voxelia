@@ -12,7 +12,7 @@ const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('vox
 const FAI=`const attesa=ms=>new Promise(r=>setTimeout(r,ms));
 async function fai(){const c=a1Cur();if(!c)throw new Error('nessun passo attivo (s='+a1Fix().s+', st='+P.st+')');const T=A1C[c.c].passi[c.p],s0=a1Fix().s;
   if(T.req&&!T.req())throw new Error('passo '+s0+' in attesa: '+a1Obj());
-  if(T.t==='talk'){load(T.z,'town');try{cl()}catch(e){}const e=ents.find(q=>q.k==='npc'&&q.nid===T.who);if(!e)throw new Error(T.who+' non è in '+T.z);npcMarks();if(e.qm!=='!')throw new Error('niente ! sopra '+T.who);PA=e;pn('npc');if(!/a1qb/.test($('pn').innerHTML))throw new Error(T.who+' non dice niente dell\u2019Atto I');a1Talk();try{cl()}catch(e){}}
+  if(T.t==='talk'){P.gt=Math.floor(gNow()/DAYM)*DAYM+12*60;load(T.z,'town');try{cl()}catch(e){}const e=ents.find(q=>q.k==='npc'&&q.nid===T.who);if(!e)throw new Error(T.who+' non è in '+T.z);npcMarks();if(e.qm!=='!')throw new Error('niente ! sopra '+T.who);PA=e;pn('npc');if(!/a1qb/.test($('pn').innerHTML))throw new Error(T.who+' non dice niente dell\u2019Atto I');a1Talk();try{cl()}catch(e){}}
   else if(T.t==='go'){load(T.z,'town');try{cl()}catch(e){}}
   else if(T.t==='notte'){P.gt=Math.floor(gNow()/DAYM)*DAYM+23*60;load(T.z,'town');try{cl()}catch(e){}for(let i=0;i<5;i++)upd(1/30)}
   else if(T.t==='kill'||T.t==='col'){load(T.z,'town');try{cl()}catch(e){}for(let i=0;i<60&&a1Fix().s===s0;i++){const e=mk(T.e[i%T.e.length],P.px|0,P.py|0);ents.push(e);kill(e)}}
@@ -29,6 +29,12 @@ const PROVE=[
   ['salva e ricarica a metà capitolo',`${NUOVA}${FAI}P.st=1;await fai();await fai();const s=a1Fix().s,T=A1C[a1Cur().c].passi[a1Cur().p];save();const sv=LS.get(SAVEK,null);toMenu();begin(1,sv);try{cl()}catch(e){}
     if(a1Fix().s!==s)throw new Error('dopo il riavvio il passo è '+a1Fix().s+' invece di '+s);if(T.who){load(T.z,'town');npcMarks();const e=ents.find(q=>q.nid===T.who);if(!e||e.qm!=='!')throw new Error('dopo il riavvio niente ! sopra '+T.who)}`],
   ['mondo condiviso',`${NUOVA}P.st=1;NET.tm=1;if(!a1Open('abisso'))throw new Error('nel mondo condiviso l\u2019Abisso è chiuso');NET.tm=null`],
+  ['tutta la catena',`${NUOVA}${FAI}P.st=1;P.lv=20;recalc();DEV.god=1;for(let i=0;i<120&&a1Cur();i++){const T=a1T();if(T.req&&!T.req()){const C=A1C[a1Cur().c-1];if(!C)throw new Error('passo '+a1Fix().s+' in attesa senza capitolo prima');if(!P.sh.includes(C.dg)&&SHARDS.includes(C.dg))P.sh.push(C.dg);if(P.sh.length>=6&&P.st===1)P.st=2;if(T.req&&!T.req())throw new Error('passo '+a1Fix().s+' resta in attesa: '+a1Obj());continue}await fai()}
+    for(const C of A1C)if(!a1Fix().ch[C.id])throw new Error('il capitolo '+C.id+' non è finito');if(A1C.length!==7)throw new Error('i capitoli sono '+A1C.length);if(!a1Open('cittadella'))throw new Error('la Cittadella resta chiusa');story(3);if(P.st!==3)throw new Error('dopo il capitolo 7 la Corona non si riforgia: fase '+P.st);DEV.god=0`],
+  ['leggende',`${NUOVA}P.st=1;const o=a1Fix();let n=0;for(let c=0;c<4;c++){o.ch[A1C[c].id]=1;n+=A1C[c].passi.length}o.s=n;load('in_castle','town');try{cl()}catch(e){}PA=ents.find(e=>e.nid==='re');pn('npc');const h=$('pn').innerHTML;
+    for(const q of A1LEG)if(!h.includes(q.who.re[0])&&!h.includes(i18En(q.who.re[0])))throw new Error('il Re non ha la domanda: '+q.who.re[0]);a1Leg('re',0);if(!o.leg.culto)throw new Error('ascoltare la leggenda non la segna')`],
+  ['inglese',`const nt=L88.filter(([it,en])=>it!==en&&!it.includes('{')&&i18En(it)===it).map(q=>q[0].slice(0,50));if(nt.length)throw new Error(nt.length+' testi senza inglese: '+nt.slice(0,3).join(' · '))`],
+  ['filmato arrivo',`${NUOVA}if(!FLIST().includes('a1_arrivo'))throw new Error('il filmato non è nell\u2019elenco');let fine=0;SET.film=1;filmPlay('a1_arrivo',()=>{fine=1});await new Promise(r=>setTimeout(r,2500));if(typeof cineSkip==='function')for(let i=0;i<4&&!fine;i++){try{cineSkip()}catch(e){}await new Promise(r=>setTimeout(r,400))}if(!fine)throw new Error('il filmato non finisce')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

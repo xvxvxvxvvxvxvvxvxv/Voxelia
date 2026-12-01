@@ -196,3 +196,34 @@ FILMS.a1_arrivo={n:T88('Atto I · Le voci di Aldoria','Act I · The Voices of Al
     tx:T88('Dall\'alto del castello, qualcuno segue ogni tuo passo. «Un eroe nuovo» sussurra il Ciambellano. «Teniamolo d\'occhio.»','From high in the castle, someone follows your every step. "A new hero," whispers the Chamberlain. "Let us keep an eye on him."'),
     act:[fA('ci',{n:'ciambellano',p:[12.5,13.2],f:'S'})]}]};
 {const s0=story;story=function(s){const st0=P?P.st:-1;const r=s0(s);try{if(s===1&&st0===0&&P.st===1&&a1On()&&typeof filmOnce==='function'){const pa=PA;setTimeout(()=>filmOnce('a1_arrivo',()=>{if(pa){PA=pa;pn('txt')}}),300)}}catch(_){}return r}}
+
+/* ================= il Culto dell'Occhio ti osserva =================
+   Una o due apparizioni per capitolo, solo mentre il capitolo è in corso. 'figura': un incappucciato che ti guarda da
+   lontano e sparisce quando ti avvicini; 'oggetto': qualcosa che il culto ha lasciato, da leggere. Si vedono una volta
+   sola e non bloccano mai un passo. quando: 'sera' (17–21), 'notte', 'giorno' o 'sempre'. */
+const A1CU=[
+  {id:'cu1',cap:'c1',z:'town',quando:'sera',tipo:'figura',tx:T88('Dalla fontana, una figura incappucciata ti guarda. Quando fai un passo verso di lei, non c\'è più.','From the fountain, a hooded figure is watching you. When you take a step towards it, it\'s gone.')},
+  {id:'cu2',cap:'c2',z:'in_temple',quando:'sempre',tipo:'oggetto',ti:T88('Una candela nera','A black candle'),tx:T88('Sull\'altare della Luce qualcuno ha acceso una candela nera. Sotto c\'è un biglietto, scritto con cura: «Ti vediamo.»','On the altar of the Light someone has lit a black candle. Beneath it there\'s a note, written carefully: "We see you."')},
+  {id:'cu3',cap:'c3',z:'cas_archivio',quando:'sempre',tipo:'oggetto',ti:T88('Pagine strappate','Torn pages'),tx:T88('Il libro di conti dove Oreste nascondeva la storia dei Fondatori è aperto sul tavolo. Le pagine sono state strappate, una per una. Al loro posto, una goccia di cera nera.','The account book where Oreste hid the story of the Founders lies open on the table. The pages have been torn out, one by one. In their place, a drop of black wax.')},
+  {id:'cu4',cap:'c4',z:'peaks',quando:'sempre',tipo:'figura',tx:T88('Nella neve, lontano, una figura scura non lascia orme. Ti fissa. Poi il vento solleva la neve, e quando si posa non c\'è nessuno.','In the snow, far away, a dark figure leaves no footprints. It stares at you. Then the wind lifts the snow, and when it settles there is no one there.')},
+  {id:'cu5',cap:'c5',z:'town',quando:'notte',tipo:'figura',tx:T88('Un incappucciato esce dalla bottega di Borin con qualcosa sotto il mantello. Lo insegui tra i vicoli: svolta un angolo e sparisce in una nube di fumo nero.','A hooded figure leaves Borin\'s workshop with something under its cloak. You chase it through the alleys: it turns a corner and vanishes in a cloud of black smoke.')},
+  {id:'cu6',cap:'c6',z:'in_faro',quando:'sempre',tipo:'oggetto',ti:T88('Cera nera','Black wax'),tx:T88('Sul vetro della lanterna colano gocce di cera nera. Qualcuno ci ha inciso dentro, con un\'unghia, un occhio aperto.','Drops of black wax run down the lantern glass. Someone has scratched into it, with a fingernail, an open eye.')},
+  {id:'cu7',cap:'c7',z:'in_castle',quando:'sempre',tipo:'figura',tx:T88('Tra le guardie della sala del trono ce n\'è una con il cappuccio al posto dell\'elmo. Nessun altro sembra notarla. Ti avvicini, e trovi solo un mantello vuoto per terra.','Among the throne room guards there\'s one with a hood instead of a helmet. No one else seems to notice. You get closer, and find only an empty cloak on the floor.')}];
+const a1CuTime=q=>{const h=gHour();return q==='sempre'||(q==='sera'&&h>=17&&h<21)||(q==='notte'&&(h>=21||h<5))||(q==='giorno'&&h>=7&&h<18)};
+function a1CuSpawn(){if(!a1On()||!started||!P)return;const c=a1Cur();if(!c)return;const cap=A1C[c.c].id,o=a1Fix(),k=Zk.split('@')[0];
+  for(const q of A1CU){if(q.cap!==cap||q.z!==k||o.cu[q.id]||!a1CuTime(q.quando)||ents.some(e=>e.k==='a1cu'&&e.id===q.id))continue;
+    const a=Math.random()*6.283,r=q.tipo==='figura'?6.5:3.5;const[x,y]=nearFree(Math.round(P.px+Math.cos(a)*r),Math.round(P.py+Math.sin(a)*r));
+    ents.push({k:'a1cu',id:q.id,tipo:q.tipo,n:'',px:x+.5,py:y+.5,t0:t})}}
+let A1CUT=0;
+function a1CuTick(dt){if((A1CUT-=dt)<=0){A1CUT=1;a1CuSpawn()}
+  for(const e of ents.filter(q=>q.k==='a1cu'&&q.tipo==='figura')){if(dist(e,P)<4){const q=A1CU.find(c=>c.id===e.id);ents.splice(ents.indexOf(e),1);
+      if(cineOK())sparks(e.px,e.py,26,['#1a0a0a','#3a2a2a'],80);flash('#000000',.25,300);a1Fix().cu[e.id]=1;if(q)msg(q.tx);tone(110,.4,'sawtooth',.04);save()}}}
+function a1CuRead(e){const q=A1CU.find(c=>c.id===e.id);if(!q)return;PA={ti:q.ti||'',tx:q.tx};pn('txt');ents.splice(ents.indexOf(e),1);a1Fix().cu[q.id]=1;tone(140,.5,'sawtooth',.04);save()}
+{const u0=upd;upd=function(dt){u0(dt);try{if(started&&P&&a1On())a1CuTick(dt)}catch(x){console.warn('atto I, culto',x)}}}
+{const l0=loadPost;loadPost=function(k){l0(k);A1CUT=.3}}
+ITK.add('a1cu');
+{const a0=act;act=function(e){if(e&&e.k==='a1cu'){if(e.tipo==='oggetto')a1CuRead(e);return}return a0(e)}}
+// la figura: un mantello scuro senza volto; l'oggetto: una candela nera
+const A1CUF=()=>{const w=Math.sin(t*2)*.03;return[[-.26,-.24,0,.52,.48,16,'#0e0a0c'],[-.22,-.2+w,16,.44,.4,10,'#141014'],[-.17,-.15,26,.34,.3,9,'#1a1418'],[-.1,.12,29,.2,.04,4,'#050305']]};
+const A1CUO=()=>{const f=1+Math.sin(t*9)*.15;return[[-.05,-.05,0,.1,.1,4,'#141014'],[-.02,-.02,4,.04,.04,1.6*f,'#ffb04a',1.5]]};
+{const e0=ent;ent=function(e){if(e&&e.k==='a1cu'){const al=Math.min(1,(t-(e.t0||0))/1.2);g.globalAlpha=al;drawL(e.tipo==='figura'?A1CUF():A1CUO(),e.px,e.py,0,0);g.globalAlpha=1;return}return e0(e)}}

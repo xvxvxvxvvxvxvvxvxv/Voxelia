@@ -35,6 +35,9 @@ const PROVE=[
     for(const q of A1LEG)if(!h.includes(q.who.re[0])&&!h.includes(i18En(q.who.re[0])))throw new Error('il Re non ha la domanda: '+q.who.re[0]);a1Leg('re',0);if(!o.leg.culto)throw new Error('ascoltare la leggenda non la segna')`],
   ['inglese',`const nt=L88.filter(([it,en])=>it!==en&&!it.includes('{')&&i18En(it)===it).map(q=>q[0].slice(0,50));if(nt.length)throw new Error(nt.length+' testi senza inglese: '+nt.slice(0,3).join(' · '))`],
   ['filmato arrivo',`${NUOVA}if(!FLIST().includes('a1_arrivo'))throw new Error('il filmato non è nell\u2019elenco');let fine=0;SET.film=1;filmPlay('a1_arrivo',()=>{fine=1});await new Promise(r=>setTimeout(r,2500));if(typeof cineSkip==='function')for(let i=0;i<4&&!fine;i++){try{cineSkip()}catch(e){}await new Promise(r=>setTimeout(r,400))}if(!fine)throw new Error('il filmato non finisce')`],
+  ['apparizione',`${NUOVA}P.st=1;P.gt=Math.floor(gNow()/DAYM)*DAYM+19*60;load('town','in_castle');try{cl()}catch(e){}for(let i=0;i<40;i++)upd(1/30);const f=ents.find(e=>e.k==='a1cu');if(!f)throw new Error('al tramonto nessuno ti osserva');
+    P.px=f.px+1;P.py=f.py;for(let i=0;i<20;i++)upd(1/30);if(ents.includes(f))throw new Error('la figura non sparisce');if(!a1Fix().cu[f.id])throw new Error('l\u2019apparizione non è segnata come vista')`],
+  ['apparizione non blocca',`${NUOVA}${FAI}P.st=1;P.sh=['tana'];const o=a1Fix();o.ch.c1=1;o.s=A1C[0].passi.length;for(let i=0;i<20&&!o.ch.c2;i++)await fai();if(!o.ch.c2)throw new Error('il capitolo 2 non si chiude');if(!A1CU.some(c=>c.cap==='c2'))throw new Error('nessuna apparizione nel capitolo 2')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

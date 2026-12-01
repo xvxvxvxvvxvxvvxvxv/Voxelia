@@ -6,6 +6,14 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.17.1 — The left stick always works (December 1, 2026)
+
+- **Fixed: the left stick could stay dead for the whole game.** The browser only shows a controller after its first input, and the game took the very first position of each stick as its resting position. If you woke the controller by pushing the left stick (very common with the Nintendo Switch Pro Controller), the game thought "pushed all the way" was the stick at rest, and the stick did nothing until you reloaded the page. It happened with every kind of controller; pressing a button first worked. Now the sticks of standard controllers always rest at the centre, and on generic controllers only the extra axes (triggers read as axes) learn their resting position, correcting themselves if they were wrong.
+- **Two controllers at once** (for example the virtual controller Steam adds next to the real one): pressing a button always switches to that controller, and moving a stick switches to it when the other one is still. Before, the stick of the second controller could be ignored.
+- **Test the sticks** in Settings → Controls → Controller: two circles show where each stick is and turn gold when the hero would move, with the raw values of every axis underneath, to check a controller at a glance.
+
+---
+
 ## 8.17.0 — Play with a controller, and your own keys (December 1, 2026)
 
 - **Any controller works.** Xbox, PlayStation, Nintendo Switch Pro and generic ones, over USB or Bluetooth, even those without a standard layout (their buttons are numbered and the D-pad can be a "hat"). Plug it in and press a button: a notice tells you it's connected.

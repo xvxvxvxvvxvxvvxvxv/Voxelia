@@ -5,6 +5,14 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.17.1 — La levetta sinistra funziona sempre (1 dicembre 2026)
+
+- **Corretto: la levetta sinistra poteva restare spenta per tutta la partita.** Il browser fa vedere un controller solo dopo il suo primo input, e il gioco prendeva la primissima posizione di ogni levetta come la sua posizione di riposo. Se svegliavi il controller spingendo la levetta sinistra (succede spesso col Pro Controller di Nintendo Switch), il gioco credeva che «tutta spinta» fosse la levetta ferma, e la levetta non faceva niente finché non ricaricavi la pagina. Capitava con ogni tipo di controller; premendo prima un pulsante funzionava. Ora le levette dei controller standard riposano sempre al centro, e nei controller generici imparano il riposo solo gli assi in più (i grilletti letti come assi), correggendosi da soli se sbagliano.
+- **Due controller insieme** (per esempio quello virtuale che Steam aggiunge accanto a quello vero): premere un pulsante passa sempre a quel controller, e muovere una levetta ci passa quando l'altro è fermo. Prima la levetta del secondo controller poteva essere ignorata.
+- **Prova le levette** in Impostazioni → Comandi → Controller: due cerchi mostrano dove sta ogni levetta e diventano dorati quando l'eroe si muoverebbe, con sotto i valori grezzi di ogni asse, per controllare un controller con un'occhiata.
+
+---
+
 ## 8.17.0 — Si gioca col controller, e i tasti sono tuoi (1 dicembre 2026)
 
 - **Funziona qualunque controller.** Xbox, PlayStation, Nintendo Switch Pro e quelli generici, via USB o Bluetooth, anche senza la disposizione standard (i loro pulsanti sono numerati e la croce può essere una «hat»). Collegalo e premi un pulsante: un avviso ti dice che è collegato.

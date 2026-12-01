@@ -18,7 +18,7 @@ Object.assign(ENX,{
 "{0} collegato":"{0} connected","Nessun controller collegato":"No controller connected",
 "{0} · mappatura non standard: i pulsanti sono numerati":"{0} · non-standard mapping: the buttons are numbered",
 "Collegalo e premi un pulsante qualsiasi: il gioco lo vede da solo (USB o Bluetooth, di ogni tipo).":"Plug it in and press any button: the game finds it by itself (USB or Bluetooth, any kind).",
-"Usa il controller":"Use the controller","Simboli dei pulsanti":"Button symbols",
+"Usa il controller":"Use the controller","Prova le levette: il punto segue la levetta e diventa dorato quando l'eroe si muoverebbe":"Test the sticks: the dot follows the stick and turns gold when the hero would move","Simboli dei pulsanti":"Button symbols",
 "Come il controller collegato":"Like the connected controller","Numeri (Pulsante 1, 2…)":"Numbers (Button 1, 2…)",
 "Levette e croce":"Sticks and D-pad","Levetta sinistra":"Left stick","Levetta destra":"Right stick","Croce direzionale":"D-pad",
 "Muovi l'eroe · nei menu: scegli":"Move the hero · in menus: choose",

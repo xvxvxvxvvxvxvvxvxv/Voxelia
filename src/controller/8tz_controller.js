@@ -46,19 +46,31 @@ function padBadge(inp,big){const g=padGlyph(inp),c=(PADC[padGlyphSet()]||{})[inp
 
 /* ---- lettura del controller ---- */
 const padList=()=>{try{return navigator.getGamepads?[...navigator.getGamepads()].filter(g=>g&&g.connected):[]}catch(e){return[]}};
+/* Il «riposo» di ogni asse (il valore quando non lo tocchi). Prima si leggeva dal primo valore visto: ma il browser fa
+   vedere il controller solo dopo il primo input, e chi lo sveglia spingendo la levetta faceva prendere per riposo la
+   levetta tutta spinta, che restava spenta per tutta la partita (8.17.1). Ora:
+   - mappatura standard: le levette (assi 0-3) riposano sempre a 0, e i grilletti sono pulsanti;
+   - controller generici: la levetta sinistra (assi 0 e 1) riposa sempre a 0; un asse che vale più di 1 è una croce
+     («hat», da ferma circa 1.29); un altro asse che al primo sguardo vale -1 o +1 è preso per un grilletto (riposo ±1),
+     ma se poi resta vicino a 0 per un secondo era una levetta e torna a riposare a 0. */
+function padRest(g){const k=g.index+'|'+g.id;return PAD.rest[k]||(PAD.rest[k]={v:{},t:{}})}
 function padRead(g){const st={},ax=g.axes||[];
   (g.buttons||[]).forEach((b,i)=>{if(b&&(b.pressed||b.value>.5))st['b'+i]=1});
-  const R=PAD.rest[g.index]||(PAD.rest[g.index]={});
-  ax.forEach((v,i)=>{if(!(i in R))R[i]=Math.abs(v)>.9&&Math.abs(v)<=1.01?Math.sign(v):Math.abs(v)>1.01?v:0;
-    if(Math.abs(R[i])>1.01){   // una croce direzionale letta come un solo asse («hat»): da ferma vale circa 1.29
+  const RS=padRest(g),R=RS.v,now=performance.now();
+  ax.forEach((v,i)=>{
+    if(!(i in R)||(Math.abs(v)>1.01&&Math.abs(R[i])<=1.01)){
+      R[i]=Math.abs(v)>1.01?v:(g.mapping==='standard'||i<2)?0:Math.abs(v)>=.98?Math.sign(v):0}
+    if(Math.abs(R[i])>1.01){   // una croce direzionale letta come un solo asse («hat»)
       if(Math.abs(v)<=1.01){const k=((Math.round((v+1)/(2/7))%8)+8)%8;
         if(k===7||k===0||k===1)st['h'+i+'u']=1;if(k>=1&&k<=3)st['h'+i+'r']=1;if(k>=3&&k<=5)st['h'+i+'d']=1;if(k>=5&&k<=7)st['h'+i+'l']=1}
       return}
+    if(R[i]!==0){if(Math.abs(v)<.15){if(!RS.t[i])RS.t[i]=now;else if(now-RS.t[i]>1000)R[i]=0}else RS.t[i]=0}
     const d=v-R[i];if(d>.5)st['a'+i+'+']=1;else if(d<-.5)st['a'+i+'-']=1});
   return st}
-function padStick(g,right){const ax=g.axes||[],R=PAD.rest[g.index]||{};let i=right!==!!INP.o.swap?2:0;
+function padStick(g,right){const ax=g.axes||[],R=padRest(g).v;let i=right!==!!INP.o.swap?2:0;
   if(ax.length<i+2||Math.abs(R[i]||0)>.5||Math.abs(R[i+1]||0)>.5)return[0,0];
-  let x=ax[i],y=ax[i+1];const m=Math.hypot(x,y),dz=INP.o.dz;if(m<dz)return[0,0];const s=Math.min(1,(m-dz)/(1-dz))/m;return[x*s,y*s]}
+  let x=ax[i],y=ax[i+1];if(!isFinite(x)||!isFinite(y))return[0,0];
+  const m=Math.hypot(x,y),dz=INP.o.dz;if(m<dz)return[0,0];const s=Math.min(1,(m-dz)/(1-dz))/m;return[x*s,y*s]}
 // direzione dalla croce: i 4 pulsanti della mappatura standard (solo nei menu) o le «hat» dei controller generici
 function padDpad(st,menus){let x=0,y=0;
   if(PAD.std&&menus){if(st.b12)y--;if(st.b13)y++;if(st.b14)x--;if(st.b15)x++}
@@ -143,9 +155,15 @@ let padT0=0;
 function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(n-padT0)/1000:0);padT0=n;
   if(typeof XR!=='undefined'&&XR.s)return;
   const L=padList();if(!L.length){if(PAD.g){PAD.g=null;padReleaseAll();padHud(0);document.body.classList.remove('pad')}return}
-  // il controller usato per ultimo
-  let g=L.find(x=>x.index===PAD.i)||L[0];
-  for(const x of L){const s=padRead(x);if(Object.keys(s).length&&x.index!==PAD.i&&!Object.keys(PAD.tsMap[x.index]||{}).length){g=x}PAD.tsMap[x.index]=s}
+  // il controller usato per ultimo: si passa a un altro quando comincia a essere usato e quello di adesso è fermo
+  // (conta anche la levetta: prima solo i pulsanti e gli assi spinti a metà)
+  // un pulsante appena premuto fa sempre passare a quel controller (anche se l'altro ha una levetta che «deriva»)
+  const act={},was=PAD.act||{},btn={};
+  for(const x of L){const s=padRead(x),hb=o=>Object.keys(o||{}).some(k=>k[0]==='b');btn[x.index]=hb(s)&&!hb(PAD.tsMap[x.index]);PAD.tsMap[x.index]=s;
+    act[x.index]=Object.keys(s).length>0||Math.hypot(...padStick(x,false))>0||Math.hypot(...padStick(x,true))>0}
+  PAD.act=act;let g=L.find(x=>x.index===PAD.i)||null;
+  for(const x of L)if(x!==g&&(btn[x.index]||act[x.index]&&!was[x.index]&&(!g||!act[g.index]))){g=x;break}
+  if(!g)g=L.find(x=>act[x.index])||L[0];
   if(g.index!==PAD.i||g.id!==PAD.id){padReleaseAll();PAD.i=g.index;PAD.id=g.id;PAD.std=g.mapping==='standard';PAD.ty=padType(g.id);
     PAD.prof=PAD.std?'std':'g:'+String(g.id).slice(0,80);PAD.prev={};inpRefresh()}
   PAD.g=g;const st=PAD.tsMap[g.index]||{},prev=PAD.prev;PAD.st=st;
@@ -207,7 +225,12 @@ function inpOpt(k,v){INP.o[k]=v;inpSave();if(k==='glyph'||k==='on')inpRefresh()}
 /* ---- le impostazioni: Impostazioni → Comandi ---- */
 inpRefresh=()=>{try{if($('set').style.display==='block'&&SETC==='ctrl')openSet()}catch(e){}};
 function padLive(st){if(!document.body.classList.contains('setp'))return;
-  for(const el of document.querySelectorAll('#set .pgb[data-pin]')){const on=!!st[el.dataset.pin];if(el.classList.contains('on')!==on)el.classList.toggle('on',on)}}
+  for(const el of document.querySelectorAll('#set .pgb[data-pin]')){const on=!!st[el.dataset.pin];if(el.classList.contains('on')!==on)el.classList.toggle('on',on)}
+  // la prova delle levette: dove sono adesso (già con la zona morta) e i valori grezzi degli assi
+  const g=PAD.g;if(!g)return;
+  for(const r of[0,1]){const d=$('pgs'+r);if(!d)continue;const ax=g.axes||[],i=(r===1)!==!!INP.o.swap?2:0,raw=[ax[i]||0,ax[i+1]||0],[x,y]=padStick(g,r===1);
+    d.style.setProperty('--x',(clamp(raw[0],-1,1)*24).toFixed(1)+'px');d.style.setProperty('--y',(clamp(raw[1],-1,1)*24).toFixed(1)+'px');d.classList.toggle('on',!!(x||y))}
+  const t=$('pgax');if(t){const v=(g.axes||[]).map((a,i)=>i+': '+(+a).toFixed(2)).join('  ');if(t.textContent!==v)t.textContent=v}}
 function inpSetHTML(sGrp){
   const g=PAD.g&&PAD.g.connected?PAD.g:null,glyphs=[['auto','Come il controller collegato'],['xbox','Xbox (A, B, X, Y)'],['ps','PlayStation (✕, ○, □, △)'],['nin','Nintendo (B, A, Y, X)'],['gen','Numeri (Pulsante 1, 2…)']];
   const sel=(k,opts)=>`<select id="s_in_${k}" onchange="inpOpt('${k}',this.value)">${opts.map(([v,n])=>`<option value="${v}" ${String(INP.o[k])===v?'selected':''}>${n}</option>`).join('')}</select>`;
@@ -218,6 +241,7 @@ function inpSetHTML(sGrp){
   // controller
   let h=`<div class="pgst ${g?'on':''}">${ico('gamepad',30)}<div>${g?`<b>${PADTN[PAD.ty]} collegato</b><small>${esc(String(g.id).slice(0,70))}${PAD.std?'':' · mappatura non standard: i pulsanti sono numerati'}</small>`:`<b>Nessun controller collegato</b><small>Collegalo e premi un pulsante qualsiasi: il gioco lo vede da solo (USB o Bluetooth, di ogni tipo).</small>`}</div></div>`;
   h+=ck('on','Usa il controller')+`<div class="row"><label for="s_in_glyph">Simboli dei pulsanti</label>${sel('glyph',glyphs)}</div>`;
+  if(g)h+=`<div class="row pgsr"><label>Prova le levette: il punto segue la levetta e diventa dorato quando l'eroe si muoverebbe</label><span class="pgsw"><span class="pgs" id="pgs0"><i></i></span><span class="pgs" id="pgs1"><i></i></span></span></div><div class="pgax mu" id="pgax"></div>`;
   h+=`<table class="pgt"><tbody>`
     +`<tr class="pgh"><th colspan="3">Levette e croce</th></tr>`
     +`<tr><td><span class="pge">🕹️</span> Levetta ${INP.o.swap?'destra':'sinistra'}</td><td colspan="2" class="mu">Muovi l'eroe · nei menu: scegli</td></tr>`
@@ -255,6 +279,9 @@ body.pad #ruota .gpf{transform:scale(1.15)}
 .pgb{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;font-weight:700;font-size:13px;
  color:#fff;background:var(--pc,#3a4256);border:2px solid rgba(255,255,255,.35);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);transition:transform .08s,box-shadow .08s}
 .pgb.none{opacity:.45;background:transparent;border-style:dashed}.pgb.on{transform:scale(1.18);box-shadow:0 0 0 4px rgba(255,216,74,.55),0 0 14px #ffd84a}
+.pgsw{display:inline-flex;gap:12px}.pgs{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#4a5268,#262b38);border:2px solid rgba(255,255,255,.3);display:inline-block}
+.pgs i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#cfd6e6;transform:translate(var(--x,0),var(--y,0))}
+.pgs.on i{background:#ffd84a;box-shadow:0 0 10px #ffd84a}.pgax{font:11px/1.4 monospace;word-break:break-all;margin:-2px 0 8px;color:inherit;opacity:.65}
 .pgk{display:inline-block;min-width:28px;padding:3px 8px;border-radius:6px;background:#2a3040;border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;font:600 13px/1.3 inherit;color:#fff}
 .pgk.cus{background:#5a4a14;border-color:#ffd84a;color:#ffe9a0}
 .pgw{display:inline-block;padding:4px 10px;border-radius:8px;background:rgba(255,216,74,.18);color:#ffe28a;animation:pgw 1s ease-in-out infinite alternate}

@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 8.15.7** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 8.16.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -543,6 +543,14 @@ commenti. Gli admin possono nascondere mondi, rispondere alle segnalazioni e blo
   importano, perché la loro morte è permanente.
 - **Sovrascrivere una partita** chiede due conferme: una schermata nel menu con l'eroe che si perde, poi un avviso in
   basso da confermare entro 12 secondi. Senza la seconda conferma non si cancella niente.
+- **Dati sulle prestazioni** (dalla 8.16): quando si gioca da un sito (il server, itch.io), il gioco manda dati anonimi
+  sulle prestazioni a [Glitchless](https://www.glitchless.gg): quanto è fluido (tempi dei fotogrammi e scatti, con browser,
+  sistema, dimensioni dello schermo e una fascia approssimativa della scheda video), gli errori e cosa succede nella partita con le parole del gioco
+  (modalità, difficoltà e vista, la zona, i dungeon iniziati, finiti o lasciati, le sconfitte, i boss battuti, in
+  multigiocatore il ping e le cadute della connessione). Nessun ID del giocatore, nessuna posizione sulla mappa, niente
+  nomi degli eroi, chat o dati personali; il codice stanza parte cifrato. Si spegne in Impostazioni → Prestazioni →
+  «Condividi dati anonimi sulle prestazioni» e resta spento anche alla visita successiva. Aperto come file dal computer,
+  il gioco non manda niente. Il codice è in `src/telemetria/`.
 
 ---
 

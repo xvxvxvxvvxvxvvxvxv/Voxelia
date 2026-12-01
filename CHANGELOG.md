@@ -6,6 +6,16 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.16.0 — Performance data with Glitchless (December 1, 2026)
+
+- **The game can now tell us how it runs for you.** Played from a website (the server, itch.io), Voxelia sends anonymous performance data to [Glitchless](https://www.glitchless.gg), a monitoring service for games: how smoothly it runs (frame times, stutters and what was on screen when they happened), errors, and what happens in play, so we can see where the game stutters, what breaks and which dungeons are too hard.
+- **What it sends, in the game's own words.** The mode, difficulty and view (2D, 3D or VR), the language and graphics preset, the zone you're in, each dungeon as a run (started, finished, failed or left, with the floors reached), defeats with a short cause, bosses beaten, enemies defeated (counted, not one by one), story steps and hero levels. In multiplayer: the ping measured by the server and dropped connections; the room code is hashed before it leaves.
+- **What it never sends.** No player ID, no position on the map, no hero names, chat or personal data. The device is described roughly: browser, system, screen size and a rough GPU tier. Opened as a file from your computer, the game sends nothing at all.
+- **You can turn it off.** Settings → Performance → "Share anonymous performance data". Off stops everything at once, and it stays off on your next visits too.
+- For developers: the code is in `src/telemetria/` (the Glitchless web SDK 0.9.0, MIT licence, is included in the game file, so nothing is downloaded from elsewhere). `?nogd=1` in the address turns it off completely, `?gldev=1` shows the Glitchless overlay (`` ` `` key) and the WebMCP tools for coding agents. Automated tests are marked as synthetic and stay out of the player numbers.
+
+---
+
 ## 8.15.7 — A new icon: the hero with the sword raised (November 27, 2026)
 
 - **The game has a new icon.** The yellow and green cube in the browser tab is gone: in its place there's the hero with the default look (brown hair, blue tunic) raising the starting sword to the sky, with a burst of light at the tip, on a night-blue background with a gold frame. It's drawn with the game's own hero model, the same one you see when you play.

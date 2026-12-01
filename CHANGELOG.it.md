@@ -5,6 +5,16 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.16.0 — I dati sulle prestazioni con Glitchless (1 dicembre 2026)
+
+- **Il gioco ora può dirci come gira da te.** Quando si gioca da un sito (il server, itch.io), Voxelia manda dati anonimi sulle prestazioni a [Glitchless](https://www.glitchless.gg), un servizio che tiene d'occhio i giochi: quanto è fluido (tempi dei fotogrammi, scatti e cosa c'era sullo schermo in quel momento), gli errori e cosa succede nella partita, per capire dove il gioco va a scatti, cosa si rompe e quali dungeon sono troppo difficili.
+- **Cosa manda, con le parole del gioco.** Modalità, difficoltà e vista (2D, 3D o VR), lingua e preimpostazione grafica, la zona dove sei, ogni dungeon come una prova (iniziato, finito, perso o lasciato, con i piani raggiunti), le sconfitte con una causa breve, i boss battuti, i nemici sconfitti (contati, non uno per uno), i passi della storia e i livelli dell'eroe. In multigiocatore: il ping misurato dal server e le cadute della connessione; il codice stanza parte cifrato.
+- **Cosa non manda mai.** Nessun ID del giocatore, nessuna posizione sulla mappa, niente nomi degli eroi, chat o dati personali. Il dispositivo è descritto a grandi linee: browser, sistema, dimensioni dello schermo e una fascia approssimativa della scheda video. Aperto come file dal computer, il gioco non manda niente.
+- **Si può spegnere.** Impostazioni → Prestazioni → «Condividi dati anonimi sulle prestazioni». Da spento si ferma tutto subito, e resta spento anche alle visite successive.
+- Per chi sviluppa: il codice è in `src/telemetria/` (l'SDK web di Glitchless 0.9.0, licenza MIT, è incluso nel file del gioco, quindi non si scarica niente da altri siti). `?nogd=1` nell'indirizzo lo spegne del tutto, `?gldev=1` mostra il pannello di Glitchless (tasto `` ` ``) e gli strumenti WebMCP per gli agenti. I test automatici sono segnati come «synthetic» e restano fuori dai numeri dei giocatori.
+
+---
+
 ## 8.15.7 — Una nuova icona: l'eroe con la spada alzata (27 novembre 2026)
 
 - **Il gioco ha un'icona nuova.** Al posto del cubo giallo e verde nella scheda del browser c'è l'eroe con l'aspetto predefinito (capelli castani, tunica blu) che alza al cielo la spada di partenza, con un bagliore di luce sulla punta, su uno sfondo blu notte con la cornice d'oro. È disegnata con il modello dell'eroe del gioco, lo stesso che vedi quando giochi.

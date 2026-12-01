@@ -241,7 +241,7 @@ function fpSprites(){const L=[],near=(e,r)=>Math.abs(e.px-P.px)<r&&Math.abs(e.py
   if(SET.dmg)for(const p of pop)if(Math.abs(p.x-P.px)<FR&&Math.abs(p.y-P.py)<FR)L.push({p,z:44,tx:p.s,c:p.c,w:.5,pop:1});
   L.sort((a,b)=>{const A=a.p||a.e,B=b.p||b.e;return Math.hypot((A.px??A.x)-P.px,(A.py??A.y)-P.py)-Math.hypot((B.px??B.x)-P.px,(B.py??B.y)-P.py)});
   return L.slice(0,32)}
-// 8.15.8: le scritte si ridisegnano e si ricaricano sulla scheda video solo quando cambiano (testo, colore, barra della vita);
+// 8.16.1: le scritte si ridisegnano e si ricaricano sulla scheda video solo quando cambiano (testo, colore, barra della vita);
 // prima l'atlante di 1024×512 pixel si rifaceva 15 volte al secondo anche fermo
 const fpSprK=L=>{let k='';for(const s of L)k+=(s.tx||'')+'\u0001'+(s.bar!=null?Math.round(s.bar*160):'')+'\u0001'+(s.mk||'')+'\u0001'+(s.c||'')+'\u0001'+(s.bc||'')+'\u0002';return k};
 function fpAtlas(gl){let c=FP.atl;if(!c){c=FP.atl=document.createElement('canvas');c.width=1024;c.height=512}
@@ -283,13 +283,13 @@ function fpFrame(gl){if(FP.gl!==gl)fpGL(gl);
   const t0=performance.now();for(const k of vis.concat(near))if(!X3.ch.has(k)){x3Chunk(gl,k);if(performance.now()-t0>4)break}
   if(vis.length){const k=vis[X3.rr++%vis.length];if(X3.ch.has(k))x3Chunk(gl,k)}
   FP.vis=vis;FP.R=R;
-  // 8.15.8: i pezzi di mondo lontani (oltre due pezzi dal raggio di vista) si liberano: prima restavano tutti nella memoria
+  // 8.16.1: i pezzi di mondo lontani (oltre due pezzi dal raggio di vista) si liberano: prima restavano tutti nella memoria
   // della scheda video finché non si cambiava zona, e camminando a lungo in una mappa grande si accumulavano
   if(FP.fid%60===0){const lim=R+2*X3CS;for(const[k,c]of X3.ch){const qx=clamp(P.px,(k%nc)*X3CS,(k%nc+1)*X3CS),qy=clamp(P.py,(k/nc|0)*X3CS,((k/nc|0)+1)*X3CS);
     if(Math.hypot(qx-P.px,qy-P.py)>lim){if(c.buf)gl.deleteBuffer(c.buf);X3.ch.delete(k)}}}
   const B=x3Rec(()=>{
     for(const k of vis){const c=X3.ch.get(k);if(c)for(let i=0;i<c.D.length;i+=2)fObj(c.D[i],c.D[i+1])}
-    // 8.15.8: come i pezzi di mondo, anche personaggi e oggetti alle spalle (oltre 3 caselle dietro la testa, così anche i boss grandi non spariscono di lato) non si preparano
+    // 8.16.1: come i pezzi di mondo, anche personaggi e oggetti alle spalle (oltre 3 caselle dietro la testa, così anche i boss grandi non spariscono di lato) non si preparano
     for(const L of[ents,NET.list])for(const e of L){if(!e||e.px==null)continue;const far=e.k==='ship'?R+12:R+1.5,dx=e.px-P.px,dy=e.py-P.py;if(Math.abs(dx)>far||Math.abs(dy)>far)continue;
       if(e.k!=='ship'&&(dx*f[0]+dy*f[1])/fl<-3)continue;X3G.globalAlpha=1;try{ent(e)}catch(_){}}
     for(const p of PJ)box(p.x-.08,p.y-.08,18,.16,.16,8,p.c,1.2);if(typeof PPJ!=='undefined'&&PPJ.length)ppjDraw()},0);

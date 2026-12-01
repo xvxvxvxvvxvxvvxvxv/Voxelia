@@ -6,7 +6,7 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-## 8.15.8 — VR: smoother over long sessions (December 1, 2026)
+## 8.16.1 — VR: smoother over long sessions (December 1, 2026)
 
 - **Fewer dropped frames in the headset.** The HTML interface (HUD, windows, menus) is "photographed" several times a second to show it on the panels in VR, and every photo carried the page's whole style sheet: over 2,000 rules, about 239 kB, almost all for closed windows and icons not on screen. Now each photo only carries the rules that can apply to what's on screen (about 20 kB): the photo costs a third less to prepare, a lot less to redraw, and the windows look exactly the same, pixel for pixel.
 - **Less garbage, fewer pauses.** In the simulated headset, over a 15-minute session through 15 zones, the memory used by the page swung up to 209 MB and back (every swing is a pause to clean up); now it stays under 90 MB.
@@ -14,6 +14,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **Less work per frame in first person.** The game's flat canvas, which isn't shown in first person, was still uploaded to the graphics card at every frame; the floating names and health bars were redrawn 15 times a second even when nothing changed; characters behind you were prepared even though you can't see them; the interface under your gaze (health, coins, clock) is now refreshed 5 times a second instead of up to 11. Windows you open still refresh as quickly as before.
 - **Result.** Same 7-minute route in the simulated headset: frames over 11 ms (the ones the Quest 3 risks dropping at 72 Hz) from 4.5–6.6% to about 2%, and the slowest 5% of frames from 11–12 ms to under 9 ms. The interface under your gaze takes 20% fewer photos.
 - Nothing changes outside VR.
+## 8.16.0 — Performance data with Glitchless (December 1, 2026)
+
+- **The game can now tell us how it runs for you.** Played from a website (the server, itch.io), Voxelia sends anonymous performance data to [Glitchless](https://www.glitchless.gg), a monitoring service for games: how smoothly it runs (frame times, stutters and what was on screen when they happened), errors, and what happens in play, so we can see where the game stutters, what breaks and which dungeons are too hard.
+- **What it sends, in the game's own words.** The mode, difficulty and view (2D, 3D or VR), the language and graphics preset, the zone you're in, each dungeon as a run (started, finished, failed or left, with the floors reached), defeats with a short cause, bosses beaten, enemies defeated (counted, not one by one), story steps and hero levels. In multiplayer: the ping measured by the server and dropped connections; the room code is hashed before it leaves.
+- **What it never sends.** No player ID, no position on the map, no hero names, chat or personal data. The device is described roughly: browser, system, screen size and a rough GPU tier. Opened as a file from your computer, the game sends nothing at all.
+- **You can turn it off.** Settings → Performance → "Share anonymous performance data". Off stops everything at once, and it stays off on your next visits too.
+- For developers: the code is in `src/telemetria/` (the Glitchless web SDK 0.9.0, MIT licence, is included in the game file, so nothing is downloaded from elsewhere). `?nogd=1` in the address turns it off completely, `?gldev=1` shows the Glitchless overlay (`` ` `` key) and the WebMCP tools for coding agents. Automated tests are marked as synthetic and stay out of the player numbers.
 
 ---
 

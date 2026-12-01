@@ -122,13 +122,13 @@ function xrFrame(n,fr){const s=XR.s;if(!s)return;s.requestAnimationFrame(xrFrame
   // il gioco si disegna a ogni fotogramma del visore; se il canvas costa troppo (oltre ~9 ms) un fotogramma sì e uno no:
   // lo schermo virtuale resta comunque fermo e fluido, perché la testa la segue il visore
   const gl=XR.gl;if(++XR.skip>=XR.div){XR.skip=0;const t0=performance.now(),l0=last;frame(n);
-    // 8.15.8: senza schermo sospeso (prima persona) il canvas non si vede: niente cursore e niente texture da ricaricare,
+    // 8.16.1: senza schermo sospeso (prima persona) il canvas non si vede: niente cursore e niente texture da ricaricare,
     // l'interfaccia prepara solo la sua foto per i pannelli
     if(last!==l0){if(typeof xrUiDraw==='function')xrUiDraw(G0);if(!XR.noPan){xrCursor();gl.bindTexture(gl.TEXTURE_2D,XR.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);gl.generateMipmap(gl.TEXTURE_2D)}}
     XR.cost=XR.cost*.9+(performance.now()-t0)*.1;XR.div=XR.cost>9?2:XR.cost<6?1:XR.div}
   const L=s.renderState.baseLayer;gl.bindFramebuffer(gl.FRAMEBUFFER,L.framebuffer);gl.clearColor(.063,.075,.102,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   // il raggio si vede solo quando punta lo schermo
-  // (8.15.8: indirizzi degli shader letti una volta sola e un unico array per i raggi, senza allocare a ogni fotogramma)
+  // (8.16.1: indirizzi degli shader letti una volta sola e un unico array per i raggi, senza allocare a ogni fotogramma)
   const LN=XR.ln,U=XR.u;let nl=0;
   if(!XR.noPan){for(const st of XR.src.values())if(st.ray&&st.ray.h&&st.ray.h.in&&nl<LN.length){const r=st.ray,e=v3(r.o,r.d,r.h.t);LN.set(r.o,nl);LN.set(e,nl+3);nl+=6}
     if(nl){gl.bindBuffer(gl.ARRAY_BUFFER,XR.lb);gl.bufferData(gl.ARRAY_BUFFER,LN.subarray(0,nl),gl.STREAM_DRAW)}}

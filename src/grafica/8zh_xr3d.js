@@ -19,7 +19,7 @@ const X3C=new Map();
 function x3Col(c){let o=X3C.get(c);if(o)return o;let r=128,gg=128,b=128;
   if(typeof c==='string'){if(c[0]==='#'){let s=c.slice(1);if(s.length<6)s=s[0]+s[0]+s[1]+s[1]+s[2]+s[2];const n=parseInt(s.slice(0,6),16);if(n===n){r=n>>16;gg=n>>8&255;b=n&255}}
     else{const m=/(\d+)\D+(\d+)\D+(\d+)/.exec(c);if(m){r=+m[1];gg=+m[2];b=+m[3]}}}
-  // 8.15.8: alcuni colori sono calcolati a ogni fotogramma (sfumature, lampeggi): la memoria dei colori non cresce senza limite
+  // 8.16.1: alcuni colori sono calcolati a ogni fotogramma (sfumature, lampeggi): la memoria dei colori non cresce senza limite
   if(X3C.size>4096)X3C.clear();o=[r,gg,b];X3C.set(c,o);return o}
 function x3Box(x,y,z,w,d,h,c,f){if(X3G.globalAlpha<.12||!(w>0)||!(d>0))return;const k=x3Col(c);X3B.push(x,y,z,w,d,Math.max(0,h),k[0]*f,k[1]*f,k[2]*f)}
 // registra quello che fn disegnerebbe; fix: tempo e casualità fermi (per le parti che restano in cache)

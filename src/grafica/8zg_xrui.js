@@ -12,7 +12,7 @@ const XU={v:0,sc:0,rc:0,mo:null,dirty:1,busy:0,t:0,min:90,img:null,c:null,w:0,h:
 // dei pulsanti (clic e contorni gialli) non coinciderebbero più con quelle della foto
 const XUFIN='*,*::before,*::after{animation-delay:-60s!important;animation-play-state:paused!important;transition:none!important}';
 // i fogli di stile della pagina, con :hover reso anche come classe (l'elemento puntato dal controller la riceve).
-// 8.15.8: la pagina ha più di 2000 regole (circa 230 kB, quasi tutte per finestre chiuse e icone non mostrate) e il browser
+// 8.16.1: la pagina ha più di 2000 regole (circa 230 kB, quasi tutte per finestre chiuse e icone non mostrate) e il browser
 // doveva rileggerle tutte a ogni foto, più volte al secondo. Ora ogni regola si ricorda le classi, gli id e gli attributi che
 // il suo selettore richiede, e nella foto entrano solo quelle che possono valere per gli elementi fotografati (XU.tk).
 const XUEND='\nbody{background:transparent!important;margin:0!important;overflow:hidden!important}video{visibility:hidden!important}'+
@@ -129,7 +129,7 @@ function xuHi(x,k,L=xuHiL()){if(!L.length)return;x.save();x.setTransform(k,0,0,k
 function xrUiDraw(g){if(!XR.s){xuUnwatch();return}xuWatch();
   const now=performance.now();
   if(XU.w!==W||XU.h!==H||now-XU.t>2000)XU.dirty=1;
-  // 8.15.8: in prima persona, senza finestre aperte, si vede solo l'interfaccia sotto lo sguardo (vita, monete, orologio...):
+  // 8.16.1: in prima persona, senza finestre aperte, si vede solo l'interfaccia sotto lo sguardo (vita, monete, orologio...):
   // le basta una foto ogni 200 ms; con una finestra aperta (che si usa col raggio) resta più pronta
   const mn=XR.noPan&&typeof FP!=='undefined'&&!FP.win?Math.max(XU.min,200):XU.min;
   if(XU.dirty&&!XU.busy&&now-XU.t>=mn)xuSnap();

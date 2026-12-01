@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 8.15.8** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 8.16.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -542,6 +542,13 @@ Admins can hide worlds, respond to reports and block authors.
   exported or imported, because their death is permanent.
 - **Overwriting a game** asks for two confirmations: a screen in the menu showing the hero you'd lose, then a notice at
   the bottom to confirm within 12 seconds. Without the second confirmation nothing is deleted.
+- **Performance data** (since 8.16): when the game is played from a website (the server, itch.io), it sends anonymous
+  performance data to [Glitchless](https://www.glitchless.gg): how smoothly it runs (frame times and stutters, with the
+  browser, system, screen size and a rough GPU tier), errors, and what happens in play in the game's own words (the mode,
+  difficulty and view, the zone, dungeons started, finished or left, defeats, bosses beaten, in multiplayer the ping and
+  dropped connections). No player ID, no position on the map, no hero names, chat or personal data; the room code is
+  hashed before it leaves. Turn it off in Settings → Performance → "Share anonymous performance data": it stays off,
+  even on the next visit. Opened as a file from your computer, the game sends nothing. The code is in `src/telemetria/`.
 
 ---
 

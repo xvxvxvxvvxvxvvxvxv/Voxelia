@@ -5,7 +5,7 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-## 8.15.8 — VR: più fluida nelle partite lunghe (1 dicembre 2026)
+## 8.16.1 — VR: più fluida nelle partite lunghe (1 dicembre 2026)
 
 - **Meno fotogrammi persi nel visore.** L'interfaccia HTML (HUD, finestre, menu) viene «fotografata» più volte al secondo per mostrarla sui pannelli della VR, e ogni foto si portava dietro tutti i fogli di stile della pagina: più di 2000 regole, circa 239 kB, quasi tutte per finestre chiuse e icone che non si vedono. Ora ogni foto ha solo le regole che possono valere per quello che c'è sullo schermo (circa 20 kB): la foto costa un terzo in meno da preparare, molto meno da ridisegnare, e le finestre restano identiche, pixel per pixel.
 - **Meno rifiuti, meno pause.** Nel visore simulato, in una partita di 15 minuti attraverso 15 zone, la memoria usata dalla pagina saliva fino a 209 MB e poi scendeva (ogni discesa è una pausa per fare pulizia); ora resta sotto i 90 MB.
@@ -13,6 +13,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **Meno lavoro a ogni fotogramma in prima persona.** Il canvas piatto del gioco, che in prima persona non si vede, veniva comunque caricato sulla scheda video a ogni fotogramma; i nomi e le barre della vita sospesi si ridisegnavano 15 volte al secondo anche fermi; i personaggi alle spalle si preparavano anche se non si vedono; l'interfaccia sotto lo sguardo (vita, monete, orologio) ora si aggiorna 5 volte al secondo invece che fino a 11. Le finestre aperte restano pronte come prima.
 - **Risultato.** Stesso percorso di 7 minuti nel visore simulato: fotogrammi oltre gli 11 ms (quelli che il Quest 3 rischia di perdere a 72 Hz) da 4,5–6,6% a circa il 2%, e il 5% più lento da 11–12 ms a meno di 9 ms. L'interfaccia sotto lo sguardo fa il 20% di foto in meno.
 - Fuori dalla VR non cambia niente.
+## 8.16.0 — I dati sulle prestazioni con Glitchless (1 dicembre 2026)
+
+- **Il gioco ora può dirci come gira da te.** Quando si gioca da un sito (il server, itch.io), Voxelia manda dati anonimi sulle prestazioni a [Glitchless](https://www.glitchless.gg), un servizio che tiene d'occhio i giochi: quanto è fluido (tempi dei fotogrammi, scatti e cosa c'era sullo schermo in quel momento), gli errori e cosa succede nella partita, per capire dove il gioco va a scatti, cosa si rompe e quali dungeon sono troppo difficili.
+- **Cosa manda, con le parole del gioco.** Modalità, difficoltà e vista (2D, 3D o VR), lingua e preimpostazione grafica, la zona dove sei, ogni dungeon come una prova (iniziato, finito, perso o lasciato, con i piani raggiunti), le sconfitte con una causa breve, i boss battuti, i nemici sconfitti (contati, non uno per uno), i passi della storia e i livelli dell'eroe. In multigiocatore: il ping misurato dal server e le cadute della connessione; il codice stanza parte cifrato.
+- **Cosa non manda mai.** Nessun ID del giocatore, nessuna posizione sulla mappa, niente nomi degli eroi, chat o dati personali. Il dispositivo è descritto a grandi linee: browser, sistema, dimensioni dello schermo e una fascia approssimativa della scheda video. Aperto come file dal computer, il gioco non manda niente.
+- **Si può spegnere.** Impostazioni → Prestazioni → «Condividi dati anonimi sulle prestazioni». Da spento si ferma tutto subito, e resta spento anche alle visite successive.
+- Per chi sviluppa: il codice è in `src/telemetria/` (l'SDK web di Glitchless 0.9.0, licenza MIT, è incluso nel file del gioco, quindi non si scarica niente da altri siti). `?nogd=1` nell'indirizzo lo spegne del tutto, `?gldev=1` mostra il pannello di Glitchless (tasto `` ` ``) e gli strumenti WebMCP per gli agenti. I test automatici sono segnati come «synthetic» e restano fuori dai numeri dei giocatori.
 
 ---
 

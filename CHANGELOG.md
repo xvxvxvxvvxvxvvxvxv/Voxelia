@@ -6,6 +6,15 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.19.1 — No more parts passing through each other (December 2, 2026)
+
+- **Model parts no longer pass through each other.** Two blocks that went into each other (the belt into the body, the blade into the arm during a strike, the trim into the pauldron, the shield on the arm, the crest into the helmet) were drawn in the wrong order: one went through the other, or covered it completely and it vanished. Now, before drawing them, the shared part is taken away from one of the two (it can't be seen anyway): what's left are blocks that only touch, and the order always comes out right.
+- It applies to everything with a model: the hero and their gear, the city's characters, monsters, horses, the cutscene extras. Details that used to vanish show again: belts, gold trims, crests on the chest, the eyes of wolves and rats, the mummies' bandages.
+- The cuts are worked out once per pose and kept aside, so the game doesn't slow down. With the "Low" graphics preset everything stays as before.
+- For developers: `isoSplit()` and the `ISOC` cache in `src/base/8_main0_attivita.js`; `node tools/prova_armeria.js` also checks that no part is left inside another and how fast drawing is.
+
+---
+
 ## 8.19.0 — The armoury (December 2, 2026)
 
 - **Twelve new weapons**, each with its own voxel model and its own moves: a chain of three strikes and a charged strike.

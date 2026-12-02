@@ -5,6 +5,15 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.19.1 — Niente più pezzi che si compenetrano (2 dicembre 2026)
+
+- **I pezzi dei modelli non si attraversano più.** Due blocchi che entravano uno nell'altro (la cintura nel busto, la lama nel braccio durante il colpo, l'orlo nello spallaccio, lo scudo sul braccio, la cresta nell'elmo) venivano disegnati in un ordine sbagliato: uno passava attraverso l'altro, oppure lo copriva tutto e spariva. Ora, prima di disegnarli, si toglie a uno dei due la parte in comune, che tanto non si vede: restano blocchi che si toccano soltanto, e l'ordine viene sempre giusto.
+- Vale per tutto quello che ha un modello: l'eroe e il suo equipaggiamento, i personaggi della città, i mostri, i cavalli, le comparse dei filmati. Si vedono di nuovo dettagli che sparivano: le cinture, gli orli d'oro, gli stemmi sul petto, gli occhi dei lupi e dei ratti, le bende delle mummie.
+- I tagli si calcolano una volta per posa e si tengono da parte, così il gioco non rallenta. Con la grafica «Bassa» resta tutto come prima.
+- Per gli sviluppatori: `isoSplit()` e la cache `ISOC` in `src/base/8_main0_attivita.js`; `node tools/prova_armeria.js` controlla anche che non resti nessun pezzo dentro un altro e la velocità del disegno.
+
+---
+
 ## 8.19.0 — L'armeria (2 dicembre 2026)
 
 - **Dodici armi nuove**, ognuna con il suo modello voxel e le sue mosse: tre colpi in catena e un colpo caricato.

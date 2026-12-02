@@ -5,6 +5,12 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.18.3 — L'insegna della Gazzetta (2 dicembre 2026)
+
+- L'insegna della Gazzetta ora sta sul bordo del tetto, sopra la porta, su due pali: prima era a metà muro e l'edificio la copriva in parte.
+
+---
+
 ## 8.18.2 — La sede della Gazzetta di Aldoria (2 dicembre 2026)
 
 - **La sede della Gazzetta.** L'edificio vuoto in basso a sinistra della città (vicino alle mura sul fiume) ora è la redazione del giornale, con l'insegna sopra la porta. Dentro: scrivanie, la stamperia, pile di carta, gli archivi e Tito, il direttore.

@@ -6,6 +6,12 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.18.3 — The Gazette sign (December 2, 2026)
+
+- The Gazette sign now sits on the edge of the roof, above the door, on two posts: before it was halfway up the wall and the building partly covered it.
+
+---
+
 ## 8.18.2 — The Aldoria Gazette office (December 2, 2026)
 
 - **The Gazette office.** The empty building at the bottom left of the city (by the walls on the river) is now the newspaper's office, with its sign above the door. Inside: desks, the printing press, stacks of paper, the archives and Tito, the editor.

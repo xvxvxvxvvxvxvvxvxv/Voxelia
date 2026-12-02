@@ -93,6 +93,8 @@ const PROVE=[
   ['immagini stile giornale',`const c=document.createElement('canvas');for(const k of Object.keys(GZS)){const u=gzImg(k);const im=new Image();im.src=u;await im.decode();c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let dark=0,mx=0;
     for(let i=0;i<d.length;i+=4){const r=d[i],g2=d[i+1],b=d[i+2];if(r+g2+b<300)dark++;mx=Math.max(mx,Math.abs(r-g2)+Math.abs(g2-b))}const f=dark/(d.length/4);if(f<.05||f>.85)throw new Error('l\u2019immagine '+k+' è vuota o tutta nera ('+(f*100|0)+'%)');if(mx>120)throw new Error('l\u2019immagine '+k+' non è in stile giornale (colori vivi)')}`],
   ['Aldric in cella nel giornale',`${NUOVA}newsShow(true);const im=$('a1news').querySelector('.a1np-big img');if(!im||!/^data:image/.test(im.src))throw new Error('nella Gazzetta del finale manca l\u2019immagine di Aldric in cella');if(!NEWS1.img||NEWS1.img!=='cella')throw new Error('l\u2019immagine non è la cella')`],
+  ['insegna della Gazzetta',`${NUOVA}load('town','in_castle');try{cl()}catch(e){}const b=TB.find(q=>q.to==='in_gazzetta'),e=ents.find(q=>q.k==='a1sign');if(!e)throw new Error('manca l\u2019insegna');
+    if(e.py<b.y+b.h||e.px<b.x+b.w-1)throw new Error('l\u2019insegna si disegna prima dell\u2019edificio e ci entra dentro ('+e.px+','+e.py+')');gzSign(e);if(!(GZSIGN.z0>=b.ht))throw new Error('l\u2019insegna non sta sopra il tetto')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}

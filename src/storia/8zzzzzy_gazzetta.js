@@ -1,8 +1,8 @@
 /* ================= 8.18.2: LA SEDE DELLA GAZZETTA DI ALDORIA =================
-   L\'edificio vuoto in basso a sinistra della città (4,55: una facciata senza porta) diventa la sede della Gazzetta di
-   Aldoria, con l\'insegna sopra la porta. Dentro: la redazione, la stamperia, gli archivi e Tito, il direttore. Sparsi tra
+   L'edificio vuoto in basso a sinistra della città (4,55: una facciata senza porta) diventa la sede della Gazzetta di
+   Aldoria, con l'insegna sopra la porta. Dentro: la redazione, la stamperia, gli archivi e Tito, il direttore. Sparsi tra
    scrivanie, scaffali e pile di carta ci sono i numeri vecchi del giornale (GZ): raccontano come è cresciuta Aldoria,
-   i suoi miti e i suoi misteri, ognuno con un\'immagine in stile giornale (gzImg: una piccola scena voxel disegnata a
+   i suoi miti e i suoi misteri, ognuno con un'immagine in stile giornale (gzImg: una piccola scena voxel disegnata a
    parte e stampata a retino, in inchiostro e carta). Letti tutti: un premio. Si rileggono dal Diario (K).
    La Gazzetta del vero finale (8zzzzzw_ciambellano.js) ha anche lei la sua immagine: Aldric in cella.
    Stato in P.a1x.gz (i numeri letti) e P.a1x.gzR (il premio). */
@@ -129,17 +129,20 @@ function gzShow(id,rivedi){const q=GZ.find(c=>c.id===id);if(!q)return;newsRender
   if(n>=GZ.length&&!o.gzR){o.gzR=1;P.g+=1000;goldFly(1000);setTimeout(()=>banner(T88('L\'archivio della Gazzetta','The Gazette archive'),T88('Hai letto tutti i numeri · +1000 oro','You have read every issue · +1000 gold'),'corona'),2200)}hud();save()}
 {const a0=act;act=function(e){if(e&&e.k==='a1gz'){gzShow(e.id);return}return a0(e)}}
 {const e0=ent;ent=function(e){if(e&&e.k==='a1gz'){const L=GZL.giornale();const o=a1Fix();if(!(o.gz&&o.gz[e.id])&&dist(e,P)<3.6){const u=Math.sin(t*4+e.px)*2;L.push([-.03,-.03,5+u,.06,.06,.06,'#fff2c0',1.6])}drawL(L,e.px,e.py,0,0);return}return e0(e)}}
-// la città: la facciata vuota (4,55) diventa la sede, con la porta e l\'insegna
+// la città: la facciata vuota (4,55) diventa la sede, con la porta e l'insegna
 {const l0=loadPost;loadPost=function(k){l0(k);try{
     if(k==='in_gazzetta')gzLoad();
     if(k==='town'){const b=TB.find(q=>q.x===4&&q.y===55&&q.w===6&&q.h===4);if(b){b.to='in_gazzetta';b.dx=7;b.wall='#c8bca4';b.roof='#3a3a44';const y=b.y+b.h;M[y][b.dx]=4;DEC[y][b.dx]='';
-      if(!ents.some(e=>e.k==='po'&&e.to==='in_gazzetta'))ents.push(po(b.dx,y,'in_gazzetta',{st:'door',n:T88('La Gazzetta di Aldoria','The Aldoria Gazette')}));if(!ents.some(e=>e.k==='a1sign'))ents.push({k:'a1sign',b,n:'',px:b.dx+.5,py:y-.2})}}
+      if(!ents.some(e=>e.k==='po'&&e.to==='in_gazzetta'))ents.push(po(b.dx,y,'in_gazzetta',{st:'door',n:T88('La Gazzetta di Aldoria','The Aldoria Gazette')}));if(!ents.some(e=>e.k==='a1sign'))ents.push({k:'a1sign',b,n:'',px:b.x+b.w-.5,py:y+.02})}}
   }catch(x){console.warn('Gazzetta',x)}}}
-// l\'insegna: una tavola color carta con la scritta GAZZETTA in inchiostro
+// l'insegna: una tavola color carta sul bordo del tetto, sopra la porta, retta da due pali (come quelle del Motel e del
+// Casinò). L'entità sta all'angolo destro della facciata, così si disegna dopo tutte le caselle dell'edificio.
 Object.assign(INSF,{G:['111','100','101','101','111'],Z:['111','001','010','100','111']});
-function gzSign(e){const b=e.b,cx=b.dx+.5,y=b.y+b.h-.02,z0=b.ht*.62;box(cx-1.45,y,z0,2.9,.1,10,'#3a2a1a');box(cx-1.38,y+.02,z0+.6,2.76,.1,8.8,'#e8dcc0');
-  let x=cx-insW('GAZZETTA')*.085/2;for(const ch of 'GAZZETTA'){const G2=INSF[ch];if(!G2){x+=4*.085;continue}for(let r=0;r<5;r++)for(let c=0;c<G2[r].length;c++)if(G2[r][c]==='1')box(x+c*.085,y+.12,z0+1.8+(4-r)*1.4,.08,.03,1.3,'#2a2018');x+=(G2[0].length+1)*.085}
-  for(const dx of[-1.2,1.1])box(cx+dx,y+.04,z0-3,.08,.06,3,'#3a2a1a')}
+const GZSIGN={z0:0};
+function gzSign(e){const b=e.b,cx=b.dx+.5,y=b.y+b.h-.3,z0=b.ht;GZSIGN.z0=z0;const p=.085,W2=insW('GAZZETTA')*p+.5;
+  for(const dx of[-W2/2+.2,W2/2-.28])box(cx+dx,y-.06,z0,.08,.08,6,'#3a2a1a');
+  box(cx-W2/2,y,z0+5,W2,.1,11,'#3a2a1a');box(cx-W2/2+.06,y+.02,z0+5.6,W2-.12,.1,9.8,'#e8dcc0');
+  let x=cx-insW('GAZZETTA')*p/2;for(const ch of 'GAZZETTA'){const G2=INSF[ch];if(!G2){x+=4*p;continue}for(let r=0;r<5;r++)for(let c=0;c<G2[r].length;c++)if(G2[r][c]==='1')box(x+c*p,y+.12,z0+7.2+(4-r)*1.4,p*.92,.03,1.3,'#2a2018');x+=(G2[0].length+1)*p}}
 {const e0=ent;ent=function(e){if(e&&e.k==='a1sign'){gzSign(e);return}return e0(e)}}
-// nel Diario (K): l\'archivio dei numeri letti
+// nel Diario (K): l'archivio dei numeri letti
 {const s0=secretsHTML;secretsHTML=function(){let h=s0();try{const o=a1Fix(),L=GZ.filter(q=>o.gz&&o.gz[q.id]);if(L.length)h+=`<h4>📰 ${esc(T88('L\'archivio della Gazzetta','The Gazette archive'))} (${L.length}/${GZ.length})</h4>`+L.map(q=>`<button onclick="gzShow('${q.id}',1)">${esc(GZA(q.anno))} · ${esc(q.titolo)}</button>`).join(' ')}catch(_){}return h}}

@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-151 versions, newest first.
+152 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.19.2](voxelia_v8.19.2.html) | December 2, 2026 | Maintenance: "What's new" without leftover merge marks | 4,518 KB |
 | [8.19.1](voxelia_v8.19.1.html) | December 2, 2026 | Model parts no longer pass through each other (hero, gear, characters, monsters) | 4,515 KB |
 | [8.19.0](voxelia_v8.19.0.html) | December 2, 2026 | The armoury: 12 new weapons with their own moves, faction armors and helmets, 6 new shields | 4,510 KB |
 | [8.18.3](voxelia_v8.18.3.html) | December 2, 2026 | The Gazette sign moved onto the roof edge, above the door | 4,483 KB |

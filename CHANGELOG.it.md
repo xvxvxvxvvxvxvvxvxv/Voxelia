@@ -5,7 +5,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-<<<<<<< HEAD
+## 8.19.2 — Manutenzione: «Novità» senza segni strani (2 dicembre 2026)
+
+- La schermata «Novità» mostrava alcune righe di segni da programmatore (`<<<<<<<`, `=======`, `>>>>>>>`) tra la versione 8.18.0 e la 8.17.2, rimaste quando sono stati uniti due filoni di lavoro. Ora non ci sono più, e le note di entrambi ci sono per intero.
+- La versione scritta in cima al README è di nuovo quella giusta.
+
+---
+
 ## 8.19.1 — Niente più pezzi che si compenetrano (2 dicembre 2026)
 
 - **I pezzi dei modelli non si attraversano più.** Due blocchi che entravano uno nell'altro (la cintura nel busto, la lama nel braccio durante il colpo, l'orlo nello spallaccio, lo scudo sul braccio, la cresta nell'elmo) venivano disegnati in un ordine sbagliato: uno passava attraverso l'altro, oppure lo copriva tutto e spariva. Ora, prima di disegnarli, si toglie a uno dei due la parte in comune, che tanto non si vede: restano blocchi che si toccano soltanto, e l'ordine viene sempre giusto.
@@ -75,12 +81,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **Il vero finale riscritto e la Gazzetta di Aldoria.** Aldric viene arrestato da solo; il Ciambellano non si trova più. Dopo l'arresto si legge la prima pagina del giornale: le accuse contro il Re e le altre notizie della città. Si rilegge dal Diario (K).
 - **Pannello sviluppatore:** la scheda «📖 Atto I» per scegliere e finire i passi, aprire e chiudere i dungeon, far partire le apparizioni, andare al palazzo, cominciare dalla fase segreta e leggere la Gazzetta. Corrette le etichette del settimo cuore e della verità.
 - Per chi sviluppa: `docs/STORIA.md` è la timeline della storia; `node tools/prova_atto1.js` prova tutto l'Atto I.
-=======
+
+---
+
 ## 8.17.2 — Voxelia su itch.io, aggiornato da solo (2 dicembre 2026)
 
 - **Ogni nuova versione arriva da sola sulla pagina itch.io** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): un workflow di GitHub carica la versione per browser e il client desktop per Windows e Linux con lo strumento di itch.io (butler), solo quando qualcosa è cambiato, segnati con il numero di versione.
 - **Multigiocatore nella versione per browser di itch.io.** Su itch.io il gioco gira su un indirizzo di itch.io, e il server del multigiocatore lo cercava lì. Ora la versione di itch.io conosce l'indirizzo del server online e gioca con tutti gli altri (le stesse stanze del sito e del client desktop). Il gioco servito dal tuo server si collega sempre a quel server, come prima.
->>>>>>> origin/main
 
 ---
 

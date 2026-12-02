@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-144 versions, newest first.
+145 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.17.2](voxelia_v8.17.2.html) | December 2, 2026 | Automatic uploads to itch.io; the itch.io browser version plays multiplayer on the online server | 4,360 KB |
 | [8.17.1](voxelia_v8.17.1.html) | December 1, 2026 | The left stick always works, even when you wake the controller by pushing it (Switch Pro and every other kind); stick tester in the settings | 4,358 KB |
 | [8.17.0](voxelia_v8.17.0.html) | December 1, 2026 | Play with any controller (Xbox, PlayStation, Nintendo, generic), menus with the controller, and every button and keyboard key can be changed | 4,352 KB |
 | [8.16.1](voxelia_v8.16.1.html) | December 1, 2026 | VR: smoother over long sessions (lighter photos of the interface, fewer texture uploads, no more caches growing without limit; half as many slow frames in the simulated headset) | 4,310 KB |

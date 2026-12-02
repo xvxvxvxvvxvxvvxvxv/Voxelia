@@ -6,6 +6,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.17.2 — Voxelia on itch.io, updated by itself (December 2, 2026)
+
+- **Every new version reaches the itch.io page by itself** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): a GitHub workflow uploads the browser version and the desktop client for Windows and Linux with itch.io's own tool (butler), only when something changed, marked with the version number.
+- **Multiplayer in the itch.io browser version.** On itch.io the game runs on an itch.io address, so it used to look for the multiplayer server there. The itch.io version now knows the address of the online server and plays with everyone else (same rooms as the website and the desktop client). The game served by your own server still connects to that server, as before.
+
+---
+
 ## 8.17.1 — The left stick always works (December 1, 2026)
 
 - **Fixed: the left stick could stay dead for the whole game.** The browser only shows a controller after its first input, and the game took the very first position of each stick as its resting position. If you woke the controller by pushing the left stick (very common with the Nintendo Switch Pro Controller), the game thought "pushed all the way" was the stick at rest, and the stick did nothing until you reloaded the page. It happened with every kind of controller; pressing a button first worked. Now the sticks of standard controllers always rest at the centre, and on generic controllers only the extra axes (triggers read as axes) learn their resting position, correcting themselves if they were wrong.

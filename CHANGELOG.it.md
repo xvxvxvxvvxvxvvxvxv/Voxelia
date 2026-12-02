@@ -5,6 +5,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.17.2 — Voxelia su itch.io, aggiornato da solo (2 dicembre 2026)
+
+- **Ogni nuova versione arriva da sola sulla pagina itch.io** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): un workflow di GitHub carica la versione per browser e il client desktop per Windows e Linux con lo strumento di itch.io (butler), solo quando qualcosa è cambiato, segnati con il numero di versione.
+- **Multigiocatore nella versione per browser di itch.io.** Su itch.io il gioco gira su un indirizzo di itch.io, e il server del multigiocatore lo cercava lì. Ora la versione di itch.io conosce l'indirizzo del server online e gioca con tutti gli altri (le stesse stanze del sito e del client desktop). Il gioco servito dal tuo server si collega sempre a quel server, come prima.
+
+---
+
 ## 8.17.1 — La levetta sinistra funziona sempre (1 dicembre 2026)
 
 - **Corretto: la levetta sinistra poteva restare spenta per tutta la partita.** Il browser fa vedere un controller solo dopo il suo primo input, e il gioco prendeva la primissima posizione di ogni levetta come la sua posizione di riposo. Se svegliavi il controller spingendo la levetta sinistra (succede spesso col Pro Controller di Nintendo Switch), il gioco credeva che «tutta spinta» fosse la levetta ferma, e la levetta non faceva niente finché non ricaricavi la pagina. Capitava con ogni tipo di controller; premendo prima un pulsante funzionava. Ora le levette dei controller standard riposano sempre al centro, e nei controller generici imparano il riposo solo gli assi in più (i grilletti letti come assi), correggendosi da soli se sbagliano.

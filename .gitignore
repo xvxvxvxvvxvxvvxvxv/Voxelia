@@ -9,3 +9,4 @@ Thumbs.db
 # le configurazioni che i plugin scrivono la prima volta che il server parte (esempio.config.json resta nel repository)
 plugins/*.config.json
 !plugins/esempio.config.json
+itch/

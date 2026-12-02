@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 8.17.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 8.17.2** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -111,6 +111,13 @@ Non vuoi configurare niente? Scarica il client dalle release del progetto: **`Vo
 **`Voxelia-linux-x64.tar.gz`** per Linux. Apre il gioco sul server online, quindi il multigiocatore funziona subito:
 basta scrivere lo stesso codice stanza degli amici. Usa la scheda video dedicata quando il PC ne ha una. I sorgenti e
 lo script di build sono in [`client/`](client/README.it.md).
+
+### Su itch.io
+Voxelia è anche su [itch.io](https://voxeliagame.itch.io/voxelia): lì si gioca nel browser (multigiocatore compreso: si
+collega al server online) o si scarica il client desktop. Ogni nuova versione arriva su itch.io da sola:
+[`.github/workflows/itch.yml`](.github/workflows/itch.yml) carica la versione per browser (canale `html5`, preparata da
+`tools/itch.sh`) e il client (canali `windows` e `linux`) con `butler` di itch.io, usando il segreto del repository
+`BUTLER_API_KEY`.
 
 ---
 

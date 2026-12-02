@@ -4,8 +4,12 @@ const NET={code:'',name:'Eroe',cfg:{pvp:1,trade:1,chat:1,xpm:1,gm:1},kicked:0,pd
 /* ---- plugin del server: il loro codice nel gioco usa VXP per scambiare messaggi con il plugin sul server ---- */
 const VXP={h:{},on(pl,e,f){const k=pl+':'+e;(this.h[k]||(this.h[k]=[])).push(f)},send(pl,e,d){NET.send({t:'x',pl,e,d})},
   emit(m){for(const f of this.h[m.pl+':'+m.e]||[])try{f(m.d)}catch(err){console.error('[plugin '+m.pl+']',err)}}};
-function netConnect(){if(!window.GAME_WS||!NET.code||NET.ws)return;NET.kicked=0;NET.cfg={pvp:1,trade:1,chat:1,xpm:1,gm:1};NET.st='connessione…';
-  const open=()=>{if(!started||!NET.code)return;let ws;try{ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws')}catch(e){NET.st='errore di connessione';return}NET.ws=ws;
+// 8.17.2: il gioco servito da server.js (window.GAME_WS) si collega al suo server; una copia pubblicata altrove (itch.io)
+// porta l'indirizzo del server ufficiale in window.GAME_SRV e si collega lì solo per il multigiocatore
+function wsUrl(){const s=!window.GAME_WS&&window.GAME_SRV;if(s){try{const u=new URL(s);return(u.protocol==='http:'?'ws://':'wss://')+u.host+'/ws'}catch(e){}}
+  return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws'}
+function netConnect(){if(!(window.GAME_WS||window.GAME_SRV)||!NET.code||NET.ws)return;NET.kicked=0;NET.cfg={pvp:1,trade:1,chat:1,xpm:1,gm:1};NET.st='connessione…';
+  const open=()=>{if(!started||!NET.code)return;let ws;try{ws=new WebSocket(wsUrl())}catch(e){NET.st='errore di connessione';return}NET.ws=ws;
     ws.onopen=()=>ws.send(JSON.stringify({t:'hello',code:NET.code,name:NET.name}));
     ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m&&typeof m==='object')netMsg(m)};
     ws.onclose=()=>{if(NET.ws!==ws)return;NET.ok=false;NET.ws=null;NET.peers={};NET.st='riconnessione…';if(NET.tr||NET.trq){NET.tr=NET.trq=null;if(PM==='trade'||PM==='treq'){PM=0;$('pn').style.display='none'}}if(NET.kicked)return;setTimeout(open,2000)};

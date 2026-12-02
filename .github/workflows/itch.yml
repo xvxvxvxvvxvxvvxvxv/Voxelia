@@ -1,0 +1,73 @@
+name: itch.io
+
+# 8.17.2: carica Voxelia sulla pagina itch.io (https://voxeliagame.itch.io/voxelia) a ogni nuova versione su main.
+# - canale html5: il gioco da giocare nel browser (tools/itch.sh), con il multigiocatore sul server ufficiale;
+# - canali windows e linux: il client desktop (client/build.sh).
+# butler carica solo quello che è cambiato (--if-changed) e segna la versione del gioco o del client.
+# Serve il segreto del repository BUTLER_API_KEY (itch.io → Settings → API keys): senza, il lavoro non carica niente
+# e lo dice in una nota. Si può anche avviare a mano da Actions → itch.io → Run workflow.
+on:
+  push:
+    branches: [main]
+    paths: ['voxelia.html', 'client/**', 'tools/itch.sh', '.github/workflows/itch.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch
+  cancel-in-progress: false
+
+env:
+  ITCH_GAME: voxeliagame/voxelia
+
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - name: Chiave di itch.io
+        id: key
+        run: |
+          if [ -n "$BUTLER_API_KEY" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice title=itch.io::Manca il segreto BUTLER_API_KEY: niente caricamento su itch.io."; fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok
+        with:
+          sparse-checkout: |
+            voxelia.html
+            client
+            tools/itch.sh
+            src/base/1_core.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok
+        with:
+          node-version: 20
+      - name: butler
+        if: steps.key.outputs.ok
+        run: |
+          curl -fsSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler-bin && chmod +x butler-bin/butler
+          echo "$PWD/butler-bin" >> "$GITHUB_PATH"
+          butler-bin/butler -V
+      - name: Gioco nel browser (html5)
+        if: steps.key.outputs.ok
+        run: |
+          VER=$(grep -o "GAME_VER='[^']*'" src/base/1_core.js | cut -d"'" -f2)
+          sh tools/itch.sh
+          butler push itch/html5 "$ITCH_GAME:html5" --userversion "$VER" --if-changed
+      - name: Client desktop (windows e linux)
+        if: steps.key.outputs.ok
+        run: |
+          CVER=$(node -p "require('./client/neutralino.config.json').version")
+          sh client/build.sh
+          mkdir -p itch/windows && cp client/dist/release/Voxelia.exe itch/windows/
+          butler push itch/windows "$ITCH_GAME:windows" --userversion "$CVER" --if-changed
+          butler push client/dist/release/Voxelia-linux-x64 "$ITCH_GAME:linux" --userversion "$CVER" --if-changed
+      - name: Stato su itch.io
+        if: steps.key.outputs.ok
+        run: butler status "$ITCH_GAME"

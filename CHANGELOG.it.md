@@ -6,6 +6,14 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.19.3 — L'uomo senza forma (2 dicembre 2026)
+
+- **L'uomo del diario di Tolomino ha un corpo, o quasi.** È uscito dal portale spento, ha camminato nel multiverso e il Culto dell'Occhio lo segue. Non ha una forma sua: è un corpo di vuoto con le stelle dentro e una crepa di luce sul petto, che si increspa di continuo e si sfalda in cubi che cadono e tornano. Addosso porta pezzi di altri mondi: un braccio di cavaliere, una manica di giaccone moderno, un brandello di mantello da mago. Il volto cambia ogni pochi istanti: una maschera d'oro, mezzo teschio, un colletto alzato. Intorno gli gira l'anello dei mondi, otto cubi di otto colori, e la cima della testa si disfa verso l'alto. È più alto dell'eroe.
+- Ha il nome e tre frasi, in italiano e in inglese. Come l'Ispettore Carlo, è pronto ma non è ancora in nessuna zona: entrerà nella storia più avanti.
+- Per gli sviluppatori: `src/storia/8zzzzzz_senzaforma.js` (12 fasi calcolate una volta); per metterlo in una zona basta `N2('senzaforma',x,y)` nel generatore.
+
+---
+
 ## 8.19.2 — L'Ispettore Carlo (2 dicembre 2026)
 
 - **Un personaggio nuovo, in attesa.** L'Ispettore Carlo ha il suo modello: impermeabile beige lungo, camicia bianca e cravatta scura, distintivo d'oro al collo, taccuino nero e penna blu in mano, capelli grigi ai lati e barba brizzolata. Ha il nome e tre frasi, in italiano e in inglese, ma non è ancora in nessuna zona: entrerà nella storia più avanti.

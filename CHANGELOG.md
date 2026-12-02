@@ -7,6 +7,14 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.19.3 — The man without form (December 2, 2026)
+
+- **The man from Tolomino's diary has a body, almost.** He came out of the switched-off portal, he has walked through the multiverse, and the Cult of the Eye follows him. He has no form of his own: a body of void with stars inside and a crack of light on the chest, rippling all the time and crumbling into cubes that fall and come back. He wears pieces of other worlds: a knight's arm, the sleeve of a modern padded jacket, a scrap of a mage's cloak. His face changes every few moments: a gold mask, half a skull, a turned-up collar. The ring of worlds spins around him, eight cubes of eight colours, and the top of his head comes undone upwards. He's taller than the hero.
+- He has his name and three lines, in Italian and English. Like Inspector Carlo, he's ready but not in any zone yet: he'll join the story later.
+- For developers: `src/storia/8zzzzzz_senzaforma.js` (12 phases worked out once); to place him in a zone, `N2('senzaforma',x,y)` in the generator.
+
+---
+
 ## 8.19.2 — Inspector Carlo (December 2, 2026)
 
 - **A new character, waiting in the wings.** Inspector Carlo has his own model: a long beige trench coat, white shirt and dark tie, a gold badge round his neck, a black notebook and a blue pen in hand, grey hair at the sides and a greying beard. He has his name and three lines, in Italian and English, but he isn't in any zone yet: he'll join the story later.

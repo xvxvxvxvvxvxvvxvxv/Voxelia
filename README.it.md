@@ -974,6 +974,7 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `storia/8zzzzzv_tolomino.js` | Il Palazzo di Tolomino ad Aldoria Vecchia e i suoi sei segreti (8.18) |
 | `storia/8zzzzzw_ciambellano.js` | Il culto e il Ciambellano nella battaglia finale, la fase segreta, il vero finale riscritto e la Gazzetta di Aldoria (8.18) |
 | `sistemi/8zzzzzx_dev118.js` | La scheda «📖 Atto I» del pannello sviluppatore (8.18) |
+| `storia/8zzzzzz_senzaforma.js` | L'uomo senza forma del diario di Tolomino: il suo modello che cambia (12 fasi), non ancora in nessuna zona (8.19.3) |
 | `storia/8zzzzzz_carlo.js` | L'Ispettore Carlo, un personaggio con il suo modello, non ancora in nessuna zona (8.19.2) |
 | `storia/8zzzzzy_gazzetta.js` | La sede della Gazzetta di Aldoria: i 15 numeri vecchi, le immagini in stile giornale, la Gazzetta del vero finale (8.18.2) |
 | `combattimento/8zzzzk_bilancio.js` | Il bilanciamento: Campioni per piano, Cripta, Fucina, Tempio di Giada, Tomorrow ai livelli alti (8.1); nemici, Campioni e prezzi che seguono il tuo livello (8.3) |

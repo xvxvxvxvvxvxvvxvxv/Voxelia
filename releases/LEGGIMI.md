@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-152 versions, newest first.
+153 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.19.3](voxelia_v8.19.3.html) | December 2, 2026 | The man without form from Tolomino's diary: a shifting model, waiting to join the story | 4,528 KB |
 | [8.19.2](voxelia_v8.19.2.html) | December 2, 2026 | Inspector Carlo, a new character with his own model, waiting to join the story | 4521 KB |
 | [8.19.1](voxelia_v8.19.1.html) | December 2, 2026 | Model parts no longer pass through each other (hero, gear, characters, monsters) | 4,515 KB |
 | [8.19.0](voxelia_v8.19.0.html) | December 2, 2026 | The armoury: 12 new weapons with their own moves, faction armors and helmets, 6 new shields | 4,510 KB |

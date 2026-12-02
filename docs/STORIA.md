@@ -54,6 +54,7 @@ M-130 diventa M-125, senza rinumerare niente.
 | Codice | Evento | Da dove viene |
 |---|---|---|
 | M-290 | Tolomino, inventore di Aldoria Vecchia, crea la tecnologia eldoriana (magia e scienza) e un portale che porta "in un momento". Il culto lo perseguita per il portale; un uomo senza nome arriva dal portale spento, il culto lo segue e trova il modo di cambiare la storia. Tolomino fugge. (8.18) | Palazzo di Tolomino |
+| M-290 · nota | L'uomo senza nome è l'uomo senza forma (8.19.3): ha camminato nel multiverso e non ha una forma sua (corpo di vuoto con le stelle, pezzi di altri mondi addosso, un volto che cambia, l'anello dei mondi). Il modello è nei file di gioco (`senzaforma`) ma non è ancora in nessuna zona. |
 | M-300 | Aldoria cresce: "mille anni di mercati, di campane e di pane caldo". Nasce un culto che adora l'Occhio e gli porta doni. | Prologo, Malakar |
 | M-310 | La costellazione dell'Occhio sorge una volta ogni cento anni. | Segreto e7 |
 

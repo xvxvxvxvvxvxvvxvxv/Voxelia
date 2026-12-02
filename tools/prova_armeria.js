@@ -49,6 +49,12 @@ const PROVE=[
     if(!Array.isArray(e.m)||e.m.length<40||e.m.some(q=>q.length!==7||q.slice(0,6).some(v=>!Number.isFinite(v))))throw new Error('il modello di Carlo non è il suo');if(!e.m.some(q=>q[6]==='#b89a78'))throw new Error('manca l\u2019impermeabile');
     for(const z of['town','nord','campi','porto','vecchia','in_castle','in_gazzetta']){load(z,'town');try{cl()}catch(_){}if(ents.some(q=>q.nid==='carlo'))throw new Error('Carlo è già in '+z+': deve restare in attesa')}
     if(ENX['Ispettore Carlo']==null)throw new Error('il nome non è tradotto');for(const l of NPCS.carlo.ln)if(ENX[l]==null)throw new Error('frase non tradotta: '+l)`],
+  ['uomo senza forma in attesa',`${NUOVA}const d=NPCS.senzaforma;if(!d||d.n!=="L'uomo senza forma")throw new Error('manca l\u2019uomo senza forma');if(NPCS.senzanome)throw new Error('è rimasto il vecchio uomo senza nome');
+    const e=mkNpc('senzaforma',5,5);if(!Array.isArray(e.m)||e.m.length<60||!e.m.some(q=>q[6]==='#120c1e'))throw new Error('il modello non è il suo');
+    const F=[...Array(12)].map((_,i)=>JSON.stringify(senzaformaL(i)));if(new Set(F).size!==12)throw new Error('le fasi non cambiano');
+    if(Math.max(...e.m.map(q=>q[2]+q[5]))<36)throw new Error('deve essere più alto dell\u2019eroe');ents.push(e);e.px=P.px+1;e.py=P.py;upd(1/30);draw();const m1=e.m;const t0=performance.now();while(performance.now()-t0<450);upd(1/30);draw();if(e.m===m1)throw new Error('mentre lo si disegna non cambia fase');ents.splice(ents.indexOf(e),1);
+    for(const z of['town','vecchia','tolomino','nord','rovine','in_castle']){load(z,'town');try{cl()}catch(_){}if(ents.some(q=>q.nid==='senzaforma'))throw new Error('è già in '+z+': deve restare in attesa')}
+    for(const k of[d.n,...d.ln])if(ENX[k]==null)throw new Error('non tradotto: '+k)`],
   ['chimere senza tipi nuovi',`if(MX55T.w.length!==8||MX55T.s.length!==3)throw new Error('le chimere vedono i tipi nuovi')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

@@ -6,6 +6,7 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+<<<<<<< HEAD
 ## 8.19.1 — No more parts passing through each other (December 2, 2026)
 
 - **Model parts no longer pass through each other.** Two blocks that went into each other (the belt into the body, the blade into the arm during a strike, the trim into the pauldron, the shield on the arm, the crest into the helmet) were drawn in the wrong order: one went through the other, or covered it completely and it vanished. Now, before drawing them, the shared part is taken away from one of the two (it can't be seen anyway): what's left are blocks that only touch, and the order always comes out right.
@@ -75,6 +76,12 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **The true ending rewritten and the Aldoria Gazette.** Aldric is arrested alone; the Chamberlain is nowhere to be found. After the arrest you read the newspaper's front page: the charges against the King and the other news of the city. It can be read again from the Journal (K).
 - **Developer panel:** the "📖 Act I" tab to pick and finish steps, open and close dungeons, trigger the apparitions, go to the palace, start from the secret phase and read the Gazette. The labels of the seventh heart and the truth are fixed.
 - For developers: `docs/STORIA.md` is the story timeline; `node tools/prova_atto1.js` tests all of Act I.
+=======
+## 8.17.2 — Voxelia on itch.io, updated by itself (December 2, 2026)
+
+- **Every new version reaches the itch.io page by itself** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): a GitHub workflow uploads the browser version and the desktop client for Windows and Linux with itch.io's own tool (butler), only when something changed, marked with the version number.
+- **Multiplayer in the itch.io browser version.** On itch.io the game runs on an itch.io address, so it used to look for the multiplayer server there. The itch.io version now knows the address of the online server and plays with everyone else (same rooms as the website and the desktop client). The game served by your own server still connects to that server, as before.
+>>>>>>> origin/main
 
 ---
 

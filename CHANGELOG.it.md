@@ -5,6 +5,17 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.18.1 — Malakar torna nella storia (2 dicembre 2026)
+
+- **I filmati dei frammenti si rivedono in ogni partita.** Un filmato visto una volta non ripartiva più, in nessuna partita: ricominciando la Storia da zero non si vedevano più i ricordi di Aldric e Malakar. Ora nella Storia ogni partita ha il suo elenco.
+- **Aldric racconta perché dà la caccia al fratello**: crede che Malakar abbia ceduto al lato oscuro e spezzato la Corona per prenderne il potere. Al Re (e al Moreau) si può chiedere di Malakar.
+- **Malakar avverte l'eroe**: tre filmati nuovi, alla fine dei capitoli 2, 4 e 6 (al Tempio, sui Picchi, al porto).
+- **I dialoghi dell'Atto I sono come quelli del gioco**: ritratto, nome, macchina da scrivere, una pagina alla volta con «Continua». Le domande delle leggende stanno nell'elenco «Domande» del personaggio, e la risposta la dice lui.
+- **Il Palazzo di Tolomino è un edificio vero**: da fuori un grande palazzo in rovina, con il tetto sfondato e le finestre sbarrate; dentro colori spenti, macchine distrutte, macerie, ragnatele, carte sparse e il portale spento. L'uscita riporta ad Aldoria Vecchia (prima portava in città).
+- Il filmato dell'arrivo non mostra più due Ciambellani.
+
+---
+
 ## 8.18.0 — Atto I · Le voci di Aldoria (2 dicembre 2026)
 
 **La Storia ricomincia da zero.** Le partite della Storia di prima della 8.18 non si possono più continuare: aprendole parte una partita nuova, con un avviso. Le schegge della Corona, Tomorrow e i mondi di Studio restano.

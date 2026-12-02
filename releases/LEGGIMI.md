@@ -21,6 +21,7 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.18.1](voxelia_v8.18.1.html) | December 2, 2026 | Malakar returns to the story: shard cutscenes in every game, Malakar's warnings, game-style dialogues, the real Palace of Tolomino | 4,453 KB |
 | [8.18.0](voxelia_v8.18.0.html) | December 2, 2026 | Act I · The Voices of Aldoria: seven chapters before the Lich King, the Cult of the Eye, the Palace of Tolomino, the secret phase and the Aldoria Gazette (the Story starts over) | 4,435 KB |
 | [8.17.1](voxelia_v8.17.1.html) | December 1, 2026 | The left stick always works, even when you wake the controller by pushing it (Switch Pro and every other kind); stick tester in the settings | 4,358 KB |
 | [8.17.0](voxelia_v8.17.0.html) | December 1, 2026 | Play with any controller (Xbox, PlayStation, Nintendo, generic), menus with the controller, and every button and keyboard key can be changed | 4,352 KB |

@@ -164,6 +164,8 @@ Variabile: **`P.a1x`** (`s` il passo su tutti i capitoli, `ch` capitoli finiti, 
 
 Le leggende si aprono con i capitoli: il culto dopo A1-1, i Fondatori dopo A1-2, il Vuoto dopo A1-3.
 
+**Malakar (8.18.1):** Aldric gli dà la caccia perché crede che abbia ceduto al lato oscuro e spezzato la Corona per il potere (`STORY.intro`, la domanda «Perché Malakar ha spezzato la Corona?»). Alla fine dei capitoli A1-2, A1-4 e A1-6 il Re Lich appare all'eroe e lo avverte (filmati `a1_mk1`, `a1_mk2`, `a1_mk3`). I ricordi dei frammenti (`fr_*`) si vedono in ogni partita (`P.fsn`).
+
 ### A1 · I sei frammenti (la linea principale, `P.st`)
 
 Variabile: **`P.st`** (la fase della storia, da 0 a 5) e **`P.sh`** (le schegge trovate).

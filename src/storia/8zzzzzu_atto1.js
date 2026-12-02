@@ -63,10 +63,24 @@ function a1Adv(){const c=a1Cur();if(!c)return;const C=A1C[c.c],T=C.passi[c.p],o=
   else tone(660,.1,'triangle');try{npcMarks();hud()}catch(_){}save()}
 // il racconto del passo, poi si va avanti
 function a1Say(T,then){PA={ti:T.ti,tx:T.tx};pn('txt');if(then)then()}
-function a1Talk(){const T=a1T();if(!T||T.t!=='talk'||!a1Ready())return;cl();a1Say(T);a1Adv()}
+/* 8.18.1: il racconto di un personaggio si legge nella sua finestra di dialogo, come le altre battute del gioco (ritratto,
+   nome, macchina da scrivere), una pagina alla volta; il passo finisce con l'ultima pagina */
+let A1SAY=null;
+// la finestra di dialogo mette già le virgolette intorno alla battuta: si tolgono quelle del racconto che restano spaiate
+// sulla pagina (un discorso lungo comincia su una pagina e finisce su un'altra) o che la chiudono tutta
+function a1Unq(x){const n=(r)=>(x.match(r)||[]).length;
+  const o=n(/«/g),c=n(/»/g);if(x.startsWith('«')&&(o>c||(o===1&&c===1&&x.endsWith('»'))))x=x.slice(1);if(/»$/.test(x)&&n(/»/g)>n(/«/g))x=x.slice(0,-1);
+  const q=n(/["“”]/g);if(/^["“]/.test(x)&&(q%2===1||(q===2&&/["”]$/.test(x))))x=x.slice(1);if(/["”]$/.test(x)&&n(/["“”]/g)%2===1)x=x.slice(0,-1);return x.trim()}
+function a1Talk(){const T=a1T();if(!T||T.t!=='talk'||!a1Ready()||!PA)return;A1SAY={nid:T.who,s:a1Fix().s,pg:T.tx.split(/\n\n+/),i:0,ti:T.ti,ch:A1C[a1Cur().c].ti};pn('npc')}
+function a1Page(){const A=A1SAY;if(!A)return;if(A.i<A.pg.length-1){A.i++;pn('npc');return}A1SAY=null;if(a1Fix().s===A.s)a1Adv();if(PA&&PA.k==='npc')pn('npc')}
+const a1Line=(h,say,ask)=>{let x=say;try{if(SET.lang!=='it')x=trText(say)}catch(_){}x=a1Unq(x.trim());// la finestra mette già le virgolette
+  const q=ask?`<p class="dlgask">${esc(ask)}</p>`:'';
+  return h.replace(/(<p class="dlgask">[\s\S]*?<\/p>)?<p class="dlgl nol" id="dlgl" data-t="[^"]*">[\s\S]*?<\/p>/,q+`<p class="dlgl nol" id="dlgl" data-t="${esc(x)}">${esc(x)}</p>`)};
 /* ---- dove si aggancia al gioco ---- */
 {const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{const T=a1T();if(e&&!e.slp&&T&&T.t==='talk'&&e.nid===T.who&&a1Ready()){const C=A1C[a1Cur().c];
     h=a2Ins(h,`<div class="qb a1qb"><b>📖 ${esc(T88('Atto I','Act I'))} · ${esc(C.ti)}</b><p><i>${esc(T.ti)}</i></p><button onclick="a1Talk()">${esc(T88('Ascolta','Listen'))}</button></div>`)}}catch(x){console.warn('atto I',x)}return h}}
+{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{const A=A1SAY;if(A&&e&&e.nid===A.nid){h=a1Line(h,A.pg[A.i],'📖 '+T88('Atto I','Act I')+' · '+A.ch+' · '+A.ti);
+      const last=A.i>=A.pg.length-1,lab=last?T88('Fine','Done'):T88('Continua','Continue')+' ▸';h=h.replace(/<div class="dlgo">[\s\S]*$/,`<div class="dlgo"><button onclick="a1Page()">${esc(lab)}</button><span class="mu"> ${A.i+1}/${A.pg.length}</span></div>`)}}catch(x){console.warn('atto I',x)}return h}}
 {const m0=npcMarks;npcMarks=function(){m0();try{const T=a1T();if(T&&T.t==='talk'&&a1Ready())for(const e of ents)if(e.k==='npc'&&e.nid===T.who)e.qm='!'}catch(_){}}}
 {const s0=storyObj;storyObj=function(sh){try{if(a1T())return T88('Atto I · {0}','Act I · {0}').replace('{0}',a1Obj())}catch(_){}return s0(sh)}}
 {const l0=loadPost;loadPost=function(k){l0(k);try{const T=a1T();if(T&&T.t==='go'&&k===T.z&&a1Ready()){a1Say(T);a1Adv()}}catch(x){console.warn('atto I',x)}}}
@@ -178,21 +192,25 @@ const A1LEG=[
   {k:'vuoto',dopo:'c3',who:{
     re:[T88('Cos\'è il Vuoto?','What is the Void?'),T88('Una storia che raccontano in pochi: dicono di esserci finiti dentro e di essere tornati persone completamente diverse. Dicono di aver visto futuri in cui il mondo crollava su se stesso. Sciocchezze, giusto?','A story few people tell: they say they fell into it and came back completely different people. They say they saw futures where the world collapsed in on itself. Nonsense, right?')],
     veterano:[T88('Cosa sai di chi torna dal Vuoto?','What do you know about those who return from the Void?'),T88('Che tornano in pochi. E che quei pochi non sognano più. Mio figlio dice che nel Vuoto c\'era un uomo che lo guardava come si guarda un errore.','That few come back. And that those few don\'t dream anymore. My son says that in the Void there was a man who looked at him the way you look at a mistake.')]}}];
-let A1QS={id:'',k:''};
-function a1Leg(id,i){const L=a1LegFor(id),q=L[i];if(!q)return;A1QS={id,k:q.k};a1Fix().leg[q.k]=1;save();if(PA&&PA.nid===id)pn('npc')}
-function a1LegFor(id){const o=a1Fix();return A1LEG.filter(L=>L.who[id]&&o.ch[L.dopo])}
-function a1LegHTML(id){const L=a1LegFor(id);if(!L.length)return'';let h=`<h4>❓ ${esc(T88('Le voci di Aldoria','The voices of Aldoria'))}</h4><div class="qa">`+L.map((q,i)=>`<button onclick="a1Leg('${id}',${i})"${A1QS.id===id&&A1QS.k===q.k?' class="on"':''}>${esc(q.who[id][0])}</button>`).join('')+'</div>';
-  const a=L.find(q=>A1QS.id===id&&A1QS.k===q.k);if(a)h+=`<div class="qb dlga"><i>«<span>${esc(a.who[id][1])}</span>»</i></div>`;return h}
-// le domande vanno prima di «Arrivederci», dentro il dialogo, come quelle di oggi
-{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(a1On()&&e&&!e.slp){const x=a1LegHTML(e.nid);if(x){const k='<button onclick="cl()">',i=h.lastIndexOf(k);h=i>=0?h.slice(0,i)+x+h.slice(i):h+x}}}catch(x){console.warn('atto I',x)}return h}}
-{const a0=act;act=function(e){if(e&&e.k==='npc')A1QS={id:'',k:''};return a0(e)}}
+let A1QS={id:'',k:'',q0:''};
+const a1QasK=()=>{try{return JSON.stringify(QAS)}catch(_){return''}};
+function a1Leg(id,i){const L=a1LegFor(id),q=L[i];if(!q)return;A1QS={id,k:q.k,q0:a1QasK()};a1Fix().leg[q.k]=1;save();if(PA&&PA.nid===id)pn('npc')}
+function a1LegFor(id){const o=a1Fix();return A1LEG.filter(L=>L.who[id]&&(L.dopo?o.ch[L.dopo]:P&&P.st>=1))}
+// le domande nuove entrano nell'elenco «Domande» del personaggio (o ne aprono uno), la risposta la dice lui, in alto
+{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(!a1On()||!e||e.slp||A1SAY)return h;const L=a1LegFor(e.nid);if(!L.length)return h;
+    if(A1QS.id&&A1QS.q0!==a1QasK())A1QS={id:'',k:'',q0:''};
+    const bt=L.map((q,i)=>`<button onclick="a1Leg('${e.nid}',${i})"${A1QS.id===e.nid&&A1QS.k===q.k?' class="on"':''}>${esc(q.who[e.nid][0])}</button>`).join('');
+    const k='<div class="qa">',i=h.indexOf(k);if(i>=0){const j=h.indexOf('</div>',i);h=h.slice(0,j)+bt+h.slice(j)}
+    else{const x=`<h4><i class="vi" data-v="help"></i> ${esc(T88('Domande','Questions'))}</h4><div class="qa">${bt}</div>`,c='<button onclick="cl()">',j=h.lastIndexOf(c);h=j>=0?h.slice(0,j)+x+h.slice(j):h+x}
+    const a=L.find(q=>A1QS.id===e.nid&&A1QS.k===q.k);if(a)h=a1Line(h,a.who[e.nid][1],T88('Hai chiesto: «{0}»','You asked: “{0}”').replace('{0}',a.who[e.nid][0]))}catch(x){console.warn('atto I',x)}return h}}
+{const a0=act;act=function(e){if(e&&e.k==='npc'){A1QS={id:'',k:'',q0:''};A1SAY=null}return a0(e)}}
 
 /* ================= il filmato dell'arrivo ================= */
 FILMS.a1_arrivo={n:T88('Atto I · Le voci di Aldoria','Act I · The Voices of Aldoria'),mus:'town',L:[
   {d:7,st:'town',dusk:.25,cam:[[36.5,50,1.05],[38,42,1.3]],title:T88('ATTO I','ACT I'),sub:T88('Le voci di Aldoria','The Voices of Aldoria'),tt:3.4,
     tx:T88('Hai giurato davanti al Re. In piazza la gente ti guarda passare: c\'è chi sorride, chi abbassa la voce, chi si allontana in fretta.','You have sworn before the King. In the square people watch you go by: some smile, some lower their voices, some hurry away.'),
     act:[fA('hero',{hero:1,go:[[36.5,48],[38.5,42]],v:1,t0:.3}),fA('ar',{n:'araldo',p:[39.5,39.5],f:'hero'})]},
-  {d:7,st:'in_castle',cam:[[12.5,15,1.25],[12.5,13.6,1.55]],who:T88('Il Ciambellano Orsino','Chamberlain Orsino'),
+  {d:7,st:'in_castle',drop:['ciambellano'],cam:[[12.5,15,1.25],[12.5,13.6,1.55]],who:T88('Il Ciambellano Orsino','Chamberlain Orsino'),
     tx:T88('Dall\'alto del castello, qualcuno segue ogni tuo passo. «Un eroe nuovo» sussurra il Ciambellano. «Teniamolo d\'occhio.»','From high in the castle, someone follows your every step. "A new hero," whispers the Chamberlain. "Let us keep an eye on him."'),
     act:[fA('ci',{n:'ciambellano',p:[12.5,13.2],f:'S'})]}]};
 {const s0=story;story=function(s){const st0=P?P.st:-1;const r=s0(s);try{if(s===1&&st0===0&&P.st===1&&a1On()&&typeof filmOnce==='function'){const pa=PA;setTimeout(()=>filmOnce('a1_arrivo',()=>{if(pa){PA=pa;pn('txt')}}),300)}}catch(_){}return r}}
@@ -227,3 +245,42 @@ ITK.add('a1cu');
 const A1CUF=()=>{const w=Math.sin(t*2)*.03;return[[-.26,-.24,0,.52,.48,16,'#0e0a0c'],[-.22,-.2+w,16,.44,.4,10,'#141014'],[-.17,-.15,26,.34,.3,9,'#1a1418'],[-.1,.12,29,.2,.04,4,'#050305']]};
 const A1CUO=()=>{const f=1+Math.sin(t*9)*.15;return[[-.05,-.05,0,.1,.1,4,'#141014'],[-.02,-.02,4,.04,.04,1.6*f,'#ffb04a',1.5]]};
 {const e0=ent;ent=function(e){if(e&&e.k==='a1cu'){const al=Math.min(1,(t-(e.t0||0))/1.2);g.globalAlpha=al;drawL(e.tipo==='figura'?A1CUF():A1CUO(),e.px,e.py,0,0);g.globalAlpha=1;return}return e0(e)}}
+
+/* ---- 8.18.1: i filmati della Storia si vedono in ogni partita ----
+   Prima un filmato visto una volta non ripartiva più, in nessuna partita (l'elenco «già visto» era di tutto il gioco):
+   ricominciando la Storia da zero i ricordi di Aldric e Malakar dei frammenti non si vedevano più. Ora nella Storia
+   l'elenco è della partita (P.fsn); quello di tutto il gioco resta, e serve al menu per rivederli. */
+XSV.add('fsn');
+{const f0=filmOnce;filmOnce=function(id,after){if(MODE==='story'&&P&&started&&th86Mode()){P.fsn=P.fsn||{};if(SET.film===0||P.fsn[id]){if(after)after();return}P.fsn[id]=1;filmPlay(id,after);return}return f0(id,after)}}
+
+/* ---- 8.18.1: Malakar avverte l'eroe ----
+   Alla fine dei capitoli 2, 4 e 6 il Re Lich appare all'eroe, come un'ombra: non lo minaccia, lo avverte. L'eroe non
+   sa ancora se fidarsi (la verità arriva solo con i 27 segreti). Aldric, intanto, è convinto che il fratello abbia
+   ceduto al lato oscuro e abbia spezzato la Corona per prenderne il potere. */
+const A1MK={c2:'a1_mk1',c4:'a1_mk2',c6:'a1_mk3'};
+const a1Lich=(p,o)=>fA('lich',Object.assign({boss:'lich',p,f:'hero',s:1.05,free:1,in:[.4,1.6]},o||{}));
+FILMS.a1_mk1={n:T88('Una voce nella nebbia','A voice in the fog'),mus:'notte',L:[
+  {d:6,st:'town',night:.92,tint:'rgba(30,20,60,.35)',cam:[[50,30.5,1.3],[50,29.5,1.6]],
+    tx:T88('Torni dal cimitero a notte fonda. La nebbia sale dalle pietre, e le lanterne del Tempio si spengono una dopo l\'altra.','You come back from the cemetery in the dead of night. Fog rises from the stones, and the Temple lanterns go out one after another.'),
+    act:[fA('hero',{hero:1,go:[[50.5,33],[50.5,29.5]],v:.8,t0:.2})],fx:lt=>fMotes(50.5,29,lt,10,'#9a8acc',1.6,70)},
+  {d:9,st:'town',night:.96,tint:'rgba(40,10,70,.45)',cam:[[50,28.5,1.6],[50,28,1.95]],who:'Malakar',
+    tx:T88('«Mio fratello ti ha mandato a darmi la caccia. Ti ha detto che ho voluto il potere. Non ti ha detto cosa dorme sotto la sua città. Hai visto le candele nere, eroe: non sono mie. Guardati da chi prega al buio.»','"My brother sent you to hunt me down. He told you I wanted power. He didn\'t tell you what sleeps beneath his city. You saw the black candles, hero: they are not mine. Beware of those who pray in the dark."'),
+    act:[fA('hero',{hero:1,p:[50.5,29.5],f:'lich'}),a1Lich([50.5,26.6],{out:[7.4,1.4]})],fx:lt=>fMotes(50.5,26.6,lt,18,'#c46bff',2,90)}]};
+FILMS.a1_mk2={n:T88('Quello che ha visto Livio','What Livio saw'),mus:'peaks',L:[
+  {d:6,st:'peaks',night:.8,tint:'rgba(20,30,70,.3)',cam:[[48,29,1.25],[48,28,1.5]],
+    tx:T88('Livio dorme, finalmente. Tu no. Fuori dal rifugio la neve smette di cadere tutta insieme, come se il cielo trattenesse il fiato.','Livio sleeps, at last. You don\'t. Outside the refuge the snow stops falling all at once, as if the sky were holding its breath.'),
+    act:[fA('hero',{hero:1,go:[[48.5,27],[48.5,29]],v:.7,t0:.3})]},
+  {d:9.5,st:'peaks',night:.9,tint:'rgba(40,20,80,.42)',cam:[[48,30,1.55],[48,30.5,1.9]],who:'Malakar',
+    tx:T88('«Il ragazzo ha visto la fine: il mondo che si stacca, cubo dopo cubo. Io l\'ho vista mille volte. Ogni frammento che porti ad Aldric la avvicina. Non mi crederai, non ancora. Ma quando dovrai scegliere, ricordati di questa notte.»','"The boy saw the end: the world coming loose, cube after cube. I have seen it a thousand times. Every splinter you bring to Aldric brings it closer. You won\'t believe me, not yet. But when you have to choose, remember this night."'),
+    act:[fA('hero',{hero:1,p:[48.5,29],f:'lich'}),a1Lich([48.5,32],{out:[8,1.4]})],fx:lt=>fMotes(48.5,32,lt,18,'#9fd0ff',2,90)}]};
+FILMS.a1_mk3={n:T88('Prima di colpire','Before you strike'),mus:'notte',L:[
+  {d:6,st:'porto',night:.9,tint:'rgba(20,20,60,.3)',cam:[[47,41,1.2],[47,42,1.45]],
+    tx:T88('Il faro è acceso. Sul molo non c\'è nessuno, ma il mare, per un momento, smette di fare rumore.','The lighthouse is lit. There is no one on the pier, but for a moment the sea stops making any sound.'),
+    act:[fA('hero',{hero:1,go:[[45.5,40.5],[47,42]],v:.7,t0:.3})]},
+  {d:10,st:'porto',night:.95,tint:'rgba(40,10,70,.45)',cam:[[47,42,1.55],[47.5,42.5,1.9]],who:'Malakar',
+    tx:T88('«Cinque frammenti. Presto sei. Quando la Corona sarà intera, qualcosa sotto Aldoria aprirà gli occhi, e chi accende le candele nere lo sa: ti seguono da quando sei arrivato. Vieni nella Cittadella, se devi. Ma prima di colpire, ascolta.»','"Five splinters. Soon six. When the Crown is whole, something beneath Aldoria will open its eyes, and those who light the black candles know it: they have followed you since you arrived. Come to the Citadel, if you must. But before you strike, listen."'),
+    act:[fA('hero',{hero:1,p:[47,42],f:'lich'}),a1Lich([48.5,44.5],{out:[8.5,1.4]})],fx:lt=>fMotes(48.5,44.5,lt,18,'#c46bff',2,90)}]};
+{const a0=a1Adv;a1Adv=function(){const c=a1Cur(),C=c?A1C[c.c]:null,last=C&&c.p===C.passi.length-1;a0();try{const id=C&&last&&A1MK[C.id];if(id)setTimeout(()=>{if(started&&P)filmOnce(id,()=>{if(PA&&PA.tx)pn('txt')})},1800)}catch(_){}}}
+A1LEG.unshift({k:'malakar',dopo:null,who:{
+  re:[T88('Perché Malakar ha spezzato la Corona?','Why did Malakar shatter the Crown?'),T88('Per il potere. Da ragazzo voleva capire tutto; poi ha smesso di voler capire e ha cominciato a volere. Diceva che la Corona «tiene chiuso qualcosa»: scuse di chi aveva già scelto il buio. Quella notte l\'ho visto io, uscire dalla nebbia con i frammenti che gli volavano via dalle mani.','For power. As a boy he wanted to understand everything; then he stopped wanting to understand and started wanting. He said the Crown "keeps something shut": excuses of someone who had already chosen the dark. That night I saw him myself, coming out of the fog with the splinters flying from his hands.')],
+  moreau:[T88('È stato davvero Malakar?','Was it really Malakar?'),T88('Il Re dice di sì. Io quella notte ero un bambino, e ricordo solo una cosa: un uomo con la veste da mago che bussava alle porte e gridava di scappare. Chi brucia una città non bussa prima.','The King says so. That night I was a child, and I remember only one thing: a man in a mage\'s robe knocking on doors and shouting at us to run. Those who burn a city don\'t knock first.')]}});

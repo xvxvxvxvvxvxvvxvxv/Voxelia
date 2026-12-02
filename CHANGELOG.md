@@ -6,6 +6,17 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.18.1 — Malakar returns to the story (December 2, 2026)
+
+- **The shard cutscenes play in every game.** A cutscene seen once never played again, in any game: starting the Story over, the memories of Aldric and Malakar were gone. Now in the Story every game has its own list.
+- **Aldric explains why he hunts his brother**: he believes Malakar gave in to the darkness and shattered the Crown to take its power. You can ask the King (and the Moreau) about Malakar.
+- **Malakar warns the hero**: three new cutscenes, at the end of chapters 2, 4 and 6 (at the Temple, in the Peaks, at the harbour).
+- **Act I dialogues look like the rest of the game**: portrait, name, typewriter, one page at a time with "Continue". The legend questions are in the character's "Questions" list, and the character speaks the answer.
+- **The Palace of Tolomino is a real building**: from outside a large ruined palace with a caved-in roof and boarded windows; inside dull colours, wrecked machines, rubble, cobwebs, scattered papers and the dead portal. The exit leads back to Old Aldoria (it used to lead to town).
+- The arrival cutscene no longer shows two Chamberlains.
+
+---
+
 ## 8.18.0 — Act I · The Voices of Aldoria (December 2, 2026)
 
 **The Story starts over.** Story games from before 8.18 can no longer be continued: opening one starts a new game, with a notice. The Crown splinters, Tomorrow and your Studio worlds are kept.

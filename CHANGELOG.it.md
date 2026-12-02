@@ -5,6 +5,15 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.18.2 — La sede della Gazzetta di Aldoria (2 dicembre 2026)
+
+- **La sede della Gazzetta.** L'edificio vuoto in basso a sinistra della città (vicino alle mura sul fiume) ora è la redazione del giornale, con l'insegna sopra la porta. Dentro: scrivanie, la stamperia, pile di carta, gli archivi e Tito, il direttore.
+- **Quindici numeri vecchi della Gazzetta**, sparsi nella sede, raccontano la storia di Aldoria dal primo numero (Anno 312 della Corona): il mulino, il faro, la Biblioteca, la costellazione dell'Occhio, Tolomino e la sua scomparsa, la leggenda dei Fondatori, la campana senza campanaro, l'incoronazione di Aldric, la versione ufficiale della notte di fuoco, il Re Lich, chi torna dal Vuoto, le candele nere e i carri scomparsi. Ognuno ha un'immagine in stile giornale. Letti tutti: 1000 oro. Si rileggono dal Diario (K).
+- **La Gazzetta del vero finale** ha la foto di Aldric in cella.
+- Pannello sviluppatore: nella scheda «📖 Atto I» c'è «La sede della Gazzetta».
+
+---
+
 ## 8.18.1 — Malakar torna nella storia (2 dicembre 2026)
 
 - **I filmati dei frammenti si rivedono in ogni partita.** Un filmato visto una volta non ripartiva più, in nessuna partita: ricominciando la Storia da zero non si vedevano più i ricordi di Aldric e Malakar. Ora nella Storia ogni partita ha il suo elenco.

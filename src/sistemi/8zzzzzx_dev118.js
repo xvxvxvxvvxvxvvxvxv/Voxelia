@@ -21,7 +21,8 @@ function dv_a1Body(){if(!started||!P)return dv3Need();const o=a1Fix(),c=a1Cur();
   <h4>🜂 ${esc(T88('Luoghi e finale','Places and ending'))}</h4>
   <div class="dvr"><span>${esc(T88('Il Palazzo di Tolomino','The Palace of Tolomino'))} (${tolN()}/${TOL1.length})</span><button onclick="dv_a1Tol()">${esc(T88('Vai','Go'))}</button></div>
   <div class="dvr"><span>${esc(T88('La battaglia finale','The final battle'))}</span><button onclick="dv_a1Fin()">${esc(T88('Dalla fase 6 (il Ciambellano dell\'Occhio)','From phase 6 (the Chamberlain of the Eye)'))}</button></div>
-  <div class="dvr"><span>${esc(T88('La Gazzetta di Aldoria','The Aldoria Gazette'))}</span><button onclick="devClose();newsShow(true)">${esc(T88('Mostra','Show'))}</button></div>`;
+  <div class="dvr"><span>${esc(T88('La Gazzetta di Aldoria','The Aldoria Gazette'))}</span><button onclick="devClose();newsShow(true)">${esc(T88('Mostra','Show'))}</button></div>
+  <div class="dvr"><span>${esc(T88('La sede della Gazzetta','The Gazette office'))} (${typeof GZ!=='undefined'?Object.keys(o.gz||{}).length+'/'+GZ.length:''})</span><button onclick="devClose();irisGo(()=>load('in_gazzetta','town'))">${esc(T88('Vai','Go'))}</button></div>`;
   return h}
 {const b0=devBody;devBody=function(){if(DEV.tab==='a1')return dv_a1Body();return b0()}}
 {const r0=devRender;devRender=function(){r0();const el=$('devp'),bar=el&&el.querySelector('.dvt');if(!bar||bar.querySelector('[data-dva1]'))return;const b=document.createElement('button');b.dataset.dva1='a1';b.textContent='📖 '+T88('Atto I','Act I');b.className=DEV.tab==='a1'?'on':'';b.onclick=()=>{DEV.tab='a1';devRender()};bar.appendChild(b)}}

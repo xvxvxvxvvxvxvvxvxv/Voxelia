@@ -250,6 +250,7 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | L-30 | Il mistero della Perla: Ilio, il relitto, la sciarpa, Scirocco | dopo L-10 | stato della Perla (0–6) | `storia/8zzzu_thalassa2.js` |
 | L-40 | Le scelte: boss risparmiati o finiti, i dilemmi del Viandante, la via (misericordia, spada, equilibrio), gli alleati e l'epilogo | sempre | `stFix()` | `storia/8zzzq_scelte.js` |
 | L-50 | La battaglia navale con la Vedova Nera del Capitano Scarlatto | liv. 4, dall'Ammiraglio | `P.navw` | `base/4_render.js` |
+| L-70 | **La sede della Gazzetta** (8.18.2): 15 numeri vecchi del giornale, dall'Anno 312 al 1020 della Corona (la versione ufficiale della storia, i miti, i misteri) | sempre, in città | `P.a1x.gz` | `storia/8zzzzzy_gazzetta.js` |
 | L-60 | Le missioni dei personaggi della città (`QT`) | sempre | `P.q`, `P.qd` | `base/2_data.js` e altri |
 
 ---

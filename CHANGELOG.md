@@ -6,6 +6,15 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.18.2 — The Aldoria Gazette office (December 2, 2026)
+
+- **The Gazette office.** The empty building at the bottom left of the city (by the walls on the river) is now the newspaper's office, with its sign above the door. Inside: desks, the printing press, stacks of paper, the archives and Tito, the editor.
+- **Fifteen old issues of the Gazette**, scattered around the office, tell the history of Aldoria from the first issue (Year 312 of the Crown): the mill, the lighthouse, the Library, the constellation of the Eye, Tolomino and his disappearance, the legend of the Founders, the bell without a bell-ringer, Aldric's coronation, the official version of the night of fire, the Lich King, those who return from the Void, the black candles and the vanished carts. Each has a newspaper-style picture. Read them all: 1000 gold. They can be reread from the Journal (K).
+- **The true ending's Gazette** has a photo of Aldric in his cell.
+- Developer panel: the "📖 Act I" tab has "The Gazette office".
+
+---
+
 ## 8.18.1 — Malakar returns to the story (December 2, 2026)
 
 - **The shard cutscenes play in every game.** A cutscene seen once never played again, in any game: starting the Story over, the memories of Aldric and Malakar were gone. Now in the Story every game has its own list.

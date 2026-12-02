@@ -7,6 +7,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.19.2 — Inspector Carlo (December 2, 2026)
+
+- **A new character, waiting in the wings.** Inspector Carlo has his own model: a long beige trench coat, white shirt and dark tie, a gold badge round his neck, a black notebook and a blue pen in hand, grey hair at the sides and a greying beard. He has his name and three lines, in Italian and English, but he isn't in any zone yet: he'll join the story later.
+- For developers: `src/storia/8zzzzzz_carlo.js`; to place him in a zone, `N2('carlo',x,y)` in the generator.
+
+---
+
 ## 8.19.1 — No more parts passing through each other (December 2, 2026)
 
 - **Model parts no longer pass through each other.** Two blocks that went into each other (the belt into the body, the blade into the arm during a strike, the trim into the pauldron, the shield on the arm, the crest into the helmet) were drawn in the wrong order: one went through the other, or covered it completely and it vanished. Now, before drawing them, the shared part is taken away from one of the two (it can't be seen anyway): what's left are blocks that only touch, and the order always comes out right.

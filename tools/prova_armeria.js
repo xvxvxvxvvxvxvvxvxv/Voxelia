@@ -45,6 +45,10 @@ const PROVE=[
   ['velocità del disegno',`${NOMI}const L0=heroL(apFix(APD),2,2,2,0,2,0,'kat.hgua.cgua.tor');ISOC.clear();let t0=performance.now();for(let f=0;f<240;f++){const L=walkLegs(L0,f/30*10);isoOrder(L,0)}const ms=(performance.now()-t0)/240;
     if(ISOC.size>200)throw new Error('il passo non si ripete in cache: '+ISOC.size+' pose');t0=performance.now();for(let f=0;f<240;f++)isoOrder(walkLegs(L0,f/30*10),0);const ms2=(performance.now()-t0)/240;if(ms2>.15)throw new Error('disegnare l\u2019eroe costa '+ms2.toFixed(2)+' ms');
     for(let i=0;i<3000;i++)isoOrder([[i*.01,0,0,.1,.1,1,'#ffffff'],[0,0,0,.05,.05,.5,'#000000']],0);if(ISOC.size>1500)throw new Error('la cache cresce senza limite')`],
+  ['Ispettore Carlo in attesa',`${NUOVA}if(!NPCS.carlo||NPCS.carlo.n!=='Ispettore Carlo')throw new Error('manca l\u2019Ispettore Carlo tra i personaggi');const e=mkNpc('carlo',5,5);
+    if(!Array.isArray(e.m)||e.m.length<40||e.m.some(q=>q.length!==7||q.slice(0,6).some(v=>!Number.isFinite(v))))throw new Error('il modello di Carlo non è il suo');if(!e.m.some(q=>q[6]==='#b89a78'))throw new Error('manca l\u2019impermeabile');
+    for(const z of['town','nord','campi','porto','vecchia','in_castle','in_gazzetta']){load(z,'town');try{cl()}catch(_){}if(ents.some(q=>q.nid==='carlo'))throw new Error('Carlo è già in '+z+': deve restare in attesa')}
+    if(ENX['Ispettore Carlo']==null)throw new Error('il nome non è tradotto');for(const l of NPCS.carlo.ln)if(ENX[l]==null)throw new Error('frase non tradotta: '+l)`],
   ['chimere senza tipi nuovi',`if(MX55T.w.length!==8||MX55T.s.length!==3)throw new Error('le chimere vedono i tipi nuovi')`],
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

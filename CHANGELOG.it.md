@@ -6,6 +6,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.19.2 — L'Ispettore Carlo (2 dicembre 2026)
+
+- **Un personaggio nuovo, in attesa.** L'Ispettore Carlo ha il suo modello: impermeabile beige lungo, camicia bianca e cravatta scura, distintivo d'oro al collo, taccuino nero e penna blu in mano, capelli grigi ai lati e barba brizzolata. Ha il nome e tre frasi, in italiano e in inglese, ma non è ancora in nessuna zona: entrerà nella storia più avanti.
+- Per gli sviluppatori: `src/storia/8zzzzzz_carlo.js`; per metterlo in una zona basta `N2('carlo',x,y)` nel generatore.
+
+---
+
 ## 8.19.1 — Niente più pezzi che si compenetrano (2 dicembre 2026)
 
 - **I pezzi dei modelli non si attraversano più.** Due blocchi che entravano uno nell'altro (la cintura nel busto, la lama nel braccio durante il colpo, l'orlo nello spallaccio, lo scudo sul braccio, la cresta nell'elmo) venivano disegnati in un ordine sbagliato: uno passava attraverso l'altro, oppure lo copriva tutto e spariva. Ora, prima di disegnarli, si toglie a uno dei due la parte in comune, che tanto non si vede: restano blocchi che si toccano soltanto, e l'ordine viene sempre giusto.

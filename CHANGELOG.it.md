@@ -6,6 +6,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.19.4 — L'Ispettore Carlo alla Gazzetta (2 dicembre 2026)
+
+- **L'Ispettore Carlo è arrivato ad Aldoria.** Lo trovi nella sede della Gazzetta, accanto all'archivio. Viene da Andorra, la città tropicale oltre il mare a sud, e insegue il Macellaio di Montalbo, «The Montalbo Butcher», come lo chiamano i giornali.
+- Otto domande raccontano il caso. Le vittime sono undici e avevano tutte commesso dei crimini: un usuraio, un trafficante, un giudice corrotto. I pescatori di Andorra hanno trovato i loro resti in fondo al mare, chiusi in sacchi di tela legati con la corda delle navi. Un mese fa un sacco uguale è finito nelle reti del Porto di Aldoria. Le risposte le dice lui, nel riquadro in alto, come le leggende dell'Atto I.
+
+---
+
 ## 8.19.3 — L'uomo senza forma (2 dicembre 2026)
 
 - **L'uomo del diario di Tolomino ha un corpo, o quasi.** È uscito dal portale spento, ha camminato nel multiverso e il Culto dell'Occhio lo segue. Non ha una forma sua: è un corpo di vuoto con le stelle dentro e una crepa di luce sul petto, che si increspa di continuo e si sfalda in cubi che cadono e tornano. Addosso porta pezzi di altri mondi: un braccio di cavaliere, una manica di giaccone moderno, un brandello di mantello da mago. Il volto cambia ogni pochi istanti: una maschera d'oro, mezzo teschio, un colletto alzato. Intorno gli gira l'anello dei mondi, otto cubi di otto colori, e la cima della testa si disfa verso l'alto. È più alto dell'eroe.

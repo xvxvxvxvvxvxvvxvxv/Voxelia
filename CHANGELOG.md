@@ -7,6 +7,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.19.4 — Inspector Carlo at the Gazette (December 2, 2026)
+
+- **Inspector Carlo has arrived in Aldoria.** You'll find him in the Gazette's office, next to the archive. He comes from Andorra, the tropical city across the sea to the south, and he's hunting the Montalbo Butcher, as the papers call him.
+- Eight questions tell the case. There are eleven victims, and every one of them had committed crimes: a moneylender, a smuggler, a corrupt judge. The Andorra fishermen found their remains at the bottom of the sea, shut in canvas sacks tied with ship's rope. A month ago an identical sack ended up in the nets at the Port of Aldoria. He gives the answers himself, in the box at the top, like the legends of Act I.
+
+---
+
 ## 8.19.3 — The man without form (December 2, 2026)
 
 - **The man from Tolomino's diary has a body, almost.** He came out of the switched-off portal, he has walked through the multiverse, and the Cult of the Eye follows him. He has no form of his own: a body of void with stars inside and a crack of light on the chest, rippling all the time and crumbling into cubes that fall and come back. He wears pieces of other worlds: a knight's arm, the sleeve of a modern padded jacket, a scrap of a mage's cloak. His face changes every few moments: a gold mask, half a skull, a turned-up collar. The ring of worlds spins around him, eight cubes of eight colours, and the top of his head comes undone upwards. He's taller than the hero.

@@ -972,7 +972,7 @@ a translation of their own. The game's logic never sees the translation.
 | `storia/8zzzzzw_ciambellano.js` | The cult and the Chamberlain in the final battle, the secret phase, the rewritten true ending and the Aldoria Gazette (8.18) |
 | `sistemi/8zzzzzx_dev118.js` | The developer panel's "📖 Act I" tab (8.18) |
 | `storia/8zzzzzz_senzaforma.js` | The man without form, from Tolomino's diary: his shifting model (12 phases), not placed in any zone yet (8.19.3) |
-| `storia/8zzzzzz_carlo.js` | Inspector Carlo, a character with his own model, not placed in any zone yet (8.19.2) |
+| `storia/8zzzzzz_carlo.js` | Inspector Carlo (8.19.2): his model; since 8.19.4 he's at the Gazette with the questions about the Montalbo Butcher |
 | `storia/8zzzzzy_gazzetta.js` | The Aldoria Gazette office: the 15 old issues, the newspaper-style pictures, the true ending's Gazette (8.18.2) |
 | `combattimento/8zzzzk_bilancio.js` | Balancing: Champions per floor, Crypt, Forge, Jade Temple, Tomorrow at high levels (8.1); enemies, Champions and prices that follow your level (8.3) |
 | `corona/8zzzzh_corona80.js` | The Reunited Crown: the six shards, the Heart of the Crown and the Album |

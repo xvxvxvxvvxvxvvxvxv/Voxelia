@@ -45,10 +45,15 @@ const PROVE=[
   ['velocità del disegno',`${NOMI}const L0=heroL(apFix(APD),2,2,2,0,2,0,'kat.hgua.cgua.tor');ISOC.clear();let t0=performance.now();for(let f=0;f<240;f++){const L=walkLegs(L0,f/30*10);isoOrder(L,0)}const ms=(performance.now()-t0)/240;
     if(ISOC.size>200)throw new Error('il passo non si ripete in cache: '+ISOC.size+' pose');t0=performance.now();for(let f=0;f<240;f++)isoOrder(walkLegs(L0,f/30*10),0);const ms2=(performance.now()-t0)/240;if(ms2>.15)throw new Error('disegnare l\u2019eroe costa '+ms2.toFixed(2)+' ms');
     for(let i=0;i<3000;i++)isoOrder([[i*.01,0,0,.1,.1,1,'#ffffff'],[0,0,0,.05,.05,.5,'#000000']],0);if(ISOC.size>1500)throw new Error('la cache cresce senza limite')`],
-  ['Ispettore Carlo in attesa',`${NUOVA}if(!NPCS.carlo||NPCS.carlo.n!=='Ispettore Carlo')throw new Error('manca l\u2019Ispettore Carlo tra i personaggi');const e=mkNpc('carlo',5,5);
+  ['Ispettore Carlo',`${NUOVA}if(!NPCS.carlo||NPCS.carlo.n!=='Ispettore Carlo')throw new Error('manca l\u2019Ispettore Carlo tra i personaggi');const e=mkNpc('carlo',5,5);
     if(!Array.isArray(e.m)||e.m.length<40||e.m.some(q=>q.length!==7||q.slice(0,6).some(v=>!Number.isFinite(v))))throw new Error('il modello di Carlo non è il suo');if(!e.m.some(q=>q[6]==='#b89a78'))throw new Error('manca l\u2019impermeabile');
-    for(const z of['town','nord','campi','porto','vecchia','in_castle','in_gazzetta']){load(z,'town');try{cl()}catch(_){}if(ents.some(q=>q.nid==='carlo'))throw new Error('Carlo è già in '+z+': deve restare in attesa')}
+    for(const z of['town','nord','campi','porto','vecchia','in_castle']){load(z,'town');try{cl()}catch(_){}if(ents.some(q=>q.nid==='carlo'))throw new Error('Carlo è in '+z+': deve stare solo alla Gazzetta')}
     if(ENX['Ispettore Carlo']==null)throw new Error('il nome non è tradotto');for(const l of NPCS.carlo.ln)if(ENX[l]==null)throw new Error('frase non tradotta: '+l)`],
+  ['Carlo alla Gazzetta: il caso del Montalbo Butcher',`${NUOVA}load('in_gazzetta','town');try{cl()}catch(_){}const e=ents.find(q=>q.nid==='carlo');if(!e)throw new Error('Carlo non è alla Gazzetta');if(M[e.py|0][e.px|0]!==0)throw new Error('Carlo è dentro un mobile');
+    PA=e;pn('npc');const pan=document.querySelector('#panel')||document.body;let h=pan.innerHTML;const L=QA.carlo;if(!L||L.length<6)throw new Error('mancano le domande sul caso');
+    const tx=L.map(q=>q[1]).join(' ');for(const w of['Andorra','Montalbo','tropical','crimini','mare','sacc'])if(!tx.includes(w)&&!L.map(q=>q[0]).join(' ').includes(w)&&!(w==='tropical'&&/tropicale/.test(tx)))throw new Error('il caso non parla di '+w);
+    const b=[...document.querySelectorAll('.qa button')].find(x=>/Montalbo/.test(x.textContent));if(!b)throw new Error('nel dialogo manca la domanda sul Montalbo Butcher');b.click();h=document.body.innerHTML;if(!/Macellaio di Montalbo|Montalbo Butcher/.test(h.replace(/<[^>]+>/g,'')))throw new Error('la risposta non compare');
+    for(const q of L)for(const k of q)if(ENX[k]==null)throw new Error('non tradotto: '+k.slice(0,40))`],
   ['uomo senza forma in attesa',`${NUOVA}const d=NPCS.senzaforma;if(!d||d.n!=="L'uomo senza forma")throw new Error('manca l\u2019uomo senza forma');if(NPCS.senzanome)throw new Error('è rimasto il vecchio uomo senza nome');
     const e=mkNpc('senzaforma',5,5);if(!Array.isArray(e.m)||e.m.length<60||!e.m.some(q=>q[6]==='#120c1e'))throw new Error('il modello non è il suo');
     const F=[...Array(12)].map((_,i)=>JSON.stringify(senzaformaL(i)));if(new Set(F).size!==12)throw new Error('le fasi non cambiano');

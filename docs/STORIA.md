@@ -252,6 +252,7 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | L-40 | Le scelte: boss risparmiati o finiti, i dilemmi del Viandante, la via (misericordia, spada, equilibrio), gli alleati e l'epilogo | sempre | `stFix()` | `storia/8zzzq_scelte.js` |
 | L-50 | La battaglia navale con la Vedova Nera del Capitano Scarlatto | liv. 4, dall'Ammiraglio | `P.navw` | `base/4_render.js` |
 | L-70 | **La sede della Gazzetta** (8.18.2): 15 numeri vecchi del giornale, dall'Anno 312 al 1020 della Corona (la versione ufficiale della storia, i miti, i misteri) | sempre, in città | `P.a1x.gz` | `storia/8zzzzzy_gazzetta.js` |
+| L-80 | **L'Ispettore Carlo alla Gazzetta** (8.19.4): un ispettore di Andorra, la città tropicale oltre il mare a sud, insegue il Macellaio di Montalbo («The Montalbo Butcher»). Undici vittime, tutte colpevoli di crimini che la legge non aveva punito; i loro resti in sacchi di tela in fondo al mare; un sacco uguale nelle reti del Porto di Aldoria. Il caso è aperto: chi è il Macellaio e perché è ad Aldoria resta da scrivere | sempre | `QA.carlo` | `storia/8zzzzzz_carlo.js` |
 | L-60 | Le missioni dei personaggi della città (`QT`) | sempre | `P.q`, `P.qd` | `base/2_data.js` e altri |
 
 ---

@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-155 versions, newest first.
+156 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.20.0](voxelia_v8.20.0.html) | December 2, 2026 | The Killer Dragon: a new quest with clues, the Montalbo quarter of Andorra, a hidden room and three endings | 4,577 KB |
 | [8.19.5](voxelia_v8.19.5.html) | December 2, 2026 | Inspector Carlo and the man without form drawn properly, with their blocks in order | 4,536 KB |
 | [8.19.4](voxelia_v8.19.4.html) | December 2, 2026 | Inspector Carlo at the Gazette, with the questions about the Montalbo Butcher case | 4,534 KB |
 | [8.19.3](voxelia_v8.19.3.html) | December 2, 2026 | The man without form from Tolomino's diary: a shifting model, waiting to join the story | 4,528 KB |

@@ -7,6 +7,21 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.20.0 — The Killer Dragon (December 2, 2026)
+
+- **A new quest: the hunt for the Killer Dragon.** He's the Montalbo Butcher, Inspector Carlo's case: in every sack he leaves a round red patch with a black dragon. At the Gazette Carlo asks for your help, with a **!** over his head.
+  - **The Port of Aldoria:** the sack in the nets, the dragon patch caught in the rope, the harbour master's log with the ship from Andorra and a nameless passenger.
+  - **The ship to Andorra:** from the big pier in the Port you sail to the **Montalbo** quarter, a new zone to explore: sand, palm trees, coloured houses, the pier and the fish market. There you'll find ropes just like the sack's, thank-you flowers on the pier, Marisol the fishmonger and Teo Lanza, the forensics analyst who works with Carlo.
+  - **Teo's blue house:** the tin box with eleven patches, the jacket with the mark of a missing patch, and behind the bookcase the door to the **hidden room**: plastic sheeting everywhere, a table with straps, a tray of instruments, the wall with the victims' photographs.
+- **Teo finds you**, and it's your choice:
+  - **Arrest him:** Carlo arrives, and the Gazette comes out with the front page "The Killer Dragon caught". Reward: 1500 gold.
+  - **Let him go:** Teo leaves Andorra, and a patch with the dragon is left on the table.
+  - **Kill him:** Teo is faster. You wake up strapped to his table, wrapped in plastic, and he reads you your crimes, taken from what you've really done in the game: the creatures killed, the dungeons, the gold, the shards. Then darkness. You wake up in Aldoria, and it's **the only time in the whole game the hero speaks**: he tells what happened himself, in the dialogue box.
+- The objective shows at the top right and in the quests panel; Carlo comments on each ending.
+- For developers: `src/storia/8zzzzzz_killerdragon.js`; `node tools/prova_killer.js` tests the whole quest and the three endings.
+
+---
+
 ## 8.19.5 — Inspector Carlo fixed (December 2, 2026)
 
 - **Inspector Carlo no longer looks broken into pieces.** His model was drawn without sorting its blocks, so he looked squashed and jumbled: his head hollow like a bucket, his coat like a table. Now he's drawn like the hero and the other townsfolk, with his blocks in order, and he turns towards you when you're close or talking to him.

@@ -6,6 +6,21 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.20.0 — Il Killer Dragon (2 dicembre 2026)
+
+- **Una missione nuova: la caccia al Killer Dragon.** È il Macellaio di Montalbo, quello dell'Ispettore Carlo: in ogni sacco lascia una toppa rotonda rossa con un drago nero. Alla Gazzetta Carlo ti chiede aiuto, con un **!** sopra la testa.
+  - **Il Porto di Aldoria:** il sacco nelle reti, la toppa del drago impigliata nella corda, il registro della capitaneria con la nave arrivata da Andorra e un passeggero senza nome.
+  - **La nave per Andorra:** dal molo grande del Porto si va al quartiere di **Montalbo**, una zona nuova da esplorare: sabbia, palme, case colorate, il molo e il mercato del pesce. Lì ci sono le cime uguali a quella del sacco, i fiori di ringraziamento sul molo, Marisol la pescivendola e Teo Lanza, l'analista della scientifica che lavora con Carlo.
+  - **La casa blu di Teo:** la scatola di latta con undici toppe, il giaccone con il segno di una toppa che non c'è più, e dietro la libreria la porta della **stanza nascosta**: teli di plastica dappertutto, un tavolo con le cinghie, un vassoio di strumenti, la parete con le foto delle vittime.
+- **Teo ti scopre**, e tocca a te scegliere:
+  - **Arrestalo:** arriva Carlo, e la Gazzetta esce con la prima pagina «Preso il Killer Dragon». Ricompensa: 1500 oro.
+  - **Lascialo andare:** Teo se ne va da Andorra, e sul tavolo resta una toppa con il drago.
+  - **Uccidilo:** Teo è più veloce. Ti risvegli legato al suo tavolo, avvolto nella plastica, e lui ti legge i tuoi crimini, presi da quello che hai fatto davvero nella partita: le creature uccise, i dungeon, l'oro, i frammenti. Poi il buio. Ti svegli ad Aldoria, ed è **l'unica volta in tutto il gioco in cui l'eroe parla**: racconta lui, nel riquadro dei dialoghi, cos'è successo.
+- L'obiettivo si vede in alto a destra e nel pannello delle missioni; Carlo commenta ognuno dei finali.
+- Per gli sviluppatori: `src/storia/8zzzzzz_killerdragon.js`; `node tools/prova_killer.js` prova tutta la missione e i tre finali.
+
+---
+
 ## 8.19.5 — L'Ispettore Carlo sistemato (2 dicembre 2026)
 
 - **L'Ispettore Carlo non si vede più a pezzi.** Il suo modello veniva disegnato senza mettere in ordine i blocchi, così sembrava schiacciato e scomposto: la testa vuota come un secchio, l'impermeabile come un tavolo. Ora si disegna come l'eroe e gli altri abitanti, con i blocchi in ordine, e si gira verso di te quando gli sei vicino o ci parli.

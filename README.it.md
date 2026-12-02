@@ -117,7 +117,8 @@ Voxelia è anche su [itch.io](https://voxeliagame.itch.io/voxelia): lì si gioca
 collega al server online) o si scarica il client desktop. Ogni nuova versione arriva su itch.io da sola:
 [`.github/workflows/itch.yml`](.github/workflows/itch.yml) carica la versione per browser (canale `html5`, preparata da
 `tools/itch.sh`) e il client (canali `windows` e `linux`) con `butler` di itch.io, usando il segreto del repository
-`BUTLER_API_KEY`.
+`BUTLER_API_KEY`. Il riepilogo del lavoro ha poi il devlog di quella versione, scritto da `tools/devlog.js` partendo da
+`CHANGELOG.md` (`node tools/devlog.js [versione]`), pronto da incollare su itch.io.
 
 ---
 

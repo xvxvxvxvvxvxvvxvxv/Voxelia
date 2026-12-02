@@ -4,12 +4,13 @@ name: itch.io
 # - canale html5: il gioco da giocare nel browser (tools/itch.sh), con il multigiocatore sul server ufficiale;
 # - canali windows e linux: il client desktop (client/build.sh).
 # butler carica solo quello che è cambiato (--if-changed) e segna la versione del gioco o del client.
+# Alla fine il riepilogo del lavoro ha il devlog della versione (tools/devlog.js), pronto da incollare su itch.io.
 # Serve il segreto del repository BUTLER_API_KEY (itch.io → Settings → API keys): senza, il lavoro non carica niente
 # e lo dice in una nota. Si può anche avviare a mano da Actions → itch.io → Run workflow.
 on:
   push:
     branches: [main]
-    paths: ['voxelia.html', 'client/**', 'tools/itch.sh', '.github/workflows/itch.yml']
+    paths: ['voxelia.html', 'client/**', 'tools/itch.sh', 'tools/devlog.js', '.github/workflows/itch.yml']
   workflow_dispatch:
 
 permissions:
@@ -41,6 +42,8 @@ jobs:
             voxelia.html
             client
             tools/itch.sh
+            tools/devlog.js
+            CHANGELOG.md
             src/base/1_core.js
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
@@ -71,3 +74,8 @@ jobs:
       - name: Stato su itch.io
         if: steps.key.outputs.ok
         run: butler status "$ITCH_GAME"
+      # il devlog della versione, dal changelog inglese, nel riepilogo del lavoro (da incollare su itch.io)
+      - name: Devlog da pubblicare
+        if: steps.key.outputs.ok
+        run: |
+          { echo "## Devlog per itch.io"; echo; echo "Da incollare in https://voxeliagame.itch.io/voxelia/devlog/new"; echo; node tools/devlog.js; } >> "$GITHUB_STEP_SUMMARY"

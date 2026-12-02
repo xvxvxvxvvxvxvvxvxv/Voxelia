@@ -8,7 +8,8 @@
      Uova chimera e a volte se ne incontrano nei dungeon (si possono domare).
    Gli oggetti chimera si trovano come bottino (raramente) o si creano alla Fucina di Borin fondendo due oggetti dello stesso
    tipo. In rete il tipo viaggia come gli altri ("axe~spr~2" al posto di "axe"): chi ti vede vede la tua arma vera. */
-const MX55T={w:EQT.w,h:EQT.h,c:EQT.c,s:EQT.s};
+// 8.19: solo i tipi classici (le armi e le armature dell'armeria non si fondono)
+const MX55T={w:['swd','dag','axe','ham','spr','tri','stf','scy'],h:['helm','crn','hood','mask'],c:['plate','mail','robe'],s:['kite','buck','pav']};
 const MX55N={swd:'Spada',dag:'Pugnale',axe:'Ascia',ham:'Martello',spr:'Lancia',tri:'Tridente',stf:'Bastone',scy:'Falce',helm:'Elmo',crn:'Corona',hood:'Cappuccio',mask:'Maschera',plate:'Corazza',mail:'Cotta di maglia',robe:'Tunica',kite:'Scudo',buck:'Brocchiere',pav:'Pavese'};
 const MX55E=['della Chimera','dei Due Mondi','dell\'Innesto','della Fusione','del Mastro Pazzo','dell\'Altra Dimensione','di Nessuna Forgia','del Gemello Storto'];
 const MX55C=['#2a2a32','#d4af37','#8a5a2a','#c0c8d8','#6a3a9a','#2a8a6a'];

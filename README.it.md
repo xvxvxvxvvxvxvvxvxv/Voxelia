@@ -438,6 +438,10 @@ piano si sceglie una benedizione (anche dall'altare al centro della sala), poi s
 - **Aspetto** (tasto C): pelle, capelli, occhi, barba, vestiti, mantello e corporatura.
 - **Quattro posti**: arma, elmo, corazza e scudo. Ogni oggetto si vede addosso all'eroe, con lo stesso modello
   dell'icona nello zaino.
+- **L'armeria** (8.19): 20 tipi di arma, ognuno con la sua catena di tre colpi e il suo colpo caricato (katana, scimitarra,
+  mazza chiodata, flagello, alabarda, spadone, stocco, ascia bipenne, martello da guerra, bastone runico, lancia draconica e
+  falcione, oltre a quelle classiche); l'armatura e l'elmo di otto fazioni (Guardia di Aldoria, Gilda dei Mercanti, Collegio
+  Arcano, Ordine del Tempio, Gente dei Campi, Fratellanza del Porto, Culto dell'Occhio e Legione Nera); 9 tipi di scudo.
 - **Rarità**: Comune, Raro, Epico, Leggendario e Arena. I boss lasciano anche **oggetti unici**.
 - **Fucina di Borin**: set completi, forgia di oggetti rari ed epici e potenziamento fino a **+5**.
 - **Zaini** da 24 fino a 48 posti. Gli oggetti si bloccano, si gettano, si vendono o si distruggono.
@@ -817,6 +821,7 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `base/76_icone.js` | Icone dell'HUD in pixel art |
 | `base/77_scene.js` | Animazioni sceniche: inquadrature, iride, stendardi, oggetti che volano |
 | `base/78_aspetto.js` | Aspetto dell'eroe, modelli dell'equipaggiamento indossato, ritratti |
+| `base/78b_armeria.js` | L'armeria (8.19): modelli, nomi e icone delle 12 armi nuove, delle armature e degli elmi delle fazioni, dei 6 scudi nuovi |
 | `base/79_hudedit.js` | Editor dell'HUD |
 | `base/7_net.js` | Multigiocatore (WebSocket verso `server.js`), chat con i link |
 | `base/8_main.js` | Menu animato, musiche scritte, storia, piazza e routine della città, castello, Malakar, animazioni, luoghi, dialoghi, aspetto dei personaggi |
@@ -949,6 +954,7 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `sistemi/8zzzza_fermo.js` | Quando si apre una finestra l'eroe si ferma; un clic fuori da una finestra la chiude e basta |
 | `combattimento/8zzzzb_elementi.js` | I nove elementi di mostri, armi e compagni (fuoco, ghiaccio, fulmine, acqua, veleno, terra, vento, ombra, luce) e i loro punti deboli |
 | `combattimento/8zzzzc_chimere.js` | Le chimere: armi, armature e compagni montati con i pezzi di quelli che ci sono già |
+| `combattimento/8zzzzzzb_mosse.js` | Le mosse delle armi dell'armeria (8.19) |
 | `combattimento/8zzzzd_serraglio.js` | Il Serraglio di Aldoria, la casa dei compagni, con la Domatrice Selene e le sue postazioni |
 | `combattimento/8zzzze_dungeon.js` | Ogni dungeon un'altra dimensione: stanze di forme diverse, stile e arredi propri |
 | `corona/8zzzzf_zaffiro.js` | Voxelia Dimension (7.55) e Aldoria 3026 (8.4) tolte dal gioco; lo sblocco di Tomorrow |
@@ -984,6 +990,7 @@ node server.js          # per provarlo con il server (oppure apri voxelia.html n
 sh tools/verifica.sh    # la verifica completa: build, sintassi, versioni e un server di prova
 node tools/prova.js     # le modalità, i salvataggi dopo un riavvio e due giocatori in rete
 node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, culto, Tolomino, fase segreta, Gazzetta
+node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bottino, nomi in inglese
 node tools/bilancia.js  # un robot gioca i dungeon e dice quanta vita costa ogni nemico ("storia" per la sola Storia)
 ```
 

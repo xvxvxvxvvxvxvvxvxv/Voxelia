@@ -23,6 +23,9 @@ let APM=apFix(LS.get('voxelia_ap',APD));
    il braccio dalla posizione dei pezzi (centro oltre x .18 = braccio destro, sotto x -.25 = sinistro): per questo ogni pezzo
    dell'arma ha il centro oltre .18 e parte sopra z 8.6, e ogni pezzo dello scudo sta tra z 8.6 e 22 con il centro sotto -.25. */
 const EQT={w:['swd','dag','axe','ham','spr','tri','stf','scy'],h:['helm','crn','hood','mask'],c:['plate','mail','robe'],s:['kite','buck','pav']},EQD={w:'swd',h:'helm',c:'plate',s:'kite'};
+// 8.19: colore del busto per le armature delle fazioni (le altre lo prendono dalla rarità), elmi che lasciano vedere i capelli
+// (cappelli) e che coprono la faccia (niente barba). Li riempie l'armeria (78b_armeria.js).
+var EQTU={},EQHAT=new Set(['crn']),EQFACE=new Set(['mask']);
 // tipi dell'equipaggiamento: {w,h,c,s}; null = slot vuoto
 function eqTy(eq){const o={};for(const s of'whcs'){const it=eq&&eq[s];o[s]=it?itype(it):null}return o}
 // in rete e nei ritratti viaggiano come stringa "swd.helm.plate.kite" ('-' = niente)
@@ -60,14 +63,14 @@ function shdL(ty,c){const B=EQB,G=EQG;switch(ty){
   default:return[B(-.36,.125,12,.22,.04,9.4,c),B(-.36,.125,10.2,.15,.04,1.8,c),B(-.36,.125,8.7,.07,.04,1.5,c),B(-.36,.125,21.2,.23,.046,.7,G),B(-.36,.147,13,.03,.008,7,G),B(-.36,.147,17.4,.13,.008,1.1,G)]}}
 // modello voxel dell'eroe: gambe, busto, braccia, testa, capelli, occhi, barba, mantello e l'equipaggiamento con i suoi modelli
 // ty: tipi dell'equipaggiamento (oggetto o stringa "swd.helm.plate.kite"); se manca: spada, elmo, corazza e scudo classici
-function heroL(ap,c,h,w,wv,s,sw,ty){const a=ap&&ap.sk!=null?ap:apFix(ap),sk=APO.sk.c[a.sk],hc=APO.hc.c[a.hc],tu=c>=0?RC[c]:APO.tu.c[a.tu],pa=APO.pa.c[a.pa],ca=APO.ca.c[a.ca],T=tyFix(ty);
+function heroL(ap,c,h,w,wv,s,sw,ty){const a=ap&&ap.sk!=null?ap:apFix(ap),T=tyFix(ty),sk=APO.sk.c[a.sk],hc=APO.hc.c[a.hc],tu=c>=0?EQTU[T.c||EQD.c]||RC[c]:APO.tu.c[a.tu],pa=APO.pa.c[a.pa],ca=APO.ca.c[a.ca];
   const L=[[-.2,-.1,0,.15,.2,9,pa],[.05,-.1,0,.15,.2,9,pa],[-.22,-.14,9,.44,.28,12,tu],[-.34,-.08,10,.12,.16,10,sk],[.22,-.08,10,.12,.16,10,sk],[-.15,-.12,21,.3,.24,10,sk]];
   if(c<0)L.push([-.23,-.15,10,.46,.3,2,'#5a3a1e']);else L.push(...armL(T.c||EQD.c,RC[c]));
   if(ca)L.push([-.3,-.21,3,.6,.06,19,ca],[-.36,-.2,20,.72,.16,3,ca]);
   L.push([-.09,.12,25,.06,.01,2.5,APO.ec.c[a.ec]],[.04,.12,25,.06,.01,2.5,APO.ec.c[a.ec]]);
   const helm=h>=0&&!a.hh,ht=T.h||EQD.h;
-  if(!(helm&&ht==='mask')){if(a.bd===1)L.push([-.15,.12,21,.3,.02,3,hc]);else if(a.bd===2)L.push([-.15,.12,16,.3,.03,8,hc],[.15,-.1,21,.02,.22,4,hc]);else if(a.bd===3)L.push([-.1,.12,22.5,.2,.02,1.5,hc])}
-  if(!helm||ht==='crn')switch(a.hs){case 1:L.push([-.16,-.13,29,.32,.26,3,hc],[-.16,-.16,23,.32,.05,7,hc]);break;
+  if(!(helm&&EQFACE.has(ht))){if(a.bd===1)L.push([-.15,.12,21,.3,.02,3,hc]);else if(a.bd===2)L.push([-.15,.12,16,.3,.03,8,hc],[.15,-.1,21,.02,.22,4,hc]);else if(a.bd===3)L.push([-.1,.12,22.5,.2,.02,1.5,hc])}
+  if(!helm||EQHAT.has(ht))switch(a.hs){case 1:L.push([-.16,-.13,29,.32,.26,3,hc],[-.16,-.16,23,.32,.05,7,hc]);break;
     case 2:L.push([-.17,-.14,28,.34,.28,4,hc],[-.17,-.19,14,.34,.07,17,hc],[-.18,-.14,16,.05,.2,13,hc],[.13,-.14,19,.05,.14,10,hc]);break;
     case 3:L.push([-.16,-.13,29,.32,.26,3,hc],[-.16,-.17,24,.32,.05,6,hc],[-.04,-.24,15,.08,.08,13,hc]);break;
     case 4:L.push([-.04,-.13,31,.08,.26,5,hc],[-.16,-.13,26,.32,.03,4,hc]);break;

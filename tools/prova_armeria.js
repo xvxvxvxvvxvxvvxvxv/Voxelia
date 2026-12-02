@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+/* Prove della nuova armeria (8.19): 12 armi, 8 armature e 8 elmi delle fazioni, 6 scudi. Apre voxelia.html in un browser
+   senza finestra, una pagina nuova per ogni prova; la prova fallisce se lancia un errore o se la pagina ne lancia uno.
+   Uso, dalla cartella del progetto:  sh build.sh && node tools/prova_armeria.js [parte del nome]   */
+const path=require('path');
+let chromium;try{({chromium}=require('playwright'))}catch(e){console.error('✗ manca Playwright: npm i -D playwright && npx playwright install chromium');process.exit(2)}
+const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),FILTRO=process.argv[2]||'';
+const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;SET.cine=0;begin(1,null);try{cl()}catch(e){}`;
+// i nomi degli oggetti nuovi e il tipo di modello che devono avere
+const NOMI=`const NOMI={w:{'Katana':'kat','Scimitarra':'sci','Mazza chiodata':'mzc','Flagello':'fla','Alabarda':'hal','Spadone':'gsw','Stocco':'stc','Ascia bipenne':'bip','Martello da guerra':'wrh','Bastone runico':'run','Lancia draconica':'drl','Falcione':'gla'},
+  c:{'Tabarro della Guardia':'cgua','Giubba della Gilda':'cgil','Toga del Collegio':'ccol','Sopravveste del Tempio':'ctem','Gilet dei Campi':'ccam','Giacca del Porto':'cpor',"Saio dell'Occhio":'cocc','Usbergo della Legione':'cleg'},
+  h:{'Barbuta della Guardia':'hgua','Cappello della Gilda':'hgil','Cappello a punta del Collegio':'hcol','Elmo del Tempio':'htem','Cappello di paglia':'hcam','Tricorno del Porto':'hpor',"Cappuccio dell'Occhio":'hocc','Elmo cornuto della Legione':'hleg'},
+  s:{'Scudo torre':'tor','Scudo rotondo':'rot','Scudo chiodato':'chi','Scudo araldico':'ara','Scudo draconico':'dra','Scudo di cristallo':'cri'}};`;
+const PROVE=[
+  ['tipi nuovi',`${NOMI}for(const s in NOMI)for(const n in NOMI[s])if(!EQT[s].includes(NOMI[s][n]))throw new Error('EQT.'+s+' non ha '+NOMI[s][n]);
+    if(EQT.w.length!==20||EQT.h.length!==12||EQT.c.length!==11||EQT.s.length!==9)throw new Error('tipi: '+[EQT.w.length,EQT.h.length,EQT.c.length,EQT.s.length])`],
+  ['nome → modello',`${NOMI}for(const s in NOMI)for(const n in NOMI[s])for(const suf of['',' d\\'Acciaio',' +2']){const ty=itype({s,n:n+suf});if(ty!==NOMI[s][n])throw new Error(n+suf+' → '+ty+' invece di '+NOMI[s][n])}
+    const vecchi=[['s','Scudo del Drago','kite'],['w','Lancia del Drago','spr'],['w','Spada','swd'],['w','Pugnale','dag'],['h','Elmo','helm'],['h','Cappuccio','hood'],['c','Corazza','plate'],['c','Tunica','robe'],['s','Brocchiere','buck'],['w','Mazza','ham']];
+    for(const[s,n,ty]of vecchi)if(itype({s,n})!==ty)throw new Error(n+' è cambiato: '+itype({s,n}))`],
+  ['pezzi al braccio giusto',`${NOMI}for(const ty of Object.values(NOMI.w))for(const q of wpnL(ty,'#cccccc'))if(!(q[0]+q[3]/2>.18&&q[2]>8.6))throw new Error(ty+': pezzo fuori dal braccio destro '+q.slice(0,6));
+    for(const ty of Object.values(NOMI.s))for(const q of shdL(ty,'#cccccc'))if(!(q[0]+q[3]/2<-.25&&q[2]>=8.6&&q[2]<22))throw new Error(ty+': pezzo fuori dal braccio sinistro '+q.slice(0,6));
+    for(const ty of Object.values(NOMI.c))for(const q of armL(ty,'#cccccc'))if(q[0]+q[3]/2>.18&&q[2]>5&&q[0]+q[3]/2<.21)throw new Error(ty+': pezzo del busto che si muove col braccio '+q.slice(0,6))`],
+  ['eroe con ogni equipaggiamento',`${NOMI}const W=Object.values(NOMI.w),H=Object.values(NOMI.h),C=Object.values(NOMI.c),S=Object.values(NOMI.s);
+    for(let i=0;i<12;i++){const ty=[W[i],H[i%8],C[i%8],S[i%6]].join('.');const L=heroL(apFix(APD),2,2,2,0,2,0,ty);if(!L.length||L.some(q=>q.length!==7||q.slice(0,6).some(v=>!Number.isFinite(v))||!/^#[0-9a-f]{6}$/i.test(q[6])))throw new Error('modello rotto: '+ty)}
+    for(const c of C){const L=heroL(apFix(APD),2,-1,-1,0,-1,0,'-.-.'+c+'.-'),tu=L.find(q=>q[2]===9&&q[5]===12);if(!tu||tu[6]!==EQTU[c])throw new Error(c+': il busto non ha il colore della fazione')}
+    const a=apFix(APD);a.hs=1;a.hc=APO.hc.c.findIndex(c=>!['#5a3a1e','#1a1020','#d4af37'].includes(c));for(const h of['hgil','hcol','hcam','hpor']){const L=heroL(a,-1,2,-1,0,-1,0,'-.'+h+'.-.-');if(!L.some(q=>q[6]===APO.hc.c[a.hc]))throw new Error(h+': sotto il cappello spariscono i capelli')}
+    const L=heroL(a,-1,2,-1,0,-1,0,'-.hleg.-.-');if(L.some(q=>q[6]===APO.hc.c[a.hc]))throw new Error('sotto l\\u2019elmo cornuto si vedono i capelli')`],
+  ['icone e modellini',`${NOMI}for(const s in NOMI)for(const n in NOMI[s])for(const r of[0,3]){const u=icon({s,n,r});if(!/^data:image\\/png/.test(u))throw new Error('niente icona per '+n);const L=dropL({s,n,r});if(!L.length)throw new Error('niente modellino per '+n)}`],
+  ['mosse',`${NOMI}for(const ty of Object.values(NOMI.w)){const W=CBW[ty];if(!W||W.c3.length!==3||!W.hv||!W.hv.n||!CBN[ty]||!STW[ty])throw new Error('mancano le mosse di '+ty);
+    if(new Set(W.c3.map(m=>m.n)).size<2)throw new Error(ty+': le tre mosse hanno lo stesso nome');for(const m of W.c3)if(!['arc','line','circ','proj','chain'].includes(m.sh))throw new Error(ty+': forma '+m.sh)}
+    const firme=Object.values(NOMI.w).map(ty=>JSON.stringify(CBW[ty]));if(new Set(firme).size!==12)throw new Error('due armi hanno lo stesso moveset')`],
+  ['colpi in partita',`${NUOVA}${NOMI}P.lv=20;recalc();DEV.god=1;for(const n in NOMI.w){const ty=NOMI.w[n];P.eq.w={u:uid(),s:'w',r:2,v:40,n,p:1};recalc();if(cbCls()!==ty)throw new Error(n+': classe '+cbCls());
+      for(const e of ents.filter(q=>q.k==='en'))ents.splice(ents.indexOf(e),1);const e=mk(ty==='run'?'goblin':'goblin',P.px+1,P.py);e.hp=e.mx=99999;ents.push(e);P.tg=e;
+      for(let st=0;st<3;st++){cbDo(st,{first:1});for(let i=0;i<30;i++)upd(1/30)}cbHeavy(1);for(let i=0;i<60;i++)upd(1/30);
+      if(!(e.hp<99999)||!ents.includes(e)&&false)throw new Error(n+': il nemico non è stato colpito')}`],
+  ['bottino',`${NOMI}const visti=new Set();for(let i=0;i<6000;i++){const it=item(10,0);visti.add(it.n.replace(/ d'Acciaio| delle Rune| del Drago$/,''));const f=NOMI[it.s]&&Object.keys(NOMI[it.s]).find(n=>it.n.startsWith(n));
+      if(f&&(it.s==='c'||it.s==='h')&&it.n!==f)throw new Error('il pezzo di fazione ha il suffisso: '+it.n);if(/draconic.* del Drago/.test(it.n))throw new Error('nome doppio: '+it.n)}
+    for(const s in NOMI)for(const n in NOMI[s])if(!visti.has(n))throw new Error(n+' non esce mai nel bottino')`],
+  ['nomi in inglese',`${NOMI}for(const s in NOMI)for(const n in NOMI[s]){const e=i18En(n);if(!e||ENX[n]==null)throw new Error(n+' non è tradotto');if(s==='w'||s==='s'){const e2=i18En(n+' delle Rune');if(e2===n+' delle Rune')throw new Error(n+' delle Rune non è tradotto')}}
+    for(const ty of Object.values(NOMI.w)){for(const k of[...CBW[ty].c3.map(m=>m.n),CBW[ty].hv.n,CBN[ty]])if(ENX[k]==null)throw new Error('non tradotto: '+k)}`],
+  ['chimere senza tipi nuovi',`if(MX55T.w.length!==8||MX55T.s.length!==3)throw new Error('le chimere vedono i tipi nuovi')`],
+];
+const sel=PROVE.filter(([n])=>n.includes(FILTRO));
+if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
+(async()=>{const b=await chromium.launch();let ko=0;
+  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));
+    await p.goto(FILE);await p.waitForTimeout(1200);
+    try{await p.evaluate('(async()=>{'+code+'})()')}catch(e){err.push(e.message.split('\n')[0])}
+    if(err.length){ko=1;console.log('✗ '+n+' — '+err.join(' | '))}else console.log('✓ '+n);await p.close()}
+  await b.close();if(ko){console.log('Qualcosa non va.');process.exit(1)}console.log('Tutto a posto ('+sel.length+' prove).')})();

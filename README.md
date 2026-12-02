@@ -437,6 +437,10 @@ Observatory. After each floor you pick a blessing (also from the altar in the mi
 - **Look** (C key): skin, hair, eyes, beard, clothes, cloak and build.
 - **Four slots**: weapon, helmet, armor and shield. Every item shows on the hero, with the same model as its icon in the
   backpack.
+- **The armoury** (8.19): 20 kinds of weapon, each with its own chain of three strikes and its charged strike (katana, scimitar,
+  morning star, flail, halberd, greatsword, rapier, double axe, war hammer, rune staff, dragon lance and glaive, besides the
+  classic ones); the armor and the helmet of eight factions (Aldoria's Guard, the Merchants' Guild, the Arcane College, the
+  Temple, the Fields, the Harbour Brotherhood, the Cult of the Eye and the Black Legion); 9 kinds of shield.
 - **Rarity**: Common, Rare, Epic, Legendary and Arena. Bosses also drop **unique items**.
 - **Borin's Forge**: complete sets, forging of rare and epic items and upgrades up to **+5**.
 - **Backpacks** from 24 up to 48 slots. Items can be locked, dropped, sold or destroyed.
@@ -821,6 +825,7 @@ a translation of their own. The game's logic never sees the translation.
 | `base/76_icone.js` | Pixel-art HUD icons |
 | `base/77_scene.js` | Scenic animations: camera shots, iris, banners, flying items |
 | `base/78_aspetto.js` | Hero's look, worn equipment models, portraits |
+| `base/78b_armeria.js` | The armoury (8.19): models, names and icons of the 12 new weapons, the faction armors and helmets, the 6 new shields |
 | `base/79_hudedit.js` | HUD editor |
 | `base/7_net.js` | Multiplayer (WebSocket to `server.js`), chat with links |
 | `base/8_main.js` | Animated menu, written music, story, square and city routines, castle, Malakar, animations, places, dialogue, characters' looks |
@@ -946,6 +951,7 @@ a translation of their own. The game's logic never sees the translation.
 | `sistemi/8zzzza_fermo.js` | When a window opens the hero stops; a click outside a window just closes it |
 | `combattimento/8zzzzb_elementi.js` | The nine elements of monsters, weapons and companions (fire, ice, lightning, water, poison, earth, wind, shadow, light) and their weaknesses |
 | `combattimento/8zzzzc_chimere.js` | Chimeras: weapons, armor and companions assembled from pieces of existing ones |
+| `combattimento/8zzzzzzb_mosse.js` | The moves of the armoury's weapons (8.19) |
 | `combattimento/8zzzzd_serraglio.js` | The Menagerie of Aldoria, the companions' home, with Selene the Tamer and her stations |
 | `combattimento/8zzzze_dungeon.js` | Every dungeon another dimension: rooms of different shapes, their own style and furniture |
 | `corona/8zzzzf_zaffiro.js` | Voxelia Dimension (7.55) and Aldoria 3026 (8.4) removed from the game; unlocking Tomorrow |
@@ -993,6 +999,7 @@ node server.js          # to try it with the server (or open voxelia.html in the
 sh tools/verifica.sh    # the full check: build, syntax, versions and a test server
 node tools/prova.js     # the modes, the saves after a restart and two players online
 node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
+node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/bilancia.js  # a robot plays the dungeons and reports how much health each enemy costs ("storia" for Story only)
 ```
 

@@ -6,6 +6,28 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 8.19.0 — The armoury (December 2, 2026)
+
+- **Twelve new weapons**, each with its own voxel model and its own moves: a chain of three strikes and a charged strike.
+  - **Katana**: Iaido, Return Cut, Wind Blade (bleeding); charged: Lightning Step.
+  - **Scimitar**: Crescent, Curved Backhand, Desert Spin; charged: Sand Vortex (slows).
+  - **Morning star**: strikes that make enemies bleed and the Bonebreaker (stuns and breaks armor); charged: Rain of Spikes.
+  - **Flail**: long-reaching Lash and Chain Backhand, the Windmill all around; charged: Spinning Chain.
+  - **Halberd**: Pole Thrust, Pole Slash, the wide Halberd Reap; charged: Overhead Strike, with a leap.
+  - **Greatsword**: two-handed slashes and the Giant's Blow (stuns); charged: Steel Wheel.
+  - **Rapier**: now a weapon of its own, with Thrust, Double Thrust and Deadly Lunge; charged: Flèche, a dash forward.
+  - **Double axe**: Double Cut, Axe Whirl; charged: Berserker Leap.
+  - **War hammer**: the heaviest, with the Shieldbreaker; charged: Shockwave (long stun).
+  - **Rune staff**: rune bolts, the Rune Chain over three enemies; charged: Rune Circle.
+  - **Dragon lance**: Dragon's Bite, Claw, Dragon's Tail; charged: Fire Breath.
+  - **Glaive**: long slashes and the Hook, which pulls the enemy towards you; charged: Reaper (drains life).
+- **The faction armors and helmets**: Aldoria's Guard (tabard and barbute), the Merchants' Guild (coat and feathered hat), the Arcane College (gown and pointed hat), the Temple (surcoat and great helm), the Fields (vest and straw hat), the Harbour Brotherhood (coat and tricorne), the Cult of the Eye (robe and hood) and the Black Legion (hauberk and horned helm). They have the faction's colours; the rarity shows in the gem. Hats show the hair underneath.
+- **Six new shields**: tower, round, spiked, heraldic, dragon and crystal.
+- They drop as loot like every other item, with their own backpack icons and their own models on the ground. Same style as the classic models: a few big blocks.
+- For developers: `src/base/78b_armeria.js` (models, names, icons) and `src/combattimento/8zzzzzzb_mosse.js` (moves); `node tools/prova_armeria.js` tests it all. Chimeras keep the classic types.
+
+---
+
 ## 8.18.3 — The Gazette sign (December 2, 2026)
 
 - The Gazette sign now sits on the edge of the roof, above the door, on two posts: before it was halfway up the wall and the building partly covered it.

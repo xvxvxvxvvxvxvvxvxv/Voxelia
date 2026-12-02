@@ -5,6 +5,28 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 8.19.0 — L'armeria (2 dicembre 2026)
+
+- **Dodici armi nuove**, ognuna con il suo modello voxel e le sue mosse: tre colpi in catena e un colpo caricato.
+  - **Katana**: Iaido, Taglio di ritorno, Lama del vento (sanguinamento); caricato: Passo fulmineo.
+  - **Scimitarra**: Mezzaluna, Rovescio curvo, Giro del deserto; caricato: Vortice di sabbia (rallenta).
+  - **Mazza chiodata**: colpi che fanno sanguinare e lo Spezzaossa (stordisce e spezza la corazza); caricato: Pioggia di chiodi.
+  - **Flagello**: Frustata e Rovescio di catena a lunga portata, il Mulinello tutto intorno; caricato: Catena rotante.
+  - **Alabarda**: Affondo d'asta, Fendente d'asta, la Mietitura ad ampio raggio; caricato: Colpo dall'alto, con il salto.
+  - **Spadone**: fendenti a due mani e il Colpo del gigante (stordisce); caricato: Ruota d'acciaio.
+  - **Stocco**: ora è un'arma a sé, con Stoccata, Doppia stoccata e Affondo mortale; caricato: Flèche, uno scatto in avanti.
+  - **Ascia bipenne**: Doppio taglio, Turbine d'asce; caricato: Salto del berserker.
+  - **Martello da guerra**: il più pesante, con il Rompiscudi; caricato: Scossa (stordisce a lungo).
+  - **Bastone runico**: dardi runici, la Catena runica su tre nemici; caricato: Cerchio runico.
+  - **Lancia draconica**: Morso del drago, Artiglio, Coda del drago; caricato: Fiato di fuoco.
+  - **Falcione**: fendenti lunghi e l'Uncino, che tira il nemico verso di te; caricato: Mietitore (risucchia vita).
+- **Le armature e gli elmi delle fazioni**: Guardia di Aldoria (tabarro e barbuta), Gilda dei Mercanti (giubba e cappello con la piuma), Collegio Arcano (toga e cappello a punta), Ordine del Tempio (sopravveste ed elmo chiuso), Gente dei Campi (gilet e cappello di paglia), Fratellanza del Porto (giacca e tricorno), Culto dell'Occhio (saio e cappuccio) e Legione Nera (usbergo ed elmo cornuto). Hanno i colori della fazione; la rarità si vede nella gemma. Con i cappelli si vedono i capelli.
+- **Sei scudi nuovi**: torre, rotondo, chiodato, araldico, draconico e di cristallo.
+- Si trovano nel bottino come gli altri oggetti, con le loro icone nello zaino e i loro modellini a terra. Lo stesso stile dei modelli di sempre: pochi blocchi grossi.
+- Per gli sviluppatori: `src/base/78b_armeria.js` (modelli, nomi, icone) e `src/combattimento/8zzzzzzb_mosse.js` (mosse); `node tools/prova_armeria.js` prova tutto. Le chimere restano con i tipi classici.
+
+---
+
 ## 8.18.3 — L'insegna della Gazzetta (2 dicembre 2026)
 
 - L'insegna della Gazzetta ora sta sul bordo del tetto, sopra la porta, su due pali: prima era a metà muro e l'edificio la copriva in parte.

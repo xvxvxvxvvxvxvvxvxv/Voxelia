@@ -35,7 +35,7 @@ const SFORMA=(()=>{const V='#120c1e',V2='#1c1430',V3='#2a1e44',GL='#c8a8ff',EY='
   // il riflesso sfasato: per un attimo si vedono due contorni
   if(ph===3||ph===8){P(-.2+.07,-.13,10,.03,.26,11,'#5a3a8a');P(-.14+.07,-.11,22,.03,.22,9,'#5a3a8a')}
   F.push(L.map(q=>[q[0]*1.08,q[1]*1.08,Math.max(0,q[2])*1.15,q[3]*1.08,q[4]*1.08,Math.max(.05,q[5])*1.15,q[6]]))}
- return F})();
+ for(const L of F)L.cf=1;return F})();
 function senzaformaL(ph){return SFORMA[((ph|0)%12+12)%12]}
 {const m0=mkNpc;mkNpc=function(id,x,y,o){const e=m0(id,x,y,o);if(id==='senzaforma'){e.m=senzaformaL(0);e.sfo=1}return e}}
 // mentre lo si disegna cambia fase: cinque fasi al secondo, il giro intero in 2,4 secondi

@@ -7,6 +7,14 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.19.5 — Inspector Carlo fixed (December 2, 2026)
+
+- **Inspector Carlo no longer looks broken into pieces.** His model was drawn without sorting its blocks, so he looked squashed and jumbled: his head hollow like a bucket, his coat like a table. Now he's drawn like the hero and the other townsfolk, with his blocks in order, and he turns towards you when you're close or talking to him.
+- The model is also cleaner: arms along his sides, the notebook in his right hand and the pen in his left (they move with his arms), shorter coat tails so his legs show, the collar turned up only at the back and sides, and finer short grey hair.
+- The same goes for the man without form, who had the same problem.
+
+---
+
 ## 8.19.4 — Inspector Carlo at the Gazette (December 2, 2026)
 
 - **Inspector Carlo has arrived in Aldoria.** You'll find him in the Gazette's office, next to the archive. He comes from Andorra, the tropical city across the sea to the south, and he's hunting the Montalbo Butcher, as the papers call him.

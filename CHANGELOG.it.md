@@ -6,6 +6,14 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.19.5 — L'Ispettore Carlo sistemato (2 dicembre 2026)
+
+- **L'Ispettore Carlo non si vede più a pezzi.** Il suo modello veniva disegnato senza mettere in ordine i blocchi, così sembrava schiacciato e scomposto: la testa vuota come un secchio, l'impermeabile come un tavolo. Ora si disegna come l'eroe e gli altri abitanti, con i blocchi in ordine, e si gira verso di te quando gli sei vicino o ci parli.
+- Il modello è anche più pulito: le braccia lungo i fianchi, il taccuino nella mano destra e la penna nella sinistra (si muovono con le braccia), le falde dell'impermeabile più corte, così si vedono le gambe, il colletto alzato solo dietro e sui lati, i capelli grigi corti e più fini.
+- Vale anche per l'uomo senza forma, che aveva lo stesso problema.
+
+---
+
 ## 8.19.4 — L'Ispettore Carlo alla Gazzetta (2 dicembre 2026)
 
 - **L'Ispettore Carlo è arrivato ad Aldoria.** Lo trovi nella sede della Gazzetta, accanto all'archivio. Viene da Andorra, la città tropicale oltre il mare a sud, e insegue il Macellaio di Montalbo, «The Montalbo Butcher», come lo chiamano i giornali.

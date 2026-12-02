@@ -605,8 +605,34 @@ const _ct731=camTarget;camTarget=function(){const r=_ct731();if(document.body.cl
 function pathTo(gx,gy){const ok=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&WK(M[y][x]);if(ok(gx,gy))return path(P.px|0,P.py|0,gx,gy);
   const C=[];for(let r=1;r<=4;r++){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const x=gx+dx,y=gy+dy;if(ok(x,y))C.push([Math.hypot(dx,dy)+Math.hypot(x-P.px,y-P.py)*.05,x,y])}if(C.length)break}
   C.sort((a,b)=>a[0]-b[0]);for(const c of C.slice(0,6)){const p=path(P.px|0,P.py|0,c[1],c[2]);if(p.length||((P.px|0)===c[1]&&(P.py|0)===c[2]))return p}return[]}
+/* 8.19.1: PEZZI CHE SI COMPENETRANO. Due blocchi che entrano uno nell'altro (la cintura nel busto, la lama nel braccio, l'orlo
+   nello spallaccio) non hanno un ordine giusto: qualunque dei due si disegni per primo, l'altro gli passa attraverso o lo copre
+   tutto. Prima di ordinarli, a uno dei due si toglie la parte in comune (a quello che si rompe in meno pezzi): restano pezzi
+   che si toccano soltanto, e quelli l'ordine li sa mettere. Il risultato (tagli e ordine) si tiene in cache: la chiave arrotonda
+   le misure (1/100 in pianta, 1/2 in altezza, meno di un pixel), così le pose che si ripetono (passi, colpi) si calcolano una
+   volta. Con la grafica «Bassa» non si taglia niente (come prima della 8.19.1), per non pesare sui dispositivi lenti. */
+function isoSplit(R){if(R.length<2)return R;const EX=.004,EZ=.08;let L=R,changed=false;
+  const cut=(B,ix0,ix1,iy0,iy1,iz0,iz1)=>{const t=B.slice(6),x0=B[0],x1=B[0]+B[3],y0=B[1],y1=B[1]+B[4],z0=B[2],z1=B[2]+B[5],P=[];
+    const add=(X0,X1,Y0,Y1,Z0,Z1)=>{if(X1-X0>1e-4&&Y1-Y0>1e-4&&Z1-Z0>1e-3)P.push([X0,Y0,Z0,X1-X0,Y1-Y0,Z1-Z0,...t])};
+    add(x0,ix0,y0,y1,z0,z1);add(ix1,x1,y0,y1,z0,z1);add(ix0,ix1,y0,iy0,z0,z1);add(ix0,ix1,iy1,y1,z0,z1);add(ix0,ix1,iy0,iy1,z0,iz0);add(ix0,ix1,iy0,iy1,iz1,z1);return P};
+  for(let pass=0;pass<3;pass++){let any=false;const out=L.slice();
+    for(let i=0;i<out.length;i++){const a=out[i];if(!a)continue;
+      for(let j=i+1;j<out.length;j++){const c=out[j];if(!c)continue;
+        const ix0=Math.max(a[0],c[0]),ix1=Math.min(a[0]+a[3],c[0]+c[3]);if(ix1-ix0<=EX)continue;
+        const iy0=Math.max(a[1],c[1]),iy1=Math.min(a[1]+a[4],c[1]+c[4]);if(iy1-iy0<=EX)continue;
+        const iz0=Math.max(a[2],c[2]),iz1=Math.min(a[2]+a[5],c[2]+c[5]);if(iz1-iz0<=EZ)continue;
+        // si toglie la parte in comune a uno dei due: a quello che si rompe in meno pezzi (a parità, al più piccolo)
+        const Pa=cut(a,ix0,ix1,iy0,iy1,iz0,iz1),Pc=cut(c,ix0,ix1,iy0,iy1,iz0,iz1),va=a[3]*a[4]*a[5],vc=c[3]*c[4]*c[5];
+        const ta=Pa.length<Pc.length||Pa.length===Pc.length&&va<=vc;
+        any=true;if(ta){out[i]=null;out.push(...Pa);break}out[j]=null;out.push(...Pc)}}
+    L=out.filter(Boolean);changed=changed||any;if(!any||L.length>400)break}
+  return changed?L:R}
+const ISOC=new Map();
+function isoKey(R,odd){let k=(odd?'1':'0')+(SET.q===0?'b':'');for(const b of R)k+='|'+Math.round(b[0]*100)+','+Math.round(b[1]*100)+','+Math.round(b[2]*2)+','+Math.round(b[3]*100)+','+Math.round(b[4]*100)+','+Math.round(b[5]*2)+b[6]+(b.length>7?','+b.slice(7).join(','):'');return k}
 // ordine di disegno isometrico: per ogni coppia di pezzi che si sovrappongono sullo schermo, quello separato "dietro" lungo un asse va prima
-function isoOrder(R,odd){const n=R.length;if(n<2)return R;const K2=Math.SQRT2,e=.002,bb=new Array(n),key=new Float64Array(n);
+function isoOrder(R,odd){if(R.length<2)return R;const k=isoKey(R,odd);let o=ISOC.get(k);if(o){ISOC.delete(k);ISOC.set(k,o);return o}
+  o=isoOrder0(SET.q===0?R:isoSplit(R),odd).map(b=>b.slice());ISOC.set(k,o);if(ISOC.size>1500)ISOC.delete(ISOC.keys().next().value);return o}
+function isoOrder0(R,odd){const n=R.length;if(n<2)return R;const K2=Math.SQRT2,e=.002,bb=new Array(n),key=new Float64Array(n);
   for(let i=0;i<n;i++){const b=R[i],x0=b[0],x1=b[0]+b[3],y0=b[1],y1=b[1]+b[4],z0=b[2],z1=b[2]+b[5];
     bb[i]=odd?[x0,x1,y0,y1,z0,z1,-K2*y1*32,-K2*y0*32,K2*x0*16-z1,K2*x1*16-z0]:[x0,x1,y0,y1,z0,z1,(x0-y1)*32,(x1-y0)*32,(x0+y0)*16-z1,(x1+y1)*16-z0];
     key[i]=odd?(x0+x1)*8+(z0+z1)*.01:(x0+x1+y0+y1)*4+(z0+z1)*.01}

@@ -17,10 +17,16 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-145 versions, newest first.
+151 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [8.19.1](voxelia_v8.19.1.html) | December 2, 2026 | Model parts no longer pass through each other (hero, gear, characters, monsters) | 4,515 KB |
+| [8.19.0](voxelia_v8.19.0.html) | December 2, 2026 | The armoury: 12 new weapons with their own moves, faction armors and helmets, 6 new shields | 4,510 KB |
+| [8.18.3](voxelia_v8.18.3.html) | December 2, 2026 | The Gazette sign moved onto the roof edge, above the door | 4,483 KB |
+| [8.18.2](voxelia_v8.18.2.html) | December 2, 2026 | The Aldoria Gazette office: 15 old issues with newspaper-style pictures, Aldric in his cell in the true ending's Gazette | 4,482 KB |
+| [8.18.1](voxelia_v8.18.1.html) | December 2, 2026 | Malakar returns to the story: shard cutscenes in every game, Malakar's warnings, game-style dialogues, the real Palace of Tolomino | 4,453 KB |
+| [8.18.0](voxelia_v8.18.0.html) | December 2, 2026 | Act I · The Voices of Aldoria: seven chapters before the Lich King, the Cult of the Eye, the Palace of Tolomino, the secret phase and the Aldoria Gazette (the Story starts over) | 4,435 KB |
 | [8.17.2](voxelia_v8.17.2.html) | December 2, 2026 | Automatic uploads to itch.io; the itch.io browser version plays multiplayer on the online server | 4,360 KB |
 | [8.17.1](voxelia_v8.17.1.html) | December 1, 2026 | The left stick always works, even when you wake the controller by pushing it (Switch Pro and every other kind); stick tester in the settings | 4,358 KB |
 | [8.17.0](voxelia_v8.17.0.html) | December 1, 2026 | Play with any controller (Xbox, PlayStation, Nintendo, generic), menus with the controller, and every button and keyboard key can be changed | 4,352 KB |

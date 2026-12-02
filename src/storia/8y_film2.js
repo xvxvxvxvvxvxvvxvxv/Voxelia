@@ -246,9 +246,9 @@ const FILMS={
       flash:lt=>Math.max(0,.6-lt*.18),shake:lt=>lt<3.5?1-lt/3.5:0,act:[fA('hero',{hero:1,p:[14,19.5],f:'N'})],fx:lt=>fAboFall(lt)},
     {d:8,st:'occhio',cam:[[14,19.5,1.7],[14,19,2]],tx:'Malakar compare accanto a te. La luce fredda che lo avvolgeva si scalda. Per la prima volta da quella notte, il suo volto non è grigio.',
       act:[fA('hero',{hero:1,p:[14.8,19.6],f:'mg'}),fA('mg',{n:'malakar_re',ghostC:'#bfe6ff',ghost:1,p:[13.2,19.2],f:'hero',in:[.2,1],out:[3,2.6],free:1,glow:'160,210,255'}),fA('mv',{n:'malakar_re',p:[13.2,19.2],f:'hero',in:[3,2.6]})]},
-    Object.assign({d:9,cam:[[7.5,8,1.1],[7.5,10,1.2]],mus:'castello',tx:'All\'alba la città scopre la verità. Aldric viene arrestato per aver nascosto ciò che dormiva sotto Aldoria e per la morte di centinaia di cittadini. Con lui, il Ciambellano.',
+    Object.assign({d:9,cam:[[7.5,8,1.1],[7.5,10,1.2]],mus:'castello',tx:'All\'alba la città scopre la verità. Aldric viene arrestato per aver nascosto ciò che dormiva sotto Aldoria e per la morte di centinaia di cittadini. Il Ciambellano non fu mai trovato: della sua veste, laggiù, nessuno sa dire come ci sia arrivata.',
       drop:['re','ciambellano','guardia','guardia2'],
-      act:[fA('ald',{n:'aldric_p',go:[[7.5,4.5],[7.5,13.5]],v:.8,t0:.6}),fA('cia',{n:'ciambellano',go:[[8.6,5],[8.6,13.8]],v:.8,t0:.9}),fA('g1',{n:'guardia',go:[[6.3,4],[6.3,13]],v:.8,t0:.5}),fA('g2',{n:'guardia2',go:[[9.8,4.5],[9.8,13.4]],v:.8,t0:.8}),
+      act:[fA('ald',{n:'aldric_p',go:[[7.5,4.5],[7.5,13.5]],v:.8,t0:.6}),fA('g1',{n:'guardia',go:[[6.3,4],[6.3,13]],v:.8,t0:.5}),fA('g2',{n:'guardia2',go:[[9.8,4.5],[9.8,13.4]],v:.8,t0:.8}),
         fA('c1',{n:'sindaco',p:[3.5,8.5],f:[1,0]}),fA('c2',{n:'gemma',p:[3.5,10],f:[1,0]}),fA('c3',{n:'ryan',p:[12,8.6],f:[-1,0]}),fA('c4',{n:'tobia',p:[12,10.2],f:[-1,0]})]},{st:'in_castle'}),
     {d:8.5,st:'town',mus:'notte',dusk:.25,cam:[[6,51.5,1.5],[4.8,52.3,1.75]],drop:['moreau'],tx:'Le mura di Aldoria Vecchia vengono riaperte. Malakar lascia dei fiori davanti al cancello: per Elara, e per tutti quelli che bussavano.',
       act:[fA('mal',{n:'malakar_re',go:[[7.5,53.5],[3.5,52.5]],v:.8,t0:.3,f:[-1,0],kneel:0}),fA('fi',{L:()=>[[-.2,-.1,0,.4,.2,2,'#3a8a2a'],[-.18,-.08,2,.12,.12,1.5,'#ff8ab0'],[.02,-.06,2,.12,.12,1.5,'#ffd84a'],[-.08,.02,2.2,.12,.12,1.5,'#ffffff']],p:[2.6,52.4],free:1,noshadow:1,in:[5.2,1]}),
@@ -332,7 +332,7 @@ Object.assign(FILMS,{
       act:[fCab({p:[20.5,17.5],al:lt=>1-fMat(lt,1.4,4)}),fDoor(20.5,17.5,lt=>1-fSmooth((lt-.2)/.8)),fA('hero',{hero:1,go:[[19.5,19.6],[24.5,20.6]],v:.9,t0:5.6,f:'cab'})]},
     {d:6.5,st:'forest',night:.15,dusk:.45,tint:'rgba(255,170,100,.06)',cam:[[24.3,21.6,1.25],[23.8,23.6,.95]],tx:'Fine. Grazie per aver viaggiato con Voxelia Dimension.',title:'VOXELIA DIMENSION',big:1,tt:3.6,
       act:[fA('hero',{hero:1,go:[[24.5,20.6],[24.5,22.5],[27.5,26.5]],v:.9,t0:0})],fx:lt=>fFireflies(25,23,lt,6,4)}]}});
-const FLIST=()=>['giuramento',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','verofinale','tempesta','arrembaggio','tesoro'];
+const FLIST=()=>['giuramento','a1_arrivo',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','ciamb_divorato','verofinale','tempesta','arrembaggio','tesoro'];
 
 /* ---- dove partono nella storia ---- */
 const _storyF=story;story=function(s){const st0=P?P.st:-1;_storyF(s);const back=()=>{if(PA&&PA.ti)pn('txt')};

@@ -6,10 +6,82 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+<<<<<<< HEAD
+## 8.19.1 — No more parts passing through each other (December 2, 2026)
+
+- **Model parts no longer pass through each other.** Two blocks that went into each other (the belt into the body, the blade into the arm during a strike, the trim into the pauldron, the shield on the arm, the crest into the helmet) were drawn in the wrong order: one went through the other, or covered it completely and it vanished. Now, before drawing them, the shared part is taken away from one of the two (it can't be seen anyway): what's left are blocks that only touch, and the order always comes out right.
+- It applies to everything with a model: the hero and their gear, the city's characters, monsters, horses, the cutscene extras. Details that used to vanish show again: belts, gold trims, crests on the chest, the eyes of wolves and rats, the mummies' bandages.
+- The cuts are worked out once per pose and kept aside, so the game doesn't slow down. With the "Low" graphics preset everything stays as before.
+- For developers: `isoSplit()` and the `ISOC` cache in `src/base/8_main0_attivita.js`; `node tools/prova_armeria.js` also checks that no part is left inside another and how fast drawing is.
+
+---
+
+## 8.19.0 — The armoury (December 2, 2026)
+
+- **Twelve new weapons**, each with its own voxel model and its own moves: a chain of three strikes and a charged strike.
+  - **Katana**: Iaido, Return Cut, Wind Blade (bleeding); charged: Lightning Step.
+  - **Scimitar**: Crescent, Curved Backhand, Desert Spin; charged: Sand Vortex (slows).
+  - **Morning star**: strikes that make enemies bleed and the Bonebreaker (stuns and breaks armor); charged: Rain of Spikes.
+  - **Flail**: long-reaching Lash and Chain Backhand, the Windmill all around; charged: Spinning Chain.
+  - **Halberd**: Pole Thrust, Pole Slash, the wide Halberd Reap; charged: Overhead Strike, with a leap.
+  - **Greatsword**: two-handed slashes and the Giant's Blow (stuns); charged: Steel Wheel.
+  - **Rapier**: now a weapon of its own, with Thrust, Double Thrust and Deadly Lunge; charged: Flèche, a dash forward.
+  - **Double axe**: Double Cut, Axe Whirl; charged: Berserker Leap.
+  - **War hammer**: the heaviest, with the Shieldbreaker; charged: Shockwave (long stun).
+  - **Rune staff**: rune bolts, the Rune Chain over three enemies; charged: Rune Circle.
+  - **Dragon lance**: Dragon's Bite, Claw, Dragon's Tail; charged: Fire Breath.
+  - **Glaive**: long slashes and the Hook, which pulls the enemy towards you; charged: Reaper (drains life).
+- **The faction armors and helmets**: Aldoria's Guard (tabard and barbute), the Merchants' Guild (coat and feathered hat), the Arcane College (gown and pointed hat), the Temple (surcoat and great helm), the Fields (vest and straw hat), the Harbour Brotherhood (coat and tricorne), the Cult of the Eye (robe and hood) and the Black Legion (hauberk and horned helm). They have the faction's colours; the rarity shows in the gem. Hats show the hair underneath.
+- **Six new shields**: tower, round, spiked, heraldic, dragon and crystal.
+- They drop as loot like every other item, with their own backpack icons and their own models on the ground. Same style as the classic models: a few big blocks.
+- For developers: `src/base/78b_armeria.js` (models, names, icons) and `src/combattimento/8zzzzzzb_mosse.js` (moves); `node tools/prova_armeria.js` tests it all. Chimeras keep the classic types.
+
+---
+
+## 8.18.3 — The Gazette sign (December 2, 2026)
+
+- The Gazette sign now sits on the edge of the roof, above the door, on two posts: before it was halfway up the wall and the building partly covered it.
+
+---
+
+## 8.18.2 — The Aldoria Gazette office (December 2, 2026)
+
+- **The Gazette office.** The empty building at the bottom left of the city (by the walls on the river) is now the newspaper's office, with its sign above the door. Inside: desks, the printing press, stacks of paper, the archives and Tito, the editor.
+- **Fifteen old issues of the Gazette**, scattered around the office, tell the history of Aldoria from the first issue (Year 312 of the Crown): the mill, the lighthouse, the Library, the constellation of the Eye, Tolomino and his disappearance, the legend of the Founders, the bell without a bell-ringer, Aldric's coronation, the official version of the night of fire, the Lich King, those who return from the Void, the black candles and the vanished carts. Each has a newspaper-style picture. Read them all: 1000 gold. They can be reread from the Journal (K).
+- **The true ending's Gazette** has a photo of Aldric in his cell.
+- Developer panel: the "📖 Act I" tab has "The Gazette office".
+
+---
+
+## 8.18.1 — Malakar returns to the story (December 2, 2026)
+
+- **The shard cutscenes play in every game.** A cutscene seen once never played again, in any game: starting the Story over, the memories of Aldric and Malakar were gone. Now in the Story every game has its own list.
+- **Aldric explains why he hunts his brother**: he believes Malakar gave in to the darkness and shattered the Crown to take its power. You can ask the King (and the Moreau) about Malakar.
+- **Malakar warns the hero**: three new cutscenes, at the end of chapters 2, 4 and 6 (at the Temple, in the Peaks, at the harbour).
+- **Act I dialogues look like the rest of the game**: portrait, name, typewriter, one page at a time with "Continue". The legend questions are in the character's "Questions" list, and the character speaks the answer.
+- **The Palace of Tolomino is a real building**: from outside a large ruined palace with a caved-in roof and boarded windows; inside dull colours, wrecked machines, rubble, cobwebs, scattered papers and the dead portal. The exit leads back to Old Aldoria (it used to lead to town).
+- The arrival cutscene no longer shows two Chamberlains.
+
+---
+
+## 8.18.0 — Act I · The Voices of Aldoria (December 2, 2026)
+
+**The Story starts over.** Story games from before 8.18 can no longer be continued: opening one starts a new game, with a notice. The Crown splinters, Tomorrow and your Studio worlds are kept.
+
+- **Seven chapters before the Lich King.** After the oath the Story is no longer "go and fetch six splinters": each dungeon opens when you finish the chapter before it, with the people of the city. The Southern Road (Chamberlain Orsino and Captain Marcus, vanishing carts, goblins paid with Aldorian coins) → The Bells of the Night (Priestess Lia, the cemetery vigil, the Moreau, Old Ada) → The Stars of Khem (Astronomer Tolomeo, Archivist Oreste and the "reordered" registers, the astrolabe) → Those Who Return from the Void (Veteran Bruno and his son Livio, Ilva) → The Thinking Metal (Ettore, Borin, the cogwheel that moves by itself and the name of Tolomino) → The Ballad of the Founders (Viola, Anselmo's darkened lighthouse, Admiral Corvo) → The Reforged Crown (the Chamberlain wants the splinters; Aldric's last story).
+- **The three legends.** Aldric, the Moreau, Ada, Oreste, Tolomeo and Bruno answer new questions: the Chamberlain's cult of the Eye ("street rumours"), the Void ("nonsense, right?") and the war of the Founders, who built the Crown.
+- **The Cult of the Eye is watching you.** In every chapter a hooded figure watches you from afar and vanishes, or leaves something behind: a black candle with a note, torn pages, black wax on the lighthouse.
+- **The Palace of Tolomino**, in Old Aldoria: the inventor of Eldorian technology. Six secrets tell of his machines, the portal and how the cult found a way to change history, with a man who has no name.
+- **The secret phase.** In the battle against the Abomination, at phase 4, the Chamberlain and five cult members come in. When the cult falls the Abomination devours Orsino alive and, after the heart, rises again with his face: the Chamberlain of the Eye. Only Orsino's robe remains.
+- **The true ending rewritten and the Aldoria Gazette.** Aldric is arrested alone; the Chamberlain is nowhere to be found. After the arrest you read the newspaper's front page: the charges against the King and the other news of the city. It can be read again from the Journal (K).
+- **Developer panel:** the "📖 Act I" tab to pick and finish steps, open and close dungeons, trigger the apparitions, go to the palace, start from the secret phase and read the Gazette. The labels of the seventh heart and the truth are fixed.
+- For developers: `docs/STORIA.md` is the story timeline; `node tools/prova_atto1.js` tests all of Act I.
+=======
 ## 8.17.2 — Voxelia on itch.io, updated by itself (December 2, 2026)
 
 - **Every new version reaches the itch.io page by itself** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): a GitHub workflow uploads the browser version and the desktop client for Windows and Linux with itch.io's own tool (butler), only when something changed, marked with the version number.
 - **Multiplayer in the itch.io browser version.** On itch.io the game runs on an itch.io address, so it used to look for the multiplayer server there. The itch.io version now knows the address of the online server and plays with everyone else (same rooms as the website and the desktop client). The game served by your own server still connects to that server, as before.
+>>>>>>> origin/main
 
 ---
 

@@ -295,12 +295,16 @@ mushrooms, corals or boulders in the reality's colors, and the sky (day, sunset,
 ## Story Mode
 
 King Aldric entrusts the hero with the quest to recover the **six shards of the Voxel Crown**, guarded by the dungeon
-lords. Then there's the **Void Citadel**, where the Lich King Malakar waits. Aldoria also hides secrets, diary pages, a
+lords. Then there's the **Void Citadel**, where the Lich King Malakar waits. Since 8.18 the road goes through **Act I · The Voices of Aldoria**:
+seven chapters with the people of the city, and each dungeon opens when you finish the chapter before it. There are the
+three legends (the cult of the Eye, the Void, the war of the Founders), the **Cult of the Eye** watching you in every
+chapter, the **Palace of Tolomino** in Old Aldoria and, in the final battle, the secret phase of the **Chamberlain of the
+Eye**. Aldoria also hides secrets, diary pages, a
 walled-up quarter and more than one ending: the true ending is won beneath Old Aldoria, against the **Abomination**, in
 a five-phase battle.
 
 - **Cutscenes** shot in the game's real locations, with the characters and the hero wearing their own gear. The
-  **prologue** tells the story of the Crown in fourteen scenes. Every cutscene can be skipped with "Skip" and rewatched
+  **prologue** tells the story of the Crown in eleven scenes. Every cutscene can be skipped with "Skip" and rewatched
   from the menu.
 - **Choices**: the dungeon bosses surrender and you decide whether to spare them or finish them off. Your path (mercy,
   sword or balance) changes prices, allies and the epilogue. Every day the Wanderer in the square brings a dilemma.
@@ -440,6 +444,10 @@ Observatory. After each floor you pick a blessing (also from the altar in the mi
 - **Look** (C key): skin, hair, eyes, beard, clothes, cloak and build.
 - **Four slots**: weapon, helmet, armor and shield. Every item shows on the hero, with the same model as its icon in the
   backpack.
+- **The armoury** (8.19): 20 kinds of weapon, each with its own chain of three strikes and its charged strike (katana, scimitar,
+  morning star, flail, halberd, greatsword, rapier, double axe, war hammer, rune staff, dragon lance and glaive, besides the
+  classic ones); the armor and the helmet of eight factions (Aldoria's Guard, the Merchants' Guild, the Arcane College, the
+  Temple, the Fields, the Harbour Brotherhood, the Cult of the Eye and the Black Legion); 9 kinds of shield.
 - **Rarity**: Common, Rare, Epic, Legendary and Arena. Bosses also drop **unique items**.
 - **Borin's Forge**: complete sets, forging of rare and epic items and upgrades up to **+5**.
 - **Backpacks** from 24 up to 48 slots. Items can be locked, dropped, sold or destroyed.
@@ -824,6 +832,7 @@ a translation of their own. The game's logic never sees the translation.
 | `base/76_icone.js` | Pixel-art HUD icons |
 | `base/77_scene.js` | Scenic animations: camera shots, iris, banners, flying items |
 | `base/78_aspetto.js` | Hero's look, worn equipment models, portraits |
+| `base/78b_armeria.js` | The armoury (8.19): models, names and icons of the 12 new weapons, the faction armors and helmets, the 6 new shields |
 | `base/79_hudedit.js` | HUD editor |
 | `base/7_net.js` | Multiplayer (WebSocket to `server.js`), chat with links |
 | `base/8_main.js` | Animated menu, written music, story, square and city routines, castle, Malakar, animations, places, dialogue, characters' looks |
@@ -949,6 +958,7 @@ a translation of their own. The game's logic never sees the translation.
 | `sistemi/8zzzza_fermo.js` | When a window opens the hero stops; a click outside a window just closes it |
 | `combattimento/8zzzzb_elementi.js` | The nine elements of monsters, weapons and companions (fire, ice, lightning, water, poison, earth, wind, shadow, light) and their weaknesses |
 | `combattimento/8zzzzc_chimere.js` | Chimeras: weapons, armor and companions assembled from pieces of existing ones |
+| `combattimento/8zzzzzzb_mosse.js` | The moves of the armoury's weapons (8.19) |
 | `combattimento/8zzzzd_serraglio.js` | The Menagerie of Aldoria, the companions' home, with Selene the Tamer and her stations |
 | `combattimento/8zzzze_dungeon.js` | Every dungeon another dimension: rooms of different shapes, their own style and furniture |
 | `corona/8zzzzf_zaffiro.js` | Voxelia Dimension (7.55) and Aldoria 3026 (8.4) removed from the game; unlocking Tomorrow |
@@ -957,6 +967,11 @@ a translation of their own. The game's logic never sees the translation.
 | `combattimento/8zzzzr_notti.js` | Dangerous nights and invasions of Aldoria's quarters (8.6) |
 | `storia/8zzzzs_atto2.js` | Act II · The Buried City (8.8): Eldora, four dungeons, creatures, four bosses with phases, characters, dialogue, Memory Stones and cutscenes |
 | `sistemi/8zzzzt_dev86.js` | The developer panel's "☠ Threat and Act II" tab (8.6) |
+| `storia/8zzzzzu_atto1.js` | Act I · The Voices of Aldoria (8.18): the seven chapters, the locked dungeons, the three legends, the cult's apparitions, the arrival cutscene, games from before 8.18 |
+| `storia/8zzzzzv_tolomino.js` | The Palace of Tolomino in Old Aldoria and its six secrets (8.18) |
+| `storia/8zzzzzw_ciambellano.js` | The cult and the Chamberlain in the final battle, the secret phase, the rewritten true ending and the Aldoria Gazette (8.18) |
+| `sistemi/8zzzzzx_dev118.js` | The developer panel's "📖 Act I" tab (8.18) |
+| `storia/8zzzzzy_gazzetta.js` | The Aldoria Gazette office: the 15 old issues, the newspaper-style pictures, the true ending's Gazette (8.18.2) |
 | `combattimento/8zzzzk_bilancio.js` | Balancing: Champions per floor, Crypt, Forge, Jade Temple, Tomorrow at high levels (8.1); enemies, Champions and prices that follow your level (8.3) |
 | `corona/8zzzzh_corona80.js` | The Reunited Crown: the six shards, the Heart of the Crown and the Album |
 | `corona/8zzzzu_cuore89.js` | The Heart of the Crown remade (8.9): the six puzzle rooms, the Echo as a guide, the seventh fragment and its cutscene |
@@ -990,6 +1005,8 @@ sh build.sh             # regenerates src/9_changelog.js and voxelia.html, and c
 node server.js          # to try it with the server (or open voxelia.html in the browser)
 sh tools/verifica.sh    # the full check: build, syntax, versions and a test server
 node tools/prova.js     # the modes, the saves after a restart and two players online
+node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
+node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/bilancia.js  # a robot plays the dungeons and reports how much health each enemy costs ("storia" for Story only)
 ```
 

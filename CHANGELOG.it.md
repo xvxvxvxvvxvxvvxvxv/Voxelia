@@ -5,10 +5,82 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+<<<<<<< HEAD
+## 8.19.1 — Niente più pezzi che si compenetrano (2 dicembre 2026)
+
+- **I pezzi dei modelli non si attraversano più.** Due blocchi che entravano uno nell'altro (la cintura nel busto, la lama nel braccio durante il colpo, l'orlo nello spallaccio, lo scudo sul braccio, la cresta nell'elmo) venivano disegnati in un ordine sbagliato: uno passava attraverso l'altro, oppure lo copriva tutto e spariva. Ora, prima di disegnarli, si toglie a uno dei due la parte in comune, che tanto non si vede: restano blocchi che si toccano soltanto, e l'ordine viene sempre giusto.
+- Vale per tutto quello che ha un modello: l'eroe e il suo equipaggiamento, i personaggi della città, i mostri, i cavalli, le comparse dei filmati. Si vedono di nuovo dettagli che sparivano: le cinture, gli orli d'oro, gli stemmi sul petto, gli occhi dei lupi e dei ratti, le bende delle mummie.
+- I tagli si calcolano una volta per posa e si tengono da parte, così il gioco non rallenta. Con la grafica «Bassa» resta tutto come prima.
+- Per gli sviluppatori: `isoSplit()` e la cache `ISOC` in `src/base/8_main0_attivita.js`; `node tools/prova_armeria.js` controlla anche che non resti nessun pezzo dentro un altro e la velocità del disegno.
+
+---
+
+## 8.19.0 — L'armeria (2 dicembre 2026)
+
+- **Dodici armi nuove**, ognuna con il suo modello voxel e le sue mosse: tre colpi in catena e un colpo caricato.
+  - **Katana**: Iaido, Taglio di ritorno, Lama del vento (sanguinamento); caricato: Passo fulmineo.
+  - **Scimitarra**: Mezzaluna, Rovescio curvo, Giro del deserto; caricato: Vortice di sabbia (rallenta).
+  - **Mazza chiodata**: colpi che fanno sanguinare e lo Spezzaossa (stordisce e spezza la corazza); caricato: Pioggia di chiodi.
+  - **Flagello**: Frustata e Rovescio di catena a lunga portata, il Mulinello tutto intorno; caricato: Catena rotante.
+  - **Alabarda**: Affondo d'asta, Fendente d'asta, la Mietitura ad ampio raggio; caricato: Colpo dall'alto, con il salto.
+  - **Spadone**: fendenti a due mani e il Colpo del gigante (stordisce); caricato: Ruota d'acciaio.
+  - **Stocco**: ora è un'arma a sé, con Stoccata, Doppia stoccata e Affondo mortale; caricato: Flèche, uno scatto in avanti.
+  - **Ascia bipenne**: Doppio taglio, Turbine d'asce; caricato: Salto del berserker.
+  - **Martello da guerra**: il più pesante, con il Rompiscudi; caricato: Scossa (stordisce a lungo).
+  - **Bastone runico**: dardi runici, la Catena runica su tre nemici; caricato: Cerchio runico.
+  - **Lancia draconica**: Morso del drago, Artiglio, Coda del drago; caricato: Fiato di fuoco.
+  - **Falcione**: fendenti lunghi e l'Uncino, che tira il nemico verso di te; caricato: Mietitore (risucchia vita).
+- **Le armature e gli elmi delle fazioni**: Guardia di Aldoria (tabarro e barbuta), Gilda dei Mercanti (giubba e cappello con la piuma), Collegio Arcano (toga e cappello a punta), Ordine del Tempio (sopravveste ed elmo chiuso), Gente dei Campi (gilet e cappello di paglia), Fratellanza del Porto (giacca e tricorno), Culto dell'Occhio (saio e cappuccio) e Legione Nera (usbergo ed elmo cornuto). Hanno i colori della fazione; la rarità si vede nella gemma. Con i cappelli si vedono i capelli.
+- **Sei scudi nuovi**: torre, rotondo, chiodato, araldico, draconico e di cristallo.
+- Si trovano nel bottino come gli altri oggetti, con le loro icone nello zaino e i loro modellini a terra. Lo stesso stile dei modelli di sempre: pochi blocchi grossi.
+- Per gli sviluppatori: `src/base/78b_armeria.js` (modelli, nomi, icone) e `src/combattimento/8zzzzzzb_mosse.js` (mosse); `node tools/prova_armeria.js` prova tutto. Le chimere restano con i tipi classici.
+
+---
+
+## 8.18.3 — L'insegna della Gazzetta (2 dicembre 2026)
+
+- L'insegna della Gazzetta ora sta sul bordo del tetto, sopra la porta, su due pali: prima era a metà muro e l'edificio la copriva in parte.
+
+---
+
+## 8.18.2 — La sede della Gazzetta di Aldoria (2 dicembre 2026)
+
+- **La sede della Gazzetta.** L'edificio vuoto in basso a sinistra della città (vicino alle mura sul fiume) ora è la redazione del giornale, con l'insegna sopra la porta. Dentro: scrivanie, la stamperia, pile di carta, gli archivi e Tito, il direttore.
+- **Quindici numeri vecchi della Gazzetta**, sparsi nella sede, raccontano la storia di Aldoria dal primo numero (Anno 312 della Corona): il mulino, il faro, la Biblioteca, la costellazione dell'Occhio, Tolomino e la sua scomparsa, la leggenda dei Fondatori, la campana senza campanaro, l'incoronazione di Aldric, la versione ufficiale della notte di fuoco, il Re Lich, chi torna dal Vuoto, le candele nere e i carri scomparsi. Ognuno ha un'immagine in stile giornale. Letti tutti: 1000 oro. Si rileggono dal Diario (K).
+- **La Gazzetta del vero finale** ha la foto di Aldric in cella.
+- Pannello sviluppatore: nella scheda «📖 Atto I» c'è «La sede della Gazzetta».
+
+---
+
+## 8.18.1 — Malakar torna nella storia (2 dicembre 2026)
+
+- **I filmati dei frammenti si rivedono in ogni partita.** Un filmato visto una volta non ripartiva più, in nessuna partita: ricominciando la Storia da zero non si vedevano più i ricordi di Aldric e Malakar. Ora nella Storia ogni partita ha il suo elenco.
+- **Aldric racconta perché dà la caccia al fratello**: crede che Malakar abbia ceduto al lato oscuro e spezzato la Corona per prenderne il potere. Al Re (e al Moreau) si può chiedere di Malakar.
+- **Malakar avverte l'eroe**: tre filmati nuovi, alla fine dei capitoli 2, 4 e 6 (al Tempio, sui Picchi, al porto).
+- **I dialoghi dell'Atto I sono come quelli del gioco**: ritratto, nome, macchina da scrivere, una pagina alla volta con «Continua». Le domande delle leggende stanno nell'elenco «Domande» del personaggio, e la risposta la dice lui.
+- **Il Palazzo di Tolomino è un edificio vero**: da fuori un grande palazzo in rovina, con il tetto sfondato e le finestre sbarrate; dentro colori spenti, macchine distrutte, macerie, ragnatele, carte sparse e il portale spento. L'uscita riporta ad Aldoria Vecchia (prima portava in città).
+- Il filmato dell'arrivo non mostra più due Ciambellani.
+
+---
+
+## 8.18.0 — Atto I · Le voci di Aldoria (2 dicembre 2026)
+
+**La Storia ricomincia da zero.** Le partite della Storia di prima della 8.18 non si possono più continuare: aprendole parte una partita nuova, con un avviso. Le schegge della Corona, Tomorrow e i mondi di Studio restano.
+
+- **Sette capitoli prima del Re Lich.** Dopo il giuramento la Storia non è più «vai a prendere sei frammenti»: ogni dungeon si apre finendo il capitolo che lo precede, con i personaggi della città. La strada del sud (il Ciambellano Orsino e il Capitano Marcus, i carri che spariscono, i goblin pagati con monete di Aldoria) → Le campane della notte (la Sacerdotessa Lia, la veglia al cimitero, il Moreau, la Vecchia Ada) → Le stelle di Khem (l'Astronomo Tolomeo, l'Archivista Oreste e i registri «riordinati», l'astrolabio) → Chi torna dal Vuoto (il Veterano Bruno e suo figlio Livio, Ilva) → Il metallo che pensa (Ettore, Borin, l'ingranaggio che si muove da solo e il nome di Tolomino) → La ballata dei Fondatori (Viola, il faro spento di Anselmo, l'Ammiraglio Corvo) → La Corona riforgiata (il Ciambellano vuole i frammenti; l'ultima storia di Aldric).
+- **Le tre leggende.** Aldric, il Moreau, Ada, Oreste, Tolomeo e Bruno rispondono a domande nuove: il culto dell'Occhio del Ciambellano («voci di strada»), il Vuoto («sciocchezze, giusto?») e la guerra dei Fondatori, che costruirono la Corona.
+- **Il Culto dell'Occhio ti osserva.** In ogni capitolo un incappucciato ti guarda da lontano e sparisce, oppure lascia qualcosa: una candela nera con un biglietto, pagine strappate, cera nera sul faro.
+- **Il Palazzo di Tolomino**, ad Aldoria Vecchia: l'inventore della tecnologia eldoriana. Sei segreti raccontano le sue macchine, il portale e come il culto ha trovato il modo di cambiare la storia, con un uomo senza nome.
+- **La fase segreta.** Nella battaglia contro l'Abominio, alla fase 4, entrano il Ciambellano e cinque membri del culto. Quando il culto cade l'Abominio divora vivo Orsino e, dopo il cuore, si rialza con il suo volto: il Ciambellano dell'Occhio. Di Orsino resta solo la veste.
+- **Il vero finale riscritto e la Gazzetta di Aldoria.** Aldric viene arrestato da solo; il Ciambellano non si trova più. Dopo l'arresto si legge la prima pagina del giornale: le accuse contro il Re e le altre notizie della città. Si rilegge dal Diario (K).
+- **Pannello sviluppatore:** la scheda «📖 Atto I» per scegliere e finire i passi, aprire e chiudere i dungeon, far partire le apparizioni, andare al palazzo, cominciare dalla fase segreta e leggere la Gazzetta. Corrette le etichette del settimo cuore e della verità.
+- Per chi sviluppa: `docs/STORIA.md` è la timeline della storia; `node tools/prova_atto1.js` prova tutto l'Atto I.
+=======
 ## 8.17.2 — Voxelia su itch.io, aggiornato da solo (2 dicembre 2026)
 
 - **Ogni nuova versione arriva da sola sulla pagina itch.io** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): un workflow di GitHub carica la versione per browser e il client desktop per Windows e Linux con lo strumento di itch.io (butler), solo quando qualcosa è cambiato, segnati con il numero di versione.
 - **Multigiocatore nella versione per browser di itch.io.** Su itch.io il gioco gira su un indirizzo di itch.io, e il server del multigiocatore lo cercava lì. Ora la versione di itch.io conosce l'indirizzo del server online e gioca con tutti gli altri (le stesse stanze del sito e del client desktop). Il gioco servito dal tuo server si collega sempre a quel server, come prima.
+>>>>>>> origin/main
 
 ---
 

@@ -684,7 +684,6 @@ Object.assign(ENX,{
 "Stelline":"Little stars",
 "Pancia":"Belly",
 "Braccia muscolose":"Muscular arms",
-"Spadone":"Greatsword",
 "Sciabola":"Saber",
 "Bastone magico":"Magic staff",
 "Pistola":"Pistol",

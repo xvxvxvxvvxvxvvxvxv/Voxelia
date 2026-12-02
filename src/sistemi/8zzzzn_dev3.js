@@ -59,7 +59,7 @@ function dv3Hud(){let el=$('dv3hud');if(!DV3.hud||!started||!P){if(el)el.hidden=
 const dv3Need=()=>`<p>Avvia prima una partita (o entra in una zona dalla scheda 🗺 Zone).</p><button onclick="devStart();devRender()">▶ Partita di prova ad Aldoria</button>`;
 const dv3Chk=(k,n,d)=>`<div class="dvr"><span>${n}${d?`<br><small class="mu">${d}</small>`:''}</span><input type="checkbox" ${DV3[k]?'checked':''} onchange="DV3['${k}']=this.checked?1:0;dv3Hud();devRender()"></div>`;
 // storia e missioni
-const DV3V=[['st','Fase della storia (0-5)'],['te','Vero finale (0 no · 1 avviato · 2 visto)'],['s7','Capitolo dei pirati'],['key','Chiave delle prigioni'],['tru','Tesoro del Capitano'],['sec','Passaggi segreti'],['dreamt','Sogni fatti'],['slp','Notti dormite'],['hc','Sfida'],['kills','Nemici sconfitti'],['unl','Luoghi aperti'],['runs','Dungeon vinti'],['done','Cose fatte'],['seen','Cose viste']];
+const DV3V=[['st','Fase della storia (0-5)'],['te','Vero finale (0 no · 1 avviato · 2 visto)'],['s7','Settimo cuore (0 no · 1 trovato · 2 mostrato al Re)'],['key','Chiave delle prigioni'],['tru','Verità su Aldoria Vecchia'],['sec','Passaggi segreti'],['dreamt','Sogni fatti'],['slp','Notti dormite'],['hc','Sfida'],['kills','Nemici sconfitti'],['unl','Luoghi aperti'],['runs','Dungeon vinti'],['done','Cose fatte'],['seen','Cose viste']];
 function dv3QNpc(id){for(const n in NPCS)if(NPCS[n].qs&&NPCS[n].qs.includes(id))return n;return''}
 function dv3Q(id,a){const T=QT[id];if(!T)return;let q=P.q.find(x=>x.id===id);
   if(a==='r'){if(q)P.q.splice(P.q.indexOf(q),1);delete P.qd[id];dvSay('Azzerata: '+T.ti);npcMarks();return}

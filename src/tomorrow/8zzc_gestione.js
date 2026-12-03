@@ -11,7 +11,7 @@ Object.assign(RESN,{pietra:'Pietra',argilla:'Argilla',ferro:'Ferro'});Object.ass
 Object.assign(RESM,{
   pietra:()=>[[-.24,-.16,0,.28,.24,9,'#8a8a90'],[0,-.08,0,.22,.22,13,'#9a9aa2'],[-.12,.08,0,.2,.16,6,'#7a7a82'],[-.02,-.04,13,.12,.12,2,'#b0b0b8']],
   argilla:()=>[[-.22,-.12,0,.24,.2,6,'#a8603a'],[.02,-.06,0,.2,.18,8,'#b8704a'],[-.08,.08,0,.18,.14,5,'#9a5432'],[0,-.02,8,.1,.08,1.5,'#d8906a',1.1]],
-  ferro:()=>[[-.24,-.16,0,.3,.26,11,'#5a5a62'],[.02,-.08,0,.22,.22,14,'#4a4a52'],[-.16,-.1,6,.08,.02,3,'#c06a3a',1.1],[.08,-.08,9,.06,.02,3,'#d8d8e0',1.3],[-.02,.02,14,.1,.1,2,'#6a6a72']]});
+  ferro:()=>[[-.24,-.16,0,.3,.26,11,'#5a5a62'],[.02,-.08,0,.22,.22,14,'#4a4a52'],[-.16,.1,6,.08,.02,3,'#c06a3a',1.1],[.08,.14,9,.06,.02,3,'#d8d8e0',1.3],[-.02,.02,14,.1,.1,2,'#6a6a72']]});
 const SETMAT=['legna','pietra','argilla','ferro'],SETMI={legna:'🪵',pietra:'🪨',argilla:'🧱',ferro:'⛓',g:'💰'};
 // i materiali si trovano nelle terre selvagge, ognuno dove è più comune
 for(const[b,L]of[['prato',['pietra','argilla']],['bosco',['pietra','ferro','legna']],['deserto',['pietra','argilla']],['neve',['pietra','ferro']],['cenere',['ferro','pietra']]])if(TWRES[b])TWRES[b].push(...L);

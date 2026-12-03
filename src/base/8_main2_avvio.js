@@ -2,7 +2,10 @@
 /* ================= avvio, salvataggi, menu ================= */
 function contHTML(){const s=LS.get(SAVEK,null);$('cont').innerHTML=s&&s.p?`<button class="mbtn cont" onclick="contGame()">${ico('gioca',24)}<span><b>Continua: ${esc(s.name)}</b><small>Livello ${s.p.lv|0} · ${DFS[s.df]?DFS[s.df].n:''} · frammenti ${(s.p.sh||[]).length}/6 · salvato ${esc(new Date(s.t).toLocaleString(i18Loc()))}</small></span></button>`:'';menuPort();
   if(s){if(!$('nm').value)$('nm').value=s.name||'';if(!$('rc').value)$('rc').value=s.code||''}}
-function newGame(d){if(!LS.get('voxelia_intro',0)){const s0=LS.get(SAVEK,null);if(!(s0&&s0.p)){LS.set('voxelia_intro',1);playIntro(()=>begin(d,null));return}}const s=LS.get(SAVEK,null);if(s&&s.p){ovrStory(s,()=>begin(d,null));return}begin(d,null)}
+// 9.0.3: ogni personaggio nuovo parte dal prologo (prima solo il primissimo della vita del browser: chi ricominciava non
+// lo vedeva più). Si può saltare come ogni filmato; con le scene della storia spente non parte.
+function newGame(d){const go=()=>{LS.set('voxelia_intro',1);if(SET.film===0)begin(d,null);else playIntro(()=>begin(d,null))};
+  const s=LS.get(SAVEK,null);if(s&&s.p){ovrStory(s,go);return}go()}
 function contGame(){const s=LS.get(SAVEK,null);if(s&&s.p)begin(s.df|0,s)}
 function begin(d,s){cineReset();MODE='story';DIM=null;PPJ=[];document.body.classList.remove('dimm');auInit();DF=DFS[d]||DFS[1];P=newP();gndLoad(s&&s.gnd);
   if(s){for(const k in s.p)if(s.p[k]!=null)P[k]=s.p[k];P.ap=apFix(P.ap||APM);for(const it of P.inv.concat(eqs()))if(!it.u)it.u=uid();if(!P.eq.w)P.eq.w={u:uid(),s:'w',r:0,v:3,n:'Pugnale',p:0}}

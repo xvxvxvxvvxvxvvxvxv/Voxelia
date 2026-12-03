@@ -843,11 +843,11 @@ function gateTick(dt){gateFit();for(const e of ents){if(e.st!=='cancello')contin
 GSTY.mare={p:'#e8e4dc',c:'#2a5a8a',l:'#3a5a7a',l2:'#2a4a6a',h:'#d4af37'};
 /* porte orientate sulla faccia giusta del muro */
 function doorL(f){const C='#5a3818',T='#3a2a1a',G='#d4af37';
-  if(f==='s')return[[-.3,.46,0,.6,.08,22,C],[-.34,.46,22,.68,.1,3,T],[.16,.45,10,.05,.03,3,G]];
+  if(f==='s')return[[-.3,.46,0,.6,.08,22,C],[-.34,.46,22,.68,.1,3,T],[.16,.54,10,.05,.03,3,G]];
   if(f==='w')return[[-.54,-.3,0,.08,.6,22,C],[-.56,-.34,22,.1,.68,3,T],[-.48,.16,10,.03,.05,3,G]];
-  if(f==='e')return[[.46,-.3,0,.08,.6,22,C],[.46,-.34,22,.1,.68,3,T],[.45,.16,10,.03,.05,3,G]];
+  if(f==='e')return[[.46,-.3,0,.08,.6,22,C],[.46,-.34,22,.1,.68,3,T],[.54,.16,10,.03,.05,3,G]];
   return[[-.3,-.54,0,.6,.08,22,C],[-.34,-.56,22,.68,.1,3,T],[.16,-.48,10,.05,.03,3,G]]}
-const exitL=()=>[[-.38,-.07,0,.1,.14,26,'#4a3018'],[.28,-.07,0,.1,.14,26,'#4a3018'],[-.38,-.09,26,.76,.18,4,'#3a2a1a'],[-.28,-.04,0,.56,.08,24,'#6b4a2b'],[.12,.04,11,.05,.03,3,'#d4af37'],[-.2,-.02,20,.4,.04,2,'#8a6a42']];
+const exitL=()=>[[-.38,-.07,0,.1,.14,26,'#4a3018'],[.28,-.07,0,.1,.14,26,'#4a3018'],[-.38,-.09,26,.76,.18,4,'#3a2a1a'],[-.28,-.04,0,.56,.08,24,'#6b4a2b'],[.12,.04,11,.05,.03,3,'#d4af37'],[-.2,.04,20,.4,.03,2,'#8a6a42']];
 /* maestria: l'arma che usi di più si potenzia combattendo */
 function wmHit(){const w=P&&P.eq.w;if(!w)return;w.wx=(w.wx||0)+1;const ml=w.ml||0;if(ml>=10)return;const need=Math.round(20*Math.pow(ml+1,1.5));
   if(w.wx>=need){w.wx-=need;w.ml=ml+1;flt(P,'⚔ Maestria '+w.ml+': '+w.n,'#ffd84a');if(cineOK()){sparks(P.px,P.py,16,['#ffd84a','#ffffff'],70);banner('Maestria +'+w.ml,w.n+' colpisce più forte (+'+(w.ml*4)+'%)','spada')}else msg(w.n+': maestria '+w.ml);jingle([67,71,74,79],.08,'triangle');hud()}}
@@ -1082,6 +1082,12 @@ const DCF=[{d:6.5,tx:'L\'ultima epoca è in ordine. La Cabina riparte, come una 
 // l'italiano e la traduzione arrivava dopo, frase per frase: la frase che si stava scrivendo restava in italiano finché
 // non era finita, e il ritmo era quello del testo italiano. Il riquadro è segnato «nol», così non si traduce due volte.
 function cineTx(S2,f){const v=S2[f||'tx']||'';if(SET.lang==='it'||typeof trText!=='function'||!v)return v;const k='__tr_'+(f||'tx');if(!S2[k]||S2[k][0]!==SET.lang)S2[k]=[SET.lang,trText(v)];return S2[k][1]}
+/* 9.0.3: l'ordine delle cose sulla stessa diagonale. Prima contava solo py: due oggetti vicini potevano essere disegnati
+   nell'ordine sbagliato, e scambiarsi di posto da un fotogramma all'altro appena uno si muoveva o la lista cambiava
+   (il «lampeggio» degli oggetti sovrapposti). Ora conta la profondità vera (px+py), poi py, poi l'altezza, e alla fine un
+   numero fisso dato a ogni oggetto la prima volta che si disegna: a parità di tutto l'ordine non cambia mai. */
+const ENTN=new WeakMap();let ENTC=0;const entNo=e=>{let n=ENTN.get(e);if(n==null){n=++ENTC;ENTN.set(e,n)}return n};
+function entCmp(a,b){const d=(a.px+a.py)-(b.px+b.py);if(Math.abs(d)>.002)return d;const y=a.py-b.py;if(Math.abs(y)>.002)return y;const z=(a.az||0)-(b.az||0);if(z)return z;return entNo(a)-entNo(b)}
 function playCine(L,mus,cb){auInit();CN={L,t:0,cb,shown:''};$('menu').style.display='none';let el=$('cine2');
   if(!el){el=document.createElement('div');el.id='cine2';el.innerHTML='<div class="itx" id="ctx"></div><button class="iskip" onclick="cineSkip()">Salta ▸</button>';document.body.appendChild(el)}el.style.display='flex';music(mus)}
 function cineSkip(){if(!CN)return;const cb=CN.cb;CN=null;const el=$('cine2');if(el)el.style.display='none';if(cb)cb()}
@@ -1611,7 +1617,7 @@ function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk===
   else if(e.k==='en'){L=e.m;top=e.boss?70:40;if(L.rg){top=L.top+6;fc=rigFace(e);L=rigPose(L,e)}else{rigFace(e);if(!L.hm)L=oldPose(L,e)}}
   else if(e.k==='npc'){L=e.m;top=e.nid==='gatto'?18:e.nid==='re'?46:40;if(e.torch&&NK>.05){nlight(e.px,e.py,30,130,'255,170,80',.8);if(SET.ultra)GLOW.push([e.px,e.py,30,40,'255,170,80',.3])}if(L&&L.rg&&L.g&&!e.ghost){top=L.top+6;fc=npcFace(e);L=npcPose(L,e)}else if(L&&L.cf&&!e.ghost){fc=npcFace(e)}}
   else if(e.k==='ch'){L=[[-.3,-.22,0,.6,.44,9,e.rich?'#5a2a8a':'#8a5a2a'],[-.3,-.22,9,.6,.44,4,'#f5c342']];top=20}
-  else if(e.k==='board'){L=[[-.4,-.05,0,.08,.08,30,'#5a4a3a'],[.32,-.05,0,.08,.08,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#8a6a42'],[-.38,-.02,16,.2,.02,6,'#f4f0e0'],[-.1,-.02,18,.24,.02,8,'#f4f0e0'],[.18,-.02,15,.18,.02,7,'#f4f0e0']];top=40}
+  else if(e.k==='board'){L=[[-.4,-.13,0,.08,.07,30,'#5a4a3a'],[.32,-.13,0,.08,.07,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#8a6a42'],[-.38,0,16,.2,.02,6,'#f4f0e0'],[-.1,0,18,.24,.02,8,'#f4f0e0'],[.18,0,15,.18,.02,7,'#f4f0e0']];top=40}
   else if(e.k==='shard'){const u=Math.sin(t*3)*4,r=t%6.28;L=[[-.12,-.12,12+u,.24,.24,18,'#ffd84a'],[-.06,-.06,30+u,.12,.12,6,'#fff6c0'],[-.2,-.04,18+u,.4,.08,6,'#ffcc33']];top=48;if(r>3)L.push([-.04,-.2,18+u,.08,.4,6,'#ffcc33'])}
   else if(e.k==='lore'){const u=Math.sin(t*3)*3;L=[[-.2,-.08,8+u,.4,.16,3,'#f4e8c8'],[-.24,-.1,8+u,.06,.2,4,'#a0703a'],[.18,-.1,8+u,.06,.2,4,'#a0703a']];top=26}
   else if(e.k==='figura'){L=FIGL();top=0}else if(e.k==='letto'){L=[[-.2,-.2,0,.4,.4,10,'#6a4a2a'],[-.05,-.05,10,.1,.1,6,'#f4f0e0'],[-.03,-.03,16,.06,.06,3,'#ffcc33',1.3]];top=22}else if(e.k==='c100'){L=C100L(e);top=22}else if(e.k==='vaso'){L=VASOL();top=22}else if(e.k==='console'){L=consoleL();top=52}else if(e.k==='clue'){L=[[-.08,-.08,4+Math.sin(t*3+e.px)*2,.16,.16,6,'#fff2a0',1.4],[-.14,-.14,1,.28,.28,1,'#ffe08a',1.2]];top=22}else if(e.k==='stash'){L=[[-.35,-.25,0,.7,.5,12,'#5a2a6a'],[-.37,-.27,12,.74,.54,4,'#d4af37'],[-.08,.25,6,.16,.03,5,'#d4af37']];top=24}else if(e.k==='ship'){L=shipL(e);top=0;if(NK>.02)nlight(e.px-e.ex*.5,e.py-e.ey*.5,24,150,'255,200,120',.6)}else if(e.k==='res'){L=RESM[e.r]();top=24}else if(e.k==='fs'){const u=Math.sin(t*3+e.px)*1.5;L=[[e.ox-.06,e.oy-.06,-3+u,.12,.12,5,'#e8483a'],[e.ox-.05,e.oy-.05,2+u,.1,.1,3,'#ffffff'],[e.ox-.01,e.oy-.01,5+u,.02,.02,6,'#3a3a3a']];top=22}
@@ -1636,11 +1642,11 @@ function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk===
 function portalL(e){const c=e.col,u=Math.sin(t*3)*3;switch(e.st){
   case 'cancello':return gateL(e);case 'cabina':return cabinaL();case 'pozzo':return wellL(e);
   case 'door':return doorL(e.face);case 'exit':return ZZ&&ZZ.dg?portalL(Object.assign({},e,{st:''})):exitL();
-  case 'gate':return[[-.5,-.15,0,.16,.3,30,'#7b7f89'],[.34,-.15,0,.16,.3,30,'#7b7f89'],[-.5,-.15,30,1,.3,6,'#7b7f89'],[-.34,-.05,4+u*.3,.68,.1,24,c],[-.3,-.04,8,.6,.08,16,'#ffffff']];
+  case 'gate':return[[-.5,-.15,0,.16,.3,30,'#7b7f89'],[.34,-.15,0,.16,.3,30,'#7b7f89'],[-.5,-.15,30,1,.3,6,'#7b7f89'],[-.34,-.05,4+u*.3,.68,.1,24,c],[-.3,.04,8,.6,.02,16,'#ffffff']];
   case 'dun':return[[-.55,-.3,0,.2,.6,34,'#4a4a52'],[.35,-.3,0,.2,.6,34,'#4a4a52'],[-.55,-.3,34,1.1,.6,8,'#3a3a42'],[-.35,-.2,0,.7,.4,30,'#0a0a10'],[-.25,-.1,6+u,.5,.2,18,c],[-.6,-.35,42,1.2,.7,4,'#5a5a62']];
   case 'down':return[[-.4,-.4,0,.8,.8,2,'#2a2a2a'],[-.4,-.4,2,.8,.2,8,'#4a4a52'],[-.4,-.2,2,.8,.2,5,'#3a3a42'],[-.4,0,2,.8,.2,2,'#2a2a32'],[-.15,-.15,14+u,.3,.3,10,c]];
   case 'up':return[[-.4,-.4,0,.8,.2,24,'#5a5a62'],[-.4,-.2,0,.8,.2,18,'#55555d'],[-.4,0,0,.8,.2,12,'#505058'],[-.4,.2,0,.8,.2,6,'#4a4a52'],[-.15,-.15,30+u,.3,.3,10,c]];
-  case 'void':{const r=(t*2)%6.28;return[[-.45,-.1,0,.12,.2,40,'#2a1a3a'],[.33,-.1,0,.12,.2,40,'#2a1a3a'],[-.33,-.05,4,.66,.1,32,c],[-.2+Math.cos(r)*.15,-.03,14+Math.sin(r)*8,.1,.06,8,'#ffffff']]}
+  case 'void':{const r=(t*2)%6.28;return[[-.45,-.1,0,.12,.2,40,'#2a1a3a'],[.33,-.1,0,.12,.2,40,'#2a1a3a'],[-.33,-.05,4,.66,.1,32,c],[-.2+Math.cos(r)*.15,.04,14+Math.sin(r)*8,.1,.02,8,'#ffffff']]}
   default:return[[-.4,-.4,0,.14,.14,34,'#99aabb'],[.26,-.4,0,.14,.14,34,'#99aabb'],[-.4,.26,0,.14,.14,34,'#99aabb'],[.26,.26,0,.14,.14,34,'#99aabb'],[-.18,-.18,6+u,.36,.36,16,c]]}}
 
 /* ================= particelle e luci ================= */
@@ -1674,7 +1680,7 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   fcPaint();if(fast)fastWater();
   const by={},cvx=W/2/S+170,cvy=H/2/S+230;for(const e of ents.concat(P,NET.list)){if(e.k!=='ship'){const ex=PX(e.px,e.py)-camX,ey=PY(e.px,e.py,0)-camY;if(ex>cvx||ex<-cvx||ey>cvy||ey<-cvy)continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
   const vx=W/2/S+100,vy0=H/2/S+60,vy1=H/2/S+160;
-  if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort((a,b)=>a.py-b.py).forEach(ent)}
+  if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
   for(const p of PJ){box(p.x-.08,p.y-.08,18,.16,.16,8,p.c,1.2)}if(NAV)navDraw();warDraw();seaOverlay();if(FSH)fishDraw();if(Zk==='sogno')dreamOverlay();if(Zk==='vecchia'||Zk==='culto')vecOverlay();if(DARKZ.has(Zk))darkOverlay();if(Zk==='occhio')occOverlay();if(PPJ.length)ppjDraw();if(Zk==='dim_vit')fogDraw();
   if(SET.ultra&&!z.dg)glows();
   if(SET.ultra&&SET.sky&&out)cloudShadows();

@@ -637,7 +637,7 @@ function trueEnding(){P.te=2;P.g+=10000;goldFly(10000);gainXP(6000);P.pot+=10;co
   for(const x of[it,it2]){if(P.inv.length<INV)P.inv.push(x);else ents.push({k:'dr',px:P.px,py:P.py,it:x})}save();started=0;document.body.classList.remove('ig');PM=0;$('pn').style.display='none';bnClear();
   playCine(ENDC,'notte',()=>{started=1;document.body.classList.add('ig');last=performance.now();load('in_castle','town');banner('Il vero finale','L\'Occhio è chiuso per sempre · Re Malakar regna su Aldoria','corona');
     PA={ti:'Il vero finale',tx:'Hai scoperto la verità e hai chiuso l\'Occhio per sempre.\n\nRe Malakar ti attende nella sala del trono. Aldric è nelle prigioni del castello: a tutti e due puoi chiedere ciò che vuoi sapere.\n\nRicompense: 10.000 oro, 6.000 esperienza, 10 pozioni, la Lama dell\'Alba e il Diadema della Verità.'};pn('txt');save()})}
-function drawLB(L,x,y,zo,f){for(const b of L)box(x+b[0],y+b[1],b[2]+zo,b[3],b[4],b[5],b[6],f)}
+function drawLB(L,x,y,zo,f){if(L&&L.length>1&&typeof isoAuto==='function')L=isoAuto(L);for(const b of L)box(x+b[0],y+b[1],b[2]+zo,b[3],b[4],b[5],b[6],f)}
 const TCF=new Set(['throne','throne2','cell','abofall','ghostlight','trial','coronation','dawn']);
 function truthCine(lt,f){g.setTransform(DPR,0,0,DPR,0,0);const G={throne:['#1a1420','#3a2a30'],throne2:['#1a1420','#3a2a30'],cell:['#05060c','#141826'],abofall:['#0a0404','#2a0a0a'],ghostlight:['#06080c','#1a2430'],trial:['#2a2a38','#7a6a5a'],coronation:['#4a7ad0','#f5d08a'],dawn:['#5a8ad0','#f8b878']}[f];
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,G[0]);gr.addColorStop(1,G[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);const sc=Math.min(W,H)/440;introSc(sc,0,0);
@@ -1401,7 +1401,9 @@ function npcModel(id,o,e){const d=NPCS[id]||{},seed=(hs?hs(id+'|'+(o.n||d.n||'')
     case 'mane':A('hd',-.18,-.16,28,.36,.31,2.6,hcol);A('hd',-.06,.06,29.5,.12,.12,2.5,hcol);A('hd',-.17,-.17,20,.34,.06,9,hcol);A('hd',-.06,-.24,13,.12,.08,16,hcol);A('hd',-.04,-.3,8,.08,.07,8,hcol);A('hd',-.2,-.1,21,.04,.16,7,hcol);A('hd',.16,-.1,21,.04,.16,7,hcol);break}
   const hair1=X.length;
   // barba e baffi
-  switch(bs_){case 'full':A('hd',-.15,.1,19.5,.3,.05,4.5,bcol);A('hd',-.155,-.03,20,.02,.15,5,bcol);A('hd',.135,-.03,20,.02,.15,5,bcol);A('hd',-.1,.13,22,.2,.02,1.1,bcol);break;
+  // 9.0.3: la barba piena finisce un filo dietro al piano degli occhi: prima sporgeva di più e, con i pezzi nell'ordine giusto,
+  // l'occhio sopra sembrava bucarla
+  switch(bs_){case 'full':A('hd',-.15,.1,19.5,.3,.034,4.5,bcol);A('hd',-.155,-.03,20,.02,.15,5,bcol);A('hd',.135,-.03,20,.02,.15,5,bcol);A('hd',-.1,.13,22,.2,.02,1.1,bcol);break;
     case 'long':A('hd',-.12,.1,11.5,.24,.06,12.5,bcol);A('hd',-.1,.13,22,.2,.02,1.1,bcol);A('hd',-.155,-.03,19,.02,.15,6,bcol);A('hd',.135,-.03,19,.02,.15,6,bcol);break;
     case 'mous':A('hd',-.1,.13,22.1,.2,.02,1.1,bcol);break;
     case 'bigmous':A('hd',-.15,.13,21.8,.3,.025,1.4,bcol);A('hd',-.18,.13,22.6,.04,.025,1.3,bcol);A('hd',.14,.13,22.6,.04,.025,1.3,bcol);break;
@@ -1413,7 +1415,10 @@ function npcModel(id,o,e){const d=NPCS[id]||{},seed=(hs?hs(id+'|'+(o.n||d.n||'')
   // 7.12: sotto un cappello i capelli si tagliano all'altezza della tesa (prima la calotta dei capelli, più larga della cupola del
   // cappello, spuntava ai lati e sopra: si vedeva nei filmati); corone, diademi, fiori, fiocchi e fasce stanno sopra i capelli
   {const cz=ht==='scarf'?27:/^(none|crown|diadem|flower|bow|headband|bandage|R)$/.test(ht)?99:28.3;if(cz<99)for(let i=hair1-1;i>=hair0;i--){const b=X[i];if(b[3]>=cz)X.splice(i,1);else if(b[3]+b[6]>cz)b[6]=cz-b[3]}}
-  switch(ht){case 'crown':HL(HT.crown());break;case 'helmet':HL(HT.helmet(hc1,hc2||null));break;case 'tricorn':HL(HT.tricorn(hc1));break;case 'cowboy':HL(HT.cowboy(hc1));break;
+  // 9.0.3: la corona si appoggia sulla calotta dei capelli (prima ci stava dentro: con i pezzi in ordine giusto il bianco dei
+  // capelli copriva la corona e la fronte del Re)
+  const hairTop=(()=>{let t=0;for(let i=hair0;i<hair1;i++){const b=X[i];if(b&&b[1]<=-.1&&b[1]+b[4]>=.1&&b[2]<=-.1&&b[2]+b[5]>=.1)t=Math.max(t,b[3]+b[6])}return t})();
+  switch(ht){case 'crown':{const dz=Math.max(0,hairTop-.5-28.5);HL(HT.crown().map(q=>{const r=q.slice();r[3]+=dz;return r}))}break;case 'helmet':HL(HT.helmet(hc1,hc2||null));break;case 'tricorn':HL(HT.tricorn(hc1));break;case 'cowboy':HL(HT.cowboy(hc1));break;
     case 'bowler':HL(HT.bowler());break;case 'bandana':HL(HT.bandana(hc1));break;case 'hood':HL(HT.hood(hc1));break;
     case 'cap':A('hd',-.16,-.13,28.4,.32,.27,2.2,hc1);A('hd',-.13,.12,28.4,.26,.09,.8,shx(hc1,.8));break;
     case 'sailor':A('hd',-.155,-.125,28.4,.31,.26,2.6,hc1==='#555555'?'#f4f4f0':hc1);A('hd',-.16,-.13,28.4,.32,.27,.8,'#2a4a8a');break;
@@ -1592,4 +1597,4 @@ function paintNpc(c,e,tm,talking){const dp=Math.min(2,window.devicePixelRatio||1
   let top=0;for(const p of L)top=Math.max(top,(p[2]||0)+(p[5]||0));top=Math.max(14,Math.min(top,46));
   const sc=Math.min(2.9,(h-12)/(top*.85+4)),oy=16+(top+2)*sc+Math.sin(tm*2)*.6;
   const og=g;g=q;try{g.setTransform(sc*dp,0,0,sc*dp,w/2*dp,oy*dp);if(L.rg&&L.g)L=npcPose(L,e);else if(talking&&!e.slp&&L.length>5&&L.hm)L=talkA(L);
-    if(L.hm||L.rg||L.length<40)drawHero(L,0,0,0,0,0);else drawL(L,0,0,0,0)}catch(err){}finally{g=og}}
+    if(L.hm||L.rg||L.cf||L.length<40)drawHero(L,0,0,0,0,0);else drawL(L,0,0,0,0)}catch(err){}finally{g=og}}

@@ -215,7 +215,13 @@ FILMS.a1_arrivo={n:T88('Atto I · Le voci di Aldoria','Act I · The Voices of Al
   {d:7,st:'in_castle',drop:['ciambellano'],cam:[[12.5,15,1.25],[12.5,13.6,1.55]],who:T88('Il Ciambellano Orsino','Chamberlain Orsino'),
     tx:T88('Dall\'alto del castello, qualcuno segue ogni tuo passo. «Un eroe nuovo» sussurra il Ciambellano. «Teniamolo d\'occhio.»','From high in the castle, someone follows your every step. "A new hero," whispers the Chamberlain. "Let us keep an eye on him."'),
     act:[fA('ci',{n:'ciambellano',p:[12.5,13.2],f:'S'})]}]};
-{const s0=story;story=function(s){const st0=P?P.st:-1;const r=s0(s);try{if(s===1&&st0===0&&P.st===1&&a1On()&&typeof filmOnce==='function'){const pa=PA;setTimeout(()=>filmOnce('a1_arrivo',()=>{if(pa){PA=pa;pn('txt')}}),300)}}catch(_){}return r}}
+/* 9.0.3: nella Storia nuova il giuramento e l'arrivo dell'Atto I sono UN filmato solo, «Il giuramento – Atto I»: alla fine del
+   giuramento non si torna più al gioco per un attimo prima dell'Atto I. Il pezzo dell'Atto I riparte con la sua musica e il
+   suo cartello «ATTO I». Chi lo vede lo segna come visti tutti e due (anche nell'elenco delle scene è uno solo). */
+let A1GJ=null;
+{const fg=filmGet;filmGet=function(id){if(id==='giuramento'&&a1On()&&FILMS.giuramento&&FILMS.a1_arrivo){const G=FILMS.giuramento,A=FILMS.a1_arrivo,k=G.L.length+'|'+A.L.length;
+    if(!A1GJ||A1GJ.k!==k)A1GJ={k,n:T88('Il giuramento – Atto I','The Oath – Act I'),mus:G.mus,L:[...G.L,...A.L.map((q,i)=>i||q.mus?q:Object.assign({},q,{mus:A.mus}))]};return A1GJ}return fg(id)}}
+{const m0=fMark;fMark=function(id){m0(id);if(id==='giuramento'&&a1On())m0('a1_arrivo')}}
 
 /* ================= il Culto dell'Occhio ti osserva =================
    Una o due apparizioni per capitolo, solo mentre il capitolo è in corso. 'figura': un incappucciato che ti guarda da

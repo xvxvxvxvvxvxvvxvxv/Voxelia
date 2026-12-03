@@ -1711,7 +1711,7 @@ const EPROPN=[['b','Bacheca degli avvisi'],['d','Lavagna dei lavori'],['v','Vaso
 })();
 // gli oggetti speciali: gli stessi modelli che il gioco usa per bacheche, scrigni, reliquie, portali e segreti
 function EPROPF(c,x,y){const u=Math.sin(t*3+x*1.7)*3;switch(c){
-  case 'b':return[[-.4,-.05,0,.08,.08,30,'#5a4a3a'],[.32,-.05,0,.08,.08,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#8a6a42'],[-.38,-.02,16,.2,.02,6,'#f4f0e0'],[-.1,-.02,18,.24,.02,8,'#f4f0e0'],[.18,-.02,15,.18,.02,7,'#f4f0e0']];
+  case 'b':return[[-.4,-.13,0,.08,.07,30,'#5a4a3a'],[.32,-.13,0,.08,.07,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#8a6a42'],[-.38,0,16,.2,.02,6,'#f4f0e0'],[-.1,0,18,.24,.02,8,'#f4f0e0'],[.18,0,15,.18,.02,7,'#f4f0e0']];
   case 'v':return VASOL();case 'l':return[[-.2,-.2,0,.4,.4,10,'#6a4a2a'],[-.05,-.05,10,.1,.1,6,'#f4f0e0'],[-.03,-.03,16,.06,.06,3,'#ffcc33',1.3]];
   case 'k':return[[-.2,-.08,8+u,.4,.16,3,'#f4e8c8'],[-.24,-.1,8+u,.06,.2,4,'#a0703a'],[.18,-.1,8+u,.06,.2,4,'#a0703a']];
   case 'f':{const r=t%6.28,L=[[-.12,-.12,12+u,.24,.24,18,'#ffd84a',1.2],[-.06,-.06,30+u,.12,.12,6,'#fff6c0',1.3],[-.2,-.04,18+u,.4,.08,6,'#ffcc33',1.2]];if(r>3)L.push([-.04,-.2,18+u,.08,.4,6,'#ffcc33',1.2]);return L}
@@ -1723,7 +1723,7 @@ function EPROPF(c,x,y){const u=Math.sin(t*3+x*1.7)*3;switch(c){
   case 'A':return[[-.3,-.22,0,.6,.44,9,'#5a2a8a'],[-.32,-.24,9,.64,.48,1,'#3a2410'],[-.3,-.26,9,.6,.06,12,'#f5c342']];
   case 'B':return SECL.book;case 'N':return SECL.note;case 'X':return SECL.box;
   case 'g':return[[-.12,-.1,0,.24,.2,6,'#8a6a3a'],[-.07,-.06,6,.14,.12,3,'#6a4a2a'],[-.15,-.15,12+Math.sin(t*4)*3,.3,.3,10,'#c88aff']];
-  case 'd':return[[-.4,-.05,0,.08,.08,30,'#5a4a3a'],[.32,-.05,0,.08,.08,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#2a4a3a'],[-.3,-.02,18,.6,.02,10,'#e8e4d8']]}return null}
+  case 'd':return[[-.4,-.13,0,.08,.07,30,'#5a4a3a'],[.32,-.13,0,.08,.07,30,'#5a4a3a'],[-.45,-.06,14,.9,.06,18,'#2a4a3a'],[-.3,0,18,.6,.02,10,'#e8e4d8']]}return null}
 const _dec76=dec;dec=function(x,y,c,h){if(c&&c.length===2&&c[0]==='¿'){const L=EPROPF(c[1],x,y);if(L&&L.length)drawLB(L,x+.5,y+.5,0,1);return}_dec76(x,y,c,h)};
 // i personaggi del gioco: si copiano nel mondo con nome, aspetto e colori e si mettono subito nella mappa
 function edGameNpcs(){return Object.keys(NPS).filter(k=>!k.startsWith('edn_')&&NPCS[k]&&NPCS[k].n&&NPCS[k].n!=='???').sort((a,b)=>NPCS[a].n.localeCompare(NPCS[b].n))}

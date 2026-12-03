@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.0.2** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.0.3** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -1012,6 +1012,7 @@ sh tools/verifica.sh    # the full check: build, syntax, versions and a test ser
 node tools/prova.js     # the modes, the saves after a restart and two players online
 node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
 node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
+node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
 node tools/prova_aldoria.js  # Aldoria changes with the story (9.0): phases, river, characters, earthquakes, book A502
 node tools/prova_killer.js  # the Killer Dragon quest (8.20): clues, zones, the three endings
 node tools/bilancia.js  # a robot plays the dungeons and reports how much health each enemy costs ("storia" for Story only)

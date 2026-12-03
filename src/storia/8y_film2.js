@@ -271,7 +271,8 @@ FSET.vortice=(S2,lt,sc,cam)=>{g.setTransform(DPR,0,0,DPR,0,0);const R=Math.max(W
     if(S2.done){g.strokeStyle='#ffd84a';g.lineWidth=3;g.beginPath();g.moveTo(x-w/2+10,y-2);g.lineTo(x-w/2+16,y+5);g.lineTo(x-w/2+27,y-9);g.stroke()}}
   g.globalAlpha=1};
 /* (i filmati di Voxelia Dimension, dim_inizio e dim_fine, sono stati tolti nella 9.0.2: la modalità non c'è più dalla 8.4) */
-const FLIST=()=>['giuramento','a1_arrivo',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','ciamb_divorato','verofinale','tempesta','arrembaggio','tesoro'];
+// (l'arrivo dell'Atto I è dentro il giuramento quando la Storia nuova è attiva: 9.0.3)
+const FLIST=()=>['giuramento',...(typeof a1On==='function'&&a1On()?[]:['a1_arrivo']),...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','ciamb_divorato','verofinale','tempesta','arrembaggio','tesoro'];
 
 /* ---- dove partono nella storia ---- */
 const _storyF=story;story=function(s){const st0=P?P.st:-1;_storyF(s);const back=()=>{if(PA&&PA.ti)pn('txt')};

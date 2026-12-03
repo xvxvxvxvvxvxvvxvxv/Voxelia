@@ -13,7 +13,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ================= stato globale ================= */
-const GAME_VER='9.0.2';
+const GAME_VER='9.0.3';
 let GLOW=[],IT=null;const KEYS={};
 let W=0,H=0,DPR=1,S=1,M,N,Zk,ZZ,DEC,BM,ents=[],P=null,fx=[],pop=[],PJ=[],parts=[],t=0,DF,started=0,PM=0,PA=null,camX=0,camY=0,last=0,acc=0,eid=0,inMenu=1,mt0=0,lc=null,FC=null,MC=null,fpsN=0,fpsT=0,bossT=0,saveT=0,TB=[];
 
@@ -43,7 +43,9 @@ function polyX(p,c){const n=p.length>>1;if(n<3||n>16)return false;let s=0;for(le
   g.fillStyle=c;g.beginPath();g.moveTo(PXB[0],PXB[1]);for(let i=1;i<n;i++)g.lineTo(PXB[2*i],PXB[2*i+1]);g.closePath();g.fill();return true}
 function box(x,y,z,w,d,h,c,f=1){const T=z+h,ax=PX(x,y),ay=PY(x,y,T),bx=PX(x+w,y),by=PY(x+w,y,T),cx=PX(x+w,y+d),cy=PY(x+w,y+d,T),dx=PX(x,y+d),dy=PY(x,y+d,T);
 if(h>0){poly([dx,dy,cx,cy,cx,cy+h,dx,dy+h],sh(c,.78*f));poly([bx,by,cx,cy,cx,cy+h,bx,by+h],sh(c,.58*f))}poly([ax,ay,bx,by,cx,cy,dx,dy],sh(c,f))}
-function drawL(L,x,y,zo,white){for(const b of L)box(x+b[0],y+b[1],b[2]+zo,b[3],b[4],b[5],white?'#ffffff':b[6])}
+// 9.0.3: ogni modello passa da isoAuto (8_main0_attivita.js): i pezzi che entrano uno nell'altro si tagliano e si mettono in
+// ordine prima di disegnarli, come l'eroe dalla 8.19.1. Prima lo faceva solo chi chiamava isoOrder da sé.
+function drawL(L,x,y,zo,white){if(L&&L.length>1&&typeof isoAuto==='function')L=isoAuto(L);for(const b of L)box(x+b[0],y+b[1],b[2]+zo,b[3],b[4],b[5],white?'#ffffff':b[6])}
 function label(s,x,y,c){if(g===G0&&SET.fast!==0&&labelC(s,x,y,c))return;g.lineWidth=3;g.strokeStyle='#000';g.fillStyle=c||'#fff';g.strokeText(s,x,y);g.fillText(s,x,y)}
 // 7.4: le scritte con il bordo (nomi, fumetti, punti esclamativi) si preparano una volta come immagine e poi si copiano allineate ai pixel:
 // ridisegnare il contorno delle lettere a ogni fotogramma è una delle operazioni più lente per la scheda grafica

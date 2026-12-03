@@ -97,7 +97,7 @@ function fActDraw(a,r,lt){if(r.al<=.01)return;const pe=FPE[a.id]||(FPE[a.id]={id
   if(a.lie){let top=1;for(const q of L)top=Math.max(top,q[2]+q[5]);const k=.9/top;L=L.map(q=>[q[0],q[2]*k-.45,(q[1]+.3)*8,q[3],q[5]*k,Math.max(.6,q[4]*8),q[6]]);rig=false}
   const ga=a.ghost?(.55+Math.sin(t*2+a.id.length)*.12):1,al=r.al*ga,z=r.z+(a.ghost?8+Math.sin(t*1.7)*3:0)+(r.mov&&(a.hero||a.n)?Math.abs(Math.sin(t*9+pe.nph))*1.5:0);
   if(!a.noshadow){g.globalAlpha=al*(a.ghost?.4:1);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(PX(r.px,r.py),PY(r.px,r.py,0),15*s*(a.boss?1.8:1),7*s*(a.boss?1.8:1),0,0,6.3);g.fill()}
-  g.globalAlpha=al;if(rig)drawHero(L,r.px,r.py,z,a.white&&a.white(lt)?1:0,fc);else{const wh=a.white&&a.white(lt);for(const b of L)box(r.px+b[0],r.py+b[1],b[2]+z,b[3],b[4],b[5],wh?'#ffffff':b[6],b[7])}g.globalAlpha=1;
+  g.globalAlpha=al;if(rig)drawHero(L,r.px,r.py,z,a.white&&a.white(lt)?1:0,fc);else{const wh=a.white&&a.white(lt);for(const b of(typeof isoAuto==='function'&&L.length>1?isoAuto(L):L))box(r.px+b[0],r.py+b[1],b[2]+z,b[3],b[4],b[5],wh?'#ffffff':b[6],b[7])}g.globalAlpha=1;
   if(a.glow&&typeof nlight==='function')nlight(r.px,r.py,30,150,a.glow,.9*r.al);
   if(FQA){const m=g.getTransform(),X=PX(r.px,r.py),Y=PY(r.px,r.py,0);FQA.push({id:a.id,x:+r.px.toFixed(3),y:+r.py.toFixed(3),al:+r.al.toFixed(2),mov:r.mov?1:0,free:a.free?1:0,sx:Math.round((m.a*X+m.c*Y+m.e)/DPR),sy:Math.round((m.b*X+m.d*Y+m.f)/DPR)})}}
 let FQA=null;// controllo automatico dei filmati: chi c'è, dove, con quale opacità (lo usano i test)
@@ -139,14 +139,22 @@ function fStageNpc(e,fc){let L=e.m;if(!L)return;const pa=PA,pm=PM;PA=null;PM=0;t
 function fRenderSet(S2,lt,cam,acts,AR){g.setTransform(DPR,0,0,DPR,0,0);const G=S2.bg||['#05060c','#1a1430'],gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,G[0]);gr.addColorStop(1,G[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
   if(S2.stars)for(let i=0;i<60;i++){g.fillStyle=`rgba(255,255,240,${.2+.2*Math.sin(t*2+i)})`;g.fillRect((i*173.3+t*3)%W,(i*97.7)%(H*.5),1.5,1.5)}
   const sc=fBase()*cam.z;fSc(sc,cam.x,cam.y);const set=FSET[S2.set];if(set)set(S2,lt,sc,cam);fSc(sc,cam.x,cam.y);
-  const L=acts.map(a=>{const r=AR[a.id];if(r)r._a=a;return r}).filter(Boolean).sort((a,b)=>(a.px+a.py)-(b.px+b.py));for(const r of L)fActDraw(r._a,r,lt);if(S2.fx)S2.fx(lt,AR)}
+  const L=acts.map(a=>{const r=AR[a.id];if(r)r._a=a;return r}).filter(Boolean).sort((a,b)=>{const d=(a.px+a.py)-(b.px+b.py);if(Math.abs(d)>.002)return d;const y=a.py-b.py;if(Math.abs(y)>.002)return y;return a._a.id<b._a.id?-1:a._a.id>b._a.id?1:0});for(const r of L)fActDraw(r._a,r,lt);if(S2.fx)S2.fx(lt,AR)}
 function fSc(sc,cx,cy){g.setTransform(sc*DPR,0,0,sc*DPR,(W/2-PX(cx,cy)*sc)*DPR,(H*.58-PY(cx,cy,0)*sc)*DPR)}
 
+/* 9.0.3: nei filmati gli attori alla stessa profondità hanno un ordine fisso (prima si scambiavano e i modelli si mescolavano),
+   e anche quelli senza scheletro passano dall'ordinamento dei pezzi */
 /* ---- il proiettore ---- */
 function filmGet(id){if(id&&id.startsWith('fr_'))return frFilm(id.slice(3));return FILMS[id]}
-function filmPlay(id,cb){const F=filmGet(id);if(!F){if(cb)cb();return}fMark(id);const ing=!!started;
+/* 9.0.3: UN FILMATO ALLA VOLTA. Se ne parte uno mentre un altro è ancora sullo schermo (il giuramento e, subito dopo,
+   l'arrivo dell'Atto I), il secondo aspetta in coda e parte quando il primo finisce. Prima il secondo prendeva il posto
+   del primo a metà: a volte si vedeva l'uno, a volte l'altro, e alla fine il gioco restava fermo sullo schermo nero,
+   perché il secondo credeva di essere partito dal menu e non rimetteva in moto la partita. */
+const FQ=[];
+function filmPlay(id,cb){if(typeof CN!=='undefined'&&CN&&CN.film){FQ.push([id,cb]);return}
+  const F=filmGet(id);if(!F){if(cb)cb();filmNext();return}fMark(id);const ing=!!started;
   if(ing){started=0;document.body.classList.remove('ig');PM=0;$('pn').style.display='none'}fHold(1);
-  const end=()=>{for(const k in STG)delete STG[k];fHold(0);if(ing){started=1;document.body.classList.add('ig');last=performance.now();music(typeof zoneMus==='function'?zoneMus():'town')}if(cb)cb()};
+  const end=()=>{for(const k in STG)delete STG[k];fHold(0);if(ing){started=1;document.body.classList.add('ig');last=performance.now();music(typeof zoneMus==='function'?zoneMus():'town')}if(cb)cb();filmNext()};
   const L=F.L.map(s=>Object.assign({},s,{f:'film',tx:s.tx||''}));
   for(const s of L){s.act=(s.act||[]).map(a=>Object.assign({},a));const st=s.st?stgBuild(s.st):null;
     // coordinate relative al boss del dungeon (la Cittadella, i signori dei frammenti)
@@ -154,6 +162,12 @@ function filmPlay(id,cb){const F=filmGet(id);if(!F){if(cb)cb();return}fMark(id);
       for(const a of s.act){if(Array.isArray(a.p))a.p=sh(a.p);if(a.go)a.go=a.go.map(sh)}const fx0=s.fx;if(fx0)s.fx=(lt,AR)=>{const T=g.getTransform();g.translate(PX(ox,oy),PY(ox,oy,0));try{fx0(lt,AR)}finally{g.setTransform(T)}}}
     for(const a of s.act)fActPrep(a,st)}
   playCine(L,F.mus||(L[0]&&L[0].mus)||'intro',end);CN.film=id;CN.F=F}
+function filmNext(){if(!FQ.length)return;setTimeout(()=>{if(!FQ.length||CN&&CN.film)return;const[id,cb]=FQ.shift();
+  // il filmato in coda parte solo se si è ancora nella stessa partita (o nel menu, per quelli rivisti da lì)
+  filmPlay(id,cb)},350)}
+// tornando al menu o iniziando un'altra partita la coda si svuota
+{const r0=cineReset;cineReset=function(){FQ.length=0;return r0.apply(this,arguments)}}
+{const t0=toMenu;toMenu=function(){FQ.length=0;return t0.apply(this,arguments)}}
 // durante un filmato niente cartelli sopra le immagini: i banner aspettano in coda (anche quello appena comparso),
 // il nome della zona e i messaggi restano nascosti, e l'ultimo messaggio arriva quando il filmato finisce
 let FMSG=null,BCUR=null;

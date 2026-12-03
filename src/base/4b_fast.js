@@ -116,7 +116,7 @@ function fastTiles(by,vx,vy0,vy1){const st=FAST.st,spr=FAST.spr,k=FAST.k,fr=FAST
       if(FAST.sn[i]!==fSnap(x,y)){fRedo(i);if(a)g.globalAlpha=.35;fObj(x,y);if(a)g.globalAlpha=1;continue}
       FAST.seen[i]=fr;sp.pg.lu=fr;vis.push(i);if(a)g.globalAlpha=.35;g.drawImage(sp.pg.c,sp.sx,sp.sy,sp.w,sp.h,sp.ox/sp.k,sp.oy/sp.k,sp.w/sp.k,sp.h/sp.k);if(a)g.globalAlpha=1;FAST.stats.spr++;
       const L=FAST.li[i];if(L){if(L.n&&NK>.02)for(const q of L.n)nlight.apply(null,q);if(L.g&&SET.ultra)for(const q of L.g)GLOW.push(q)}}
-    if(by[d])by[d].sort((a,b)=>a.py-b.py).forEach(ent)}
+    if(by[d])by[d].sort(entCmp).forEach(ent)}
   fValidate();fFlushQ()}
 // le figurine nuove si scrivono nei fogli tutte insieme, dopo aver disegnato il fotogramma: scrivere in un foglio da cui si è appena
 // copiato costringe il browser a duplicarlo, e farlo una volta sola per fotogramma invece che a ogni figurina evita gli scatti

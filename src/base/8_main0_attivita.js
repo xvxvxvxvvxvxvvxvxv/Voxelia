@@ -610,42 +610,118 @@ function pathTo(gx,gy){const ok=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&WK(M[y][x]);if(ok(g
    tutto. Prima di ordinarli, a uno dei due si toglie la parte in comune (a quello che si rompe in meno pezzi): restano pezzi
    che si toccano soltanto, e quelli l'ordine li sa mettere. Il risultato (tagli e ordine) si tiene in cache: la chiave arrotonda
    le misure (1/100 in pianta, 1/2 in altezza, meno di un pixel), così le pose che si ripetono (passi, colpi) si calcolano una
-   volta. Con la grafica «Bassa» non si taglia niente (come prima della 8.19.1), per non pesare sui dispositivi lenti. */
-function isoSplit(R){if(R.length<2)return R;const EX=.004,EZ=.08;let L=R,changed=false;
-  const cut=(B,ix0,ix1,iy0,iy1,iz0,iz1)=>{const t=B.slice(6),x0=B[0],x1=B[0]+B[3],y0=B[1],y1=B[1]+B[4],z0=B[2],z1=B[2]+B[5],P=[];
-    const add=(X0,X1,Y0,Y1,Z0,Z1)=>{if(X1-X0>1e-4&&Y1-Y0>1e-4&&Z1-Z0>1e-3)P.push([X0,Y0,Z0,X1-X0,Y1-Y0,Z1-Z0,...t])};
-    add(x0,ix0,y0,y1,z0,z1);add(ix1,x1,y0,y1,z0,z1);add(ix0,ix1,y0,iy0,z0,z1);add(ix0,ix1,iy1,y1,z0,z1);add(ix0,ix1,iy0,iy1,z0,iz0);add(ix0,ix1,iy0,iy1,iz1,z1);return P};
-  for(let pass=0;pass<3;pass++){let any=false;const out=L.slice();
-    for(let i=0;i<out.length;i++){const a=out[i];if(!a)continue;
-      for(let j=i+1;j<out.length;j++){const c=out[j];if(!c)continue;
+   volta. 9.0.3: si taglia con ogni grafica, anche «Bassa» (con la cache il costo è solo alla prima volta di ogni posa). */
+function isoSplit(R,full){if(R.length<2)return R;const EX=.0004,EZ=.02;// 9.0.3: anche le sovrapposizioni sottili (un filo di barba dentro la testa) si tagliano
+  let changed=false;
+  /* 9.0.3: la parte in comune si toglie al pezzo che nel modello viene PRIMA. Chi ha fatto il modello ha messo i dettagli dopo
+     il pezzo su cui stanno (il foglio dopo la bacheca, la cintura dopo il busto): nel disegno di prima vinceva l'ultimo, e così
+     resta. Prima (8.19.1) si tagliava il pezzo che si rompeva in meno pezzi, e un dettaglio tutto dentro un blocco spariva
+     (i fogli delle bacheche, le insegne dei banchi). Ogni pezzo si porta dietro la posizione del pezzo da cui viene (o). */
+  let L=R.map((b,i)=>({b,o:i}));
+  // si taglia prima lungo l'asse in cui la parte in comune è più sottile: così i pezzi grandi che restano stanno tutti da una parte
+  // del dettaglio lungo quell'asse, e non nascono giri (A prima di B, B prima di C, C prima di A) che nessun ordine può risolvere
+  const cut=(B,ix0,ix1,iy0,iy1,iz0,iz1)=>{const t=B.slice(6),lo=[B[0],B[1],B[2]],hi=[B[0]+B[3],B[1]+B[4],B[2]+B[5]],I0=[ix0,iy0,iz0],I1=[ix1,iy1,iz1],P=[];
+    const ord=[0,1,2].sort((u,v)=>(I1[u]-I0[u])/(u===2?32:1)-(I1[v]-I0[v])/(v===2?32:1));
+    const add=(A,Bb)=>{if(Bb[0]-A[0]>1e-4&&Bb[1]-A[1]>1e-4&&Bb[2]-A[2]>1e-3)P.push([A[0],A[1],A[2],Bb[0]-A[0],Bb[1]-A[1],Bb[2]-A[2],...t])};
+    const L0=lo.slice(),H0=hi.slice();
+    for(const ax of ord){const a=L0.slice(),b=H0.slice();b[ax]=I0[ax];add(a,b);const c=L0.slice(),d=H0.slice();c[ax]=I1[ax];add(c,d);L0[ax]=I0[ax];H0[ax]=I1[ax]}
+    return P};
+  for(let pass=0;pass<4;pass++){let any=false;const out=L.slice();
+    for(let i=0;i<out.length;i++){if(!out[i])continue;
+      for(let j=i+1;j<out.length;j++){const A=out[i];if(!A)break;const C=out[j];if(!C||A.o===C.o)continue;const a=A.b,c=C.b;
         const ix0=Math.max(a[0],c[0]),ix1=Math.min(a[0]+a[3],c[0]+c[3]);if(ix1-ix0<=EX)continue;
         const iy0=Math.max(a[1],c[1]),iy1=Math.min(a[1]+a[4],c[1]+c[4]);if(iy1-iy0<=EX)continue;
         const iz0=Math.max(a[2],c[2]),iz1=Math.min(a[2]+a[5],c[2]+c[5]);if(iz1-iz0<=EZ)continue;
-        // si toglie la parte in comune a uno dei due: a quello che si rompe in meno pezzi (a parità, al più piccolo)
-        const Pa=cut(a,ix0,ix1,iy0,iy1,iz0,iz1),Pc=cut(c,ix0,ix1,iy0,iy1,iz0,iz1),va=a[3]*a[4]*a[5],vc=c[3]*c[4]*c[5];
-        const ta=Pa.length<Pc.length||Pa.length===Pc.length&&va<=vc;
-        any=true;if(ta){out[i]=null;out.push(...Pa);break}out[j]=null;out.push(...Pc)}}
-    L=out.filter(Boolean);changed=changed||any;if(!any||L.length>400)break}
-  return changed?L:R}
+        // se un pezzo arriva almeno fin dove arriva l'altro su tutti e tre gli assi (est, sud, in alto), basta disegnarlo dopo:
+        // le sue facce visibili stanno tutte fuori dall'altro e non serve tagliare niente (molti meno pezzi da disegnare)
+        const ax1=a[0]+a[3],ay1=a[1]+a[4],az1=a[2]+a[5],cx1=c[0]+c[3],cy1=c[1]+c[4],cz1=c[2]+c[5];
+        if(!full&&(ax1>=cx1-.001&&ay1>=cy1-.001&&az1>=cz1-.02||cx1>=ax1-.001&&cy1>=ay1-.001&&cz1>=az1-.02))continue;
+        any=true;
+        // si taglia il pezzo che si rompe in meno parti (meno pezzi da disegnare); ma se il pezzo che viene dopo sparirebbe del
+        // tutto (un dettaglio tutto dentro un blocco), si taglia quello che viene prima, perché chi ha fatto il modello lo voleva vedere
+        const E0=A.o<C.o?A:C,L1=E0===A?C:A,pE=cut(E0.b,ix0,ix1,iy0,iy1,iz0,iz1),pL=cut(L1.b,ix0,ix1,iy0,iy1,iz0,iz1);
+        const useL=pL.length>0&&pL.length<pE.length,U=useL?L1:E0,ui=U===A?i:j;out[ui]=null;for(const q of useL?pL:pE)out.push({b:q,o:U.o});if(ui===i)break}}
+    L=out.filter(Boolean);changed=changed||any;if(!any||L.length>600)break}
+  return changed?L.map(q=>q.b):R}
 const ISOC=new Map();
-function isoKey(R,odd){let k=(odd?'1':'0')+(SET.q===0?'b':'');for(const b of R)k+='|'+Math.round(b[0]*100)+','+Math.round(b[1]*100)+','+Math.round(b[2]*2)+','+Math.round(b[3]*100)+','+Math.round(b[4]*100)+','+Math.round(b[5]*2)+b[6]+(b.length>7?','+b.slice(7).join(','):'');return k}
+/* 9.0.3: TUTTI I MODELLI. drawL passa ogni modello di più pezzi da qui: tagli e ordine come sopra, per i personaggi, i mostri,
+   gli arredi, le decorazioni delle fasi di Aldoria, le comparse dei filmati, le navi. Un elenco già messo in ordine da isoOrder
+   è segnato (__iso) e non si rifà. I pezzi senza misure valide (meno di 6 numeri) restano come sono, in fondo. */
+function isoAuto(L){if(L.__iso)return L;for(const b of L)if(!b||b.length<7||!(b[3]>=0)||!(b[4]>=0)||!(b[5]>=0))return L;
+  const k='A'+isoKey(L,0);let o=ISOA.get(k);if(o){ISOA.delete(k);ISOA.set(k,o);return o}
+  o=isoOrder(isoPush(L),0);ISOA.set(k,o);if(ISOA.size>4000)ISOA.delete(ISOA.keys().next().value);return o}
+const ISOA=new Map();let ISOCYC=0,ISOCYCL=null;
+// rompe un giro: il pezzo più grande del giro si taglia con il primo piano di un altro pezzo del giro che lo attraversa
+function isoBreak(S,cyc,odd){const vol=q=>q[3]*q[4]*q[5];const C=cyc.slice().sort((a,b)=>vol(b)-vol(a));
+  for(const P of C){for(const Q of cyc){if(Q===P)continue;for(const ax of odd?[0,2]:[0,1,2]){const m=ax===2?.05:.004;
+      for(const pl of[Q[ax],Q[ax]+Q[ax+3]]){if(pl>P[ax]+m&&pl<P[ax]+P[ax+3]-m){const A=P.slice(),B=P.slice();A[ax+3]=pl-P[ax];B[ax]=pl;B[ax+3]=P[ax]+P[ax+3]-pl;
+          const i=S.indexOf(P);if(i<0)continue;const T=S.slice();T.splice(i,1,A,B);return T}}}}}
+  return S}
+/* 9.0.3: I DETTAGLI SULLA FACCIA GIUSTA. Molti modelli hanno un dettaglio sottile (un'insegna, un foglio, i libri, una targa,
+   le stelle di una finestra) messo dentro il blocco su cui sta, o sulla sua faccia nascosta (quella verso nord o verso ovest,
+   che la telecamera non vede). Si vedeva lo stesso solo perché veniva disegnato dopo, sopra a tutto: con i pezzi nell'ordine
+   giusto sparirebbe. Qui un pezzo sottile (al massimo 0,1 caselle di spessore, o 2,5 di altezza), che viene dopo un blocco e
+   ci sta tutto dentro (senza sporgere dalla faccia che si vede), si sposta sulla faccia visibile del blocco: verso est o sud
+   per le lastre in piedi, sopra per quelle stese. I dettagli che già sporgono restano dove sono. */
+function isoPush(R){let out=null;const T=.1,TZ=2.5,NF=.035,NZ=1.5,E=.004,EZ=.5,G=.006;
+  for(let j=1;j<R.length;j++){let p=(out||R)[j];let moved=false;
+    for(let i=0;i<j;i++){const q=R[i];
+      for(const ax of[0,1,2]){const o=ax===2?2:ax,s=o+3,tk=p[s];
+        // sugli altri due assi il pezzo sta tutto nel blocco
+        let inn=true;for(const b of[0,1,2]){if(b===ax)continue;const e=b===2?EZ:E;if(p[b]<q[b]-e||p[b]+p[b+3]>q[b]+q[b+3]+e){inn=false;break}}if(!inn)continue;
+        const pm=p[o]+tk,qm=q[o]+q[s],eps=ax===2?.05:1e-3;
+        // sull'asse scelto non sporge dalla faccia che si vede ed entra davvero nel blocco
+        if(pm>qm+eps||pm<=q[o]+eps)continue;
+        // dentro per almeno metà del suo spessore (se ne sporge di più, si vede già)
+        if(pm-Math.max(p[o],q[o])<tk*.5)continue;
+        // per est/sud conta solo l'asse in cui il pezzo è più sottile
+        if(ax<2&&tk>Math.min(p[3],p[4])+1e-9)continue;
+        const thin=ax===2?tk<=TZ:tk<=T,near=qm-pm<=(ax===2?NZ:NF);
+        if(!thin&&!near)continue;
+        // sulla faccia visibile: le lastre sottili ci si appoggiano sopra (o davanti), i pezzi quasi a filo sporgono di poco
+        p=p.slice();if(ax===2)p[2]=thin?qm:qm-p[5]+.6;else p[o]=qm+G-tk;moved=true;break}}
+    if(moved){if(!out)out=R.map(b=>b);out[j]=p}}
+  return out||R}
+// 9.0.3: la chiave è un'impronta di due numeri a 32 bit (prima era una stringa lunga quanto il modello: con tutti i modelli
+// che passano di qui, costruirla a ogni fotogramma costava più del disegno). Stessi arrotondamenti di prima.
+function isoKey(R,odd){let h=odd?0x9e3779b9:0x85ebca6b,g=0x27d4eb2f^R.length;const mx=v=>{h=Math.imul(h^v,0x01000193);g=Math.imul(g+v|0,0x5bd1e995)^(g>>>15)};
+  for(const b of R){mx(Math.round(b[0]*100));mx(Math.round(b[1]*100));mx(Math.round(b[2]*2));mx(Math.round(b[3]*100));mx(Math.round(b[4]*100));mx(Math.round(b[5]*2));
+    for(let k=6;k<b.length;k++){const v=b[k];if(typeof v==='string'){for(let c=0;c<v.length;c++)mx(v.charCodeAt(c))}else mx(typeof v==='number'?Math.round(v*1000):v?1:0)}mx(-7)}
+  return (h>>>0).toString(36)+'.'+(g>>>0).toString(36)}
 // ordine di disegno isometrico: per ogni coppia di pezzi che si sovrappongono sullo schermo, quello separato "dietro" lungo un asse va prima
 function isoOrder(R,odd){if(R.length<2)return R;const k=isoKey(R,odd);let o=ISOC.get(k);if(o){ISOC.delete(k);ISOC.set(k,o);return o}
-  o=isoOrder0(SET.q===0?R:isoSplit(R),odd).map(b=>b.slice());ISOC.set(k,o);if(ISOC.size>1500)ISOC.delete(ISOC.keys().next().value);return o}
+  // se l'ordine gira in tondo (A prima di B, B prima di C, C prima di A) si rifà tagliando tutto, senza scorciatoie
+  ISOCYC=0;ISOCYCL=null;o=isoOrder0(isoSplit(R),odd);
+  if(ISOCYC){let S=isoSplit(R,true);ISOCYC=0;ISOCYCL=null;o=isoOrder0(S,odd);
+    // 9.0.3: se il giro resta, si taglia il pezzo più grande del giro con un piano di un altro pezzo del giro e si riordina
+    for(let it=0;it<200&&ISOCYC&&ISOCYCL&&S.length<900;it++){const S2=isoBreak(S,ISOCYCL,odd);if(S2===S)break;S=S2;ISOCYC=0;ISOCYCL=null;o=isoOrder0(S,odd)}}
+  o=o.map(b=>b.slice());o.__iso=1;ISOC.set(k,o);if(ISOC.size>4000)ISOC.delete(ISOC.keys().next().value);return o}
+/* 9.0.3: due pezzi si confrontano solo se le loro sagome si toccano davvero sullo schermo. La sagoma di un blocco è un esagono
+   con i lati nelle tre direzioni di x, y e z: si controllano le tre fasce x−y, 32x−z e 32y−z (prima si usava il rettangolo
+   intorno all'esagono, e pezzi lontani venivano messi in ordine tra loro: nascevano giri falsi e qualche pezzo finiva davanti) */
 function isoOrder0(R,odd){const n=R.length;if(n<2)return R;const K2=Math.SQRT2,e=.002,bb=new Array(n),key=new Float64Array(n);
   for(let i=0;i<n;i++){const b=R[i],x0=b[0],x1=b[0]+b[3],y0=b[1],y1=b[1]+b[4],z0=b[2],z1=b[2]+b[5];
-    bb[i]=odd?[x0,x1,y0,y1,z0,z1,-K2*y1*32,-K2*y0*32,K2*x0*16-z1,K2*x1*16-z0]:[x0,x1,y0,y1,z0,z1,(x0-y1)*32,(x1-y0)*32,(x0+y0)*16-z1,(x1+y1)*16-z0];
+    bb[i]=odd?[x0,x1,y0,y1,z0,z1,-K2*y1*32,-K2*y0*32,K2*x0*16-z1,K2*x1*16-z0,0,0]:[x0,x1,y0,y1,z0,z1,(x0-y1)*32,(x1-y0)*32,x0*32-z1,x1*32-z0,y0*32-z1,y1*32-z0];
     key[i]=odd?(x0+x1)*8+(z0+z1)*.01:(x0+x1+y0+y1)*4+(z0+z1)*.01}
   const out=[],adj=Array.from({length:n},()=>[]),deg=new Int32Array(n);
-  for(let i=0;i<n;i++){const a=bb[i];for(let j=i+1;j<n;j++){const c=bb[j];if(a[7]<=c[6]+e||c[7]<=a[6]+e||a[9]<=c[8]+e||c[9]<=a[8]+e)continue;let o=0;
-    if(a[1]<=c[0]+e)o=-1;else if(c[1]<=a[0]+e)o=1;else if(!odd&&a[3]<=c[2]+e)o=-1;else if(!odd&&c[3]<=a[2]+e)o=1;else if(a[5]<=c[4]+e)o=-1;else if(c[5]<=a[4]+e)o=1;
-    else{const E2=.02,ins=(A,B)=>A[0]>=B[0]-E2&&A[1]<=B[1]+E2&&A[2]>=B[2]-E2&&A[3]<=B[3]+E2&&A[4]>=B[4]-.5&&A[5]<=B[5]+.5;
+  for(let i=0;i<n;i++){const a=bb[i];for(let j=i+1;j<n;j++){const c=bb[j];if(a[7]<=c[6]+e||c[7]<=a[6]+e||a[9]<=c[8]+e||c[9]<=a[8]+e||!odd&&(a[11]<=c[10]+e||c[11]<=a[10]+e))continue;let o=0;
+    // separati lungo un asse: se più assi vanno bene (pezzi che si toccano appena), vince quello con lo stacco più grande
+    // (prima vinceva il primo della lista: con le tolleranze due assi potevano dire il contrario e nascevano giri)
+    let gb=-e,go=0;{const G=[c[0]-a[1],a[0]-c[1],odd?-1:c[2]-a[3],odd?-1:a[2]-c[3],(c[4]-a[5])/32,(a[4]-c[5])/32];for(let k=0;k<6;k++)if(G[k]>gb+1e-9){gb=G[k];go=k&1?1:-1}}
+    if(go)o=go;
+    // uno arriva almeno dove arriva l'altro (est, sud, alto: nella vista di lato conta solo est e alto): va disegnato dopo
+    else if(a[1]>=c[1]-.001&&(odd||a[3]>=c[3]-.001)&&a[5]>=c[5]-.02)o=1;else if(c[1]>=a[1]-.001&&(odd||c[3]>=a[3]-.001)&&c[5]>=a[5]-.02)o=-1;
+    else{const E2=.02,ins=(A,B)=>A[0]>=B[0]-E2&&A[1]<=B[1]+.002&&A[2]>=B[2]-E2&&A[3]<=B[3]+.002&&A[4]>=B[4]-.5&&A[5]<=B[5]+.05;// dentro: dalle parti che si vedono non deve sporgere
       if(ins(c,a))o=1;else if(ins(a,c))o=-1;else{// pezzi che si compenetrano: decide l'asse in cui si toccano di meno
       const px=Math.min(a[1],c[1])-Math.max(a[0],c[0]),py=odd?1e9:Math.min(a[3],c[3])-Math.max(a[2],c[2]),pz=(Math.min(a[5],c[5])-Math.max(a[4],c[4]))/32;
       if(px<=py&&px<=pz)o=(a[0]+a[1])<(c[0]+c[1])?-1:1;else if(py<=pz)o=(a[2]+a[3])<(c[2]+c[3])?-1:1;else o=(a[4]+a[5])<(c[4]+c[5])?-1:1}}
     if(o<0){adj[i].push(j);deg[j]++}else if(o>0){adj[j].push(i);deg[i]++}}}
   const done=new Uint8Array(n);for(let k=0;k<n;k++){let best=-1;for(let i=0;i<n;i++)if(!done[i]&&deg[i]===0&&(best<0||key[i]<key[best]))best=i;
-    if(best<0)for(let i=0;i<n;i++)if(!done[i]&&(best<0||key[i]<key[best]))best=i;done[best]=1;out.push(R[best]);for(const j of adj[best])deg[j]--}
+    if(best<0){if(!ISOCYC){// un giro: si segue all'indietro chi deve venire prima finché si torna su un pezzo già visto
+        const pr=Array.from({length:n},()=>[]);for(let i=0;i<n;i++)if(!done[i])for(const j of adj[i])if(!done[j])pr[j].push(i);
+        let v=-1;for(let i=0;i<n;i++)if(!done[i]){v=i;break}const seen=new Map(),path=[];while(v>=0&&!seen.has(v)){seen.set(v,path.length);path.push(v);v=pr[v].length?pr[v][0]:-1}
+        if(v>=0)ISOCYCL=path.slice(seen.get(v)).map(i=>R[i])}
+      ISOCYC=1;for(let i=0;i<n;i++)if(!done[i]&&(best<0||key[i]<key[best]))best=i}done[best]=1;out.push(R[best]);for(const j of adj[best])deg[j]--}
   return out}
 let LFP=0;
 function heroPut(x,y){P.px=x+.5;P.py=y+.5;P.path=[];P.tg=null;camX=PX(P.px,P.py);camY=PY(P.px,P.py,10)}

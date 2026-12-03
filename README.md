@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 8.17.2** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.0.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -119,7 +119,8 @@ Voxelia is also on [itch.io](https://voxeliagame.itch.io/voxelia): play it in th
 connects to the online server) or download the desktop client. Every new version reaches itch.io by itself:
 [`.github/workflows/itch.yml`](.github/workflows/itch.yml) uploads the browser version (`html5` channel, built by
 `tools/itch.sh`) and the client (`windows` and `linux` channels) with itch.io's `butler`, using the `BUTLER_API_KEY`
-repository secret.
+repository secret. The job's summary then has that version's devlog, written from `CHANGELOG.md` by `tools/devlog.js`
+(`node tools/devlog.js [version]`), ready to paste into itch.io.
 
 ---
 

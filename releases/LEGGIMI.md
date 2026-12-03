@@ -17,19 +17,18 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-160 versions, newest first.
+159 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
-| [9.0.1](voxelia_v9.0.1.html) | December 3, 2026 | The wall of names, posters, eye, memorial and statue facing the right way | 4,640 KB |
-| [9.0.0](voxelia_v9.0.0.html) | December 3, 2026 | Aldoria changes with the story: five phases, the drying river, earthquakes, the book of dimension A502 | 4,637 KB |
+| [9.0.0](voxelia_v9.0.0.html) | December 3, 2026 | Aldoria changes with the story: five phases, the drying river, earthquakes, the book of dimension A502 | 4,638 KB |
 | [8.20.2](voxelia_v8.20.2.html) | December 3, 2026 | Andorra's Montalbo quarter rebuilt in Palermo style | 4,586 KB |
 | [8.20.1](voxelia_v8.20.1.html) | December 3, 2026 | The harbour master's log is now inside the office, shaped like a real ledger | 4,578 KB |
 | [8.20.0](voxelia_v8.20.0.html) | December 2, 2026 | The Killer Dragon: a new quest with clues, the Montalbo quarter of Andorra, a hidden room and three endings | 4,577 KB |
 | [8.19.5](voxelia_v8.19.5.html) | December 2, 2026 | Inspector Carlo and the man without form drawn properly, with their blocks in order | 4,536 KB |
 | [8.19.4](voxelia_v8.19.4.html) | December 2, 2026 | Inspector Carlo at the Gazette, with the questions about the Montalbo Butcher case | 4,534 KB |
 | [8.19.3](voxelia_v8.19.3.html) | December 2, 2026 | The man without form from Tolomino's diary: a shifting model, waiting to join the story | 4,528 KB |
-| [8.19.2](voxelia_v8.19.2.html) | December 2, 2026 | Inspector Carlo, a new character with his own model, waiting to join the story | 4521 KB |
+| [8.19.2](voxelia_v8.19.2.html) | December 2, 2026 | Maintenance: "What's new" without leftover merge marks | 4,518 KB |
 | [8.19.1](voxelia_v8.19.1.html) | December 2, 2026 | Model parts no longer pass through each other (hero, gear, characters, monsters) | 4,515 KB |
 | [8.19.0](voxelia_v8.19.0.html) | December 2, 2026 | The armoury: 12 new weapons with their own moves, faction armors and helmets, 6 new shields | 4,510 KB |
 | [8.18.3](voxelia_v8.18.3.html) | December 2, 2026 | The Gazette sign moved onto the roof edge, above the door | 4,483 KB |

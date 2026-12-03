@@ -20,7 +20,8 @@ const net = require('net');
 
 // formule del gioco 7.3.2 (rarità, oggetti, vita, esperienza, dungeon)
 const RM = [1, 1.4, 1.9, 2.8], SHARDS = ['tana', 'cripta', 'piramide', 'cristallo', 'fucina', 'abisso'];
-const DG = { tana: [2, 2], cripta: [4, 3], piramide: [6, 3], cristallo: [8, 3], fucina: [10, 3], abisso: [12, 3], cittadella: [15, 4] };
+const DG = { tana: [2, 2], cripta: [4, 3], piramide: [6, 3], cristallo: [8, 3], fucina: [10, 3], abisso: [12, 3], cittadella: [15, 4],
+  tempio48: [14, 3], fonderia88: [21, 3], giardini88: [23, 3], archivio88: [24, 3], trono88: [26, 3] };   // 7.48 e 8.8 (Eldora)
 const ibase = (s, lv) => (s === 'w' ? 5 : s === 'c' ? 4 : 2.5) + lv * (s === 'w' ? 2 : 1.4);
 const need = lv => 20 + lv * lv * 11.5;
 const vitaMin = lv => 60 + lv * 15;
@@ -168,7 +169,7 @@ function sensore(ID, INT) {
 
 module.exports = {
   name: 'Guardiano',
-  version: '2.10',
+  version: '2.11',
   author: 'Voxelia',
   description: 'Riconosce oro, livelli, statistiche e oggetti ottenuti con trucchi o cheat esterni; pagina admin con le prove',
   defaults: {

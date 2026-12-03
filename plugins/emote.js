@@ -2,7 +2,7 @@
 // /saluta, /ridi, /applaudi, /arrabbiato, /cuore, /balla, /triste, /ok, /dubbio, /dormi, /forza, /brindisi mostrano
 // per qualche secondo un fumetto con un'icona voxel (quelle della 7.8) sopra la testa dell'eroe, visibile a chi è nella
 // stessa zona. Con /balla l'eroe saltella anche. /emote elenca le emote e apre la ruota.
-// Nel gioco: ruota delle emote con il tasto G (si sceglie col mouse o coi numeri), e i messaggi di chat compaiono come
+// Nel gioco: ruota delle emote con il tasto G (si sceglie col mouse o coi numeri; in Tomorrow G è del gioco, la ruota si apre con /emote), e i messaggi di chat compaiono come
 // fumetto vero sopra chi li scrive, al posto della scritta gialla del gioco. Il fumetto della chat compare solo quando il
 // messaggio arriva davvero dal server: chi è silenziato (dall'admin o dal Guardiano) o scrive con la chat spenta non ha
 // più la scritta sopra la testa, che il gioco invece mostrava lo stesso.
@@ -107,7 +107,10 @@ function nelGioco(ID, OPZ) {
       const b = e && bollaDi(e); if (!b) continue;
       const vita = (b.s ? Math.max(DUR, 2500 + b.s.length * 60) : DUR), dt = now - b.t0;
       const sc = Math.min(1, dt / 140) * (1 + .12 * Math.max(0, 1 - dt / 260)), al = Math.min(1, (vita - dt) / 350);
-      const [X, Y0] = scr(e.px, e.py, OPZ.altezza || 62);
+      // 7.15: nella vista 3D la testa dell'eroe si trova con la telecamera 3D (d3Proj), non con quella classica
+      const q = opz(() => D3.act) ? opz(() => d3Proj(e.px, e.py, OPZ.altezza || 62)) : scr(e.px, e.py, OPZ.altezza || 62);
+      if (!q) continue;
+      const [X, Y0] = q;
       if (X < -100 || Y0 < -100 || X > W + 100 || Y0 > H + 100) continue;
       let w, h, L = null; const tl = b.s ? null : tela(E[b.e][0]);
       if (b.s) { g.font = (12 * f).toFixed(1) + 'px Georgia,serif'; L = righe(b.s, 150 * f); w = Math.max(...L.map(l => g.measureText(l).width)) + 16 * f; h = L.length * 15 * f + 10 * f; }
@@ -159,6 +162,13 @@ function nelGioco(ID, OPZ) {
     opz(() => tone(520, .05, 'triangle'));
   }
   const TASTO = String(OPZ.tasto || '').toLowerCase();
+  // il tasto è del gioco? In Tomorrow G apre le gemme e la Pietra del viaggio, T monta il campo; dalla 8.17 ogni azione può
+  // avere un tasto scelto dal giocatore (kbOf): se una vale qui, il tasto resta al gioco (la ruota si apre con /emote)
+  function delGioco() {
+    const tw = !!opz(() => twOn()), L = opz(() => INKB);
+    if (!Array.isArray(L) || typeof kbOf !== 'function') return tw && (TASTO === 'g' || TASTO === 't');
+    return L.some(a => opz(() => kbOf(a.id)) === TASTO && (tw || (a.id !== 'gems' && a.id !== 'camp')));
+  }
   addEventListener('keydown', e => {
     const tg = e.target; if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
     const k = String(e.key || '').toLowerCase();
@@ -167,8 +177,11 @@ function nelGioco(ID, OPZ) {
       if (/^[0-9]$/.test(k)) { const i = k === '0' ? 9 : +k - 1; if (NOMI[i]) manda(NOMI[i]); e.preventDefault(); e.stopImmediatePropagation(); }
       return;
     }
-    if (!TASTO || k !== TASTO || e.ctrlKey || e.metaKey || e.altKey) return;
+    // 8.17: i tasti si possono riassegnare, e il gioco rimanda i tasti cambiati (e i pulsanti del controller) come tasti finti:
+    // la ruota si apre solo con il tasto vero
+    if (!TASTO || k !== TASTO || !e.isTrusted || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!started || PM || opz(() => SET.rk) === TASTO || opz(() => MODE) === 'ed' || document.body.classList.contains('dlgo')) return;
+    if (delGioco()) return;
     e.preventDefault(); e.stopImmediatePropagation(); apri();
   }, true);
   setInterval(() => { if (ruota && (!started || !opz(() => NET.ok) || PM)) chiudi(); }, 500);
@@ -176,7 +189,7 @@ function nelGioco(ID, OPZ) {
 
 module.exports = {
   name: 'Emote e fumetti',
-  version: '1.0',
+  version: '1.3',
   author: 'Voxelia',
   description: 'Emote con fumetti sopra la testa (/saluta, /ridi, /balla…), ruota delle emote col tasto G, chat come fumetto',
   defaults: {

@@ -9,7 +9,9 @@
 // Sfida della settimana: ogni lunedì il server sceglie un dungeon; alla fine della settimana il più veloce di ogni stanza
 // riceve il premio (subito se è online, se no al prossimo accesso).
 const DG = { tana: ['Tana dei Goblin', 2], cripta: ['Cripta Dimenticata', 3], piramide: ['Piramide di Khem', 3], cristallo: ['Caverne di Cristallo', 3],
-  fucina: ['Fucina Infernale', 3], abisso: ['Abisso Sommerso', 3], cittadella: ['Cittadella del Vuoto', 4] };   // nome e piani, come DG nel gioco
+  fucina: ['Fucina Infernale', 3], abisso: ['Abisso Sommerso', 3], cittadella: ['Cittadella del Vuoto', 4],
+  // 7.48 il Tempio di Giada di Thalassa; 8.8 i quattro dungeon di Eldora (Atto II)
+  tempio48: ['Tempio di Giada', 3], fonderia88: ['Fonderia delle Campane', 3], giardini88: ['Giardini Pensili', 3], archivio88: ['Archivio dei Nomi', 3], trono88: ['Palazzo Sepolto', 3] };   // nome e piani, come DG nel gioco
 const DIFF = ['Facile', 'Normale', 'Difficile', 'Incubo'], RAR = ['comune', 'non comune', 'raro', 'epico'];
 
 // pagina web: stesso aspetto dei menu del gioco e della guida (Georgia, oro con l'ombra ruggine, barre di legno, pannelli con l'ombra piena)
@@ -98,7 +100,7 @@ function va(){fetch("dati?stanza="+encodeURIComponent(Q)).then(r=>r.json()).then
 
 module.exports = {
   name: 'Speedrun dei dungeon',
-  version: '1.2',
+  version: '1.3',
   author: 'Voxelia',
   description: 'Cronometro dei dungeon, classifiche per stanza, record annunciati, sfida della settimana e /speedrun',
   defaults: {
@@ -121,7 +123,7 @@ module.exports = {
     const valido = p => !!K(p.name) && K(p.name) !== 'eroe' && !bot(p);
     const tempo = ms => { const s = ms / 1000, m = Math.floor(s / 60); return (m >= 60 ? Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') : m) + ':' + (s % 60).toFixed(1).padStart(4, '0'); };
     const nome = d => DG[d][0];
-    const zona = z => { const m = /^([a-z]+)@(\d+)$/.exec(z || ''); return m && DG[m[1]] ? { d: m[1], f: +m[2] } : null; };
+    const zona = z => { const m = /^([a-z0-9]+)@(\d+)$/.exec(z || ''); return m && DG[m[1]] ? { d: m[1], f: +m[2] } : null; };
     const ciclo = (room, d) => ((api.server.runs(room) || {})[d] || 0) + 1;
 
     // ---------- indirizzo completo per i link in chat (dalla 7.11.1 i link in chat si cliccano) ----------

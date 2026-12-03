@@ -5,8 +5,11 @@
 // Fra un /hub e l'altro passano almeno attesaSec secondi. Le zone in "vietate" sono escluse sempre.
 // Il controllo dei mostri e dei colpi gira nel gioco del giocatore: chi modifica il proprio gioco può saltarlo.
 
+// 7.16: le zone di Tomorrow iniziano con "tw"; lì Aldoria non c'è più
+const T = 'In Tomorrow Aldoria non c\'è più: /hub funziona solo nel regno.';
+
 // codice nel gioco: controlla che l'eroe possa partire e fa il viaggio
-function nelGioco(ID) {
+function nelGioco(ID, T) {
   // nomi del gioco che il plugin usa: se un aggiornamento ne toglie uno, /hub si spegne con un avviso invece di rompersi
   const USA = { load: () => load, ents: () => ents, Zk: () => Zk, dist: () => dist, irisGo: () => irisGo, msg: () => msg };
   function mancanti() { return Object.keys(USA).filter(k => { try { return USA[k]() === undefined; } catch (e) { return true; } }); }
@@ -21,12 +24,17 @@ function nelGioco(ID) {
     if (mancanti().length) return ROTTO;
     if (!opz(() => P) || !opz(() => started)) return 'Il gioco non è ancora pronto.';
     if (opz(() => MODE) && MODE !== 'story') return 'Da qui non puoi tornare ad Aldoria.';
+    // 7.16: Tomorrow gira in MODE 'story', ma Aldoria lì non c'è (il gioco manderebbe l'eroe al suo villaggio)
+    if (opz(() => twOn())) return T;
     if (opz(() => PM) === 'trade') return 'Stai facendo uno scambio: finiscilo prima di tornare ad Aldoria.';
     if (opz(() => IRB)) return 'Stai già cambiando zona.';
     if (opz(() => CN) || opz(() => CNE)) return 'Aspetta che finisca la scena.';
     const z = opz(() => Zk);
     if (z === 'town') return 'Sei già ad Aldoria.';
     if (z === 'cella') return 'Sei chiuso in una cella: da qui non puoi andartene.';
+    // 9.0: scene che si giocano da soli (sogno, ricordi, battaglie campali, il mare in barca, il Cuore della Corona, la stanza
+    // del Voxeliaverse): finiscono da sole, e tornando in città a metà si romperebbero
+    if (/^(sogno|vecchia_viva|cuore80|vx2stanza|mare|mare_[a-z]+|bat_[a-z]+|arrembaggio|stiva)$/.test(String(z))) return 'Sei in una scena che si gioca da soli: finiscila prima di tornare ad Aldoria.';
     if (z === 'arena' && opz(() => inPit(P.px, P.py))) return 'Sei nella fossa del Colosseo: esci prima dal combattimento.';
     if (ents.some(e => e && e.k === 'en' && e.al && e.hp > 0 && dist(e, P) < 7)) return 'Ci sono nemici vicini: allontanati o sconfiggili prima di tornare ad Aldoria.';
     const sec = Math.ceil(((d.combattimentoSec | 0) * 1000 - (Date.now() - colpito)) / 1000);
@@ -50,7 +58,7 @@ function nelGioco(ID) {
 
 module.exports = {
   name: 'Ritorno ad Aldoria',
-  version: '1.0',
+  version: '1.2',
   author: 'Voxelia',
   description: '/hub per tornare ad Aldoria da qualunque zona',
   defaults: {
@@ -66,11 +74,12 @@ module.exports = {
     let n = 0, rottoDetto = false;
     const base = zk => String(zk || '').split('@')[0];
 
-    api.client('(' + nelGioco.toString() + ')(' + JSON.stringify(ID) + ');');
+    api.client('(' + nelGioco.toString() + ')(' + JSON.stringify(ID) + ',' + JSON.stringify(T) + ');');
 
     api.command('hub', 'torna ad Aldoria', p => {
       if (!p.zone) return 'Stai ancora entrando nel gioco: riprova tra poco.';
       if (p.zone === 'town') return 'Sei già ad Aldoria.';
+      if (/^tw/.test(p.zone)) return T;
       const vietate = Array.isArray(C.vietate) ? C.vietate : [];
       if (vietate.includes(p.zone) || vietate.includes(base(p.zone))) return 'Da qui non puoi tornare ad Aldoria con /hub.';
       const gl = globalThis.VoxeliaGuardieLadri;

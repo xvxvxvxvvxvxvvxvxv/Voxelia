@@ -468,6 +468,15 @@ function nelGioco(ID, CFG) {
     if (ZZ && (ZZ.vx || ZZ.vxb)) { if (!lento && FAST.ok) { FAST.ok = 0; lento = 1; } }
     else if (lento) { FAST.ok = 1; lento = 0; }
   }
+  // dalla 7.15 la vista 3D disegna il mondo senza passare da tile(): nelle case e nel Borgo mancherebbero mobili, tappeti,
+  // cuccia e porte. Come fa il gioco per la pesca e il mare, lì si passa alla vista classica e uscendo si torna al 3D.
+  let tre = 0;
+  setInterval(() => {
+    const D = opz(() => D3); if (!D || typeof D !== 'object') return;
+    if (opz(() => started) && opz(() => ZZ && (ZZ.vx || ZZ.vxb))) {
+      if (D.on) { D.on = 0; tre = 1; opz(() => d3Btn()); avvisa('Nelle case e nel Borgo si usa la vista classica: il 3D torna quando esci.'); }
+    } else if (tre) { tre = 0; if (!D.on) { D.on = 1; opz(() => d3Btn()); } }
+  }, 250);
   const lights0 = lights;
   lights = function () {
     opz(disegnoClassico);
@@ -499,6 +508,8 @@ function nelGioco(ID, CFG) {
     if (!P || !opz(() => started)) return 'Il gioco non è ancora pronto.';
     if (!collegato()) return 'Non sei collegato al server.';
     if (opz(() => MODE) === 'dim') return 'Da Voxelia Dimension non si torna a casa.';
+    // 7.16: le case sono nel regno di Aldoria, che in Tomorrow non c'è più
+    if (opz(() => twOn())) return 'In Tomorrow le case del Borgo non ci sono: ci si va giocando nel regno di Aldoria.';
     if (opz(() => PM) === 'trade') return 'Stai facendo uno scambio: finiscilo prima.';
     if (opz(() => IRB)) return 'Stai già cambiando zona.';
     if (opz(() => NAV)) return 'Prima scendi dalla nave.';
@@ -1122,7 +1133,7 @@ const LV_MAX = 30;
 
 module.exports = {
   name: 'Case',
-  version: '1.6',
+  version: '1.8',
   author: 'Voxelia',
   description: '/casa: ogni eroe ha una casa da scegliere, colorare e arredare, con un deposito che apre solo lui e un pet da accudire; nel Borgo delle Case si visitano le case degli altri',
   defaults: {
@@ -1160,6 +1171,9 @@ module.exports = {
     const mia = (p, h) => !!(p && h) && autentici.get(p.id) === K(h.owner) && K(p.name) === K(h.owner);
     const dentro = h => api.players().filter(p => p.zone === zona(h));
     const vietata = p => (C.vietateDa || []).some(z => p.zone === z || String(p.zone).split('@')[0] === z);
+    // 7.16: l'eroe di Tomorrow è un altro eroe (oro e zaino suoi), anche con lo stesso nome: dal server niente case, arredi e deposito
+    const DOMANI = 'In Tomorrow le case del Borgo non ci sono: ci si va giocando nel regno di Aldoria.';
+    const domani = p => /^tw/.test(String(p.zone || ''));
     const esito = (p, t) => p.send('esito', { testo: t });
     // ---------- prezzi ----------
     // L'oro dell'eroe sta nel browser: il server controlla quanto dice di averne e, a cosa fatta, gli dice quanto togliere.
@@ -1236,6 +1250,7 @@ module.exports = {
 
     // ---------- muoversi ----------
     function vai(p, h) {
+      if (domani(p)) return DOMANI;
       if (vietata(p)) return 'Da qui non si può andare nelle case.';
       if (!mia(p, h) && !h.aperta) return 'La casa di ' + h.owner + ' è chiusa.';
       if (!mia(p, h) && K(p.name) === K(h.owner)) p.tell('Questa casa è legata a un altro browser o computer: per aprire il deposito scrivi /casa chiave seguito dal codice della casa.');
@@ -1267,6 +1282,7 @@ module.exports = {
     // ---------- costruire e cambiare ----------
     function crea(p, d) {
       if (!d || typeof d !== 'object') return 'Richiesta non valida.';
+      if (domani(p)) return DOMANI;
       if (casaDi(p)) return 'Hai già una casa: scrivi /casa per andarci.';
       if (Object.keys(S.case).length >= (C.maxCase | 0)) return 'Il Borgo è pieno: chiedi all\'admin del server.';
       if (!p.name || K(p.name) === 'eroe') return 'Scegli un nome per il tuo eroe prima di costruire una casa.';
@@ -1288,6 +1304,7 @@ module.exports = {
       return '';
     }
     function modifica(p, d) {
+      if (domani(p)) return DOMANI;
       const h = casaDi(p); if (!h) return 'Non hai una casa.';
       if (!mia(p, h)) return 'Questa casa è legata a un altro browser: scrivi /casa chiave seguito dal codice.';
       if (!d || typeof d !== 'object') return '';
@@ -1314,6 +1331,7 @@ module.exports = {
       return '';
     }
     function arredi(p, d) {
+      if (domani(p)) return DOMANI;
       const h = casaDi(p); if (!h || !mia(p, h)) return 'Puoi arredare solo la tua casa.';
       const arr = d && d.arr, e = controllaArredi(h.model, arr, C.maxArredi | 0);
       if (e) { inviaCasa(h); return e; }
@@ -1377,6 +1395,7 @@ module.exports = {
 
     // ---------- deposito ----------
     function puoDep(p) {
+      if (domani(p)) return [null, DOMANI];
       const h = casaDi(p);
       if (!h) return [null, 'Non hai una casa.'];
       if (!mia(p, h)) return [null, 'Questo deposito non si apre: serve il codice della casa (/casa chiave).'];
@@ -1394,6 +1413,7 @@ module.exports = {
     });
     api.onClient('borgo?', p => inviaBorgo(p));
     api.onClient('casa', p => {
+      if (domani(p)) { esito(p, DOMANI); return; }
       const h = casaDi(p); if (!h) { p.send('apri', { p: 'crea' }); return; }
       const e = vai(p, h); if (e) esito(p, e);
     });
@@ -1470,16 +1490,18 @@ module.exports = {
         if (!mia(p, h)) return 'Su questo browser il codice della casa non c\'è. Scrivi /casa chiave seguito dal codice; se l\'hai perso, chiedi all\'admin.';
         p.send('apri', { p: 'casa', tab: 'chiave' }); return;
       }
+      if (domani(p)) return DOMANI;
       if (sub === 'gestisci' || sub === 'impostazioni') { p.send('apri', { p: 'casa' }); return; }
       const h = casaDi(p); if (!h) { p.send('apri', { p: 'crea' }); return 'Scegli il modello della tua casa e il tuo pet.'; }
       return vai(p, h) || undefined;
     });
     api.command('visita', 'entra nella casa di un altro eroe: /visita <nome>', (p, args) => {
+      if (domani(p)) return DOMANI;
       if (!args[0]) { p.send('apri', { p: 'borgo' }); return; }
       const h = cercaCasa(args.join(' ')); if (!h) return 'Non trovo la casa di ' + args.join(' ') + '. Scrivi /case per vederle tutte.';
       return vai(p, h) || undefined;
     });
-    api.command('borgo', 'vai al ' + C.nomeBorgo, p => { if (vietata(p)) return 'Da qui non si può andare al Borgo.'; p.send('vai', { borgo: 1 }); });
+    api.command('borgo', 'vai al ' + C.nomeBorgo, p => { if (domani(p)) return DOMANI; if (vietata(p)) return 'Da qui non si può andare al Borgo.'; p.send('vai', { borgo: 1 }); });
     api.command('case', 'le case del ' + C.nomeBorgo, p => {
       const L = lista(p); if (!L.length) return 'Ancora nessuna casa. Scrivi /casa per costruire la tua.';
       return 'Case (' + L.length + '): ' + L.slice(0, 25).map(c => (c.on ? '● ' : '') + c.owner + (c.aperta ? '' : ' 🔒') + (c.pet ? ' (' + c.pet.nome + ')' : '')).join(' · ') + '. Per entrare: /visita <nome>';

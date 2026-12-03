@@ -1,7 +1,33 @@
 # Changelog dei plugin di Voxelia
 
-Stato al 10 novembre 2026. Versioni prese dal campo `version` di ogni file, date e modifiche dai thread del progetto.
+Stato al 3 dicembre 2026. Versioni prese dal campo `version` di ogni file, date e modifiche dai thread del progetto.
 Dove una modifica non ha cambiato il numero di versione, è segnata come «senza cambio di versione».
+
+## Compatibilità con la 9.0
+
+Controllo del 3 dicembre sul gioco 9.0.0 (con le novità dalla 8.4 alla 9.0: il gioco in inglese, il combattimento reattivo, i filmati nuovi, il Voxeliaverse nel gioco normale, controller e tasti personalizzabili, l'Atto I, la Gazzetta, l'armeria, il Killer Dragon con Montalbo, Aldoria che cambia con la storia).
+
+- In `server.js` l'API dei plugin non cambia (dalla 8.3.2 cambia solo il numero di versione) e il ponte `VXP` è lo stesso. Tutti i 29 plugin si caricano senza errori. Provati nel gioco vero con due eroi online; i messaggi nuovi sono provati anche con il traduttore inglese del gioco.
+- **Correzioni rimaste fuori da GitHub.** Le correzioni per la 7.27, la 7.41.1 e la 7.44.1 (Tomorrow, vista 3D, Torre della Corona) erano solo nella cartella del progetto: su GitHub c'erano ancora le versioni vecchie di dieci plugin. Ora ci sono: **Discoteca 1.5**, **Case 1.8**, **Mercatino 1.4**, **Albo 1.3**, **Gruppi 1.1**, **Ritorno ad Aldoria 1.1**, **Posta 1.2**, **Torre 1.1**, **Emote 1.2** e **Teletrasporto 1.4** (unito alla 1.3 del main, che nella 7.50.1 aveva cambiato il messaggio per chi è impegnato). Le sezioni qui sotto per la 7.27, la 7.41.1 e la 7.44.1 dicono cosa fanno.
+- **Zone nuove chiuse dalla storia.** Con `/tpa` si entrava dove il gioco non fa ancora entrare: Montalbo, la casa blu di Teo e la stanza nascosta prima del punto giusto del Killer Dragon (8.20), Eldora e i suoi dungeon prima dell'Atto II (8.8), Thalassa e la Giungla di Smeraldo prima di salpare con la Stella del Sud (7.48), e nell'Atto I i dungeon dei frammenti prima della fine del capitolo (8.18).
+- **Scene da soli.** Con `/tpa` si entrava (e si usciva) anche dal sogno, dai ricordi di Aldoria Vecchia, dalle battaglie campali, dal mare in barca, dall'arrembaggio, dalle dimensioni, dal Cuore della Corona e dalla stanza «Dietro la Corona» del Voxeliaverse; con `/hub` si tornava in città a metà scena.
+- **Dungeon nuovi.** Il server non conosceva i quattro dungeon di Eldora (Fonderia delle Campane, Giardini Pensili, Archivio dei Nomi, Palazzo Sepolto): sconfiggere il boss non faceva avanzare il ciclo per la stanza e i plugin non ricevevano l'evento `dungeon` (Gruppi, Taglie, Classifiche). Speedrun e Gruppi non conoscevano nemmeno il Tempio di Giada (7.48).
+- **Guardie e ladri:** la Gazzetta (8.18) e il Serraglio (7.55) hanno una porta in città, ma non erano nel quartiere di Aldoria: un ladro che ci entrava veniva squalificato per essere uscito dal quartiere.
+- **Tasti personalizzabili (8.17):** il gioco rimanda i tasti riassegnati e i pulsanti del controller come tasti finti. Con le Gemme di Tomorrow spostate su un altro tasto, quel tasto apriva la ruota delle emote anche nel regno.
+- Plugin aggiornati: **Teletrasporto 1.5**, **Ritorno ad Aldoria 1.2**, **Speedrun 1.3**, **Gruppi 1.2**, **Guardiano 2.11**, **Guardie e ladri 1.5**, **Emote 1.3**. Cambia anche il server (`DUNGEONS`) e ci sono le traduzioni inglesi dei messaggi nuovi (`src/lingua/9g_en_server.js`).
+  - **Teletrasporto 1.5:** il gioco di chi chiede controlla Montalbo (Killer Dragon al passo 3, la casa blu al 4, la stanza nascosta al 5), Eldora (Atto II al passo 2), Thalassa e la Giungla (il primo viaggio con la Stella del Sud) e i dungeon chiusi dell'Atto I, con lo stesso messaggio che dà il gioco alla porta. Il server rifiuta da solo le scene da soli, in tutte e due le direzioni, come per la Torre. Se il gioco non ha più la funzione di una missione, la zona resta libera come prima.
+  - **Ritorno ad Aldoria 1.2:** niente `/hub` dalle scene da soli (sogno, ricordi, battaglie campali, mare, arrembaggio, Cuore della Corona, Dietro la Corona).
+  - **Speedrun 1.3:** cronometro anche nel Tempio di Giada e nei quattro dungeon di Eldora. Il nome di un dungeon può avere delle cifre (`tempio48`, `fonderia88`): prima il cronometro non partiva.
+  - **Gruppi 1.2:** esperienza e oro dei boss condivisi anche per Quetzal e i quattro signori di Eldora; in `/gruppo` i nomi di Thalassa, Eldora e Montalbo.
+  - **Guardiano 2.11:** conosce i piani del Tempio di Giada e dei dungeon di Eldora («piano saltato») e ne tiene conto per il livello più alto degli oggetti.
+  - **Guardie e ladri 1.5:** Gazzetta e Serraglio fanno parte del quartiere di Aldoria, con le loro porte. Valgono anche per chi ha già un `guardieladri.config.json` con i quartieri vecchi.
+  - **Emote 1.3:** la ruota si apre solo con il tasto vero. Se un'azione del gioco usa il tasto della ruota (anche riassegnata dal giocatore), il tasto resta al gioco; in Tomorrow restano al gioco le Gemme e il campo.
+  - **Server:** `fonderia88`, `giardini88`, `archivio88` e `trono88` entrano fra i dungeon con i cicli.
+- Non vanno cambiati:
+  - **Aldoria a fasi (9.0):** in tutte e cinque le fasi i portali della Discoteca e del Borgo restano liberi, accanto agli stendardi, e i dieci nascondigli della Caccia al tesoro in città restano raggiungibili. Lo stesso per i tre del Porto con il Killer Dragon in corso.
+  - **Armeria e combattimento reattivo (8.13, 8.19):** le armi, le armature, gli elmi e gli scudi nuovi hanno i conti degli altri oggetti, e il colpo caricato più forte (la Scossa del martello da guerra) resta sotto il limite dei colpi del Guardiano. Provato con 40 oggetti leggendari dell'armeria e colpi caricati: nessuna segnalazione.
+  - **Premi delle missioni** (1.500 monete del Killer Dragon, 3.000 delle Pietre della Memoria): sotto la soglia dell'oro in un secondo.
+  - **Il gioco in inglese (8.7-8.12):** i messaggi dei plugin si traducono quando arrivano nel gioco. Restano in italiano le pagine web dei plugin, come già detto nella 8.12.
 
 ## Guardiano 2.10 (gioco 8.3.2)
 
@@ -64,6 +90,24 @@ Dove una modifica non ha cambiato il numero di versione, è segnata come «senza
 - **Le guerre programmate:** il capo (o chi comanda l'esercito) dichiara guerra a una fazione con una città comune, con un preavviso (minimo `preavvisoMinimo` minuti, massimo 2 ore). All'ora stabilita l'assedio dura `guerraMinuti` (20): il server tiene le brecce nelle mura, la presa della piazza (30 secondi senza difensori vicini) e alla fine dà agli attaccanti `bottinoGuerra` (30%) del tesoro della città assediata, o la vittoria ai difensori.
 - Una fazione fa una guerra alla volta; fra le stesse due fazioni serve una pausa di `pausaGuerraOre` (2) ore. Annunci a tutto il mondo all'inizio e alla fine.
 
+## Compatibilità con la 7.44.1
+
+Controllo del 28 ottobre sul gioco 7.44.1 (con le novità della 7.42, 7.43 e 7.44: Corona di Voxel in 3D, scene disegnate, pannello sviluppatore solo per gli admin, versioni precedenti da giocare da soli, boss a fasi con il punto debole, leve dei dungeon, maledizioni, armi con un nome, Torre della Corona, scavo).
+
+- In `server.js` l'API dei plugin non cambia. Si aggiungono le versioni precedenti (`/versioni/`, senza rete) e lo sblocco del pannello sviluppatore con la password admin (`devauth`, che non passa dai plugin). Tutti i plugin si caricano senza errori e i nomi del gioco che usano esistono ancora. Provati nel gioco vero con due eroi online.
+- **Torre della Corona (7.44):** le benedizioni valgono finché si resta nella Torre. Vigore dà +25% di vita massima e Forza +20% di danni, a ogni scelta. Scoppio ferisce i vicini con un quarto della vita di chi cade. Alla fine della salita arriva tutto insieme il premio: fino a 1.800 × (1 + livello × 0,12) monete. Senza aggiornamento il Guardiano segnalava come trucchi la vita massima e i colpi forti, e il premio come oro senza spiegazione. Con `/tpa` si entrava in un piano alto della Torre, saltando quelli sotto, e il premio contava tutti e dieci i piani.
+- **Maledizioni (7.44):** Fragile toglie il 30% della vita massima finché si resta nel dungeon. Il Guardiano la segnalava come «vita massima sotto il minimo del livello».
+- **Boss a fasi (7.44):** il colpo al Boss del mondo non passa dal gioco, quindi il punto debole e lo stordimento non funzionavano su di lui. In terza fase il boss richiama due rinforzi, che finivano tra i nemici condivisi in rete.
+- Plugin aggiornati: **Guardiano 2.8**, **Boss del mondo 1.4**, **Torre 1.1**, **Teletrasporto 1.4**, **Posta 1.2**.
+  - **Guardiano 2.8:** unisce la 2.7 del main (pannello sviluppatore) con le modifiche per Tomorrow della 7.27. Il sensore manda le benedizioni Vigore e la maledizione Fragile. Il server tiene conto di Vigore (al massimo una benedizione per piano: al piano N fino a N × 25%) e di Fragile (solo nei dungeon). Nella Torre il controllo dei colpi aggiunge il 20% per ogni Forza e si ferma con Scoppio.
+  - **Boss del mondo 1.4:** sul boss del mondo il punto debole raddoppia i colpi e quattro colpi lo stordiscono, come sugli altri boss. I rinforzi della terza fase restano fuori dai nemici condivisi.
+  - **Torre 1.1:** dice al Guardiano il premio d'oro di ogni salita valida. Il livello usato per il conto non supera quello dell'eroe, e tra due premi deve passare almeno il tempo della salita.
+  - **Teletrasporto 1.4:** niente `/tpa` verso chi è nella Torre o in una grotta segreta dello scavo, e niente `/tpa` da lì.
+  - **Posta 1.2:** in `/amici` chi è nella Torre risulta «nella Torre della Corona (piano N)».
+- Non vanno cambiati: leve, scavo, armi con un nome e Corona di Voxel. Le leve aggiungono un campo al pacchetto di presenza: Boss del mondo lascia intatti i campi che non sono i nemici. Le zone nuove (`torre1`…`torre10`, `cava43`) non sono dungeon con il piano, quindi Speedrun, Taglie e Notti non le contano.
+
+_Queste modifiche erano rimaste nella cartella del progetto: sono arrivate su GitHub con la «Compatibilità con la 9.0»._
+
 ## Torre 1.0 (gioco 7.44)
 
 - **Nuovo plugin Torre:** la classifica della Torre della Corona, la sfida del giorno (dieci piani uguali per tutti i giocatori fino a mezzanotte UTC).
@@ -78,6 +122,24 @@ Dove una modifica non ha cambiato il numero di versione, è segnata come «senza
 ## Guardiano 2.7 (gioco 7.42.3)
 
 - Nuova funzione `VoxeliaGuardiano.sviluppatore(nome, secondi, ip)`, che chiama il server quando un admin sblocca il pannello sviluppatore del gioco con la password: per quel tempo (al massimo 12 ore) il Guardiano non segnala quel giocatore, ma solo se ha lo stesso nome **e** lo stesso indirizzo di chi ha dato la password.
+
+## Compatibilità con la 7.41.1
+
+Controllo del 27 ottobre sul gioco 7.41.1 (con le novità dalla 7.28 alla 7.41: editor del borgo, caserma, miniere, combattimento d'azione, casa e città di Tomorrow, Pietra del viaggio, grafica, portale dopo il boss, fazioni, nemici condivisi in rete).
+
+- In `server.js` l'API dei plugin non cambia (cambia solo il numero di versione) e il ponte `VXP` è lo stesso. Tutti i plugin si caricano senza errori e tutti i nomi del gioco che usano esistono ancora. Provati nel gioco vero con due eroi online, nel regno e in Tomorrow, nella vista classica e in 3D.
+- **Nemici condivisi (7.41):** ogni nemico ha un «padrone» che lo muove, e gli altri eroi ne vedono una copia (`syncPack`, `syncEH`, nemici con `sg` e `pup`). Il Boss del mondo invece ce l'ha già ogni eroe per conto suo: senza aggiornamento ognuno vedeva anche i boss degli altri (due boss con due eroi), i colpi dati alla copia finivano nel contributo dell'altro eroe e i colpi del boss arrivavano due volte.
+- **Tasto G in Tomorrow (dalla 7.17, Pietra del viaggio nella 7.36):** apre le gemme del teletrasporto, ma la ruota delle Emote lo prendeva prima del gioco.
+- **Eroe di Tomorrow:** ha oro e zaino suoi, anche se si chiama come l'eroe del regno. Le Case bloccavano solo l'ingresso: da Tomorrow si poteva ancora costruire la casa, arredarla e pagare con l'oro di Tomorrow. Il Mercatino di Aldoria si apriva anche da Tomorrow, quindi un oggetto passava da un eroe all'altro, e l'oro delle vendite arrivava all'eroe che era online, anche se giocava a Tomorrow.
+- Plugin aggiornati: **Boss del mondo 1.3**, **Emote 1.2**, **Case 1.8**, **Mercatino 1.4**, **Posta 1.1**.
+  - **Boss del mondo 1.3:** il boss del mondo e i suoi evocati restano fuori dai nemici condivisi. Ognuno vede un boss solo e il suo contributo resta suo.
+  - **Emote 1.2:** in Tomorrow i tasti G e T restano al gioco; la ruota si apre con `/emote`.
+  - **Case 1.8:** da Tomorrow il server rifiuta `/casa`, `/visita`, `/borgo`, la costruzione, gli arredi e il deposito: «In Tomorrow le case del Borgo non ci sono».
+  - **Mercatino 1.4:** da Tomorrow non si apre e non si vende, compra o ritira. L'oro delle vendite aspetta che il venditore giochi nel regno (prima arrivava appena entrava, anche a Tomorrow).
+  - **Posta 1.1:** in `/amici` chi gioca a Tomorrow risulta «a Tomorrow» invece di «da qualche parte».
+- Non vanno cambiati: il combattimento d'azione (clic verso il cursore, Maiusc e Tab) non tocca i pannelli dei plugin, e corsa e capriola restano sotto il limite di velocità del Guardiano. La grafica nuova del 3D (risoluzione interna, upscaling, campo visivo) non sposta i fumetti e le scritte dei plugin. Le zone nuove di Tomorrow (miniere `twm:`, case `twi:`) iniziano con `tw` come le altre, quindi Teletrasporto, Ritorno ad Aldoria, Gruppi, Albo e Guardiano le riconoscono già.
+
+_Queste modifiche erano rimaste nella cartella del progetto: sono arrivate su GitHub con la «Compatibilità con la 9.0»._
 
 ## Manutenzione del gioco 7.41.1 (senza cambio di versione)
 
@@ -98,6 +160,20 @@ Dove una modifica non ha cambiato il numero di versione, è segnata come «senza
 ## Territori 1.1 (gioco 7.30)
 
 - Con le terre si ricorda anche la **potenza dell'esercito** di ogni insediamento (`pow`), così chi lo assedia trova guardie forti quanto il suo esercito.
+
+## Compatibilità con la 7.27
+
+Controllo del 23 ottobre sul gioco 7.27 (con le novità dalla 7.12 alla 7.27: realtà virtuale, vista 3D, Tomorrow con città, compagni, territori e guerre, editor del borgo).
+
+- In `server.js` l'API dei plugin non cambia: si aggiungono l'HTTPS facoltativo (`TLS_CERT`/`TLS_KEY`), il controllo degli oggetti unici e dei reperti negli scambi (7.14) e il comando `/vittorie` del plugin di esempio (7.13.3). Il ponte `VXP` nel gioco è uguale riga per riga.
+- Tutti i plugin si caricano senza errori, e tutti i nomi del gioco che usano esistono ancora. Provati nel gioco vero con tre eroi online, nel regno e in Tomorrow, nella vista classica e nella vista 3D.
+- **Tomorrow** gira come la Modalità Storia (`MODE` è `story`), ma con un eroe e un salvataggio suoi e zone che iniziano con `tw` (`tw:x,y` le regioni, `twi:` gli edifici, `twd_` i dungeon). Il gioco manda a casa chi carica `town` da Tomorrow. Senza aggiornamento: da Tomorrow `/discoteca` portava nella discoteca del regno, `/tpa` faceva «teletrasportare» un eroe di Tomorrow da uno del regno (finiva al suo villaggio), `/hub` diceva «Sei tornato ad Aldoria», e il Guardiano confondeva i due eroi con lo stesso nome.
+- **Vista 3D** (7.15): il mondo si disegna da `floor`, `fObj` ed `ent`, senza passare da `tile()` e da `lights()`. La sala della Discoteca e le case e il Borgo delle Case restavano spogli (niente pista, consolle, DJ, mobili). I fumetti delle emote sopra gli altri eroi erano fuori posto.
+- **Colosseo** (7.12): ora è 40×40, con la porta d'uscita in 19,1.
+- Plugin aggiornati: **Discoteca 1.5**, **Case 1.7**, **Teletrasporto 1.3**, **Ritorno ad Aldoria 1.1**, **Guardiano 2.7** (con la 7.44 diventato 2.8, perché nel frattempo il main ha usato 2.7 per lo sblocco del pannello sviluppatore), **Albo 1.3**, **Emote 1.1**, **Gruppi 1.1**, **Guardie e ladri 1.3**, **Caccia al tesoro 1.2**.
+- Non vanno cambiati: Boss del mondo (nasce in una zona del regno, gli eroi di Tomorrow non la raggiungono), Mercatino, Sindaco, Speedrun, Taglie, Notti di caccia, Gara di pesca, Torneo, Premio giornaliero, Posta, Stress test, Territori ed Esempio. Il server conosce solo i dungeon del regno, quindi i dungeon di Tomorrow non contano per Speedrun, Taglie e Notti.
+
+_Queste modifiche erano rimaste nella cartella del progetto: sono arrivate su GitHub con la «Compatibilità con la 9.0»._
 
 ## Territori 1.0 (gioco 7.22)
 

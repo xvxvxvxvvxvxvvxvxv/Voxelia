@@ -171,6 +171,15 @@ function nelGioco(ID, CFG) {
     if (Zk === ZK) { if (!lento && FAST.ok) { FAST.ok = 0; lento = 1; } }
     else if (lento) { FAST.ok = 1; lento = 0; }
   }
+  // dalla 7.15 la vista 3D disegna il mondo senza passare da tile() e da lights(): in sala mancherebbero pista, consolle,
+  // casse, fari e DJ. Come fa il gioco per la pesca e il mare, in sala si passa alla vista classica e all'uscita si torna al 3D.
+  let tre = 0;
+  setInterval(() => {
+    const D = opz(() => D3); if (!D || typeof D !== 'object') return;
+    if (opz(() => Zk) === ZK && opz(() => started)) {
+      if (D.on) { D.on = 0; tre = 1; opz(() => d3Btn()); avvisa('In discoteca si usa la vista classica: il 3D torna quando esci.'); }
+    } else if (tre) { tre = 0; if (!D.on) { D.on = 1; opz(() => d3Btn()); } }
+  }, 250);
   const lights0 = lights;
   lights = function () {
     opz(disegnoClassico);
@@ -209,6 +218,8 @@ function nelGioco(ID, CFG) {
     if (!P || !opz(() => started)) return 'Il gioco non è ancora pronto.';
     if (Zk === ZK) return 'Sei già in discoteca. Per uscire usa la porta.';
     if (opz(() => MODE) === 'dim') return 'Da Voxelia Dimension non si va in discoteca.';
+    // 7.16: la discoteca è nel regno di Aldoria, che in Tomorrow non c'è più
+    if (opz(() => twOn())) return 'In Tomorrow la discoteca non c\'è: ci si va giocando nel regno di Aldoria.';
     if (opz(() => PM) === 'trade') return 'Stai facendo uno scambio: finiscilo prima.';
     if (opz(() => IRB)) return 'Stai già cambiando zona.';
     if (opz(() => NAV)) return 'Prima scendi dalla nave.';
@@ -584,7 +595,7 @@ function bpmGetSong(chiave, artista, brano, cb) {
 
 module.exports = {
   name: 'Discoteca',
-  version: '1.4',
+  version: '1.5',
   author: 'Voxelia',
   description: '/discoteca: una discoteca con DJ, brani da YouTube e SoundCloud, coda, voti e luci a tempo',
   defaults: {

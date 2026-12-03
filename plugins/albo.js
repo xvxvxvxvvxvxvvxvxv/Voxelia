@@ -38,7 +38,7 @@ function nomiPesci(dir) {
 
 module.exports = {
   name: 'Albo degli eroi',
-  version: '1.2',
+  version: '1.3',
   author: 'Voxelia',
   description: 'Pagina web con la scheda di ogni eroe (livello, ore di gioco, arena e i dati degli altri plugin) e /albo <nome>',
   defaults: {
@@ -72,7 +72,9 @@ module.exports = {
       const da = visto.get(p.id);
       if (da) e.ms += Math.max(0, Math.min(ora - da, 5 * MIN));   // al massimo 5 minuti per controllo (es. server sospeso)
       if (fine) visto.delete(p.id); else visto.set(p.id, ora);
-      e.nome = p.name; e.visto = ora; if (p.lv > 0) e.lv = p.lv;
+      // 7.16: un eroe di Tomorrow ha un salvataggio e un livello suoi, anche con lo stesso nome: si tengono separati
+      // (le zone di Tomorrow iniziano con "tw"); finché la zona non si conosce il livello non si tocca
+      e.nome = p.name; e.visto = ora; if (p.lv > 0 && p.zone) { if (/^tw/.test(String(p.zone))) e.lvTw = p.lv; else e.lv = p.lv; }
       return e;
     }
     api.on('join', p => { visto.delete(p.id); const e = conta(p); if (e) { e.accessi++; api.save(); } });
@@ -124,7 +126,7 @@ module.exports = {
       const ar = api.server.leaderboard().filter(s => s.w || s.l), pos = {}, L = {}, on = new Set(api.players().filter(p => !bot(p)).map(p => K(p.name)));
       ar.forEach((s, i) => { pos[K(s.n)] = { pos: i + 1, punti: s.pts | 0, vinte: s.w | 0, perse: s.l | 0 }; });
       const add = (n, base) => { const k = K(n); if (!valido(n) || L[k] || globalThis.VoxeliaStress && globalThis.VoxeliaStress.bot(n)) return; L[k] = Object.assign({ nome: String(n) }, base || {}); };
-      for (const k in S.eroi) { const e = S.eroi[k]; add(e.nome, { lv: e.lv, primo: e.primo, visto: e.visto, minuti: Math.floor(e.ms / MIN), accessi: e.accessi }); }
+      for (const k in S.eroi) { const e = S.eroi[k]; add(e.nome, { lv: e.lv, lvTw: e.lvTw, primo: e.primo, visto: e.visto, minuti: Math.floor(e.ms / MIN), accessi: e.accessi }); }
       // eroi che l'Albo non ha ancora visto ma che compaiono altrove (arena e altri plugin)
       for (const s of ar) add(s.n);
       const P = plug();
@@ -140,6 +142,7 @@ module.exports = {
     const quando = t => { if (!t) return '?'; const m = Math.floor((Date.now() - t) / MIN); return m < 2 ? 'adesso' : m < 60 ? m + ' min fa' : m < 1440 ? Math.floor(m / 60) + ' h fa' : (m < 2880 ? '1 giorno fa' : Math.floor(m / 1440) + ' giorni fa'); };
     function scheda(e) {
       const r = [e.nome + (e.lv ? ' · livello ' + e.lv : '') + (e.online ? ' · online ora' : e.visto ? ' · visto ' + quando(e.visto) : '') + (e.minuti != null ? ' · ' + ore(e.minuti) + ' di gioco' : '')];
+      if (e.lvTw) r.push('Tomorrow: livello ' + e.lvTw);
       if (e.arena) r.push('Arena: ' + e.arena.punti + ' punti (' + e.arena.pos + '° posto), ' + e.arena.vinte + (e.arena.vinte === 1 ? ' vinta' : ' vinte') + ' e ' + e.arena.perse + (e.arena.perse === 1 ? ' persa' : ' perse'));
       const x = [e.tornei && e.tornei + (e.tornei > 1 ? ' tornei vinti' : ' torneo vinto'), e.tesori && e.tesori + (e.tesori > 1 ? ' tesori trovati' : ' tesoro trovato'),
         e.giornaliero && 'premio giornaliero: ' + (e.giornaliero.serie > 1 ? e.giornaliero.serie + ' giorni di fila, ' : '') + e.giornaliero.totale + (e.giornaliero.totale === 1 ? ' ritirato' : ' ritirati')].filter(Boolean);
@@ -242,6 +245,7 @@ function R(i,s){return'<div class="r">'+vi(i)+"<div>"+s+"</div></div>"}
 function card(x,i,podio){let h='<article class="c" id="e-'+encodeURIComponent(x.nome.toLowerCase())+'"><header><h2>'+(podio&&i<3?vi(["medal","medal2","medal3"][i]):"")+nn(x.nome)+"</h2>"+(x.lv?'<span class="lv">Liv '+x.lv+"</span>":"")+"</header>";
   const m=[x.online?'<span class="onl">online ora</span>':x.visto?"visto "+fa(x.visto):"",x.minuti!=null?ore(x.minuti)+" di gioco":"",x.primo?"dal "+new Date(x.primo).toLocaleDateString("it-IT"):""].filter(Boolean);
   if(m.length)h+='<p class="m">'+m.join(" · ")+"</p>";const r0=h.length;
+  if(x.lvTw)h+=R("crown","<b>Tomorrow</b> livello "+x.lvTw);
   if(x.arena)h+=R("swords","<b>Arena</b> "+x.arena.punti+" punti · "+x.arena.pos+"° posto<small>"+x.arena.vinte+(x.arena.vinte===1?" vinta":" vinte")+" · "+x.arena.perse+(x.arena.perse===1?" persa":" perse")+"</small>");
   if(x.tornei)h+=R("trophy","<b>Tornei vinti</b> "+x.tornei);
   if(x.tesori)h+=R("key","<b>Tesori trovati</b> "+x.tesori);

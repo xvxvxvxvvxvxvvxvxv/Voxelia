@@ -16,7 +16,7 @@
 // portali del gioco 7.3.2 (zona=misura=destinazione:x:y,…), letti dal gioco caricato in Chromium; ricontrollati sul 7.27:
 // cambia solo il Colosseo, che dalla 7.12 è 40×40 con la porta d'uscita in 19,1. Restano fuori le zone
 // chiuse (stanze del motel, passaggio segreto del castello). Chi entra in una zona compare entro 3 caselle dalla porta.
-const GRAFO = 'town=72=in_castle:9:13,in_library:24:10,arena:47:13,in_tavern:7:27,in_house1:21:24,in_alch:27:24,in_smith:42:25,in_temple:51:27,in_house2:21:44,in_casino:24:51,in_house3:27:31,in_panetteria:22:31,in_sartoria:28:44,in_caserma:9:34,in_scuderia:63:46,in_osservatorio:64:10,in_municipio:62:27,in_motel:31:62,nord:17:2,campi:71:17,porto:55:71|' +
+const GRAFO = 'town=72=in_castle:9:13,in_library:24:10,arena:47:13,in_tavern:7:27,in_house1:21:24,in_alch:27:24,in_smith:42:25,in_temple:51:27,in_house2:21:44,in_casino:24:51,in_house3:27:31,in_panetteria:22:31,in_sartoria:28:44,in_caserma:9:34,in_scuderia:63:46,in_osservatorio:64:10,in_municipio:62:27,in_motel:31:62,nord:17:2,campi:71:17,porto:55:71,in_gazzetta:8:60,in_serraglio:64:60|' +
   'nord=56=in_palazzo:28:13,in_banca:10:25,in_teatro:46:27,in_villa1:9:11,in_villa2:47:11,in_villa3:9:41,in_villa4:48:41,in_villa5:10:53,in_villa6:47:53,town:28:55|' +
   'campi=56=in_mulino:18:11,in_segheria:39:22,in_fattoria:9:38,in_fienile:19:38,town:2:27|' +
   'porto=56=in_faro:49:44,in_locanda:10:24,in_capitaneria:45:23,in_magazzino1:21:24,in_magazzino2:35:24,in_pescheria:22:12,in_cantiere:51:12,in_casa_p1:7:10,in_casa_p2:14:10,in_casa_p3:34:10,in_casa_p4:42:10,in_galeone:27:39,town:28:2|' +
@@ -31,7 +31,11 @@ const GRAFO = 'town=72=in_castle:9:13,in_library:24:10,arena:47:13,in_tavern:7:2
   'cas_galleria=14=in_castle:13:8,cas_armeria:2:7|cas_consiglio=14=in_castle:2:8,cas_archivio:13:3|cas_cucine=12=in_castle:11:6|cas_appartamenti=14=in_castle:13:3|' +
   'lib_archivio=12=in_library:11:11|tav_camere=12=in_tavern:11:6|tav_cantina=12=in_tavern:2:11|tem_cripta=12=in_temple:11:10|casino_vip=12=in_casino:11:3|' +
   'bar_dorm=12=in_caserma:11:5|oss_cupola=12=in_osservatorio:11:11|mun_piano=12=in_municipio:11:11|in_motel2=18=in_motel:2:16,in_motel:17:16|' +
-  'cas_armeria=12=cas_galleria:11:5,cas_prigioni:2:10|cas_archivio=12=cas_consiglio:11:3|cas_prigioni=13=cas_armeria:2:7';
+  'cas_armeria=12=cas_galleria:11:5,cas_prigioni:2:10|cas_archivio=12=cas_consiglio:11:3|cas_prigioni=13=cas_armeria:2:7|' +
+  // 8.18 la Gazzetta di Aldoria, 7.55 il Serraglio: due porte nuove della città
+  'in_gazzetta=14=town:7:14|in_serraglio=18=town:9:18';
+// edifici aperti in città dopo che il quartiere è stato scritto (anche in un guardieladri.config.json vecchio): fanno parte del quartiere della città
+const NUOVI_EDIFICI = { town: ['in_gazzetta', 'in_serraglio'] };
 const MAPPA = {};
 for (const r of GRAFO.split('|')) {
   const [k, n, po] = r.split('=');
@@ -136,7 +140,7 @@ const ANNUNCIO = id => '(' + annuncioNelGioco.toString() + ')();VXP.on(' + JSON.
 
 module.exports = {
   name: 'Guardie e ladri',
-  version: '1.4',
+  version: '1.5',
   author: 'Voxelia',
   description: 'Nascondino a squadre in un quartiere: i ladri si nascondono, le guardie li cercano (/guardie)',
   defaults: {
@@ -162,7 +166,7 @@ module.exports = {
     premiMinGiocatori: 3,       // sotto questo numero di giocatori si gioca senza premi
     // zone di ogni quartiere: uscire da queste squalifica. Le zone devono essere collegate da porte (vedi GRAFO).
     quartieri: {
-      aldoria: { nome: 'Aldoria e i suoi edifici', zone: ['town', 'arena', 'in_castle', 'in_library', 'in_tavern', 'in_house1', 'in_alch', 'in_smith', 'in_temple', 'in_house2', 'in_casino', 'in_house3', 'in_panetteria', 'in_sartoria', 'in_caserma', 'in_scuderia', 'in_osservatorio', 'in_municipio', 'in_motel', 'in_motel2', 'cas_galleria', 'cas_consiglio', 'cas_cucine', 'cas_appartamenti', 'cas_armeria', 'cas_archivio', 'cas_prigioni', 'lib_archivio', 'tav_camere', 'tav_cantina', 'tem_cripta', 'casino_vip', 'bar_dorm', 'oss_cupola', 'mun_piano'] },
+      aldoria: { nome: 'Aldoria e i suoi edifici', zone: ['town', 'arena', 'in_castle', 'in_library', 'in_tavern', 'in_house1', 'in_alch', 'in_smith', 'in_temple', 'in_house2', 'in_casino', 'in_house3', 'in_panetteria', 'in_sartoria', 'in_caserma', 'in_scuderia', 'in_osservatorio', 'in_municipio', 'in_motel', 'in_motel2', 'in_gazzetta', 'in_serraglio', 'cas_galleria', 'cas_consiglio', 'cas_cucine', 'cas_appartamenti', 'cas_armeria', 'cas_archivio', 'cas_prigioni', 'lib_archivio', 'tav_camere', 'tav_cantina', 'tem_cripta', 'casino_vip', 'bar_dorm', 'oss_cupola', 'mun_piano'] },
       nobile: { nome: 'Quartiere Nobile', zone: ['nord', 'in_palazzo', 'in_banca', 'in_teatro', 'in_villa1', 'in_villa2', 'in_villa3', 'in_villa4', 'in_villa5', 'in_villa6'] },
       campi: { nome: 'Campi e Mestieri', zone: ['campi', 'in_mulino', 'in_segheria', 'in_fattoria', 'in_fienile'] },
       porto: { nome: 'Porto di Aldoria', zone: ['porto', 'in_faro', 'in_locanda', 'in_capitaneria', 'in_magazzino1', 'in_magazzino2', 'in_pescheria', 'in_cantiere', 'in_casa_p1', 'in_casa_p2', 'in_casa_p3', 'in_casa_p4', 'in_galeone'] }
@@ -191,9 +195,10 @@ module.exports = {
       const Q = {}, src = C.quartieri && typeof C.quartieri === 'object' ? C.quartieri : module.exports.defaults.quartieri;
       for (const [k, q] of Object.entries(src)) {
         if (!q || !Array.isArray(q.zone) || !q.zone.length) { api.log('quartiere "' + k + '" ignorato: manca l\'elenco delle zone'); continue; }
-        const ignote = q.zone.filter(z => !MAPPA[z]);
+        const zone = q.zone.map(String); for (const z of q.zone) for (const n of NUOVI_EDIFICI[z] || []) if (!zone.includes(n)) zone.push(n);
+        const ignote = zone.filter(z => !MAPPA[z]);
         if (ignote.length) api.log('quartiere "' + k + '": zone senza mappa dei portali (' + ignote.join(', ') + '), lì non si controllano le porte');
-        Q[K(k)] = { k: K(k), nome: String(q.nome || k).slice(0, 40), zone: new Set(q.zone.map(String)) };
+        Q[K(k)] = { k: K(k), nome: String(q.nome || k).slice(0, 40), zone: new Set(zone) };
       }
       return Q;
     }

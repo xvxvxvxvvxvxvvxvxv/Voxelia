@@ -22,6 +22,8 @@ const ZONE = {
 const PREP = { la: 'nella', il: 'nel', i: 'nei', le: 'nelle', un: 'in un' };
 function dove(z) {
   if (!z) return '';
+  if (/^tw/.test(String(z))) return 'a Tomorrow';   // 7.16: il mondo nuovo, con zone sue (tw:x,y, twi:, twd_…)
+  if (/^torre\d+$/.test(String(z))) return 'nella Torre della Corona (piano ' + String(z).slice(5) + ')';   // 7.44
   const [b, piano] = String(z).split('@'), n = ZONE[b];
   if (!n) return 'da qualche parte';
   const m = /^(la|il|i|le|un) (.*)$/.exec(n), q = m ? PREP[m[1]] + ' ' + m[2] : /^l'/.test(n) ? 'nell\'' + n.slice(2) : 'in ' + n;
@@ -32,7 +34,7 @@ const GIORNO = 24 * 3600 * 1000;
 
 module.exports = {
   name: 'Posta e amici',
-  version: '1.0',
+  version: '1.2',
   description: 'Messaggi per chi non è online (/posta) e avvisi quando un amico entra o esce (/amici)',
   defaults: {
     casellaMax: 20,          // messaggi che una casella può tenere

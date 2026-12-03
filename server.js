@@ -59,7 +59,7 @@ const adminCached = () => packPage('admin', fsig(path.join(__dirname, 'admin.htm
 
 // Costi del negozio dell'arena (devono coincidere con la tabella AR nel gioco)
 const AR_COST = [40, 25, 35, 25, 120, 150, 90, 90];
-const DUNGEONS = ['tana', 'cripta', 'piramide', 'cristallo', 'fucina', 'abisso', 'cittadella', 'tempio48'];
+const DUNGEONS = ['tana', 'cripta', 'piramide', 'cristallo', 'fucina', 'abisso', 'cittadella', 'tempio48', 'fonderia88', 'giardini88', 'archivio88', 'trono88'];
 
 /* ---------- dati persistenti ---------- */
 const CFG_DEF = { maxp: 20, lock: 0, pvp: 1, trade: 1, chat: 1, motd: '', xpm: 1, gm: 1, mondi: 1 };

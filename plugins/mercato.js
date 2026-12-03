@@ -238,7 +238,7 @@ const descr = it => it.n + (it.up ? ' +' + it.up : '');
 
 module.exports = {
   name: 'Mercatino di Aldoria',
-  version: '1.3',
+  version: '1.4',
   author: 'Voxelia',
   description: '/mercato: metti in vendita gli oggetti dello zaino e compra quelli degli altri, anche quando il venditore non è online',
   defaults: {
@@ -281,6 +281,10 @@ module.exports = {
     const vietata = p => (C.vietateDa || []).some(z => String(p.zone).split('@')[0] === z) || (!C.ancheNeiDungeon && String(p.zone).includes('@'));
     const consDi = k => S.cons[k] || (S.cons[k] = []);
     const online = k => api.players().filter(o => K(o.name) === k && proprio(o));
+    // 7.16: l'eroe di Tomorrow ha oro e zaino suoi, anche con lo stesso nome: il mercatino di Aldoria resta al regno,
+    // e l'oro delle vendite aspetta che il venditore torni a giocare nel regno
+    const DOMANI = 'In Tomorrow il mercatino di Aldoria non c\'è: ci si va giocando nel regno.';
+    const domani = p => /^tw/.test(String(p.zone || ''));
 
     api.client('(' + nelGioco.toString() + ')(' + JSON.stringify(api.id) + ',' + JSON.stringify({ nome: String(C.nome), prezzoMin: Math.max(1, C.prezzoMin | 0), consigliato: Math.max(0, +C.prezzoConsigliato || 0) }) + ');');
 
@@ -319,13 +323,13 @@ module.exports = {
     function paga(o, n) { while (n > 0) { const q = Math.min(n, 1e6); o.give('gold', q); n -= q; } }
     function accredita(k, nome, netto, riga) {
       if (!(netto > 0)) return;
-      const o = online(k)[0];
+      const o = online(k).filter(o => o.zone && !domani(o))[0];
       if (o) { paga(o, netto); o.tell('🪙 ' + riga + ': +' + netto + ' monete.'); return; }
       const inc = S.incassi[k] || (S.incassi[k] = { nome, oro: 0, righe: [] });
       inc.oro += netto; inc.righe.push(riga); if (inc.righe.length > 20) inc.righe.splice(0, inc.righe.length - 20);
     }
     function incassa(p) {
-      const k = K(p.name), inc = S.incassi[k]; if (!inc || !proprio(p)) return;
+      const k = K(p.name), inc = S.incassi[k]; if (!inc || !proprio(p) || !p.zone || domani(p)) return;
       delete S.incassi[k]; api.save();
       paga(p, inc.oro);
       p.tell('🪙 Mentre non c\'eri, al mercatino: ' + inc.righe.slice(-6).join('; ') + (inc.righe.length > 6 ? '…' : '') + '. Incassi ' + inc.oro + ' monete.');
@@ -407,6 +411,7 @@ module.exports = {
       if (S.bloccati[k]) return 'Sei bloccato dal mercatino: chiedi all\'admin del server.';
       if (!visti.has(p.id)) return 'Ricarica la pagina del gioco per usare il mercatino.';
       if (!proprio(p)) return 'Il tuo banco è legato a un altro browser: scrivi /mercato chiave CODICE.';
+      if (domani(p)) return DOMANI;
       if (vietata(p)) return 'Da qui il mercatino non si apre.';
       return '';
     }
@@ -475,6 +480,7 @@ module.exports = {
       consegna(p, c);
     });
 
+    api.on('zone', p => { if (visti.has(p.id)) incassa(p); });   // l'oro arrivato mentre non c'eri (o giocavi a Tomorrow)
     api.on('leave', p => { aut.delete(p.id); visti.delete(p.id); chiaviNuove.delete(p.id); guarda.delete(p.id); ultimoAcquisto.delete(p.id); });
     // dopo una Ricarica del plugin il server ha dimenticato chi ha la chiave: chi è già collegato si ripresenta
     api.after(500, () => { for (const p of api.players()) p.send('ciao?', {}); });
@@ -495,6 +501,7 @@ module.exports = {
         if (!L.length) return 'Al mercatino non c\'è niente che si chiama così.';
         return [L.length + (L.length === 1 ? ' oggetto' : ' oggetti') + ' (/mercato per comprare):'].concat(L.slice(0, 10).map(b => '• ' + descr(b.it) + ' (' + RARITA[b.it.r] + ') ' + b.prezzo + ' oro, da ' + b.nome)).join('\n');
       }
+      if (domani(p)) return DOMANI;
       if (vietata(p)) return 'Da qui il mercatino non si apre.';
       p.send('apri', {});
     });

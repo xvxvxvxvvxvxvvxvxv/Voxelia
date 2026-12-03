@@ -15,6 +15,12 @@ const ZONE = { town: 'Aldoria', arena: 'il Colosseo', forest: 'la Foresta di Elm
   vecchia: 'Aldoria Vecchia', culto: 'una stanza sotterranea', occhio: 'la stanza dell\'Occhio', cella: 'una cella delle prigioni' };
 // zone dove non ci si teletrasporta mai, qualunque sia la configurazione: nella cella ti porta solo la storia
 const CHIUSE = ['cella'];
+// 9.0: scene e sfide che si giocano da soli (un sogno, un ricordo, una battaglia campale, il mare in barca, le dimensioni,
+// il Cuore della Corona, la stanza del Voxeliaverse): né si entra né si esce con /tpa, come nella Torre
+const SCENA = /^(sogno|vecchia_viva|cuore80|vx2stanza|mare|mare_[a-z]+|bat_[a-z]+|arrembaggio|stiva|dim_[a-z]+)$/;
+const scena = b => b === 'sogno' ? 'in un sogno' : b === 'vecchia_viva' ? 'in un ricordo di Aldoria Vecchia' : b === 'cuore80' ? 'nel Cuore della Corona' :
+  b === 'vx2stanza' ? 'dietro la Corona' : /^bat_/.test(b) ? 'in una battaglia campale' : /^dim_/.test(b) ? 'in un\'altra dimensione' :
+  b === 'arrembaggio' || b === 'stiva' ? 'all\'arrembaggio' : 'in mare';
 
 // codice nel gioco: controlla l'accesso alla zona con i progressi dell'eroe, mostra la richiesta con i pulsanti e fa il viaggio
 function nelGioco(ID) {
@@ -40,8 +46,17 @@ function nelGioco(ID) {
     vecchia: { serve: () => !!P.vdug, testo: 'prima apri il passaggio nel muro crepato di Aldoria (chiedi al Moreau)' },
     culto: { dentro: 'vecchia' },
     occhio: { dentro: 'culto', serve: () => !!P.key && (P.te | 0) >= 1, testo: 'la porta di pietra si apre solo con la chiave di Malakar' },
-    cella: { dentro: 'in_castle', mai: 1 }
+    cella: { dentro: 'in_castle', mai: 1 },
+    // 9.0: zone che si aprono andando avanti in una missione, senza cancelli né "unl". Se il gioco non ha più la funzione
+    // della missione, la zona resta libera come prima
+    montalbo: { serve: () => kd(3), testo: 'prima segui il caso del Killer Dragon fino alla nave per Andorra (l\'Ispettore Carlo è alla Gazzetta)' },
+    in_teo: { dentro: 'montalbo', serve: () => kd(4), testo: 'la casa blu di Teo si apre più avanti nel caso del Killer Dragon' },
+    in_stanza: { dentro: 'in_teo', serve: () => kd(5), testo: 'prima trova la porta dietro la libreria' },
+    eldora88: { dentro: 'vecchia', serve: () => typeof a2Fix !== 'function' || (a2Fix().s | 0) >= 2, testo: 'prima scopri la scala nel pozzo di Aldoria Vecchia, nell\'Atto II' },
+    thal48: { serve: () => typeof olFix !== 'function' || (olFix().s | 0) >= 1, testo: 'prima salpa per Thalassa con la Stella del Sud, dal Porto' },
+    giungla48: { dentro: 'thal48' }
   };
+  const kd = s => typeof kdO !== 'function' || (kdO().s | 0) >= s;
   // da dove si entra in una zona: un edificio dalla zona in "out", un dungeon dalla zona in "ent"
   function padre(b) { if (SPECIALI[b] && SPECIALI[b].dentro) return SPECIALI[b].dentro; const z = opz(() => Z[b]), d = opz(() => DG[b]); return z && z.int ? (z.out || 'town') : d ? d.ent : null; }
   // la regola di una zona: quella scritta in configurazione, altrimenti un cancello scoperto o una missione che apre una zona con lo stesso nome
@@ -73,11 +88,20 @@ function nelGioco(ID) {
     return '';
   }
   function accesso(zk, R, S) {
+    // 7.16: Tomorrow è un altro mondo, con un eroe suo: ci si raggiunge solo dentro lo stesso mondo. Le regioni di Tomorrow
+    // (tw:x,y) il gioco le crea quando servono, e lì non ci sono cancelli né missioni che chiudono la strada
+    const tw = /^tw/.test(String(zk || '')), qui = !!opz(() => twOn());
+    if (tw !== qui) return 'Siete in due mondi diversi (Tomorrow e il regno di Aldoria): ci si raggiunge solo nello stesso mondo.';
+    if (tw) { if (!/^tw:-?\d+,-?\d+$/.test(zk)) return 'In Tomorrow ci si raggiunge solo all\'aperto, non negli edifici e nei dungeon.'; opz(() => zd(zk)); return Z[zk] ? '' : 'La zona in cui si trova non esiste nel tuo gioco: ricarica la pagina.'; }
+    if (/^torre\d+$/.test(String(zk)) || zk === 'cava43') return 'Nella Torre della Corona e nelle grotte segrete non ci si può teletrasportare.';
+    if (/^(sogno|vecchia_viva|cuore80|vx2stanza|mare|mare_[a-z]+|bat_[a-z]+|arrembaggio|stiva|dim_[a-z]+)$/.test(String(zk).split('@')[0])) return 'Lì c\'è una scena che si gioca da soli: non ci si può teletrasportare.';
     const b = String(zk || '').split('@')[0], f = +String(zk || '').split('@')[1];
     if (!(Z[zk] || (DG[b] && f >= 1 && f <= (DG[b].fls || 1)))) return 'La zona in cui si trova non esiste nel tuo gioco: ricarica la pagina.';
     // controlla la zona e quelle da cui si passa per arrivarci (un edificio dentro Aldoria Vecchia è chiuso come Aldoria Vecchia)
     for (let z = b, i = 0, giro = new Set(); z && i < 10 && !giro.has(z); z = padre(z), i++) {
       giro.add(z); const r = regola(z, R, S); const no = r && prova(z, r); if (no) return no;
+      // 8.18: nell'Atto I i dungeon dei frammenti si aprono solo a capitolo finito (il gioco lo controlla alla porta)
+      if (opz(() => a1On() && A1DG.includes(z) && !a1Open(z))) return 'Non puoi ancora entrare ' + inZ(nomeDi(z)) + ': ' + (opz(() => A1LOCK[z]) || 'prima finisci il capitolo dell\'Atto I') ;
     }
     return '';
   }
@@ -140,7 +164,7 @@ function nelGioco(ID) {
 
 module.exports = {
   name: 'Teletrasporto',
-  version: '1.3',
+  version: '1.5',
   author: 'Voxelia',
   description: '/tpa <nome> per raggiungere un altro eroe, se accetta',
   defaults: {
@@ -175,7 +199,10 @@ module.exports = {
     });
     const scad = () => Math.max(10, Math.min(600, C.scadenzaSec | 0 || 60));
     const base = zk => String(zk || '').split('@')[0];
-    const nomeZona = zk => ZONE[base(zk)] || (base(zk).startsWith('in_') ? 'un edificio' : base(zk));
+    const nomeZona = zk => /^torre\d+$/.test(base(zk)) ? 'nella Torre della Corona' : base(zk) === 'cava43' ? 'in una grotta segreta' : SCENA.test(base(zk)) ? scena(base(zk)) : ZONE[base(zk)] || (base(zk).startsWith('in_') ? 'un edificio' : /^tw/.test(base(zk)) ? 'Tomorrow' : base(zk));
+    // 7.16: le zone di Tomorrow iniziano con "tw" (tw:x,y le regioni, twi: gli edifici, twd_ i dungeon)
+    const tomorrow = zk => /^tw/.test(String(zk || ''));
+    const solo = zk => /^torre\d+$/.test(String(zk || '')) || zk === 'cava43' || SCENA.test(base(zk));
 
     api.client('(' + nelGioco.toString() + ')(' + JSON.stringify(ID) + ');');
 
@@ -190,8 +217,14 @@ module.exports = {
       return { o };
     }
     // problemi che il server vede da solo, senza chiedere al gioco
-    function ostacolo(o) {
+    function ostacolo(o, p) {
       if (!o.zone) return o.name + ' sta ancora entrando nel gioco: riprova tra poco.';
+      // 7.44: la Torre della Corona è una sfida da soli (entrando a metà si salterebbero i piani) e la grotta segreta dello
+      // scavo esiste solo per chi l'ha trovata; in tutte e due l'eroe di Tomorrow ha una zona senza "tw". 9.0: anche le scene (SCENA)
+      if (solo(o.zone)) return o.name + ' è ' + nomeZona(o.zone) + ': lì non ci si può teletrasportare.';
+      if (p && solo(p.zone)) return SCENA.test(base(p.zone)) ? 'Sei ' + nomeZona(p.zone) + ': da lì non ci si può teletrasportare.' : 'Sei ' + nomeZona(p.zone) + ': prima esci dalla sua porta.';
+      if (p && p.zone && tomorrow(o.zone) !== tomorrow(p.zone)) return (tomorrow(o.zone) ? o.name + ' gioca a Tomorrow e tu nel regno di Aldoria' : o.name + ' gioca nel regno di Aldoria e tu a Tomorrow') + ': vi potete raggiungere solo nello stesso mondo.';
+      if (tomorrow(o.zone) && !/^tw:-?\d+,-?\d+$/.test(o.zone)) return o.name + ' è dentro un edificio o un dungeon di Tomorrow: riprova quando è all\'aperto.';
       if (CHIUSE.includes(base(o.zone)) || (C.vietate || []).includes(base(o.zone)) || (C.vietate || []).includes(o.zone)) return 'Non ci si può teletrasportare in ' + nomeZona(o.zone) + ', dove si trova ' + o.name + '.';
       return '';
     }
@@ -218,7 +251,8 @@ module.exports = {
       const att = Math.max(0, C.attesaSec | 0) * 1000 - (Date.now() - (ultima.get(p.id) || 0));
       if (att > 0) return 'Aspetta ancora ' + Math.ceil(att / 1000) + ' secondi prima di una nuova richiesta.';
       if (rifiuti()[o.name.toLowerCase()]) return o.name + ' non accetta richieste di teletrasporto.';
-      const ost = ostacolo(o); if (ost) return ost;
+      if (!p.zone) return 'Stai ancora entrando nel gioco: riprova tra poco.';
+      const ost = ostacolo(o, p); if (ost) return ost;
       // chiede al gioco di chi parte se può entrare nella zona di arrivo
       const id = ID + (++n);
       verifiche.set(id, { da: p.id, a: o.id, zk: o.zone, timer: api.after(5000, () => { if (verifiche.delete(id)) p.tell('Il tuo gioco non risponde: ricarica la pagina e riprova.'); }) });
@@ -245,7 +279,7 @@ module.exports = {
     function accetta(o, r) {
       const p = api.player(r.da);
       if (!p || p.room !== o.room) { togli(r, r.daNome + ' non è più nella tua stanza.'); return; }
-      const ost = ostacolo(o); if (ost) { togli(r, ost, ost); return; }
+      const ost = ostacolo(o, p); if (ost) { togli(r, ost, ost); return; }
       togli(r, 'Hai accettato: ' + r.daNome + ' sta arrivando.');
       p.send('vai', { id: r.id, zk: o.zone, x: o.x, y: o.y, da: o.name, regole: C.regole, cancelli: cancelli() });
       verifiche.set(r.id, { arrivo: 1, da: p.id, a: o.id, timer: api.after(5000, () => verifiche.delete(r.id)) });

@@ -10,15 +10,20 @@
 // anche con i nomi spenti, compagni in verde sulla minimappa, riquadro con Accetta e Rifiuta per gli inviti.
 
 // esperienza dei boss nel gioco (necromante, sfinge…) e livello dei dungeon: servono a calcolare la parte dei compagni
-const BOSS_XP = { tana: 180, cripta: 260, piramide: 360, cristallo: 450, fucina: 560, abisso: 700, cittadella: 1200 };
-const DG_LV = { tana: 2, cripta: 4, piramide: 6, cristallo: 8, fucina: 10, abisso: 12, cittadella: 15 };
+const BOSS_XP = { tana: 180, cripta: 260, piramide: 360, cristallo: 450, fucina: 560, abisso: 700, cittadella: 1200,
+  tempio48: 900, fonderia88: 1300, giardini88: 1400, archivio88: 1500, trono88: 3000 };   // Quetzal (7.48) e i signori di Eldora (8.8)
+const DG_LV = { tana: 2, cripta: 4, piramide: 6, cristallo: 8, fucina: 10, abisso: 12, cittadella: 15, tempio48: 14, fonderia88: 21, giardini88: 23, archivio88: 24, trono88: 26 };
 const DG_DEL = { tana: 'della Tana dei Goblin', cripta: 'della Cripta Dimenticata', piramide: 'della Piramide di Khem', cristallo: 'delle Caverne di Cristallo',
-  fucina: 'della Fucina Infernale', abisso: "dell'Abisso Sommerso", cittadella: 'della Cittadella del Vuoto' };
+  fucina: 'della Fucina Infernale', abisso: "dell'Abisso Sommerso", cittadella: 'della Cittadella del Vuoto', tempio48: 'del Tempio di Giada',
+  fonderia88: 'della Fonderia delle Campane', giardini88: 'dei Giardini Pensili', archivio88: "dell'Archivio dei Nomi", trono88: 'del Palazzo Sepolto' };
 // nomi delle zone per /gruppo (le altre si mostrano con la loro chiave, come town o in_tavern)
 const ZONE = { town: 'Aldoria', arena: 'Colosseo', forest: 'Foresta di Elmwood', desert: 'Deserto di Khem', peaks: 'Picchi Gelidi', nord: 'Aldoria Nord',
   campi: 'Aldoria Est', rovine: 'Borgo delle Ceneri', porto: 'Porto', vecchia: 'Aldoria Vecchia', tana: 'Tana dei Goblin', cripta: 'Cripta Dimenticata',
-  piramide: 'Piramide di Khem', cristallo: 'Caverne di Cristallo', fucina: 'Fucina Infernale', abisso: 'Abisso Sommerso', cittadella: 'Cittadella del Vuoto' };
-const zona = z => { const [b, f] = String(z || '').split('@'); return (ZONE[b] || b) + (f ? ' (piano ' + f + ')' : ''); };
+  piramide: 'Piramide di Khem', cristallo: 'Caverne di Cristallo', fucina: 'Fucina Infernale', abisso: 'Abisso Sommerso', cittadella: 'Cittadella del Vuoto',
+  thal48: 'Thalassa', giungla48: 'Giungla di Smeraldo', tempio48: 'Tempio di Giada', eldora88: 'Eldora', fonderia88: 'Fonderia delle Campane',
+  giardini88: 'Giardini Pensili', archivio88: 'Archivio dei Nomi', trono88: 'Palazzo Sepolto', montalbo: 'Andorra (Montalbo)' };
+// 7.16: le zone di Tomorrow (tw:x,y, twi:…, twd_…) hanno nomi che conosce solo il gioco
+const zona = z => { const [b, f] = String(z || '').split('@'); if (/^tw/.test(b)) return 'Tomorrow'; return (ZONE[b] || b) + (f ? ' (piano ' + f + ')' : ''); };
 
 // codice nel gioco: riquadro del gruppo, inviti, chat di gruppo, compagni evidenziati sopra la testa e sulla minimappa
 function nelGioco(ID, OPZ) {
@@ -32,6 +37,8 @@ function nelGioco(ID, OPZ) {
   const BTN = 'padding:1px 6px;border:1px solid #ffffff33;border-radius:4px;background:#0006;color:#e8ecf4;font:11px Georgia,serif;cursor:pointer';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const nomeZona = z => { if (!z) return ''; const b = String(z).split('@')[0], f = String(z).split('@')[1];
+    // 7.16: una zona di Tomorrow ha il suo nome solo per chi gioca a Tomorrow (il gioco la crea quando serve)
+    if (/^tw/.test(b)) return (opz(() => twOn()) && opz(() => zname(String(z)))) || 'Tomorrow';
     const n = opz(() => Z[b] && Z[b].n.split(' · ')[0]) || opz(() => DG[b] && DG[b].n) || b; return f ? n + ' · piano ' + f : n; };
   const icona = (n, s) => opz(() => typeof ico === 'function' ? ico(n, s || 14) : '') || '';
 
@@ -135,7 +142,8 @@ function nelGioco(ID, OPZ) {
     if (opz(() => OCC && OCC.intro)) return;
     const sx = PX(e.px, e.py), sy = PY(e.px, e.py, 0), top = 36;
     g.textAlign = 'center'; g.font = 'bold 11px Georgia,serif';
-    label('◆ ' + e.n + ' Lv' + e.lv, sx, sy - top - 8, VERDE);
+    // 7.15: nella vista 3D il gioco disegna la sua barra della vita proprio lì: il nome va un po' più su
+    label('◆ ' + e.n + ' Lv' + e.lv, sx, sy - top - (opz(() => D3.act) ? 18 : 8), VERDE);
     g.fillStyle = '#000a'; g.fillRect(sx - 15, sy - top, 30, 5);
     g.fillStyle = BARRA; g.fillRect(sx - 15, sy - top, 30 * Math.max(0, Math.min(1, e.hp / (e.mx || 1))), 5);
   };
@@ -152,7 +160,7 @@ function nelGioco(ID, OPZ) {
 
 module.exports = {
   name: "Gruppi d'avventura",
-  version: '1.0',
+  version: '1.2',
   author: 'Voxelia',
   description: "Gruppi fino a 4 eroi: /gruppo, /gr per la chat, esperienza e oro condivisi sui boss",
   defaults: {

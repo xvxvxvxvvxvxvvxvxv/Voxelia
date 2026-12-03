@@ -5,7 +5,7 @@
 // Chi arriva in cima per primo nel giorno viene annunciato a tutti.
 module.exports = {
   name: 'Torre',
-  version: '1.0',
+  version: '1.1',
   description: 'Classifica giornaliera della Torre della Corona: piani superati e tempo',
   defaults: { giorni: 14, inClassifica: 20, annunciaVetta: true },
 
@@ -16,6 +16,8 @@ module.exports = {
     const bot = p => globalThis.VoxeliaStress && globalThis.VoxeliaStress.bot(p);
     const lista = d => Object.values(S.d[d] || {}).sort((a, b) => b.c - a.c || a.t - b.t);
     const pulisci = () => { const ks = Object.keys(S.d).sort(); while (ks.length > Math.max(1, api.config.giorni | 0)) delete S.d[ks.shift()]; };
+    const premiati = new Map();   // connessione → quando è arrivato l'ultimo premio della Torre
+    api.on('leave', p => premiati.delete(p.id));
     const tempo = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 
     api.onClient('score', (p, d) => {
@@ -25,6 +27,10 @@ module.exports = {
       const c = Math.round(+d.c), t = Math.round(+d.t), lv = Math.round(+d.lv) || 1;
       if (!(c >= 1 && c <= 10) || !(t >= c * 15 && t < 6 * 3600)) return;   // dieci piani al massimo, e non in un lampo
       const day = S.d[g] || (S.d[g] = {}), k = K(p.name), old = day[k];
+      // il premio della salita arriva in un colpo solo (piani² × 18 × (1 + livello × 0,12) di oro): lo si dice al Guardiano,
+      // che altrimenti lo vede come oro senza spiegazione. Una salita vale una volta sola: tra due premi passa almeno il tempo della salita
+      const ora = Date.now(), G = globalThis.VoxeliaGuardiano;
+      if (G && G.credito && ora - (premiati.get(p.id) || 0) >= t * 1000) { premiati.set(p.id, ora); G.credito(p.name, Math.round(c * c * 18 * (1 + Math.min(lv, p.lv || lv) * .12))); }
       const primo = c === 10 && !Object.values(day).some(q => q.c === 10);
       if (!old || c > old.c || (c === old.c && t < old.t)) { day[k] = { n: String(p.name).slice(0, 24), c, t, lv, at: Date.now() }; pulisci(); api.save(); }
       if (primo && api.config.annunciaVetta) api.announce(p.name + ' è il primo ad arrivare in cima alla Torre della Corona oggi! (' + tempo(t) + ')');

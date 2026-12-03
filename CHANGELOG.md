@@ -7,6 +7,12 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.20.1 — The harbour master's log (December 3, 2026)
+
+- **The Killer Dragon's third clue is now inside the Harbour Master's office**, no longer on the street in front of it. It looks like a real log book: a big open ledger on a wooden lectern, with written pages, a red ribbon, an inkwell and a quill.
+
+---
+
 ## 8.20.0 — The Killer Dragon (December 2, 2026)
 
 - **A new quest: the hunt for the Killer Dragon.** He's the Montalbo Butcher, Inspector Carlo's case: in every sack he leaves a round red patch with a black dragon. At the Gazette Carlo asks for your help, with a **!** over his head.

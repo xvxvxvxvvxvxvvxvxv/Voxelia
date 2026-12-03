@@ -1,6 +1,6 @@
 /* ================= 8.20.0: IL KILLER DRAGON =================
    La missione dell'Ispettore Carlo. Il Macellaio di Montalbo lascia in ogni sacco una toppa rotonda rossa con un drago
-   nero: è il Killer Dragon. Si parte dal Porto di Aldoria (il sacco nelle reti, la toppa, il registro della capitaneria),
+   nero: è il Killer Dragon. Si parte dal Porto di Aldoria (il sacco nelle reti, la toppa, il registro dentro la capitaneria),
    si prende la nave per Andorra e si indaga nel quartiere di Montalbo (il molo, i fiori, il mercato del pesce), fino alla
    casa blu di Teo Lanza, l'analista della scientifica che lavora con Carlo, e alla stanza nascosta sotto la casa.
    Lì Teo ti scopre e tocca a te scegliere: arrestarlo, lasciarlo andare o provare a ucciderlo. Se provi a ucciderlo,
@@ -12,7 +12,7 @@ const kdO=()=>{if(!P.kd||typeof P.kd!=='object')P.kd={s:0,i:{},f:''};if(!P.kd.i)
 const KDI={
   sacco:{z:'porto',x:24,y:44,look:'box',ti:T88('Il sacco nelle reti','The sack in the nets'),tx:T88('Un sacco di tela grezza, ancora gonfio d\'acqua, tirato su dalle reti dei pescatori. È legato con una cima da nave, stretta con un nodo che i marinai di Aldoria non usano. Dentro c\'erano i resti di un uomo: le guardie li hanno già portati via. Era Gaspare, il cambiavalute del porto, quello che prestava soldi a strozzo.','A sack of rough canvas, still swollen with water, pulled up by the fishermen\'s nets. It\'s tied with ship\'s rope, pulled tight in a knot Aldoria\'s sailors don\'t use. Inside were a man\'s remains: the guards have already taken them away. It was Gaspare, the harbour money-changer, the one who lent money at crushing interest.')},
   toppa:{z:'porto',x:23,y:40,look:'note',ti:T88('La toppa del drago','The dragon patch'),tx:T88('Impigliata nella corda c\'è una toppa rotonda, rossa, cucita a mano: un drago nero che si arrotola su se stesso. Ad Andorra ne trovavano una in ogni sacco. È la sua firma: per questo Carlo lo chiama il Killer Dragon.','Caught in the rope there\'s a round red patch, hand-sewn: a black dragon coiled around itself. In Andorra they found one in every sack. It\'s his signature: that\'s why Carlo calls him the Killer Dragon.')},
-  registro:{z:'porto',x:44,y:25,look:'book',ti:T88('Il registro della capitaneria','The harbour master\'s log'),tx:T88('«Notte del sacco: attracca la Sirena di Montalbo, da Andorra. Carico: ghiaccio e pesce. Riparte all\'alba.» Accanto, a matita: «Un passeggero. Giaccone chiaro, toppa rossa sul petto. Non ha voluto dire il nome.»','"Night of the sack: the Siren of Montalbo docks, from Andorra. Cargo: ice and fish. Leaves at dawn." Next to it, in pencil: "One passenger. Light-coloured padded jacket, red patch on the chest. Wouldn\'t give his name."')},
+  registro:{z:'in_capitaneria',x:9,y:4,look:'registro',ti:T88('Il registro della capitaneria','The harbour master\'s log'),tx:T88('«Notte del sacco: attracca la Sirena di Montalbo, da Andorra. Carico: ghiaccio e pesce. Riparte all\'alba.» Accanto, a matita: «Un passeggero. Giaccone chiaro, toppa rossa sul petto. Non ha voluto dire il nome.»','"Night of the sack: the Siren of Montalbo docks, from Andorra. Cargo: ice and fish. Leaves at dawn." Next to it, in pencil: "One passenger. Light-coloured padded jacket, red patch on the chest. Wouldn\'t give his name."')},
   corda:{z:'montalbo',x:23,y:41,look:'box',ti:T88('Le cime del molo','The mooring ropes'),tx:T88('Sul molo di Montalbo le cime delle barche sono uguali a quella del sacco: stessa canapa, stesso nodo da marinaio. I pescatori dicono che qualcuno le compra a rotoli interi, e non ha nemmeno una barca.','On the Montalbo pier the boats\' ropes are the same as the sack\'s: same hemp, same sailor\'s knot. The fishermen say someone buys it by the whole coil, and he doesn\'t even own a boat.')},
   fiori:{z:'montalbo',x:20,y:35,look:'note',ti:T88('I fiori sul molo','The flowers on the pier'),tx:T88('Un mazzo di fiori tropicali legato a un palo, con un biglietto: «Grazie, Drago. Adesso dormiamo tranquilli.» Sotto ce ne sono altri, appassiti. Undici biglietti in tutto, uno per ogni sacco.','A bunch of tropical flowers tied to a post, with a note: "Thank you, Dragon. Now we sleep easy." Underneath there are more, withered. Eleven notes in all, one for every sack.')},
   scatola:{z:'in_teo',x:9,y:2,look:'box',ti:T88('La scatola di latta','The tin box'),tx:T88('Sotto il letto, una scatola di latta. Dentro ci sono undici toppe rosse con il drago nero, in fila, e un posto vuoto. Su ognuna, a penna, un nome. L\'ultimo è Gaspare, il cambiavalute del Porto di Aldoria.','Under the bed, a tin box. Inside are eleven red patches with the black dragon, in a row, and an empty space. On each one, in pen, a name. The last is Gaspare, the money-changer from the Port of Aldoria.')},
@@ -82,7 +82,13 @@ const KDR={
   telo:[[-.04,-.5,0,.04,1,26,'#e8f0f4']]};
 const KDRP=[['tavolo',6,6],['vassoio',8.3,6],['lampada',6,6],['foto',6,1.25],['telo',1.15,3],['telo',1.15,6],['telo',1.15,9],['telo',10.85,3],['telo',10.85,6],['telo',10.85,9]];
 ITK.add('kdi');
-{const e0=ent;ent=function(e){if(e&&e.k==='kdi'){const L=(SECL[e.look]||SECL.note).slice();if(!kdO().i[e.id]&&dist(e,P)<3.6){const u=Math.sin(t*4+e.px)*2;L.push([-.03,-.03,7+u,.06,.06,.06,'#ffb0a0',1.6])}drawL(L,e.px,e.py,0,0);return}
+// il registro della capitaneria: un librone aperto su un leggio, con il nastro, il calamaio e la penna
+const KDLOOK={registro:[[-.14,-.12,0,.28,.24,.6,'#4a2e16'],[-.04,-.04,.6,.08,.08,6.4,'#5a3a1e'],[-.21,-.16,7,.42,.32,.6,'#6a4422'],
+  [-.2,-.15,7.6,.4,.3,.35,'#3a1a14'],[-.18,-.13,7.95,.17,.26,.35,'#f0e8d0'],[.01,-.13,7.95,.17,.26,.35,'#f4ecd8'],[-.012,-.14,7.9,.024,.28,.5,'#2a1008'],
+  ...[0,1,2,3].flatMap(i=>[[-.16,-.1+i*.05,8.3,.13,.018,.02,'#5a4a3a'],[.03,-.1+i*.05,8.3,.13,.018,.02,'#5a4a3a']]),[.03,.13,6.2,.025,.01,1.8,'#c0282a'],
+  [.13,.08,7.6,.06,.06,.8,'#1a1a24'],[.15,.1,8.4,.012,.012,2,'#f0ece0'],[.14,.09,10,.03,.02,.8,'#e8e4dc']]};
+KDLOOK.registro=KDLOOK.registro.map(q=>[q[0]*1.4,q[1]*1.4,q[2]*1.7,q[3]*1.4,q[4]*1.4,q[5]*1.7,q[6]]);
+{const e0=ent;ent=function(e){if(e&&e.k==='kdi'){const L=(KDLOOK[e.look]||SECL[e.look]||SECL.note).slice();if(!kdO().i[e.id]&&dist(e,P)<3.6){const u=Math.sin(t*4+e.px)*2;L.push([-.03,-.03,(KDLOOK[e.look]?19:7)+u,.06,.06,.06,'#ffb0a0',1.6])}drawL(KDLOOK[e.look]?isoOrder(L,0):L,e.px,e.py,0,0);return}
   if(e&&e.k==='kdp'){drawL(isoOrder(KDPL,0),e.px,e.py,0,0);return}
   if(e&&e.k==='kdr'){const L=KDR[e.t];if(e.t==='telo'){g.globalAlpha=.42;drawL(L,e.px,e.py,0,0);g.globalAlpha=1}else drawL(isoOrder(L,0),e.px,e.py,0,0);return}return e0(e)}}
 // la palma: tronco un po' piegato, foglie a stella, le noci di cocco
@@ -102,7 +108,7 @@ function kdCheck(){const o=kdO();let b='';
   return a0(e)}}
 // cosa mettere in ogni zona, a seconda di quanto è avanti la missione
 function kdPlace(k){const o=kdO();
-  for(const id in KDI){const q=KDI[id];if(q.z!==k||ents.some(e=>e.k==='kdi'&&e.id===id))continue;const on=(k==='porto'&&o.s>=1)||(k==='montalbo'&&o.s>=3)||(k==='in_teo'&&o.s>=4)||(k==='in_stanza'&&o.s>=5);if(on)ents.push({k:'kdi',id,look:q.look,n:'',px:q.x+.5,py:q.y+.5})}
+  for(const id in KDI){const q=KDI[id];if(q.z!==k||ents.some(e=>e.k==='kdi'&&e.id===id))continue;const on=(KDP.porto.includes(id)&&o.s>=1)||(k==='montalbo'&&o.s>=3)||(k==='in_teo'&&o.s>=4)||(k==='in_stanza'&&o.s>=5);if(on)ents.push({k:'kdi',id,look:q.look,n:'',px:q.x+.5,py:q.y+.5})}
   if(k==='porto'&&o.s>=3&&o.s<7&&!ents.some(e=>e.k==='po'&&e.to==='montalbo'))ents.push(po(24,49,'montalbo',{n:T88('Nave per Andorra','Ship to Andorra')}));
   if(k==='montalbo'){for(const[x,y]of KDPALM)if(M[y]&&M[y][x]!==2&&!ents.some(e=>e.k==='kdp'&&(e.px|0)===x&&(e.py|0)===y))ents.push({k:'kdp',n:'',px:x+.5,py:y+.5});if(o.s>=6)ents=ents.filter(e=>e.nid!=='teo')}
   if(k==='in_teo'&&o.s>=5&&!ents.some(e=>e.k==='po'&&e.to==='in_stanza'))ents.push(po(10,1,'in_stanza',{st:'door',n:T88('Dietro la libreria','Behind the bookcase')}));

@@ -6,6 +6,12 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.20.1 — Il registro della capitaneria (3 dicembre 2026)
+
+- **Il terzo indizio del Killer Dragon ora è dentro la Capitaneria di Porto**, non più sulla strada davanti. Ha la forma di un registro vero: un librone aperto su un leggio di legno, con le pagine scritte, il nastro rosso, il calamaio e la penna d'oca.
+
+---
+
 ## 8.20.0 — Il Killer Dragon (2 dicembre 2026)
 
 - **Una missione nuova: la caccia al Killer Dragon.** È il Macellaio di Montalbo, quello dell'Ispettore Carlo: in ogni sacco lascia una toppa rotonda rossa con un drago nero. Alla Gazzetta Carlo ti chiede aiuto, con un **!** sopra la testa.

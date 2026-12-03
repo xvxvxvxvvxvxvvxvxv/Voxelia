@@ -5,6 +5,19 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.0.1 — Le mura dei nomi dal verso giusto (3 dicembre 2026)
+
+- **Le mura dei nomi erano girate al contrario:** i nomi incisi stavano dalla parte del muro e non si vedevano. Ora sono verso la strada e stanno su tratti di muro che nessun edificio copre.
+- Stesso errore, ora corretto, anche su altre cose nuove della 9.0:
+  - **i manifesti:** il foglio era sul retro della bacheca;
+  - **l'occhio dipinto:** la pupilla stava dietro al bianco;
+  - **il memoriale:** nomi, ritratto di Elara e candele erano sul retro;
+  - **la statua del Campione:** targa e doni erano dietro. Nel cantiere non c'è più l'asse che copriva la statua.
+- **Più alti, perché si vedano:** i fiori al muro, le candele nere, le macerie, il carro di pietre e la torre rotta.
+- Per chi sviluppa: due prove nuove controllano che i dettagli guardino verso chi gioca e che i murali stiano attaccati al muro. Una terza prova controlla i testi in inglese (37 prove).
+
+---
+
 ## 9.0.0 — Aldoria cambia con la storia (3 dicembre 2026)
 
 - **Aldoria non è più sempre uguale: cambia in cinque fasi, una per ogni tappa della trama principale.**
@@ -17,7 +30,8 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **Nonno Remo, il cantastorie di piazza:** in ogni fase racconta una storia diversa. Prima la versione del Re, poi, dopo il vero finale, la verità, e chiede scusa.
 - **Gli oggetti da guardare:** manifesti, candele, l'occhio sul muro, la statua, il memoriale, le mura dei nomi, lo scarico. Ognuno ha un testo che cambia con la fase.
 - **Il libro della dimensione A502:** quando il fiume è asciutto, nel fango spunta l'angolo di una copertina. Col piccone lo tiri fuori. Racconta un'Aldoria dove la storia è andata in un altro modo: e se Malakar non avesse spezzato la Corona? E se Aldric avesse ascoltato il fratello? L'ultima pagina è firmata da un viandante senza forma. Si rilegge dal Diario.
-- Per chi sviluppa: `node tools/prova_aldoria.js` prova le cinque fasi (37 prove).
+- Corretto: nei due changelog erano rimasti dei segni di un'unione di versioni (le righe con `<<<<<<<`).
+- Per chi sviluppa: `node tools/prova_aldoria.js` prova le cinque fasi (34 prove).
 
 ---
 

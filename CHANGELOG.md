@@ -6,6 +6,19 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.0.1 — The wall of names the right way round (December 3, 2026)
+
+- **The wall of names was facing the wrong way:** the carved names were on the side towards the wall and couldn't be seen. Now they face the street and sit on stretches of wall that no building hides.
+- The same mistake, now fixed, on other new things from 9.0:
+  - **the posters:** the sheet was on the back of the board;
+  - **the painted eye:** the pupil was behind the white;
+  - **the memorial:** the names, Elara's portrait and the candles were on the back;
+  - **the Champion's statue:** the plaque and gifts were behind it. On the building site the plank that hid the statue is gone.
+- **Taller, so they can be seen:** the flowers by the wall, the black candles, the rubble, the stone cart and the broken tower.
+- For developers: two new tests check that details face the player and that the murals sit against the wall. A third checks the English texts (37 tests).
+
+---
+
 ## 9.0.0 — Aldoria changes with the story (December 3, 2026)
 
 - **Aldoria is no longer always the same: it changes in five phases, one for each stage of the main story.**
@@ -18,7 +31,8 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **Grandpa Remo, the storyteller in the square:** he tells a different story in each phase. First the King's version, then, after the true ending, the truth, and he apologises.
 - **Things to look at:** posters, candles, the eye on the wall, the statue, the memorial, the wall of names, the outlet. Each one has a text that changes with the phase.
 - **The book of dimension A502:** when the river is dry, the corner of a cover sticks out of the mud. Dig it out with the pickaxe. It tells of an Aldoria where the story went another way: what if Malakar had not broken the Crown? What if Aldric had listened to his brother? The last page is signed by a formless wanderer. It can be read again from the Journal.
-- For developers: `node tools/prova_aldoria.js` tests the five phases (37 tests).
+- Fixed: both changelogs still had leftover marks from a version merge (the lines with `<<<<<<<`).
+- For developers: `node tools/prova_aldoria.js` tests the five phases (34 tests).
 
 ---
 

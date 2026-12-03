@@ -61,6 +61,10 @@ const PROVE=[
   ['libro · resta nel Diario',`${NUOVA}${H}fase(4);if(/A502/.test(secretsHTML()))throw new Error('nel Diario prima di trovarlo');P.pick=1;act(alv('libro')[0]);a502Close();if(!/a502Show/.test(secretsHTML()))throw new Error('manca nel Diario')`],
   ['libro · si salva',`${NUOVA}${H}fase(4);P.pick=1;act(alv('libro')[0]);a502Close();save();if(!/alc/.test(JSON.stringify(localStorage)))throw new Error('non finisce nel salvataggio');load('town','town');if(alv('libro').length)throw new Error('il libro ricompare')`],
   ['libro · tradotto',`${NUOVA}for(const q of A502)if(i18En(q.tx)===q.tx||i18En(q.ti)===q.ti)throw new Error('non tradotto: '+q.ti)`],
+  ['tutto tradotto',`${NUOVA}const L=[...ALCAMP,...ALNPC.filter(n=>n!=='nino').map(n=>NPCS[n].n),'Nonno Remo racconta','Ascolta una storia','Il libro della dimensione A502','Leggi il libro','Trovato nel letto del fiume','Qualcosa nel fango','DIMENSIONE','Guardia del Re','Lo scarico fognario','Manifesto','Fiori al muro','Candele nere','Un occhio sul muro','La statua del Campione','Il memoriale','Le mura dei nomi'];
+    for(const k of L)if(i18En(k)===k)throw new Error('non tradotto: '+k.slice(0,50))`],
+  ['nessun errore nelle cinque fasi',`${NUOVA}${H}for(const f of[0,1,2,3,4]){fase(f);for(const[x,y]of[[35,40],[30,66],[46,32],[24,58],[8,49],[26,3]]){P.px=x+.5;P.py=y+.5;for(let i=0;i<4;i++)upd(1/30);draw()}for(const e of ents.filter(q=>q.k==='npc'&&ALNPC.includes(q.nid))){PA=e;act(e);pn('npc');cl()}}`],
+  ['personaggi · l\\u2019Atto I ha la precedenza',`${NUOVA}${H}fase(2);const e=ents.find(q=>q.k==='npc'&&q.nid==='nino');PA=e;act(e);A1SAY={nid:'nino',pg:['PAGINA DI PROVA DELL ATTO'],i:0,ch:'x',ti:'y'};pn('npc');if(!/PAGINA DI PROVA/.test(document.body.innerText))throw new Error('la battuta di fase copre la pagina dell\\u2019Atto I')`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

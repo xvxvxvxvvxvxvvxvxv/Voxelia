@@ -176,8 +176,9 @@ function alGente(f){const put=(id,x,y,o)=>{const p=alSpot(x,y);if(!p)return null
 function alMurPos(){return[[26,44],[34,44],[40,46]]}
 {const g0=genTown;genTown=function(){const sp=g0();try{if(typeof OW!=='undefined'&&OW&&OW.on)return sp;alGente(alF())}catch(e){console.warn('Aldoria gente',e)}return sp}}
 {const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(!e||e.slp||Zk!=='town')return h;const f=alF(),id=e.nid;
-  const l=alLine(id,f);if(l)h=a1Line(h,l);
-  else if(f===2&&!ALNPC.includes(id)&&id!=='re'&&alH(id.length,id.charCodeAt(0),1)>.35)h=a1Line(h,ALCAMP[Math.floor(Math.random()*ALCAMP.length)]);
+  const busy=typeof A1SAY!=='undefined'&&A1SAY&&A1SAY.nid===id;// una pagina dell'Atto I in corso ha la precedenza
+  const l=busy?null:alLine(id,f);if(l)h=a1Line(h,l);
+  else if(!busy&&f===2&&!ALNPC.includes(id)&&!(NPCS[id]&&NPCS[id].qs)&&!['re','moreau','malakar_g','aldric_p','malakar_re'].includes(id))h=a1Line(h,ALCAMP[Math.floor(Math.random()*ALCAMP.length)]);
   if(id==='remo')h=a2Ins(h,`<div class="qb"><b>📖 ${esc(ALST[f].ti)}</b><br><button onclick="alStoria()">${esc(T88('Ascolta una storia','Listen to a story'))}</button></div>`)}catch(x){console.warn('Aldoria npc',x)}return h}}
 
 /* ---------- i terremoti e la ricostruzione (fase 4; le prime crepe durante l'Atto II) ---------- */
@@ -248,3 +249,7 @@ function a502Show(i){i=Math.max(0,Math.min(A502.length-1,i|0));let el=$('a502');
 function a502Close(){const el=$('a502');if(el)el.style.display='none'}
 {const a0=act;act=function(e){if(e&&e.k==='alg'&&e.look==='libro'){alScava(e);return}return a0(e)}}
 {const s0=secretsHTML;secretsHTML=function(){let h=s0();try{if(P&&P.alc&&P.alc.lib)h+=`<h4>📕 ${esc(T88('Il libro della dimensione A502','The book of dimension A502'))}</h4><button onclick="a502Show(0)">${esc(T88('Leggi il libro','Read the book'))}</button>`}catch(_){}return h}}
+// i testi che compaiono solo durante il gioco: registrati subito, così la traduzione c'è sempre
+[['Nonno Remo racconta','Grandpa Remo tells a story'],['Ascolta una storia','Listen to a story'],['Il libro della dimensione A502','The book of dimension A502'],['Leggi il libro','Read the book'],
+ ['Trovato nel letto del fiume','Found in the riverbed'],['DIMENSIONE','DIMENSION'],['Guardia del Re','King\'s Guard'],['Qualcosa nel fango','Something in the mud'],['Lo scarico fognario','The sewer outlet'],['Manifesto','Poster'],
+ ['Fiori al muro','Flowers by the wall'],['Candele nere','Black candles'],['Un occhio sul muro','An eye on the wall'],['La statua del Campione','The Champion\'s statue'],['Il memoriale','The memorial'],['Le mura dei nomi','The wall of names']].forEach(([a,b])=>T88(a,b));

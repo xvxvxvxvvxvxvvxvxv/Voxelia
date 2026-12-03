@@ -6,7 +6,23 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-<<<<<<< HEAD
+## 9.0.0 — Aldoria changes with the story (December 3, 2026)
+
+- **Aldoria is no longer always the same: it changes in five phases, one for each stage of the main story.**
+  - **At the start:** Aldric's blue banners, "Wanted: the Lich King" posters, flowers left in secret at the wall of Old Aldoria.
+  - **After the Crown is reforged:** a festival in the square with golden flags and a stage, twice as many guards, the Town Crier. At night the cult leaves black candles and paints a red eye on a wall.
+  - **When you are Champion:** your statue is being carved in the square, and people greet you in the street.
+  - **After the true ending:** Aldric's banners torn down and King Malakar's purple ones, the memorial to Elara and the 312, the survivors of Old Aldoria telling of that night.
+  - **After Act II:** the earthquakes have done damage. Four houses have partly collapsed, the east wall tower is broken and there are cracks in the streets. Bricklayers rebuild on scaffolding, led by Master Builder Gualdo, and the scribes of Eldora visit the city and the wall of names.
+- **The river to the south drops in stages:** first the bank dries out with the boats stranded, then mud, pools and dead fish, and finally a dry bed of cracked mud, stones, rubbish and grass. Where it starts, in the west wall, there is a sewer outlet closed by a grate, and every time you look at it it tells you a little more.
+- **Grandpa Remo, the storyteller in the square:** he tells a different story in each phase. First the King's version, then, after the true ending, the truth, and he apologises.
+- **Things to look at:** posters, candles, the eye on the wall, the statue, the memorial, the wall of names, the outlet. Each one has a text that changes with the phase.
+- **The book of dimension A502:** when the river is dry, the corner of a cover sticks out of the mud. Dig it out with the pickaxe. It tells of an Aldoria where the story went another way: what if Malakar had not broken the Crown? What if Aldric had listened to his brother? The last page is signed by a formless wanderer. It can be read again from the Journal.
+- Fixed: both changelogs still had leftover marks from a version merge (the lines with `<<<<<<<`).
+- For developers: `node tools/prova_aldoria.js` tests the five phases (34 tests).
+
+---
+
 ## 8.20.2 — Andorra in Palermo style (December 3, 2026)
 
 - **The Montalbo quarter is rebuilt in Palermo style.**
@@ -139,12 +155,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **The true ending rewritten and the Aldoria Gazette.** Aldric is arrested alone; the Chamberlain is nowhere to be found. After the arrest you read the newspaper's front page: the charges against the King and the other news of the city. It can be read again from the Journal (K).
 - **Developer panel:** the "📖 Act I" tab to pick and finish steps, open and close dungeons, trigger the apparitions, go to the palace, start from the secret phase and read the Gazette. The labels of the seventh heart and the truth are fixed.
 - For developers: `docs/STORIA.md` is the story timeline; `node tools/prova_atto1.js` tests all of Act I.
-=======
+
+---
+
 ## 8.17.2 — Voxelia on itch.io, updated by itself (December 2, 2026)
 
 - **Every new version reaches the itch.io page by itself** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): a GitHub workflow uploads the browser version and the desktop client for Windows and Linux with itch.io's own tool (butler), only when something changed, marked with the version number.
 - **Multiplayer in the itch.io browser version.** On itch.io the game runs on an itch.io address, so it used to look for the multiplayer server there. The itch.io version now knows the address of the online server and plays with everyone else (same rooms as the website and the desktop client). The game served by your own server still connects to that server, as before.
->>>>>>> origin/main
 
 ---
 

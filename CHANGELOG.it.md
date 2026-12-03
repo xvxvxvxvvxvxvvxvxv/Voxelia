@@ -5,7 +5,23 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-<<<<<<< HEAD
+## 9.0.0 — Aldoria cambia con la storia (3 dicembre 2026)
+
+- **Aldoria non è più sempre uguale: cambia in cinque fasi, una per ogni tappa della trama principale.**
+  - **All'inizio:** gli stendardi azzurri di Aldric, i manifesti "Ricercato: il Re Lich", i fiori lasciati di nascosto al muro di Aldoria Vecchia.
+  - **Dopo la Corona riforgiata:** festa in piazza con le bandiere d'oro e il palco, il doppio delle guardie, il Banditore. Di notte il culto lascia candele nere e dipinge un occhio rosso sul muro.
+  - **Quando sei Campione:** in piazza si scolpisce la tua statua, e la gente ti saluta per strada.
+  - **Dopo il vero finale:** gli stendardi di Aldric strappati e quelli viola di Re Malakar, il memoriale di Elara e dei 312, i sopravvissuti di Aldoria Vecchia che raccontano quella notte.
+  - **Dopo l'Atto II:** i terremoti hanno fatto danni. Quattro case sono crollate in parte, la torre est delle mura è rotta e ci sono crepe nelle strade. I muratori ricostruiscono sulle impalcature, guidati dal Capomastro Gualdo, e gli scribi di Eldora visitano la città e le mura dei nomi.
+- **Il fiume a sud cala a tappe:** prima la riva in secca con le barche arenate, poi fango, pozze e pesci morti, infine il letto asciutto con fango crepato, sassi, immondizia ed erba. Dove nasce, nel muro ovest, c'è uno scarico fognario chiuso da una grata, e ogni volta che lo guardi racconta qualcosa in più.
+- **Nonno Remo, il cantastorie di piazza:** in ogni fase racconta una storia diversa. Prima la versione del Re, poi, dopo il vero finale, la verità, e chiede scusa.
+- **Gli oggetti da guardare:** manifesti, candele, l'occhio sul muro, la statua, il memoriale, le mura dei nomi, lo scarico. Ognuno ha un testo che cambia con la fase.
+- **Il libro della dimensione A502:** quando il fiume è asciutto, nel fango spunta l'angolo di una copertina. Col piccone lo tiri fuori. Racconta un'Aldoria dove la storia è andata in un altro modo: e se Malakar non avesse spezzato la Corona? E se Aldric avesse ascoltato il fratello? L'ultima pagina è firmata da un viandante senza forma. Si rilegge dal Diario.
+- Corretto: nei due changelog erano rimasti dei segni di un'unione di versioni (le righe con `<<<<<<<`).
+- Per chi sviluppa: `node tools/prova_aldoria.js` prova le cinque fasi (34 prove).
+
+---
+
 ## 8.20.2 — Andorra in stile Palermo (3 dicembre 2026)
 
 - **Il quartiere di Montalbo è rifatto in stile Palermo.**
@@ -138,12 +154,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **Il vero finale riscritto e la Gazzetta di Aldoria.** Aldric viene arrestato da solo; il Ciambellano non si trova più. Dopo l'arresto si legge la prima pagina del giornale: le accuse contro il Re e le altre notizie della città. Si rilegge dal Diario (K).
 - **Pannello sviluppatore:** la scheda «📖 Atto I» per scegliere e finire i passi, aprire e chiudere i dungeon, far partire le apparizioni, andare al palazzo, cominciare dalla fase segreta e leggere la Gazzetta. Corrette le etichette del settimo cuore e della verità.
 - Per chi sviluppa: `docs/STORIA.md` è la timeline della storia; `node tools/prova_atto1.js` prova tutto l'Atto I.
-=======
+
+---
+
 ## 8.17.2 — Voxelia su itch.io, aggiornato da solo (2 dicembre 2026)
 
 - **Ogni nuova versione arriva da sola sulla pagina itch.io** ([voxeliagame.itch.io/voxelia](https://voxeliagame.itch.io/voxelia)): un workflow di GitHub carica la versione per browser e il client desktop per Windows e Linux con lo strumento di itch.io (butler), solo quando qualcosa è cambiato, segnati con il numero di versione.
 - **Multigiocatore nella versione per browser di itch.io.** Su itch.io il gioco gira su un indirizzo di itch.io, e il server del multigiocatore lo cercava lì. Ora la versione di itch.io conosce l'indirizzo del server online e gioca con tutti gli altri (le stesse stanze del sito e del client desktop). Il gioco servito dal tuo server si collega sempre a quel server, come prima.
->>>>>>> origin/main
 
 ---
 

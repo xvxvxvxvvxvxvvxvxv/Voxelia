@@ -1,6 +1,6 @@
 # Voxelia — La timeline della storia
 
-Ricostruita dal codice della 8.17.1, aggiornata alla 8.18.0 (Atto I · Le voci di Aldoria) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
+Ricostruita dal codice della 8.17.1, aggiornata alla 9.0.0 (Aldoria che cambia con la storia) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
 successo e in che ordine, e avere dei "posti liberi" numerati dove aggiungere eventi nuovi.
 
 Il documento ha quattro parti:
@@ -258,6 +258,22 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 
 ---
 
+### AL · Aldoria che cambia con la storia (9.0)
+
+La città ha cinque fasi (`alF()` in `storia/8zzzzzz_aldoria_fasi.js`), calcolate dal salvataggio a ogni ingresso. Salvataggio: **`P.alc`** (`lib`: il libro A502 trovato).
+
+| Codice | Fase | Quando | Il fiume | Cosa cambia in città |
+|---|---|---|---|---|
+| AL-0 | Inizio | sempre | pieno | stendardi di Aldric, manifesti contro il Re Lich, fiori al muro di Aldoria Vecchia; Nonno Remo racconta la versione del Re |
+| AL-1 | Corona riforgiata | `P.st >= 3` | riva in secca, barche arenate | festa in piazza, guardie in più, il Banditore, candele nere e occhio rosso del culto |
+| AL-2 | Campione | `P.st >= 5` | come AL-1 | la statua del Campione in costruzione, i passanti salutano l'eroe |
+| AL-3 | Vero finale | `P.te >= 2` | fango, pozze, pesci morti | stendardi strappati e stendardi di Re Malakar, il memoriale di Elara e dei 312, tre sopravvissuti; Remo dice la verità. Durante l'Atto II, le prime crepe |
+| AL-4 | Dopo l'Atto II | `P.a88.s >= 7` | asciutto: fango secco, sassi, immondizia, erba | i danni dei terremoti (4 case, la torre est, le crepe), muratori e Capomastro, scribi di Eldora, le mura dei nomi; il libro della dimensione A502 nel letto del fiume |
+
+Lo scarico fognario, nel muro ovest dove nasce il fiume, c'è in tutte le fasi: nella AL-4 è chiuso da un lucchetto nuovo, dall'interno (aggancio per il "terzo piano delle prigioni").
+
+**Il libro della dimensione A502** (7 pagine): un'Aldoria dove la storia è andata in un altro modo (Malakar che non spezza la Corona, Aldric che ascolta il fratello, Elara che non scende, l'eroe che non arriva) e i futuri sconosciuti. L'ultima pagina è firmata "un viandante senza forma": aggancio per l'Atto III.
+
 ## 3. Cose che non tornano
 
 Questi punti vanno decisi prima di aggiungere eventi, perché ogni evento nuovo ci si appoggerà.
@@ -305,3 +321,4 @@ nuovo evento.
 | Gli alleati (i boss risparmiati) vengono all'incoronazione, ma poi non fanno niente nella storia. | Scelte | dopo V-110, in A2 |
 | Fra la sesta scheggia e la Cittadella (A1-80 → A1-100) c'è solo un dialogo. | Atto I | A1-85, A1-95 |
 | Fra il Campione (A1-110) e la verità (V-50) il gioco non spinge il giocatore: deve trovare 27 segreti da solo. | Atto I → V | A1-115, V-45 |
+| Il libro della dimensione A502 e il viandante senza forma: «Questa è l'unica in cui il fiume si è seccato. Vuol dire che sto arrivando.» Lo scarico fognario chiuso dall'interno. | AL-4 | Atto III (l'uomo senza forma, il terzo piano delle prigioni) |

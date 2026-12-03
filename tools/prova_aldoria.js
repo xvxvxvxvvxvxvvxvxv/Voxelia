@@ -34,7 +34,20 @@ const PROVE=[
     for(const e of L){if(!vicino(e))throw new Error('fase '+f+': '+e.t+' non si raggiunge');PA=null;act(e);if(!PA||!PA.tx||PA.tx.length<40)throw new Error('fase '+f+': '+e.t+' non ha un testo');if(i18En(PA.tx)===PA.tx)throw new Error('non tradotto: '+PA.tx.slice(0,40));if(i18En(PA.ti)===PA.ti)throw new Error('titolo non tradotto: '+PA.ti);cl()}}`],
   ['niente doppioni',`${NUOVA}${H}fase(3);const a=ents.filter(e=>e.k==='alv'||e.k==='alg').length;load('town','town');load('town','town');const b=ents.filter(e=>e.k==='alv'||e.k==='alg').length;if(a!==b)throw new Error(a+' → '+b)`],
   ['decorazioni · niente sulle strade',`${NUOVA}${H}for(const f of[0,1,2,3,4]){fase(f);for(const e of ents.filter(e=>(e.k==='alv'||e.k==='alg')&&!['barca','pesce','sasso','rifiuto','erba','scarico','nomi','occhio'].includes(e.t))){const c=M[e.py|0][e.px|0];if(c!==0)throw new Error('fase '+f+': '+e.t+' su una casella '+c+' a '+(e.px|0)+','+(e.py|0));
-    for(const q of ents)if((q.k==='po'||q.k==='npc')&&Math.hypot(q.px-e.px,q.py-e.py)<.9)throw new Error('fase '+f+': '+e.t+' addosso a '+(q.nid||q.to))}}`]];
+    for(const q of ents)if((q.k==='po'||q.k==='npc')&&Math.hypot(q.px-e.px,q.py-e.py)<.9)throw new Error('fase '+f+': '+e.t+' addosso a '+(q.nid||q.to))}}`],
+  ['personaggi · chi c\\u2019è in ogni fase',`${NUOVA}${H}const ci=n=>ents.filter(e=>e.k==='npc'&&e.nid===n).length;
+    for(const f of[0,1,2,3,4]){fase(f);if(ci('remo')!==1)throw new Error('fase '+f+': Nonno Remo '+ci('remo'));if((ci('banditore')>0)!==(f>=1))throw new Error('fase '+f+': banditore '+ci('banditore'));
+      for(const n of['al_sop1','al_sop2','al_sop3'])if((ci(n)>0)!==(f>=3))throw new Error('fase '+f+': '+n);for(const n of['al_scriba1','al_scriba2','capomastro'])if((ci(n)>0)!==(f>=4))throw new Error('fase '+f+': '+n);
+      if(f===4&&ci('muratore')<3)throw new Error('pochi muratori: '+ci('muratore'));if(f<4&&ci('muratore'))throw new Error('muratori troppo presto');if((f===1||f===2)&&ents.filter(e=>e.k==='npc'&&e.alg).length<4)throw new Error('mancano le guardie in più')}`],
+  ['personaggi · Remo racconta la storia della fase',`${NUOVA}${H}const viste=new Set();for(const f of[0,1,2,3,4]){fase(f);const e=ents.find(q=>q.nid==='remo');PA=e;act(e);pn('npc');if(!/Ascolta una storia/.test(document.body.innerText))throw new Error('fase '+f+': manca il pulsante');
+      alStoria();if(!PA||PA.tx!==ALST[f].tx)throw new Error('fase '+f+': storia sbagliata');if(viste.has(PA.tx))throw new Error('storia ripetuta');viste.add(PA.tx);cl()}`],
+  ['personaggi · le battute cambiano',`${NUOVA}${H}const dice=(n)=>{const e=ents.find(q=>q.nid===n);if(!e)throw new Error(n+' non c\\u2019è');PA=e;act(e);pn('npc');return $('dlgl')?$('dlgl').dataset.t:document.body.innerText};
+    fase(0);const a=new Set();for(let i=0;i<12;i++)a.add(dice('nino'));fase(4);const b=new Set();for(let i=0;i<12;i++)b.add(dice('nino'));for(const x of b)if(a.has(x))throw new Error('Nino dice la stessa cosa: '+x);
+    fase(2);let c=0;for(const e of ents.filter(q=>q.k==='npc'&&!q.alg)){PA=e;act(e);pn('npc');if(/Campione/.test(document.body.innerText))c++;cl()}if(c<3)throw new Error('pochi passanti salutano il Campione: '+c)`],
+  ['personaggi · tutti raggiungibili e tradotti',`${NUOVA}${H}for(const f of[0,1,2,3,4]){fase(f);for(const e of ents.filter(q=>q.k==='npc'&&ALNPC.includes(q.nid))){if(!vicino(e))throw new Error('fase '+f+': '+e.nid+' non si raggiunge');if(i18En(e.n)===e.n)throw new Error('nome non tradotto: '+e.n)}}
+    for(const n in ALLN)for(const f in ALLN[n])for(const l of ALLN[n][f])if(i18En(l)===l)throw new Error('non tradotto: '+l.slice(0,40));for(const q of ALST)if(i18En(q.tx)===q.tx||i18En(q.ti)===q.ti)throw new Error('storia non tradotta: '+q.ti)`],
+  //__ALTRE__
+];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

@@ -172,10 +172,51 @@ function alGente(f){const put=(id,x,y,o)=>{const p=alSpot(x,y);if(!p)return null
   if(f>=1)put('banditore',43,31);
   if(f===1||f===2)for(const[x,y]of[[33,20],[38,22],[33,50],[38,48]]){const e=put('guardia',x,y,{n:T88('Guardia del Re','King\'s Guard')});if(e)e.alg=1}
   if(f>=3){put('al_sop1',6,47);put('al_sop2',11,50);put('al_sop3',4,49)}
-  if(f>=4){put('al_scriba1',24,3);put('al_scriba2',46,2);put('capomastro',30,44);for(const[x,y]of alMurPos())put('muratore',x,y)}}
+  if(f>=4){ALDAN=alDanno();put('al_scriba1',24,3);put('al_scriba2',46,2);put('capomastro',30,44);for(const[x,y]of alMurPos())put('muratore',x,y)}}
 function alMurPos(){return[[26,44],[34,44],[40,46]]}
 {const g0=genTown;genTown=function(){const sp=g0();try{if(typeof OW!=='undefined'&&OW&&OW.on)return sp;alGente(alF())}catch(e){console.warn('Aldoria gente',e)}return sp}}
 {const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(!e||e.slp||Zk!=='town')return h;const f=alF(),id=e.nid;
   const l=alLine(id,f);if(l)h=a1Line(h,l);
   else if(f===2&&!ALNPC.includes(id)&&id!=='re'&&alH(id.length,id.charCodeAt(0),1)>.35)h=a1Line(h,ALCAMP[Math.floor(Math.random()*ALCAMP.length)]);
   if(id==='remo')h=a2Ins(h,`<div class="qb"><b>📖 ${esc(ALST[f].ti)}</b><br><button onclick="alStoria()">${esc(T88('Ascolta una storia','Listen to a story'))}</button></div>`)}catch(x){console.warn('Aldoria npc',x)}return h}}
+
+/* ---------- i terremoti e la ricostruzione (fase 4; le prime crepe durante l'Atto II) ---------- */
+let ALDAN=[];const ALDANSET=new Map();
+const ALDANXY=[[25,26],[20,55],[40,55],[46,55]];
+// gli edifici danneggiati e le caselle crollate (l'angolo davanti, dal lato senza porta)
+function alDanno(){const out=[];if(alF()<4)return out;
+  for(const[x0,y0]of ALDANXY){const i=TB.findIndex(b=>b&&b.x===x0&&b.y===y0);if(i<0)continue;const b=TB[i],cw=Math.ceil(b.w/2),ch=Math.ceil(b.h/2);
+    const dx=b.dx!=null?b.dx:-1,dx0=dx>=b.x+b.w-cw?b.x:b.x+b.w-cw,cx=[];
+    for(let y=b.y+b.h-ch;y<b.y+b.h;y++)for(let x=dx0;x<dx0+cw;x++)if(x!==dx)cx.push([x,y]);out.push({i,cx,left:dx0===b.x})}
+  return out}
+{const b0=bld;bld=function(x,y,h){if(Zk==='town'&&ALDANSET.size){const k=ALDANSET.get(y*N+x);if(k){const b=TB[BM[y][x]],e=Math.min(x-b.x,b.x+b.w-1-x,y-b.y,b.y+b.h-1-y),a=alH(x,y,21);
+  if(e===0){const hh=b.ht*(.25+a*.35);box(x,y,0,1,1,hh,b.wall,.82+h*.1);box(x+.2,y+.1,hh,.5,.6,3+a*5,b.wall,.75)}
+  else box(x,y,0,1,1,2,'#7a6a5a',.9);
+  box(x+.1,y+.15,0,.7,.6,4+a*4,'#8a7a6a',.85);box(x+.4,y+.05,2,.45,.4,3,'#9a8a7a',.9);box(x+.05,y+.5,3+a*3,.9,.08,.8,'#5a3a1a');if(a>.5)box(x+.3,y+.3,5,.08,.6,.8,'#5a3a1a');
+  if(a>.6)box(x+.15,y+.6,6,.5,.3,1.2,b.roof||'#8a3a2a');return}}return b0(x,y,h)}}
+// la torre delle mura rotta, a est
+{const w0=wall;wall=function(x,y,h){if(Zk==='town'&&alF()>=4&&x===N-1&&y===33){box(x-.1,y-.1,0,1.2,1.2,22,'#7b7f89');box(x-.1,y-.1,22,.6,1.2,6,'#7b7f89');box(x+.5,y-.1,22,.6,.5,3,'#6b6f79');return}return w0(x,y,h)}}
+function alCantieri(){ALDAN=alDanno();ALDANSET.clear();const E=(t,p,o)=>{if(p)ents.push(Object.assign({k:'alv',t,n:'',px:p[0],py:p[1]},o||{}))};
+  const f=alF();
+  if(f>=4){for(const d of ALDAN){const b=TB[d.i];for(const[x,y]of d.cx)ALDANSET.set(y*N+x,1);
+      const xs=d.cx.map(c=>c[0]),ys=d.cx.map(c=>c[1]),x1=Math.max(...xs),y1=Math.max(...ys),x0=Math.min(...xs),y0=Math.min(...ys);
+      E('impalcatura',[x1+.5,y1+.5],{w:x1-x0+1,h:y1-y0+1});
+      for(const[x,y]of[[x0,y1+1],[x1+1,y1],[x1,y1+2]]){const p=alSpot(x,y);if(p&&Math.hypot(p[0]-x,p[1]-y)<3)E('maceria',p,{v:alH(x,y,3)})}}
+    E('carro',alSpot(31,52));E('torre_rotta',[70.5,33.5]);}
+  const crepe=f>=4?[[27,31],[22,34],[36,52],[42,53],[48,62],[23,62],[30,17],[35,36],[44,35]]:(f===3&&P.a88)?[[35,36],[22,34],[44,35]]:[];
+  for(const[x,y]of crepe)E('crepa',[x+.5,y+.5],{r:alH(x,y,2)})}
+function alMurPos(){const out=[];for(const d of ALDAN){const xs=d.cx.map(c=>c[0]),ys=d.cx.map(c=>c[1]);out.push([Math.max(...xs)+(d.left?-1:1),Math.max(...ys)+1])}return out}
+Object.assign(ALMOD,{
+  impalcatura:e=>{const L=[],w=e.w,h=e.h,P0='#8a6a42',T='#a8845a';for(const[a,b]of[[-w+.4,.45],[.45,.45],[.45,-h+.4],[-w+.4,-h+.4]])L.push([a,b,0,.08,.08,34,P0]);
+    for(const z of[10,20,30]){L.push([-w+.4,.42,z,w+.1,.14,.6,T]);L.push([.42,-h+.4,z,.14,h+.1,.6,T])}L.push([-w+.6,.4,0,.06,.06,30,P0]);L.push([.45,.2,0,.06,.06,30,P0]);
+    for(let i=0;i<3;i++)L.push([-w+.8+i*.3,.38,1+i*9.6,.24,.06,.4,'#6a5034']);L.push([-.3,.3,30.6,.3,.2,1.6,'#c8c4b8']);return L},
+  maceria:e=>{const c=['#8a7a6a','#9a8a7a','#7a6a5a'],L=[];for(let i=0;i<6;i++){const a=(i*.37+e.v)%1,b=(i*.53+e.v)%1;L.push([-.4+a*.6,-.4+b*.6,0,.2+a*.15,.18+b*.15,1.4+((i*3)%4),c[i%3]])}L.push([-.45,-.1,1.5,.9,.1,.6,'#5a3a1a']);L.push([-.2,.2,0,.3,.2,.6,'#a83a2a']);return L},
+  carro:e=>[[-.45,-.6,3,.9,1.2,4,'#7a5a3a'],[-.48,-.62,7,.96,1.24,.6,'#5a3a1a'],[-.5,-.4,0,.08,.6,.6,'#3a2a1a'],[.42,-.4,0,.08,.6,.6,'#3a2a1a'],[-.52,-.4,0,.06,.06,0,'#000'],
+    [-.53,-.35,0,.06,.5,5,'#4a3a2a'],[.47,-.35,0,.06,.5,5,'#4a3a2a'],[-.35,-.45,7.6,.35,.4,3,'#a8a49a'],[.0,-.4,7.6,.38,.45,2.6,'#b8b4aa'],[-.2,.05,7.6,.4,.4,3.4,'#9a968c'],[-.05,.6,3,.1,.9,.6,'#5a3a1a']],
+  torre_rotta:e=>[[-.4,-.4,0,.5,.4,3,'#7b7f89'],[0,-.2,0,.4,.5,2,'#6b6f79'],[-.3,.1,0,.3,.3,4,'#8b8f99'],[.1,.1,0,.3,.25,1.4,'#7b7f89']],
+  crepa:e=>{const L=[],r=e.r;for(let i=0;i<5;i++){const a=(i*.2)-.4,b=Math.sin(i*1.7+r*6)*.2;L.push([a,b,.02,.22,.05,.1,'#3a3430'])}if(r>.5)L.push([-.05,-.35,.02,.05,.4,.1,'#3a3430']);return L}});
+{const g0=genTown;genTown=function(){const sp=g0();try{if(typeof OW!=='undefined'&&OW&&OW.on)return sp;alCantieri();for(const e of ents)if(e.nid==='muratore'){const m=alMurPos()[ents.filter(q=>q.nid==='muratore').indexOf(e)];if(m){const p=alSpot(m[0],m[1]);if(p){e.px=p[0];e.py=p[1]}}}}catch(e){console.warn('Aldoria cantieri',e)}return sp}}
+// i muratori martellano
+{const m0=mkNpc;mkNpc=function(id,x,y,o){const e=m0(id,x,y,o);if(id==='muratore'&&Array.isArray(e.m)){const mk=ex=>{const A=e.m.concat(ex);for(const k of Object.keys(e.m))if(isNaN(+k))A[k]=e.m[k];return A};
+  e.mA=mk([[.32,-.04,13,.05,.05,7,'#6a4a2a'],[.26,-.1,19.5,.18,.16,1.6,'#5a5a62']]);e.mB=mk([[.32,-.3,10,.05,.32,.6,'#6a4a2a'],[.28,-.42,9,.14,.12,2.4,'#5a5a62']])}return e}}
+{const e0=ent;ent=function(e){if(e&&e.nid==='muratore'&&e.mA)e.m=Math.floor(t*3.2)%2?e.mA:e.mB;return e0(e)}}

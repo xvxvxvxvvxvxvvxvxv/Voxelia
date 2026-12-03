@@ -5,8 +5,82 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-## 8.19.2 — Manutenzione: «Novità» senza segni strani (2 dicembre 2026)
+## 9.0.0 — Aldoria cambia con la storia (3 dicembre 2026)
 
+- **Aldoria non è più sempre uguale: cambia in cinque fasi, una per ogni tappa della trama principale.**
+  - **All'inizio:** gli stendardi azzurri di Aldric, i manifesti "Ricercato: il Re Lich", i fiori lasciati di nascosto al muro di Aldoria Vecchia.
+  - **Dopo la Corona riforgiata:** festa in piazza con le bandiere d'oro e il palco, il doppio delle guardie, il Banditore. Di notte il culto lascia candele nere e dipinge un occhio rosso sul muro.
+  - **Quando sei Campione:** in piazza si scolpisce la tua statua, e la gente ti saluta per strada.
+  - **Dopo il vero finale:** gli stendardi di Aldric strappati e quelli viola di Re Malakar, il memoriale di Elara e dei 312, i sopravvissuti di Aldoria Vecchia che raccontano quella notte.
+  - **Dopo l'Atto II:** i terremoti hanno fatto danni. Quattro case sono crollate in parte, la torre est delle mura è rotta e ci sono crepe nelle strade. I muratori ricostruiscono sulle impalcature, guidati dal Capomastro Gualdo, e gli scribi di Eldora visitano la città e le mura dei nomi.
+- **Il fiume a sud cala a tappe:** prima la riva in secca con le barche arenate, poi fango, pozze e pesci morti, infine il letto asciutto con fango crepato, sassi, immondizia ed erba. Dove nasce, nel muro ovest, c'è uno scarico fognario chiuso da una grata, e ogni volta che lo guardi racconta qualcosa in più.
+- **Nonno Remo, il cantastorie di piazza:** in ogni fase racconta una storia diversa. Prima la versione del Re, poi, dopo il vero finale, la verità, e chiede scusa.
+- **Gli oggetti da guardare:** manifesti, candele, l'occhio sul muro, la statua, il memoriale, le mura dei nomi, lo scarico. Ognuno ha un testo che cambia con la fase.
+- **Il libro della dimensione A502:** quando il fiume è asciutto, nel fango spunta l'angolo di una copertina. Col piccone lo tiri fuori. Racconta un'Aldoria dove la storia è andata in un altro modo: e se Malakar non avesse spezzato la Corona? E se Aldric avesse ascoltato il fratello? L'ultima pagina è firmata da un viandante senza forma. Si rilegge dal Diario.
+- Per chi sviluppa: `node tools/prova_aldoria.js` prova le cinque fasi (37 prove).
+
+---
+
+## 8.20.2 — Andorra in stile Palermo (3 dicembre 2026)
+
+- **Il quartiere di Montalbo è rifatto in stile Palermo.**
+  - **I palazzi:** sono alti, di tufo color ocra, sabbia e rosa antico, fitti uno accanto all'altro. Hanno i balconi di ferro battuto, le persiane verdi, le cornici chiare e i portoni ad arco. Sopra ci sono le terrazze con i vasi e i panni bianchi, oppure i tetti di coppi.
+  - **La chiesa:** ha tre cupole rosse.
+  - **I Quattro Canti:** una piazza all'incrocio delle due vie dritte, con la fontana e quattro statue.
+  - **La Vucciria:** il mercato del pesce, con le bancarelle a strisce e le casse di ghiaccio.
+  - **Le vie:** i panni stesi tra le case, le edicole votive con i lumini, le barche colorate che dondolano nella cala, il lungomare con le palme e le strade di pietra lavica grigia.
+- Gli indizi, i personaggi e la casa blu di Teo restano dov'erano.
+
+---
+
+## 8.20.1 — Il registro della capitaneria (3 dicembre 2026)
+
+- **Il terzo indizio del Killer Dragon ora è dentro la Capitaneria di Porto**, non più sulla strada davanti. Ha la forma di un registro vero: un librone aperto su un leggio di legno, con le pagine scritte, il nastro rosso, il calamaio e la penna d'oca.
+
+---
+
+## 8.20.0 — Il Killer Dragon (2 dicembre 2026)
+
+- **Una missione nuova: la caccia al Killer Dragon.** È il Macellaio di Montalbo, quello dell'Ispettore Carlo: in ogni sacco lascia una toppa rotonda rossa con un drago nero. Alla Gazzetta Carlo ti chiede aiuto, con un **!** sopra la testa.
+  - **Il Porto di Aldoria:** il sacco nelle reti, la toppa del drago impigliata nella corda, il registro della capitaneria con la nave arrivata da Andorra e un passeggero senza nome.
+  - **La nave per Andorra:** dal molo grande del Porto si va al quartiere di **Montalbo**, una zona nuova da esplorare: sabbia, palme, case colorate, il molo e il mercato del pesce. Lì ci sono le cime uguali a quella del sacco, i fiori di ringraziamento sul molo, Marisol la pescivendola e Teo Lanza, l'analista della scientifica che lavora con Carlo.
+  - **La casa blu di Teo:** la scatola di latta con undici toppe, il giaccone con il segno di una toppa che non c'è più, e dietro la libreria la porta della **stanza nascosta**: teli di plastica dappertutto, un tavolo con le cinghie, un vassoio di strumenti, la parete con le foto delle vittime.
+- **Teo ti scopre**, e tocca a te scegliere:
+  - **Arrestalo:** arriva Carlo, e la Gazzetta esce con la prima pagina «Preso il Killer Dragon». Ricompensa: 1500 oro.
+  - **Lascialo andare:** Teo se ne va da Andorra, e sul tavolo resta una toppa con il drago.
+  - **Uccidilo:** Teo è più veloce. Ti risvegli legato al suo tavolo, avvolto nella plastica, e lui ti legge i tuoi crimini, presi da quello che hai fatto davvero nella partita: le creature uccise, i dungeon, l'oro, i frammenti. Poi il buio. Ti svegli ad Aldoria, ed è **l'unica volta in tutto il gioco in cui l'eroe parla**: racconta lui, nel riquadro dei dialoghi, cos'è successo.
+- L'obiettivo si vede in alto a destra e nel pannello delle missioni; Carlo commenta ognuno dei finali.
+- Per gli sviluppatori: `src/storia/8zzzzzz_killerdragon.js`; `node tools/prova_killer.js` prova tutta la missione e i tre finali.
+
+---
+
+## 8.19.5 — L'Ispettore Carlo sistemato (2 dicembre 2026)
+
+- **L'Ispettore Carlo non si vede più a pezzi.** Il suo modello veniva disegnato senza mettere in ordine i blocchi, così sembrava schiacciato e scomposto: la testa vuota come un secchio, l'impermeabile come un tavolo. Ora si disegna come l'eroe e gli altri abitanti, con i blocchi in ordine, e si gira verso di te quando gli sei vicino o ci parli.
+- Il modello è anche più pulito: le braccia lungo i fianchi, il taccuino nella mano destra e la penna nella sinistra (si muovono con le braccia), le falde dell'impermeabile più corte, così si vedono le gambe, il colletto alzato solo dietro e sui lati, i capelli grigi corti e più fini.
+- Vale anche per l'uomo senza forma, che aveva lo stesso problema.
+
+---
+
+## 8.19.4 — L'Ispettore Carlo alla Gazzetta (2 dicembre 2026)
+
+- **L'Ispettore Carlo è arrivato ad Aldoria.** Lo trovi nella sede della Gazzetta, accanto all'archivio. Viene da Andorra, la città tropicale oltre il mare a sud, e insegue il Macellaio di Montalbo, «The Montalbo Butcher», come lo chiamano i giornali.
+- Otto domande raccontano il caso. Le vittime sono undici e avevano tutte commesso dei crimini: un usuraio, un trafficante, un giudice corrotto. I pescatori di Andorra hanno trovato i loro resti in fondo al mare, chiusi in sacchi di tela legati con la corda delle navi. Un mese fa un sacco uguale è finito nelle reti del Porto di Aldoria. Le risposte le dice lui, nel riquadro in alto, come le leggende dell'Atto I.
+
+---
+
+## 8.19.3 — L'uomo senza forma (2 dicembre 2026)
+
+- **L'uomo del diario di Tolomino ha un corpo, o quasi.** È uscito dal portale spento, ha camminato nel multiverso e il Culto dell'Occhio lo segue. Non ha una forma sua: è un corpo di vuoto con le stelle dentro e una crepa di luce sul petto, che si increspa di continuo e si sfalda in cubi che cadono e tornano. Addosso porta pezzi di altri mondi: un braccio di cavaliere, una manica di giaccone moderno, un brandello di mantello da mago. Il volto cambia ogni pochi istanti: una maschera d'oro, mezzo teschio, un colletto alzato. Intorno gli gira l'anello dei mondi, otto cubi di otto colori, e la cima della testa si disfa verso l'alto. È più alto dell'eroe.
+- Ha il nome e tre frasi, in italiano e in inglese. Come l'Ispettore Carlo, è pronto ma non è ancora in nessuna zona: entrerà nella storia più avanti.
+- Per gli sviluppatori: `src/storia/8zzzzzz_senzaforma.js` (12 fasi calcolate una volta); per metterlo in una zona basta `N2('senzaforma',x,y)` nel generatore.
+
+---
+
+## 8.19.2 — L'Ispettore Carlo e le «Novità» senza segni strani (2 dicembre 2026)
+
+- **Un personaggio nuovo, in attesa.** L'Ispettore Carlo ha il suo modello: impermeabile beige lungo, camicia bianca e cravatta scura, distintivo d'oro al collo, taccuino nero e penna blu in mano, capelli grigi ai lati e barba brizzolata. Ha il nome e tre frasi, in italiano e in inglese, ma non è ancora in nessuna zona: entrerà nella storia più avanti.
+- Per gli sviluppatori: `src/storia/8zzzzzz_carlo.js`; per metterlo in una zona basta `N2('carlo',x,y)` nel generatore.
 - La schermata «Novità» mostrava alcune righe di segni da programmatore (`<<<<<<<`, `=======`, `>>>>>>>`) tra la versione 8.18.0 e la 8.17.2, rimaste quando sono stati uniti due filoni di lavoro. Ora non ci sono più, e le note di entrambi ci sono per intero.
 - La versione scritta in cima al README è di nuovo quella giusta.
 

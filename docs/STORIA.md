@@ -1,6 +1,6 @@
 # Voxelia — La timeline della storia
 
-Ricostruita dal codice della 8.17.1, aggiornata alla 8.18.0 (Atto I · Le voci di Aldoria) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
+Ricostruita dal codice della 8.17.1, aggiornata alla 9.0.0 (Aldoria che cambia con la storia) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
 successo e in che ordine, e avere dei "posti liberi" numerati dove aggiungere eventi nuovi.
 
 Il documento ha quattro parti:
@@ -54,6 +54,7 @@ M-130 diventa M-125, senza rinumerare niente.
 | Codice | Evento | Da dove viene |
 |---|---|---|
 | M-290 | Tolomino, inventore di Aldoria Vecchia, crea la tecnologia eldoriana (magia e scienza) e un portale che porta "in un momento". Il culto lo perseguita per il portale; un uomo senza nome arriva dal portale spento, il culto lo segue e trova il modo di cambiare la storia. Tolomino fugge. (8.18) | Palazzo di Tolomino |
+| M-290 · nota | L'uomo senza nome è l'uomo senza forma (8.19.3): ha camminato nel multiverso e non ha una forma sua (corpo di vuoto con le stelle, pezzi di altri mondi addosso, un volto che cambia, l'anello dei mondi). Il modello è nei file di gioco (`senzaforma`) ma non è ancora in nessuna zona. |
 | M-300 | Aldoria cresce: "mille anni di mercati, di campane e di pane caldo". Nasce un culto che adora l'Occhio e gli porta doni. | Prologo, Malakar |
 | M-310 | La costellazione dell'Occhio sorge una volta ogni cento anni. | Segreto e7 |
 
@@ -251,9 +252,27 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | L-40 | Le scelte: boss risparmiati o finiti, i dilemmi del Viandante, la via (misericordia, spada, equilibrio), gli alleati e l'epilogo | sempre | `stFix()` | `storia/8zzzq_scelte.js` |
 | L-50 | La battaglia navale con la Vedova Nera del Capitano Scarlatto | liv. 4, dall'Ammiraglio | `P.navw` | `base/4_render.js` |
 | L-70 | **La sede della Gazzetta** (8.18.2): 15 numeri vecchi del giornale, dall'Anno 312 al 1020 della Corona (la versione ufficiale della storia, i miti, i misteri) | sempre, in città | `P.a1x.gz` | `storia/8zzzzzy_gazzetta.js` |
+| L-80 | **L'Ispettore Carlo alla Gazzetta** (8.19.4): un ispettore di Andorra, la città tropicale oltre il mare a sud, insegue il Macellaio di Montalbo («The Montalbo Butcher»). Undici vittime, tutte colpevoli di crimini che la legge non aveva punito; i loro resti in sacchi di tela in fondo al mare; un sacco uguale nelle reti del Porto di Aldoria. Il caso è aperto: chi è il Macellaio e perché è ad Aldoria resta da scrivere | sempre | `QA.carlo` | `storia/8zzzzzz_carlo.js` |
+| L-90 | **Il Killer Dragon** (8.20): la missione di Carlo. Il Macellaio è Teo Lanza, della scientifica di Andorra (il giaccone con la toppa rossa col drago, che lascia in ogni sacco). Porto di Aldoria → nave → Montalbo (molo, mercato del pesce) → casa blu → stanza nascosta. Finali: arresto (Gazzetta, 1500 oro), libero (Teo lascia Andorra), morto (il tavolo, i crimini dell'eroe, il risveglio ad Aldoria: l'unica volta che l'eroe parla). Teo resta un filo aperto negli ultimi due | dopo L-80 | `P.kd` | `storia/8zzzzzz_killerdragon.js` |
 | L-60 | Le missioni dei personaggi della città (`QT`) | sempre | `P.q`, `P.qd` | `base/2_data.js` e altri |
 
 ---
+
+### AL · Aldoria che cambia con la storia (9.0)
+
+La città ha cinque fasi (`alF()` in `storia/8zzzzzz_aldoria_fasi.js`), calcolate dal salvataggio a ogni ingresso. Salvataggio: **`P.alc`** (`lib`: il libro A502 trovato).
+
+| Codice | Fase | Quando | Il fiume | Cosa cambia in città |
+|---|---|---|---|---|
+| AL-0 | Inizio | sempre | pieno | stendardi di Aldric, manifesti contro il Re Lich, fiori al muro di Aldoria Vecchia; Nonno Remo racconta la versione del Re |
+| AL-1 | Corona riforgiata | `P.st >= 3` | riva in secca, barche arenate | festa in piazza, guardie in più, il Banditore, candele nere e occhio rosso del culto |
+| AL-2 | Campione | `P.st >= 5` | come AL-1 | la statua del Campione in costruzione, i passanti salutano l'eroe |
+| AL-3 | Vero finale | `P.te >= 2` | fango, pozze, pesci morti | stendardi strappati e stendardi di Re Malakar, il memoriale di Elara e dei 312, tre sopravvissuti; Remo dice la verità. Durante l'Atto II, le prime crepe |
+| AL-4 | Dopo l'Atto II | `P.a88.s >= 7` | asciutto: fango secco, sassi, immondizia, erba | i danni dei terremoti (4 case, la torre est, le crepe), muratori e Capomastro, scribi di Eldora, le mura dei nomi; il libro della dimensione A502 nel letto del fiume |
+
+Lo scarico fognario, nel muro ovest dove nasce il fiume, c'è in tutte le fasi: nella AL-4 è chiuso da un lucchetto nuovo, dall'interno (aggancio per il "terzo piano delle prigioni").
+
+**Il libro della dimensione A502** (7 pagine): un'Aldoria dove la storia è andata in un altro modo (Malakar che non spezza la Corona, Aldric che ascolta il fratello, Elara che non scende, l'eroe che non arriva) e i futuri sconosciuti. L'ultima pagina è firmata "un viandante senza forma": aggancio per l'Atto III.
 
 ## 3. Cose che non tornano
 
@@ -302,3 +321,4 @@ nuovo evento.
 | Gli alleati (i boss risparmiati) vengono all'incoronazione, ma poi non fanno niente nella storia. | Scelte | dopo V-110, in A2 |
 | Fra la sesta scheggia e la Cittadella (A1-80 → A1-100) c'è solo un dialogo. | Atto I | A1-85, A1-95 |
 | Fra il Campione (A1-110) e la verità (V-50) il gioco non spinge il giocatore: deve trovare 27 segreti da solo. | Atto I → V | A1-115, V-45 |
+| Il libro della dimensione A502 e il viandante senza forma: «Questa è l'unica in cui il fiume si è seccato. Vuol dire che sto arrivando.» Lo scarico fognario chiuso dall'interno. | AL-4 | Atto III (l'uomo senza forma, il terzo piano delle prigioni) |

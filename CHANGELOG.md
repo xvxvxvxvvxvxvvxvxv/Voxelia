@@ -6,8 +6,82 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-## 8.19.2 — Maintenance: "What's new" without stray marks (December 2, 2026)
+## 9.0.0 — Aldoria changes with the story (December 3, 2026)
 
+- **Aldoria is no longer always the same: it changes in five phases, one for each stage of the main story.**
+  - **At the start:** Aldric's blue banners, "Wanted: the Lich King" posters, flowers left in secret at the wall of Old Aldoria.
+  - **After the Crown is reforged:** a festival in the square with golden flags and a stage, twice as many guards, the Town Crier. At night the cult leaves black candles and paints a red eye on a wall.
+  - **When you are Champion:** your statue is being carved in the square, and people greet you in the street.
+  - **After the true ending:** Aldric's banners torn down and King Malakar's purple ones, the memorial to Elara and the 312, the survivors of Old Aldoria telling of that night.
+  - **After Act II:** the earthquakes have done damage. Four houses have partly collapsed, the east wall tower is broken and there are cracks in the streets. Bricklayers rebuild on scaffolding, led by Master Builder Gualdo, and the scribes of Eldora visit the city and the wall of names.
+- **The river to the south drops in stages:** first the bank dries out with the boats stranded, then mud, pools and dead fish, and finally a dry bed of cracked mud, stones, rubbish and grass. Where it starts, in the west wall, there is a sewer outlet closed by a grate, and every time you look at it it tells you a little more.
+- **Grandpa Remo, the storyteller in the square:** he tells a different story in each phase. First the King's version, then, after the true ending, the truth, and he apologises.
+- **Things to look at:** posters, candles, the eye on the wall, the statue, the memorial, the wall of names, the outlet. Each one has a text that changes with the phase.
+- **The book of dimension A502:** when the river is dry, the corner of a cover sticks out of the mud. Dig it out with the pickaxe. It tells of an Aldoria where the story went another way: what if Malakar had not broken the Crown? What if Aldric had listened to his brother? The last page is signed by a formless wanderer. It can be read again from the Journal.
+- For developers: `node tools/prova_aldoria.js` tests the five phases (37 tests).
+
+---
+
+## 8.20.2 — Andorra in Palermo style (December 3, 2026)
+
+- **The Montalbo quarter is rebuilt in Palermo style.**
+  - **The palazzi:** tall, packed side by side, in ochre, sand and old-rose tufa. They have wrought-iron balconies, green shutters, light cornices and arched doorways. On top are roof terraces with pots and white laundry, or tiled roofs.
+  - **The church:** it has three red domes.
+  - **The Quattro Canti:** a square where the two straight streets cross, with the fountain and four statues.
+  - **The Vucciria:** the fish market, with striped stalls and crates of ice.
+  - **The streets:** washing hung between the houses, votive shrines with little candles, colourful boats bobbing in the cove, the seafront with its palm trees and streets of grey lava stone.
+- The clues, the characters and Teo's blue house stay where they were.
+
+---
+
+## 8.20.1 — The harbour master's log (December 3, 2026)
+
+- **The Killer Dragon's third clue is now inside the Harbour Master's office**, no longer on the street in front of it. It looks like a real log book: a big open ledger on a wooden lectern, with written pages, a red ribbon, an inkwell and a quill.
+
+---
+
+## 8.20.0 — The Killer Dragon (December 2, 2026)
+
+- **A new quest: the hunt for the Killer Dragon.** He's the Montalbo Butcher, Inspector Carlo's case: in every sack he leaves a round red patch with a black dragon. At the Gazette Carlo asks for your help, with a **!** over his head.
+  - **The Port of Aldoria:** the sack in the nets, the dragon patch caught in the rope, the harbour master's log with the ship from Andorra and a nameless passenger.
+  - **The ship to Andorra:** from the big pier in the Port you sail to the **Montalbo** quarter, a new zone to explore: sand, palm trees, coloured houses, the pier and the fish market. There you'll find ropes just like the sack's, thank-you flowers on the pier, Marisol the fishmonger and Teo Lanza, the forensics analyst who works with Carlo.
+  - **Teo's blue house:** the tin box with eleven patches, the jacket with the mark of a missing patch, and behind the bookcase the door to the **hidden room**: plastic sheeting everywhere, a table with straps, a tray of instruments, the wall with the victims' photographs.
+- **Teo finds you**, and it's your choice:
+  - **Arrest him:** Carlo arrives, and the Gazette comes out with the front page "The Killer Dragon caught". Reward: 1500 gold.
+  - **Let him go:** Teo leaves Andorra, and a patch with the dragon is left on the table.
+  - **Kill him:** Teo is faster. You wake up strapped to his table, wrapped in plastic, and he reads you your crimes, taken from what you've really done in the game: the creatures killed, the dungeons, the gold, the shards. Then darkness. You wake up in Aldoria, and it's **the only time in the whole game the hero speaks**: he tells what happened himself, in the dialogue box.
+- The objective shows at the top right and in the quests panel; Carlo comments on each ending.
+- For developers: `src/storia/8zzzzzz_killerdragon.js`; `node tools/prova_killer.js` tests the whole quest and the three endings.
+
+---
+
+## 8.19.5 — Inspector Carlo fixed (December 2, 2026)
+
+- **Inspector Carlo no longer looks broken into pieces.** His model was drawn without sorting its blocks, so he looked squashed and jumbled: his head hollow like a bucket, his coat like a table. Now he's drawn like the hero and the other townsfolk, with his blocks in order, and he turns towards you when you're close or talking to him.
+- The model is also cleaner: arms along his sides, the notebook in his right hand and the pen in his left (they move with his arms), shorter coat tails so his legs show, the collar turned up only at the back and sides, and finer short grey hair.
+- The same goes for the man without form, who had the same problem.
+
+---
+
+## 8.19.4 — Inspector Carlo at the Gazette (December 2, 2026)
+
+- **Inspector Carlo has arrived in Aldoria.** You'll find him in the Gazette's office, next to the archive. He comes from Andorra, the tropical city across the sea to the south, and he's hunting the Montalbo Butcher, as the papers call him.
+- Eight questions tell the case. There are eleven victims, and every one of them had committed crimes: a moneylender, a smuggler, a corrupt judge. The Andorra fishermen found their remains at the bottom of the sea, shut in canvas sacks tied with ship's rope. A month ago an identical sack ended up in the nets at the Port of Aldoria. He gives the answers himself, in the box at the top, like the legends of Act I.
+
+---
+
+## 8.19.3 — The man without form (December 2, 2026)
+
+- **The man from Tolomino's diary has a body, almost.** He came out of the switched-off portal, he has walked through the multiverse, and the Cult of the Eye follows him. He has no form of his own: a body of void with stars inside and a crack of light on the chest, rippling all the time and crumbling into cubes that fall and come back. He wears pieces of other worlds: a knight's arm, the sleeve of a modern padded jacket, a scrap of a mage's cloak. His face changes every few moments: a gold mask, half a skull, a turned-up collar. The ring of worlds spins around him, eight cubes of eight colours, and the top of his head comes undone upwards. He's taller than the hero.
+- He has his name and three lines, in Italian and English. Like Inspector Carlo, he's ready but not in any zone yet: he'll join the story later.
+- For developers: `src/storia/8zzzzzz_senzaforma.js` (12 phases worked out once); to place him in a zone, `N2('senzaforma',x,y)` in the generator.
+
+---
+
+## 8.19.2 — Inspector Carlo, and "What's new" without stray marks (December 2, 2026)
+
+- **A new character, waiting in the wings.** Inspector Carlo has his own model: a long beige trench coat, white shirt and dark tie, a gold badge round his neck, a black notebook and a blue pen in hand, grey hair at the sides and a greying beard. He has his name and three lines, in Italian and English, but he isn't in any zone yet: he'll join the story later.
+- For developers: `src/storia/8zzzzzz_carlo.js`; to place him in a zone, `N2('carlo',x,y)` in the generator.
 - The "What's new" screen showed some stray lines of code-like marks (`<<<<<<<`, `=======`, `>>>>>>>`) between version 8.18.0 and version 8.17.2, left over when two lines of work were joined. They're gone, and both sets of notes are there in full.
 - The version shown at the top of the README is right again.
 

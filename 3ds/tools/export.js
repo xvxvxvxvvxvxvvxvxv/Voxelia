@@ -31,20 +31,20 @@ const JS=`(${function(){
     return addModel(fr,4)}
   // 3DS 1.5: le cose della storia che la 3DS disegna e usa da sé (con la posizione del browser) non vanno nella geometria fissa
   const XK=['dig','dil48','stalla46','gara46','ani47s','mest47','al48','sig48','torre43','merc46','met46','ani47','pet','rpet','torb54'];
-  const STATICK=k=>!['npc','en','ch','cho','dr','shard','lore','dead','pl','tc','abo','resx','lev','reliq','shard7','figura','mkghost','elara_free'].includes(k)&&!XK.includes(k);
+  const STATICK=(k,e)=>!['npc','en','ch','cho','dr','shard','lore','dead','pl','tc','abo','resx','lev','reliq','shard7','figura','mkghost','elara_free','a1gz','kdi','a1tol','a1cu','a1veste','a1sign'].includes(k)&&!XK.includes(k)&&!(e&&e.t==='libro');
   function capZone(k){load(k);const sp=[+P.px.toFixed(2),+P.py.toFixed(2)];let vp=null;if(ZZ.lay)ZZ.lay.forEach((r,y)=>{const x=r.indexOf('V');if(x>=0)vp=[x+.5,y+.5]});t=0;NK=0;DK=0;FC=null;P.px=-999;P.py=-999;P.path=[];P.tg=null;PA=null;PM=0;
     const z=ZZ,n=N,B=[],L=[];LREC=L;
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){CUR=[];try{tile(x,y)}catch(err){}for(const b of enc(CUR,0,0))b[10]=y*n+x,B.push(b)}
     const E2=[];
     for(const e of ents){const q={k:e.k,x:+e.px.toFixed(3),y:+e.py.toFixed(3)};
       const seal=e.seal;if(seal)e.seal=0;   // la grata la disegna la 3DS, finché le leve non la aprono
-      if(STATICK(e.k)){CUR=[];try{ent(e)}catch(err){}const tx=Math.max(0,Math.min(n-1,Math.floor(e.px))),ty=Math.max(0,Math.min(n-1,Math.floor(e.py)));for(const b of enc(CUR,0,0))b[10]=ty*n+tx,B.push(b);CUR=null}
+      if(STATICK(e.k,e)){CUR=[];try{ent(e)}catch(err){}const tx=Math.max(0,Math.min(n-1,Math.floor(e.px))),ty=Math.max(0,Math.min(n-1,Math.floor(e.py)));for(const b of enc(CUR,0,0))b[10]=ty*n+tx,B.push(b);CUR=null}
       if(e.k==='npc'){q.nid=e.nid;q.n=e.n;q.wd=e.wd?1:0;q.mdl=capNpc(e);if(e.slp)q.slp=1;if(e.ghost)q.ghost=1}
       else if(e.k==='en'){q.t=e.t;if(e.boss)q.boss=1}
       else if(e.k==='po'){q.to=e.to;q.st=e.st;q.n=e.n0||e.n;q.col=e.col;if(seal)q.seal=1,e.seal=seal;if(e.lock)q.lock=e.lock,q.lockMsg=e.lockMsg;}
       else if(e.k==='ch'){if(e.rich)q.rich=1;if(e.hc)q.hc=e.hc}
       else if(e.n)q.n=e.n;
-      if(e.sid)q.sid=e.sid;if(typeof e.li==='number')q.li=e.li;if(e.k==='ins88')q.i=e.i;if(e.look)q.look=e.look;
+      if(e.sid)q.sid=e.sid;if(e.t&&typeof e.t==='string'&&e.k!=='en')q.t=e.t;if(e.k==='alg'&&e.cantiere)q.cant=1;if(typeof e.li==='number')q.li=e.li;if(e.k==='ins88')q.i=e.i;if(e.look)q.look=e.look;
       if(e.id!=null&&typeof e.id==='string')q.id=e.id;if(e.r!=null&&typeof e.r==='string')q.r=e.r;
       E2.push(q)}
     LREC=null;
@@ -55,11 +55,15 @@ const JS=`(${function(){
     const elz=typeof ELTH55!=='undefined'?(ELTH55[z.th]||ELTH55[DG[z.dg]&&DG[z.dg].th]||''):'';
     return{k,elz,N:n,n:z.n,lv:(z.lv0!=null?z.lv0:z.lv)|0,bg:z.bg||'#141820',mus:z.mus||'',int:z.int?1:0,dg:z.dg||'',dn:z.dn||0,boss:z.boss||'',out:SKY[k]?1:0,tc:z.tc||'',sp,vp,grid,occ,boxes:B,lights,ents:E2}}
   // eroe componibile: corpo, corazza, elmo, scudo e arma per tipo, in coordinate locali (senza posa)
+  // 3DS 1.9: l'eroe a pezzi (9.0.3: 20 armi, 12 elmi, 11 corazze, 9 scudi): il corpo per ogni corazza ed elmo, poi arma e scudo
+  // a parte (con il depth buffer l'ordine non conta). Colori segnaposto: 1 corazza, 2 elmo, 3 arma, 4 scudo.
   function capHero(){const oRC=RC.slice();const MK=['#fe0100','#fe0200','#fe0300','#fe0400','#fe0500'];for(let i=0;i<5;i++)RC[i]=MK[i];
-    const H=[];const ty=(w,h,c,s)=>[EQT.w[w],h<0?'-':EQT.h[h],c<0?'-':EQT.c[c],s<0?'-':EQT.s[s]].join('.');
-    for(let c=-1;c<3;c++)for(let h=-1;h<4;h++)for(let s=-1;s<3;s++)for(let w=0;w<8;w++)for(let sw=0;sw<2;sw++){
-      const L=heroL(APM,c<0?-1:0,h<0?-1:1,2,20,s<0?-1:3,sw?1:0,ty(w,h,c,s));H.push(L.map(b=>[b[0],b[1],b[2],b[3],b[4],b[5],col(b[6])]))}
-    for(let i=0;i<5;i++)RC[i]=oRC[i];return H}
+    const H=[];const ty=(w,h,c,s)=>[w<0?'-':EQT.w[w],h<0?'-':EQT.h[h],c<0?'-':EQT.c[c],s<0?'-':EQT.s[s]].join('.');
+    const pk=L=>L.map(b=>[b[0],b[1],b[2],b[3],b[4],b[5],col(b[6])]);
+    for(let c=-1;c<EQT.c.length;c++)for(let h=-1;h<EQT.h.length;h++){const L=heroL(APM,c<0?-1:0,h<0?-1:1,2,20,-1,0,ty(-1,h,c,-1));H.push(pk(L))}
+    for(let w=0;w<EQT.w.length;w++)H.push(pk(wpnL(EQT.w[w],RC[2])));
+    for(let s=0;s<EQT.s.length;s++)H.push(pk(shdL(EQT.s[s],RC[3])));
+    for(let i=0;i<5;i++)RC[i]=oRC[i];return{H,nc:EQT.c.length+1,nh:EQT.h.length+1,nw:EQT.w.length,ns:EQT.s.length,EQT}}
   // 3DS 1.5: modelli della Storia della 7.57 (cavalli, animali, botteghe), ripresi dalle funzioni di disegno originali
   function capFn(draw,specs){const fr=[];for(let fc=0;fc<8;fc++)for(const sp of specs){CUR=[];try{draw(fc,sp)}catch(err){}fr.push(enc(CUR,12,12));CUR=null}return addModel(fr,specs.length)}
   function capX(){const X={};
@@ -86,21 +90,24 @@ const JS=`(${function(){
       X.abo.b2=addModel([cap([],2)],1);X.abo.b2c=addModel([cap([],2,1)],1);X.abo.b4=addModel([cap([],4)],1);X.abo.b5=addModel([cap([],5)],1);X.abo.b0=addModel([cap([],0,0,2)],1);
       ents=sv;OCC=oO;t=t0;P.te=te}catch(err){console.error('abo',String(err).slice(0,200))}
     try{X.npc88={};const gh=mkNpc('malakar_g',12,12);gh.m=malakarGhostM();gh.ghost=1;X.npc88.malakar_g=capNpc(gh);
-      for(const id of ['malakar_re','aldric_p','elara']){const e=mkNpc(id,12,12);X.npc88[id]=capNpc(e)}
+      for(const id of ['malakar_re','aldric_p','elara','a1_figlio','teo','carlo','kd_marisol','ciambellano']){const e=mkNpc(id,12,12);X.npc88[id]=capNpc(e)}
       const v=mkNpc('vael88',12,12);if(typeof vael88M==='function')v.m=vael88M();v.ghost=1;X.npc88.vael88=capNpc(v)}catch(err){console.error('npc88',String(err).slice(0,200))}
     return X}
   window.__VX={capZone,capEn,capNpc,capHero,capX,MODELS,col};return 1}})()`;
 setTimeout(()=>{try{
   ev('begin(1,null)');ev(JS);
-  const skip=/^(neo_|pl82_|cuore80|dim_|mare$|arrembaggio|stiva|bat_|mare_|vecchia_viva|torre\d|cava43|abissi46)/;
+  const skip=/^(neo_|pl82_|cuore80|dim_|mare$|arrembaggio|stiva|bat_|mare_|vecchia_viva|torre\d|cava43|abissi46|vx2|vxr)/;
   const zones=ev('Object.keys(Z)').filter(k=>!skip.test(k));
   const dgs=ev('Object.keys(DG).map(k=>[k,DG[k].fls])');
   const list=[];for(const k of zones)list.push([k,0]);for(const[d,f]of dgs)for(let fl=1;fl<=f;fl++)for(let run=0;run<2;run++)list.push([d+'@'+fl,run]);
   const meta={};let tot=0;
+  for(let f=1;f<=4;f++)list.push(['town#f'+f,f]);
   for(const[k,run]of list){const d=k.includes('@')?k.split('@')[0]:null;
-    try{if(d)ev(`P.runs[${JSON.stringify(d)}]=${run}`);const z=ev(`__VX.capZone(${JSON.stringify(k)})`);const name=(k+(d?'#'+run:'')).replace(/[@#]/g,'_');
+    const tf=k.startsWith('town#f');
+    try{if(d)ev(`P.runs[${JSON.stringify(d)}]=${run}`);if(tf)ev(`P.st=${run>=2?5:3};P.te=${run>=3?2:0};P.a88={s:${run>=4?7:0}}`);
+      const z=ev(`__VX.capZone(${JSON.stringify(tf?'town':k)})`);if(tf)ev('P.st=0;P.te=0;P.a88={s:0}');const name=(tf?'town_f'+run:k+(d?'#'+run:'')).replace(/[@#]/g,'_');
       writeZone(path.join(OUT,'z_'+name+'.bin'),z);delete z.grid;delete z.occ;delete z.boxes;
-      fs.writeFileSync(path.join(OUT,'z_'+name+'.json'),JSON.stringify(z));meta[k+(d?'#'+run:'')]={n:z.n,N:z.N};tot++}
+      fs.writeFileSync(path.join(OUT,'z_'+name+'.json'),JSON.stringify(z));if(!tf)meta[k+(d?'#'+run:'')]={n:z.n,N:z.N};tot++}
     catch(e){console.error('zona',k,run,String(e).slice(0,150))}}
   // nemici
   ev(`load('forest')`);
@@ -108,7 +115,7 @@ setTimeout(()=>{try{
   for(const t of et){try{const mdl=ev(`(()=>{const e=mk(${JSON.stringify(t)},12,12);if(e.t==='elara_ombra'&&typeof elaraShade==='function')e.m=elaraShade();return __VX.capEn(e)})()`);EN[t]=mdl}catch(e){console.error('nemico',t,String(e).slice(0,120))}}
   const XM=ev('__VX.capX()');
   const models=ev('__VX.MODELS');writeModels(path.join(OUT,'models.bin'),models);
-  const hero=ev('__VX.capHero()');writeHero(path.join(OUT,'hero.bin'),hero);
+  const HR=ev('__VX.capHero()');const hero=HR.H;writeHero(path.join(OUT,'hero.bin'),hero);
   const data=ev(`JSON.parse(JSON.stringify({E:Object.fromEntries(Object.entries(E).map(([k,v])=>[k,Object.assign({},v,{m:undefined,kind:v.m&&v.m.kind||''})])),
     NPCS,QT,DG,STORY,RESN:typeof RESN!=='undefined'?RESN:{},SHT,LORE,DGH:typeof DGH!=='undefined'?DGH:{},RC,RN,SL,SN,UQ,LG,LGA,DFS,TH,VILL,VLINES,EQT,
     Z:Object.fromEntries(Object.entries(Z).map(([k,v])=>[k,{n:v.n,N:v.N,lv:v.lv,int:v.int?1:0,out:SKY[k]?1:0}]))}))`);
@@ -120,7 +127,30 @@ setTimeout(()=>{try{
     return{TRU:{SECD,TRUTHT,QA,VNOTES:typeof VNOTES!=='undefined'?VNOTES:[],DLINES,ENDC:ENDC.map(c=>c.tx),ARRC:ARRC.map(c=>c.tx),WELL},
       A88:{INS88,A88T,A88S,A88WHO,QA88:QB,B88,A88P},TH86:{N:THN86,D:THD86},FILMS:F}})()))`);
   Object.assign(data,XD);
-  data.zones=meta;data.XM=XM;fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify(data));
+  // 3DS 1.9: la Storia della 9.0.3 (Atto I, Tolomino, la Gazzetta, il Ciambellano, il Killer Dragon, Aldoria che cambia, l'armeria)
+  const X9=ev(`JSON.parse(JSON.stringify((()=>{try{SET.lang='it'}catch(_){}
+    const A1=A1C.map(C=>({id:C.id,ti:C.ti,dg:C.dg,passi:C.passi.map(T=>({t:T.t,who:T.who||'',z:T.z||'',ob:T.ob||'',ti:T.ti||'',tx:T.tx||'',e:T.e||[],n:T.n||0,it:T.it||'',ch:T.ch||0,rq:T.rq||''}))}));
+    const LEG=A1LEG.map(L=>({k:L.k,dopo:L.dopo||'',who:L.who}));
+    // le battute dei personaggi dalle loro finestre di dialogo (il testo sta in data-t)
+    const say=(nid,setup)=>{try{if(setup)setup();const e=mkNpc(nid,5,5);const h=npcHTML(e);const m=h.match(/id="dlgl" data-t="([^"]*)"/);const t=document.createElement('textarea');t.innerHTML=m?m[1]:'';return t.value}catch(x){return ''}};
+    const kdo=kdO();const KDC={};for(const s of [0,1,2,3,4,5,6]){kdo.s=s;KDC[s]=say('carlo')}for(const f of ['arresto','libero','morto']){kdo.s=7;kdo.f=f;KDC['7'+f]=say('carlo')}
+    const KDOB={};kdo.f='';for(const s of [1,2,3,4,5,6]){kdo.s=s;kdo.i={};KDOB[s]=kdObj()}
+    P.kills=11111;P.g=22222;P.done={tana:33333};P.sh=['tana','cripta','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x','x'];
+    const CRIM=kdCrimini();P.kills=0;P.g=0;P.done={};const CRIM0=kdCrimini();P.sh=[];
+    kdo.s=0;kdo.i={};kdo.f='';
+    // le battute di Aldoria per fase
+    const ALN={};for(const id in ALLN)ALN[id]=ALLN[id];
+    const ALT={};const oS=P.st,oT=P.te,oA=P.a88;
+    for(let f=0;f<5;f++){P.st=f>=2?5:f>=1?3:0;P.te=f>=3?2:0;P.a88={s:f>=4?7:0};const o={};
+      for(const lk of ['scarico','manifesto','fiori','candele','occhio','statua','memoriale','nomi']){const q=alTesto({look:lk,cantiere:f===2});if(q)o[lk]=q}
+      o.statua_c=alTesto({look:'statua',cantiere:true});ALT[f]=o}
+    P.st=oS;P.te=oT;P.a88=oA;
+    return{A1,A1LOCK,LEG,A1CU,A1MK,TOL1,GZ:GZ.map(q=>({id:q.id,anno:q.anno,titolo:q.titolo,occhiello:q.occhiello||'',pezzi:q.pezzi||[],trafiletto:q.trafiletto||null,accuse:q.accuse||null,didasc:q.didasc||''})),GZP,NEWS1,
+      KDI,KDP,KDTEO,KDC,KDOB,CRIM,CRIM0,KDVOCE,ALN,ALCAMP,ALST,ALT,ALLIB,A502,
+      CBW:Object.fromEntries(Object.entries(CBW).map(([k,v])=>[k,v])),STW,ARM8N}})()))`);
+  data.X9=X9;
+
+  data.zones=meta;data.XM=XM;data.HERO={nc:HR.nc,nh:HR.nh,nw:HR.nw,ns:HR.ns,EQT:HR.EQT};fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify(data));
   console.log('zone',tot,'modelli',models.length,'eroe',hero.length);process.exit(0)}catch(e){console.error(e);process.exit(1)}},2500);
 function u16(a,v){a.push(v&255,(v>>8)&255)}
 function boxBytes(a,b){for(let i=0;i<4;i++)u16(a,b[i]&0xffff);u16(a,Math.min(65535,b[4]));u16(a,Math.min(65535,b[5]));a.push((b[6]>>16)&255,(b[6]>>8)&255,b[6]&255,b[7],b[8],b[9]);u16(a,b[10])}
@@ -129,4 +159,4 @@ function writeZone(f,z){const a=[];a.push(86,88,90,49);u16(a,z.N);u16(a,z.boxes.
   for(const l of z.lights){const c=l[4].split(',').map(Number);u16(a,Math.round(l[0]*256)&0xffff);u16(a,Math.round(l[1]*256)&0xffff);u16(a,l[2]&0xffff);u16(a,l[3]&0xffff);a.push(c[0]|0,c[1]|0,c[2]|0,Math.round(Math.min(1,l[5])*255))}
   fs.writeFileSync(f,Buffer.from(a))}
 function writeModels(f,M){const a=[86,88,77,49];u16(a,M.length);for(const m of M){a.push(m.frames.length,m.fpd);for(const fr of m.frames){u16(a,fr.length);for(const b of fr)boxBytes(a,b)}}fs.writeFileSync(f,Buffer.from(a))}
-function writeHero(f,H){const a=[86,88,72,49];u16(a,H.length);for(const L of H){a.push(L.length);for(const b of L){const q=[Math.round(b[0]*256),Math.round(b[1]*256),Math.round(b[2]*8),Math.round(b[5]*8),Math.round(b[3]*256),Math.round(b[4]*256),b[6],100,255,0,0];boxBytes(a,q)}}fs.writeFileSync(f,Buffer.from(a))}
+function writeHero(f,H){const a=[86,88,72,50];u16(a,H.length);for(const L of H){u16(a,L.length);for(const b of L){const q=[Math.round(b[0]*256),Math.round(b[1]*256),Math.round(b[2]*8),Math.round(b[5]*8),Math.round(b[3]*256),Math.round(b[4]*256),b[6],100,255,0,0];boxBytes(a,q)}}fs.writeFileSync(f,Buffer.from(a))}

@@ -142,6 +142,7 @@ static void fileName(const char *k, int run, char *out, int n) {
 	char b[48]; int j = 0;
 	for (const char *p = k; *p && j < 46; p++) b[j++] = (*p == '@' || *p == '#') ? '_' : *p;
 	b[j] = 0;
+	{ extern int t12TownF(void); int f = !strcmp(k, "town") && started ? t12TownF() : 0; if (f > 0) { snprintf(out, n, "romfs:/z_town_f%d", f); return; } }   // 9.0: Aldoria cambia con la storia
 	if (strchr(k, '@')) snprintf(out, n, "romfs:/z_%s_%d", b, run & 1); else snprintf(out, n, "romfs:/z_%s", b);
 }
 static QBox *ZBOX = NULL; static int ZNB = 0;
@@ -244,6 +245,7 @@ static bool loadFiles(const char *k, int run) {
 	return true;
 }
 
+char ZFROM[32];
 void loadZone(const char *k, const char *from) {
 	float relx = P.px / (N ? N : 1), rely = P.py / (N ? N : 1);
 	char key[32]; snprintf(key, sizeof key, "%s", k);
@@ -260,6 +262,7 @@ void loadZone(const char *k, const char *from) {
 	NENT = 0; eidN = 0;
 	NFX = NPOP = NPJ = NPARTS = 0;
 	IT = NULL; TGT = NULL;
+	snprintf(ZFROM, sizeof ZFROM, "%s", from ? from : ""); { char *a = strchr(ZFROM, '@'); if (a) *a = 0; }
 	snprintf(Zk, sizeof Zk, "%s", key);
 	if (gen) { extern void torGen(const char *k); NSLIGHT = 0; torGen(key); }
 	else if (!loadFiles(key, ZRUN)) { msg("Errore nel caricare %s", key); return; }

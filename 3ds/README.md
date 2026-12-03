@@ -1,14 +1,14 @@
-# Voxelia 3DS 1.8 — Il Regno Perduto
+# Voxelia 3DS 1.9 — Il Regno Perduto
 
-Versione del port: **1.8** (contenuti di Voxelia **8.12.1**, le novità sono in [CHANGELOG.md](CHANGELOG.md)).
+Versione del port: **1.9** (contenuti di Voxelia **9.0.3**, le novità sono in [CHANGELOG.md](CHANGELOG.md)).
 
-Port per **Nintendo 3DS / 3DS XL** (e New 3DS / 2DS) di *Voxelia 8.12.1 – Il Regno Perduto*,
+Port per **Nintendo 3DS / 3DS XL** (e New 3DS / 2DS) di *Voxelia 9.0.3 – Il Regno Perduto*,
 il gioco di ruolo voxel isometrico per browser. È riscritto da zero in C con devkitARM,
 libctru, citro3d e citro2d, e pensato per l'hardware della console.
 
 | | |
 |---|---|
-| **Scarica** | [`releases/voxelia_3ds_v1.8.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/3ds/releases/voxelia_3ds_v1.8.zip): `voxelia.3dsx`, README, CHANGELOG e PLUGIN |
+| **Scarica** | [`releases/voxelia_3ds_v1.9.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/3ds/releases/voxelia_3ds_v1.9.zip): `voxelia.3dsx`, README, CHANGELOG e PLUGIN |
 | **Novità** | [CHANGELOG.md](CHANGELOG.md) · **Plugin del server:** [PLUGIN.md](PLUGIN.md) |
 | **In questa cartella** | il port 3DS: il codice (`source/`), i dati esportati dal gioco (`romfs/`), gli strumenti per rigenerarli (`tools/`) e gli zip di ogni versione (`releases/`) |
 | **Gli altri port** | nelle cartelle accanto di questo branch: DS in [`nds/`](../nds), PS Vita in [`psvita/`](../psvita), PS4 in [`ps4/`](../ps4), PSP in [`psp/`](../psp); il gioco per browser e il server sul branch `main` |
@@ -71,25 +71,27 @@ più velocemente, sinistra/destra per cambiare volumi, zoom e puntate. Le righe 
   - il cambio di brano come nell'originale: musica notturna in città, musica del boss quando è vicino, dissolvenze.
   Le note sono estratte da `voxelia.html` con `tools/songs.js` in `romfs/music.json`.
 
-## Contenuti: sincronizzati con la 8.12.1
+## Contenuti: sincronizzati con la 9.0.3
 
 Mappe, modelli, nemici, personaggi e missioni non sono più riscritti a mano: arrivano direttamente dalla versione
-browser più recente. `tools/export.js` esegue `voxelia.html` 8.12.1 in Node (jsdom, senza grafica), carica ogni
+browser più recente. `tools/export.js` esegue `voxelia.html` 9.0.3 in Node (jsdom, senza grafica), carica ogni
 zona con il codice originale e registra ogni voxel che il renderer disegna (`box`/`rbox`), oltre a collisioni,
 luci ed entità. Poi cattura in 8 direzioni i fotogrammi di camminata e di attacco dei modelli animati della 7.18
-e compone l'eroe per ogni tipo d'arma, elmo, corazza e scudo. Il risultato (circa 16 MB) sta nella romfs.
+e compone l'eroe a pezzi (corpo con corazza ed elmo, 20 armi, 9 scudi). Il risultato (circa 19 MB) sta nella romfs.
 
-- **164 file di zona**:
+- **173 file di zona**:
   - Aldoria con i quartieri Nord, Campi, Borgo delle Ceneri e Porto, la Foresta, il Deserto, i Picchi e il Colosseo;
   - 75 interni, tra cui le stanze del castello, il Serraglio, il palazzo e le case di Thalassa;
   - Thalassa e la Giungla di Smeraldo;
   - Aldoria Vecchia, la stanza del culto, la cella, la stanza dell'Occhio ed Eldora, la città sepolta;
+  - il Palazzo di Tolomino, la sede della Gazzetta, Andorra con il quartiere di Montalbo, la casa blu e la stanza nascosta;
+  - Aldoria in cinque fasi (`z_town` e `z_town_f1`…`z_town_f4`), che cambia con la storia;
   - i 12 dungeon, compresi il Tempio di Giada e i quattro dell'Atto II, con due varianti per ogni piano (72 file).
-- **77 nemici e 19 boss** (con le parti dell'Abominio e i Custodi di Eldora), con i modelli animati e le statistiche della 8.12.1 (il bilanciamento della 8.1 e della 8.3).
+- **80 nemici e 20 boss** (con le parti dell'Abominio, il culto dell'Occhio e i Custodi di Eldora), con i modelli animati e le statistiche della 9.0.3 (il bilanciamento della 8.1 e della 8.3).
 - **200 personaggi**, ognuno con il proprio modello.
 - **130 missioni**: caccia, raccolta dai nemici, boss, consegne e raccolta di risorse nei quartieri.
   Le missioni di pesca, tappe e battaglie non vengono proposte.
-- **Le tabelle della 8.12.1**: i segreti e la verità, i testi dell'Atto II e i filmati come pagine, storia, pagine del diario, sblocchi, oggetti unici dei boss, elementi, risorse.
+- **Le tabelle della 9.0.3**: l'Atto I, la Gazzetta, il Killer Dragon, le fasi di Aldoria, l'armeria, i segreti e la verità, i testi dell'Atto II e i filmati come pagine, storia, pagine del diario, sblocchi, oggetti unici dei boss, elementi, risorse.
 - **I modelli della Storia**: cavalli, animali, botteghe, stallo, Torre, Viandante, Regina Nerea, nelle posizioni
   in cui li mette il browser.
 
@@ -171,7 +173,7 @@ Limiti:
   - le finestre di Casa, Discoteca e Mercatino;
   - il sensore del Guardiano nel gioco: il Guardiano controlla comunque i progressi dal server.
 
-## La Modalità Storia della 8.12.1
+## La Modalità Storia della 9.0.3
 
 Dalla 1.5 la console ha le meccaniche della Storia arrivate nel browser dopo la 7.50, con le stesse regole e gli
 stessi messaggi di rete (`story*.c`, `sync.c`):
@@ -198,9 +200,18 @@ stessi messaggi di rete (`story*.c`, `sync.c`):
   invasioni dei quartieri.
 - **Atto II · La città sepolta (8.8, dalla 1.8):** Eldora, Oriana e Vael, le Pietre della Memoria, i tre Custodi e
   Aldric il Primo nei quattro dungeon nuovi, i titoli «Lettore di Eldora» e «Custode della Memoria».
+- **Combattimento reattivo (8.13, dalla 1.9):** il «!» e il cerchio rosso prima del colpo, la schivata perfetta con il
+  rallentatore e il contrattacco doppio, il fermo immagine, il terzo colpo che fa barcollare.
+- **Atto I · Le voci di Aldoria (8.18, dalla 1.9):** il prologo, sette capitoli a passi che aprono i dungeon uno alla
+  volta, le leggende, il Culto dell'Occhio che ti segue, Malakar che ti avverte; il Palazzo di Tolomino, la Gazzetta di
+  Aldoria con i 15 numeri vecchi; nella battaglia con l'Abominio il Ciambellano Orsino, il culto e la fase segreta.
+- **Armeria (8.19, dalla 1.9):** 12 armi nuove con le loro mosse, le armature delle fazioni, sei scudi.
+- **Il Killer Dragon (8.20, dalla 1.9):** l'Ispettore Carlo, gli indizi, Andorra e Montalbo, la casa blu, tre finali.
+- **Aldoria che cambia (9.0, dalla 1.9):** cinque città, gli oggetti da guardare, Nonno Remo e le sue storie, le battute
+  di ogni fase, il libro A502. Tutto si rilegge nelle **cronache di Aldoria** del menu di pausa.
 
 Comandi: sul touch ci sono **Comp.** (i compagni), **Doma** (quando un mostro indebolito si può domare) e
-**Sella/Scendi** (con un cavallo). Dal menu di pausa: compagni, animali, incroci, cronaca, diario delle scoperte, la verità su Aldoria Vecchia e la
+**Sella/Scendi** (con un cavallo). Dal menu di pausa: compagni, animali, incroci, cronaca, diario delle scoperte, la verità su Aldoria Vecchia, le cronache di Aldoria e la
 Minaccia del Regno.
 
 ## Cosa non c'è ancora

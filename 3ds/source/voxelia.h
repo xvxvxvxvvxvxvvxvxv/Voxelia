@@ -148,6 +148,7 @@ enum { PO_DOOR, PO_EXIT, PO_GATE, PO_DUN, PO_DOWN, PO_UP, PO_VOID, PO_OTHER };
 typedef struct {
 	float gd, gb, gn, dg, cn, kp, kt, wu, ds, vp, fu, bt, bx, ph, n88, inkT, shd, ax, ay, wdx, wdy, wlen;
 	u16 bar, bmx; u8 gh, hv, wk, af, brf, ev, role, lv, lb, p88, i88, ink, mir, vul, anc, nt, iv;
+	float vlT, rxT, rxW, rxX, rxY, rxR, rxS;   // 3DS 1.9: corazza spezzata (8.19), l'avviso e il barcollare (8.13)
 } T86;
 typedef struct {
 	u8 k;

@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-159 versions, newest first.
+160 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [9.0.1](voxelia_v9.0.1.html) | December 3, 2026 | The wall of names, posters, eye, memorial and statue facing the right way | 4,640 KB |
 | [9.0.0](voxelia_v9.0.0.html) | December 3, 2026 | Aldoria changes with the story: five phases, the drying river, earthquakes, the book of dimension A502 | 4,637 KB |
 | [8.20.2](voxelia_v8.20.2.html) | December 3, 2026 | Andorra's Montalbo quarter rebuilt in Palermo style | 4,586 KB |
 | [8.20.1](voxelia_v8.20.1.html) | December 3, 2026 | The harbour master's log is now inside the office, shaped like a real ledger | 4,578 KB |

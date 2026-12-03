@@ -65,18 +65,20 @@ function alSpot(x,y){for(let r=0;r<5;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r
   if(u<1||v<1||u>=N-1||v>=N-1||M[v][u]!==0||DEC[v][u]||ALRV.has(v*N+u))continue;
   if(ents.some(q=>Math.hypot(q.px-(u+.5),q.py-(v+.5))<1.1&&(q.k==='npc'||q.k==='po'||q.k==='alv'||q.k==='alg')))continue;return[u+.5,v+.5]}return null}
 const ALSTEND=[[33,10],[38,13],[33,25],[38,27],[33,45],[38,47],[33,58],[38,60],[15,33],[19,38],[52,33],[57,38]];
-const ALMANIF=[[31,28],[43,29],[20,51],[58,18]],ALORO=[[29,29],[42,29],[29,42],[42,42]],ALNOMI=[[22,1],[26,1],[30,1],[42,1],[47,1],[51,1]];
+const ALMANIF=[[31,28],[43,29],[20,51],[58,18]],ALORO=[[29,29],[42,29],[29,42],[42,42]],ALNOMI=[[28,1],[29,1],[31,1],[32,1],[57,1],[58,1]];// tratti di muro senza edifici davanti
 function alDeco(f){const E=(t,p,o)=>{if(p)ents.push(Object.assign({k:'alv',t,n:'',px:p[0],py:p[1]},o||{}))},G=(t,look,p,n,o)=>E(t,p,Object.assign({k:'alg',look,n},o||{}));
   ALSTEND.forEach(([x,y],i)=>{const p=alSpot(x,y);if(f<=2)E('stA',p);else if(f===3)E(i%2?'stS':'stM',p);else E('stM',p)});
   for(const[x,y]of ALMANIF)G('manifesto','manifesto',alSpot(x,y),T88('Manifesto','Poster'));
   G('fiori','fiori',alSpot(2,50),T88('Fiori al muro','Flowers by the wall'),{tanti:f>=3});
   if(f>=1&&f<=2){for(const[x,y]of ALORO)E('oro',alSpot(x,y));E('palco',[46.5,32.5]);G('candele','candele',alSpot(20,25),T88('Candele nere','Black candles'))}
-  if(f>=1)G('occhio','occhio',[9.5,26.12],T88('Un occhio sul muro','An eye on the wall'),{sbiadito:f>=3});
+  if(f>=1)G('occhio','occhio',[9.5,26.01],T88('Un occhio sul muro','An eye on the wall'),{sbiadito:f>=3});
   if(f>=2)G('statua','statua',alSpot(42,44),T88('La statua del Campione','The Champion\'s statue'),{cantiere:f===2});
   if(f>=3)G('memoriale','memoriale',alSpot(8,49),T88('Il memoriale','The memorial'));
-  if(f>=4)ALNOMI.forEach(([x,y],i)=>{if(i%2===0)G('nomi','nomi',[x+.5,y+.1],T88('Le mura dei nomi','The wall of names'));else E('nomi',[x+.5,y+.1])})}
+  if(f>=4)ALNOMI.forEach(([x,y],i)=>{if(i%2===0)G('nomi','nomi',[x+.5,y+.06],T88('Le mura dei nomi','The wall of names'));else E('nomi',[x+.5,y+.06])})}
 // i modelli: blocchi, nello stile del gioco
 const alStend=(c,em)=>[[-.05,-.05,0,.1,.1,36,'#5a4a3a'],[-.07,-.07,36,.14,.14,1.6,'#d4af37'],[-.02,-.4,16,.04,.8,19,c],[-.03,-.14,25,.05,.28,6,em],[-.03,-.06,22,.05,.12,2,em],[-.02,-.4,35,.04,.8,1,'#3a3a3a']];
+// specchia un modello sull'asse y: il davanti passa da -y a +y
+const alMirY=L=>L.map(q=>{const r=[q[0],-(q[1]+q[4]),q[2],q[3],q[4],q[5],q[6]];if(q.length>7)r.push(q[7]);return r});
 const ALMOD={
   stA:e=>alStend('#2a5ab8','#d4af37'),stM:e=>alStend('#5a2a8a','#c8ccd8'),
   stS:e=>[[-.05,-.05,0,.1,.1,36,'#5a4a3a'],[-.02,-.4,29,.04,.8,6,'#2a5ab8'],[-.02,-.4,26,.04,.3,3,'#2a5ab8'],[-.02,.05,24,.04,.2,5,'#2a5ab8'],[-.4,.3,0,.5,.3,.4,'#2a5ab8'],[-.2,.1,.4,.25,.2,.3,'#d4af37']],
@@ -93,9 +95,9 @@ const ALMOD={
     [-.45,-.03,15.6,.9,.03,4.2,e.sbiadito?'#d8ccc0':'#efe4c8'],[-.22,-.04,16,.44,.03,3.4,c],[-.1,-.05,16.6,.2,.03,2.2,k],[-.65,-.02,8,.06,.03,6,c],[.3,-.02,10,.06,.03,4,c]]},
   statua:e=>{const S='#b8b4aa',S2='#a8a49a',L=[[-.5,-.5,0,1,1,6,'#c8c4b8'],[-.55,-.55,6,1.1,1.1,1.2,'#d8d4c8'],[-.45,-.45,-0.01,.9,.9,.01,'#888']];
     L.push([-.2,-.12,7.2,.16,.24,9,S],[.04,-.12,7.2,.16,.24,9,S2],[-.26,-.16,16.2,.52,.32,9,S]);
-    if(!e.cantiere)L.push([-.38,-.1,17,.12,.2,8,S2],[.26,-.1,22,.12,.2,6,S2],[.28,-.06,28,.08,.08,12,'#c8ccd0'],[.2,-.12,27.4,.24,.2,.8,'#a89a7a'],[-.16,-.14,25.2,.32,.28,6,S],[-.18,-.16,30.6,.36,.32,1.4,S2],[-.22,-.52,6,.44,.04,2,'#d4af37']);
-    else{L.push([-.16,-.12,25.2,.3,.26,3,S2]);for(const[a,b]of[[-.7,-.7],[.62,-.7],[-.7,.62],[.62,.62]])L.push([a,b,0,.08,.08,30,'#8a6a42']);L.push([-.7,-.7,14,1.4,.08,.4,'#8a6a42'],[-.7,.62,14,1.4,.08,.4,'#8a6a42'],[-.7,-.7,26,1.4,1.4,.3,'#8a6a42'],[.75,.2,0,.4,.4,3,'#c8c4b8'],[.8,-.4,0,.3,.5,2,'#b8b4aa'])}
-    if(alF()>=2)L.push([-.4,-.62,0,.12,.1,1.6,'#e83a5a'],[-.2,-.66,0,.24,.14,.8,'#c8a060'],[.2,-.64,0,.12,.1,1.8,'#f0d040'],[.3,-.6,0,.04,.04,2.2,'#1a1a1e'],[.3,-.6,2.2,.04,.04,.5,'#ffb040',1.5]);return L},
+    if(!e.cantiere)L.push([-.38,-.1,17,.12,.2,8,S2],[.26,-.1,22,.12,.2,6,S2],[.28,-.06,28,.08,.08,12,'#c8ccd0'],[.2,-.12,27.4,.24,.2,.8,'#a89a7a'],[-.16,-.14,25.2,.32,.28,6,S],[-.18,-.16,30.6,.36,.32,1.4,S2],[-.22,.5,2.4,.44,.04,2.4,'#d4af37']);
+    else{L.push([-.16,-.12,25.2,.3,.26,3,S2]);for(const[a,b]of[[-.7,-.7],[.62,-.7],[-.7,.62],[.62,.62]])L.push([a,b,0,.08,.08,30,'#8a6a42']);L.push([-.7,-.7,14,1.4,.08,.4,'#8a6a42'],[-.7,.62,14,1.4,.08,.4,'#8a6a42'],[-.7,-.7,26,1.4,.08,.4,'#8a6a42'],[-.7,.62,26,1.4,.08,.4,'#8a6a42'],[-.62,-.3,26.4,1.2,.5,.3,'#a8845a'],[.75,.2,0,.4,.4,3,'#c8c4b8'],[.8,-.4,0,.3,.5,2,'#b8b4aa'])}
+    if(alF()>=2)L.push([-.4,.54,0,.12,.1,1.6,'#e83a5a'],[-.2,.52,0,.24,.14,.8,'#c8a060'],[.2,.54,0,.12,.1,1.8,'#f0d040'],[.3,.58,0,.04,.04,2.2,'#1a1a1e'],[.3,.58,2.2,.04,.04,.5,'#ffb040',1.5]);return L},
   memoriale:e=>{const L=[[-.7,-.25,0,1.4,.5,1.4,'#b8b4aa'],[-.6,-.12,1.4,1.2,.24,16,'#ecead8'],[-.64,-.15,17.4,1.28,.3,1.2,'#d8d4c8'],[-.16,-.14,13,.32,.02,2.4,'#5a2a8a']];
     for(let i=0;i<7;i++)L.push([-.5,-.13,2.6+i*1.4,i%2?.8:1,.02,.35,'#6a6a6a']);for(let i=0;i<6;i++){const a=-.6+i*.24;L.push([a,-.45,0,.06,.06,1.6+i%2,'#f0ece0'],[a+.01,-.44,1.6+i%2,.04,.04,.5,'#ffb040',1.6])}L.push([.3,-.5,0,.2,.12,1.2,'#e83a5a'],[-.4,-.5,0,.18,.12,1,'#f4f0e8']);return L},
   nomi:e=>{const L=[[-.48,-.02,4,.96,.08,24,'#d8d4c4'],[-.5,-.04,28,1,.1,1.2,'#b8b4a4']];for(let i=0;i<10;i++)L.push([-.4+(i%3)*.05,-.05,6+i*2.1,.5+((i*7)%3)*.12,.02,.7,'#3a3a42']);if(e.k==='alg')L.push([.3,-.12,0,.06,.06,6,'#6a6a6a'],[.28,-.14,6,.1,.1,1,'#8a8a8a']);return L}};
@@ -253,3 +255,7 @@ function a502Close(){const el=$('a502');if(el)el.style.display='none'}
 [['Nonno Remo racconta','Grandpa Remo tells a story'],['Ascolta una storia','Listen to a story'],['Il libro della dimensione A502','The book of dimension A502'],['Leggi il libro','Read the book'],
  ['Trovato nel letto del fiume','Found in the riverbed'],['DIMENSIONE','DIMENSION'],['Guardia del Re','King\'s Guard'],['Qualcosa nel fango','Something in the mud'],['Lo scarico fognario','The sewer outlet'],['Manifesto','Poster'],
  ['Fiori al muro','Flowers by the wall'],['Candele nere','Black candles'],['Un occhio sul muro','An eye on the wall'],['La statua del Campione','The Champion\'s statue'],['Il memoriale','The memorial'],['Le mura dei nomi','The wall of names']].forEach(([a,b])=>T88(a,b));
+// 9.0.1: manifesti, occhio, memoriale e mura dei nomi erano stati disegnati col davanti verso il muro
+for(const t of['manifesto','occhio','memoriale','nomi']){const m0=ALMOD[t];ALMOD[t]=e=>alMirY(m0(e))}
+// 9.0.1: alcuni pezzi erano troppo bassi per vedersi (fiori, candele, macerie, carro, torre rotta): si alzano
+{const alZ=(t,k)=>{const m0=ALMOD[t];ALMOD[t]=e=>m0(e).map(q=>{const r=q.slice();r[2]=q[2]*k;r[5]=q[5]*k;return r})};alZ('fiori',3);alZ('candele',2.2);alZ('maceria',2.2);alZ('carro',2.4);alZ('torre_rotta',3)}

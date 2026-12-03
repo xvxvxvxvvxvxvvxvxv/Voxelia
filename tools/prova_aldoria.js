@@ -65,6 +65,16 @@ const PROVE=[
     for(const k of L)if(i18En(k)===k)throw new Error('non tradotto: '+k.slice(0,50))`],
   ['nessun errore nelle cinque fasi',`${NUOVA}${H}for(const f of[0,1,2,3,4]){fase(f);for(const[x,y]of[[35,40],[30,66],[46,32],[24,58],[8,49],[26,3]]){P.px=x+.5;P.py=y+.5;for(let i=0;i<4;i++)upd(1/30);draw()}for(const e of ents.filter(q=>q.k==='npc'&&ALNPC.includes(q.nid))){PA=e;act(e);pn('npc');cl()}}`],
   ['personaggi · l\\u2019Atto I ha la precedenza',`${NUOVA}${H}fase(2);const e=ents.find(q=>q.k==='npc'&&q.nid==='nino');PA=e;act(e);A1SAY={nid:'nino',pg:['PAGINA DI PROVA DELL ATTO'],i:0,ch:'x',ti:'y'};pn('npc');if(!/PAGINA DI PROVA/.test(document.body.innerText))throw new Error('la battuta di fase copre la pagina dell\\u2019Atto I')`],
+  ['modelli · i dettagli guardano verso chi gioca',`${NUOVA}${H}const fr=q=>q[1]+q[4];
+    // [fase, tipo, colori del dettaglio, colori del corpo]: il dettaglio deve stare davanti al corpo (verso +y, il lato che si vede)
+    const casi=[[0,'manifesto',['#efe4c8'],['#7a5a3a']],[3,'manifesto',['#f4ecdc'],['#7a5a3a']],[1,'occhio',['#1a0a0a'],['#efe4c8']],[3,'occhio',['#b8a89a'],['#d8ccc0']],[3,'memoriale',['#6a6a6a','#5a2a8a'],['#ecead8']],[4,'nomi',['#3a3a42'],['#d8d4c4']]];
+    for(const[f,t,D,B]of casi){fase(f);const e=alv(t).find(q=>q.k==='alg')||alv(t)[0];const L=ALMOD[t](e);const d=L.filter(q=>D.includes(q[6])),b=L.filter(q=>B.includes(q[6]));if(!d.length||!b.length)throw new Error(t+': colori cambiati');
+      if(Math.min(...d.map(fr))<=Math.max(...b.map(fr)))throw new Error(t+' (fase '+f+'): i dettagli sono sul retro')}
+    fase(3);const s=alv('statua')[0],G=ALMOD.statua(s).find(q=>q[6]==='#d4af37');if(!G||G[1]<.45)throw new Error('la targa della statua è sul retro')`],
+  ['modelli · i murali stanno sul muro',`${NUOVA}${H}const lo=e=>e.py+Math.min(...ALMOD[e.t](e).map(q=>q[1]));fase(1);const o=alv('occhio')[0];if(lo(o)<26-.001||lo(o)>26.08)throw new Error('occhio staccato dal muro: '+lo(o).toFixed(2));
+    fase(4);for(const e of alv('nomi'))if(lo(e)<1-.001||lo(e)>1.08)throw new Error('nomi staccati dal muro: '+lo(e).toFixed(2))`],
+  ['in inglese',`${NUOVA}${H}SET.lang='en';fase(3);const e=ents.find(q=>q.nid==='remo');PA=e;act(e);pn('npc');const tx=document.body.innerText;if(tx.includes(ALLN.remo[3][0]))throw new Error('Remo parla italiano: '+ALLN.remo[3][0].slice(0,30));if(!tx.includes(i18En(ALLN.remo[3][0]).slice(0,30)))throw new Error('manca la battuta inglese');
+    alStoria();await new Promise(r=>setTimeout(r,400));if(!document.body.innerText.includes('There was no fire'))throw new Error('la storia non è in inglese');cl();act(alv('memoriale')[0]);await new Promise(r=>setTimeout(r,400));if(!/WHITE|white stone/i.test(document.body.innerText))throw new Error('il memoriale non è in inglese')`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

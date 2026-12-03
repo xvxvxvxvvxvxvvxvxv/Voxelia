@@ -6,7 +6,7 @@
    🎡 Studio: un progetto su carta blu e una casetta che si costruisce cubo dopo cubo.
    🌐 Mondi: un pianeta con le isole volanti dei mondi della community che gli girano intorno.
    💎 Viaggio con la gemma: il volo sulla mappa del mondo dalla regione di partenza alla città della gemma.
-   Il gioco resta fermo sotto la schermata. Si salta toccando o premendo un tasto. Con le cinematiche spente non compare. */
+   Il gioco resta fermo sotto la schermata. Con le cinematiche spente non compare. (9.0.3: sotto c'è il caricamento vero, vedi ldsTasks) */
 const LDS={on:0,hold:0,k:'',t:0,dur:3.6,data:null,fn:null,fnAt:.5,fnDone:1,raf:0,lt:0,st:null,out:0};
 const LDSK={
   storia:{ic:'📜',ti:'Il Regno Perduto',sub:'Modalità Storia',ac:'#f5b942',
@@ -28,33 +28,75 @@ const LDSK={
     steps:['La gemma si accende','Si apre la via di luce','Il mondo scorre sotto di te','Atterraggio'],
     tips:['La gemma si consuma all\'uso: puoi ricomprarla dal Custode delle Gemme della città.','Prima di partire, un campo ripristina la salute (T).']}};
 const ldsR=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+/* 9.0.3: LE SCHERMATE DI CARICAMENTO FANNO DAVVERO QUALCOSA. Prima erano un'animazione di durata fissa (3,8 secondi) che si
+   saltava con due clic. Ora sotto la schermata il gioco fa il lavoro vero, un passo alla volta, e la barra segue quel lavoro:
+   · online aspetta che il server confermi l'ingresso nel mondo (al massimo 8 secondi);
+   · disegna la zona due volte, così modelli e pavimenti sono già pronti e il primo passo non scatta;
+   · mette al sicuro il salvataggio e legge le missioni.
+   La scritta sotto la barra dice quale lavoro si sta facendo. Il riquadro sotto il titolo ricorda dove eri rimasto: eroe e livello,
+   zona, ora del giorno, l'obiettivo di adesso e, online, il mondo e chi c'è. Finché il lavoro non è finito, clic e tasti non
+   saltano niente; quando è pronto, un clic o un tasto fanno entrare subito, altrimenti si entra da soli dopo un attimo per
+   leggere. Nel viaggio con la gemma il caricamento della città d'arrivo è uno dei passi, a metà volo come prima. */
+const ldsL=(it,en)=>SET.lang==='it'?it:en;
+function ldsTasks(k,d,o){if(o.tasks)return o.tasks;const T=[];const inGame=()=>typeof started!=='undefined'&&started&&typeof P!=='undefined'&&P;
+  if(!inGame())return T;
+  if(NET.code&&!NET.ok)T.push([ldsL('Ci si collega al mondo «'+NET.code+'»','Connecting to the world «'+NET.code+'»'),L=>NET.ok||L.t>8]);
+  const zn=(()=>{try{return ZZ&&ZZ.n||''}catch(e){return''}})();
+  T.push([ldsL('Si prepara '+(zn?'«'+zn+'»':'la zona'),'Preparing '+(zn?'«'+zn+'»':'the area')),L=>{const t0=performance.now();try{draw()}catch(e){console.error(e)}L.drawMs=performance.now()-t0;return true}]);
+  T.push([ldsL('Si sistemano modelli e luci','Setting up models and lights'),()=>{try{draw()}catch(e){console.error(e)}return true}]);
+  if(k==='storia'||k==='tomorrow')T.push([ldsL('Si mette al sicuro il salvataggio','Saving your game'),()=>{try{if(typeof save==='function')save()}catch(e){console.error(e)}return true}]);
+  T.push([ldsL('Si leggono le missioni','Reading your quests'),()=>{try{hud()}catch(e){}return true}]);
+  return T}
+// il riquadro «dove eri rimasto»: si scrive quando il lavoro è finito, con quello che il gioco sa davvero in quel momento
+function ldsRecap(){const el=$('lds'),r=el&&el.querySelector('.ldsrc');if(!r)return;const R=[];
+  try{if(typeof started!=='undefined'&&started&&P&&LDS.k!=='studio'){
+    const zn=(()=>{try{return ZZ&&ZZ.n||''}catch(e){return''}})(),ck=($('clkt')&&$('clkt').innerText||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,2).join(' ');
+    R.push('<b>'+esc(NET.name||'')+'</b> · '+ldsL('livello','level')+' '+(P.lv|0)+(zn?' · '+esc(zn):'')+(ck?' · '+esc(ck):''));
+    const qe=$('qt'),qt=(qe&&(qe.innerText||qe.textContent)||'').split('\n').map(x=>x.trim()).filter(Boolean);if(qt.length)R.push('🎯 '+esc(qt.slice(0,2).join(' — ')));
+    if(NET.code){const n=Object.keys(NET.pl||{}).length;R.push('🌐 '+(NET.ok?ldsL('Mondo «'+esc(NET.code)+'»'+(n?' · '+n+(n===1?' altro eroe':' altri eroi')+' collegati':' · per ora ci sei solo tu'),'World «'+esc(NET.code)+'»'+(n?' · '+n+' other hero'+(n===1?'':'es')+' online':' · just you for now')):ldsL('Il server non ha risposto: si gioca e ci si ricollega da soli','The server did not answer: you play and reconnect automatically')))}}}catch(e){}
+  r.innerHTML=R.map(x=>'<div>'+x+'</div>').join('');r.style.display=R.length?'':'none';LDS.rc=R.length}
 function ldsPlay(k,data,fn,o){o=o||{};if(!cineOK()||!LDSK[k]){if(fn)fn();return}
   if(LDS.on)ldsEnd(1);let el=$('lds');
-  if(!el){el=document.createElement('div');el.id='lds';el.innerHTML='<canvas></canvas><div class="ldsv"></div><div class="ldsui"><div class="ldsic"></div><h1></h1><h2></h2><div class="ldsbar"><i></i><b></b></div><p class="ldsst"></p><p class="ldstip"></p></div><small class="ldssk">Tocca o premi un tasto per entrare</small>';document.body.appendChild(el);
+  if(!el){el=document.createElement('div');el.id='lds';el.innerHTML='<canvas></canvas><div class="ldsv"></div><div class="ldsui"><div class="ldsic"></div><h1></h1><h2></h2><div class="ldsrc"></div><div class="ldsbar"><i></i><b></b></div><p class="ldsst"></p><p class="ldstip"></p></div><small class="ldssk"></small>';document.body.appendChild(el);
     el.addEventListener('pointerdown',e=>{e.preventDefault();ldsSkip()})}
-  const K=LDSK[k],d=data||{};Object.assign(LDS,{on:1,hold:o.hold!==false,k,data:d,fn:fn||null,fnDone:!fn,fnAt:o.fnAt||.5,t:0,dur:o.dur||(k==='viaggio'?4.4:3.8),lt:0,out:0,tip:Math.floor(Math.random()*K.tips.length),tipT:0});
+  const K=LDSK[k],d=data||{},T=[];
+  // il lavoro passato da chi apre la schermata (il viaggio: si carica la città d'arrivo) arriva a metà animazione, come prima
+  if(fn){const at=(o.dur||(k==='viaggio'?4.4:3.8))*(o.fnAt||.5);T.push([d.fnLabel||K.steps[Math.min(2,K.steps.length-1)],L=>{if(L.t<at)return false;fn();return true}])}
+  for(const t of ldsTasks(k,d,o))T.push(t);
+  Object.assign(LDS,{on:1,hold:o.hold!==false,k,data:d,fn:null,fnDone:1,t:0,lt:0,out:0,tasks:T,ti:0,ready:0,readyT:0,shown:0,rc:0,nudge:0,
+    min:fn?(o.dur||(k==='viaggio'?4.4:3.8)):(o.dur?Math.min(o.dur,1.6):1.6),tip:Math.floor(Math.random()*K.tips.length),tipT:0});
   LDS.st=ldsSetup(k,d);
   el.className='on k-'+k;el.style.setProperty('--ac',K.ac);el.querySelector('.ldsic').textContent=K.ic;el.querySelector('h1').textContent=d.ti||K.ti;el.querySelector('h2').textContent=d.sub||(k==='viaggio'&&d.name?'Verso '+d.name:K.sub);
-  el.querySelector('.ldstip').textContent='💡 '+K.tips[LDS.tip];el.querySelector('.ldsst').textContent=K.steps[0];
+  const rc=el.querySelector('.ldsrc');rc.innerHTML='';rc.style.display='none';el.querySelector('.ldssk').textContent='';
+  el.querySelector('.ldstip').textContent='💡 '+K.tips[LDS.tip];el.querySelector('.ldsst').textContent=(T[0]?T[0][0]:K.steps[0])+'…';
   for(const a of el.querySelectorAll('h1,h2,.ldsic,.ldsbar,.ldstip')){a.style.animation='none';void a.offsetWidth;a.style.animation=''}
-  if(LDS.hold&&o.sync&&fn){try{fn()}catch(e){console.error(e)}LDS.fnDone=1}
   ldsSize();cancelAnimationFrame(LDS.raf);LDS.raf=requestAnimationFrame(ldsLoop)}
 function ldsSize(){const el=$('lds');if(!el)return;const c=el.querySelector('canvas'),dp=Math.min(devicePixelRatio||1,1.5),w=Math.round(innerWidth*dp),h=Math.round(innerHeight*dp);if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
-function ldsSkip(){if(!LDS.on||LDS.out)return;if(LDS.t<.9)return;if(!LDS.fnDone){LDS.t=Math.max(LDS.t,LDS.dur*LDS.fnAt);return}LDS.t=Math.max(LDS.t,LDS.dur-.35)}
-function ldsEnd(now){const el=$('lds');LDS.hold=0;if(LDS.fn&&!LDS.fnDone){LDS.fnDone=1;try{LDS.fn()}catch(e){console.error(e)}}
+// un clic o un tasto: se il lavoro è finito si entra subito; prima no (si dice solo che manca poco)
+function ldsSkip(){if(!LDS.on||LDS.out)return;if(LDS.ready&&LDS.t>=.5){ldsEnd();return}LDS.nudge=.9}
+function ldsEnd(now){const el=$('lds');LDS.hold=0;
+  // si chiude a lavoro non finito solo per forza (un'altra schermata, il ritorno al menu): i passi rimasti si fanno lo stesso
+  if(LDS.tasks)for(;LDS.ti<LDS.tasks.length;LDS.ti++){try{const[,f]=LDS.tasks[LDS.ti];LDS.t=1e9;f(LDS)}catch(e){console.error(e)}}
   if(now||!el){LDS.on=0;LDS.out=0;cancelAnimationFrame(LDS.raf);if(el)el.className='';return}
   LDS.out=1;el.classList.add('out');setTimeout(()=>{if(!LDS.out)return;LDS.on=0;LDS.out=0;cancelAnimationFrame(LDS.raf);el.className=''},750)}
 function ldsLoop(n){if(!LDS.on)return;LDS.raf=requestAnimationFrame(ldsLoop);const dt=LDS.lt?Math.min(.25,(n-LDS.lt)/1000):0;LDS.lt=n;LDS.t+=dt;
   const el=$('lds'),K=LDSK[LDS.k];if(!el)return;ldsSize();
-  if(!LDS.fnDone&&LDS.t>=LDS.dur*LDS.fnAt){LDS.fnDone=1;try{LDS.fn()}catch(e){console.error(e)}}
-  const p=Math.min(1,LDS.t/LDS.dur),pe=1-Math.pow(1-p,2.2);
+  // il lavoro vero, un pezzo per fotogramma (al massimo una decina di millisecondi, così l'animazione non si ferma)
+  if(!LDS.ready&&!LDS.out){const t0=performance.now();while(LDS.ti<LDS.tasks.length&&performance.now()-t0<10){let r;try{r=LDS.tasks[LDS.ti][1](LDS)}catch(e){console.error(e);r=true}if(r===false)break;LDS.ti++}
+    if(LDS.ti>=LDS.tasks.length){LDS.ready=1;LDS.readyT=LDS.t;ldsRecap()}}
+  // la barra segue il lavoro fatto (con un po' di morbidezza); il tempo minimo serve solo a non far lampeggiare la schermata
+  const nT=Math.max(1,LDS.tasks.length),real=LDS.ready?1:LDS.ti/nT,cap=LDS.ready?1:Math.min(.97,LDS.t/Math.max(.1,LDS.min)*.97+.03);
+  LDS.shown+=(Math.min(real,cap)-LDS.shown)*Math.min(1,dt*7);if(LDS.ready&&LDS.t>=LDS.min)LDS.shown=Math.max(LDS.shown,.995);
+  const p=Math.min(1,LDS.shown),pe=p;
   el.querySelector('.ldsbar i').style.width=(pe*100).toFixed(1)+'%';el.querySelector('.ldsbar b').textContent=Math.round(pe*100)+'%';
-  const si=Math.min(K.steps.length-1,Math.floor(p*K.steps.length)),ss=el.querySelector('.ldsst');if(ss.dataset.i!==String(si)){ss.dataset.i=si;ss.textContent=K.steps[si]+'…';ss.style.animation='none';void ss.offsetWidth;ss.style.animation=''}
+  const ss=el.querySelector('.ldsst'),lab=LDS.ready?ldsL('Pronto','Ready'):(LDS.tasks[LDS.ti]?LDS.tasks[LDS.ti][0]:K.steps[0])+'…';
+  if(ss.dataset.l!==lab){ss.dataset.l=lab;ss.textContent=lab;ss.style.animation='none';void ss.offsetWidth;ss.style.animation=''}
   if((LDS.tipT+=dt)>3.4&&K.tips.length>1){LDS.tipT=0;LDS.tip=(LDS.tip+1)%K.tips.length;const tp=el.querySelector('.ldstip');tp.textContent='💡 '+K.tips[LDS.tip];tp.style.animation='none';void tp.offsetWidth;tp.style.animation=''}
-  el.classList.toggle('sk',LDS.t>.9&&!LDS.out);
+  LDS.nudge=Math.max(0,LDS.nudge-dt);const sk=el.querySelector('.ldssk'),skt=LDS.ready?ldsL('Tocca o premi un tasto per entrare','Tap or press a key to enter'):LDS.nudge>0?ldsL('Ancora un momento: si sta caricando…','Just a moment: still loading…'):'';
+  if(sk.textContent!==skt)sk.textContent=skt;el.classList.toggle('sk',!!skt&&!LDS.out);
   const c=el.querySelector('canvas'),q=c.getContext('2d');try{q.save();LDSD[LDS.k](q,c.width,c.height,LDS.t,p,LDS.st,LDS.data);q.restore();ldsFrame(q,c.width,c.height,LDS.t,p)}catch(e){q.restore();console.error(e)}
-  if(!LDS.out&&LDS.t>=LDS.dur)ldsEnd()}
-// la cornice comune: vignetta, bande del film, grana
+  // si entra da soli: subito se non c'è niente da leggere, altrimenti dopo un paio di secondi per leggere il riquadro
+  if(!LDS.out&&LDS.ready&&LDS.t>=Math.max(LDS.min,LDS.readyT+(LDS.rc?2.4:.3)))ldsEnd()}
 function ldsFrame(q,w,h,T,p){const v=q.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.max(w,h)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.62)');q.fillStyle=v;q.fillRect(0,0,w,h);
   const gb=q.createLinearGradient(0,h*.55,0,h);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(1,'rgba(0,0,0,.62)');q.fillStyle=gb;q.fillRect(0,h*.55,w,h*.45);
   const bh=h*.07;q.fillStyle='#000';q.fillRect(0,0,w,bh);q.fillRect(0,h-bh,w,bh);
@@ -251,6 +293,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .ldsbar b{position:absolute;right:0;top:-20px;font-size:12px;font-weight:normal;opacity:.8}
 .ldsbar::before,.ldsbar::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);color:var(--ac);font-size:13px}.ldsbar::before{left:-18px}.ldsbar::after{right:-18px}
 .ldsst{margin:9px 0 2px;font-size:14px;color:var(--ac);letter-spacing:.5px;animation:ldsIn .5s both}
+.ldsrc{margin:0 auto 14px;padding:8px 14px;max-width:560px;font-size:14px;line-height:1.5;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:8px;animation:ldsIn .6s both}.ldsrc b{color:var(--ac);font-weight:normal}
 .ldstip{margin:6px auto 0;font-size:13.5px;opacity:.88;max-width:560px;min-height:2.6em;animation:ldsIn .6s both}
 .ldssk{position:absolute;right:18px;bottom:calc(10px + env(safe-area-inset-bottom,0px));color:#fff;opacity:0;font:12px Georgia,serif;transition:opacity .5s;text-shadow:0 1px 4px #000}#lds.sk .ldssk{opacity:.55}
 @keyframes ldsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

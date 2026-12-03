@@ -3,6 +3,41 @@
 Il port ha una versione sua. In ogni versione è indicata anche la versione di Voxelia (il gioco per browser)
 da cui arrivano mappe, modelli, nemici, personaggi e missioni.
 
+## 1.9 · contenuti di Voxelia 9.0.3
+
+**Aggiornato alla 9.0.3: l'Atto I, il Killer Dragon, l'armeria e Aldoria che cambia con la storia.**
+- **Il combattimento più reattivo (8.13).** I nemici avvisano prima di colpire: si fermano, sopra compare un «!»
+  rosso e per terra un cerchio rosso che si riempie; il colpo arriva solo se sei ancora dentro. La **schivata
+  perfetta** (una capriola appena prima del colpo) rallenta il tempo e il colpo dopo fa il doppio dei danni. Il
+  fermo immagine sui colpi, il terzo colpo della catena che fa barcollare, le pressioni prenotate e il «Perfetto!».
+- **Il prologo (8.14) e l'Atto I · Le voci di Aldoria (8.18).** Sette capitoli a passi con i personaggi della città
+  (Orsino, Marcus, Lia, il Moreau, la Vecchia Ada, l'Astronomo, l'Archivista, Bruno e suo figlio Livio, Ilva, Ettore,
+  Borin, la Cantastorie, Anselmo, l'Ammiraglio): ogni dungeon si apre solo a capitolo finito, la Corona si riforgia
+  alla fine del capitolo 7. Le leggende (domande nuove), le apparizioni del Culto dell'Occhio, Malakar che avverte
+  l'eroe dopo i capitoli 2, 4 e 6, il giuramento con l'arrivo dell'Atto I.
+- **Il Palazzo di Tolomino** ad Aldoria Vecchia (6 segreti, +800 oro) e **la sede della Gazzetta di Aldoria** in città,
+  con Tito e i 15 numeri vecchi del giornale (+1000 oro a leggerli tutti).
+- **La fase segreta dell'Abominio.** Nella fase 4 scendono il Ciambellano Orsino e cinque membri del culto; caduti gli
+  incappucciati, l'Abominio divora Orsino. Dopo il cuore la battaglia continua contro **il Ciambellano dell'Occhio**,
+  e del Ciambellano resta solo la veste. Nel vero finale, la prima pagina della Gazzetta: «Arrestato il Re Aldric».
+- **L'armeria (8.19).** 12 armi nuove, ognuna con la sua catena di tre colpi e il suo colpo caricato (katana,
+  scimitarra, mazza chiodata, flagello, alabarda, spadone, stocco, ascia bipenne, martello da guerra, bastone runico,
+  lancia draconica, falcione), con sanguinamento, corazza spezzata e rallentamento; le armature e gli elmi delle
+  fazioni e sei scudi nuovi, tutti visibili sull'eroe (l'eroe ora è composto: corpo, arma e scudo a parte).
+- **Il Killer Dragon (8.19.2–8.20).** L'Ispettore Carlo alla Gazzetta, gli indizi al Porto, la nave per Andorra e il
+  quartiere di Montalbo, la casa blu di Teo, la stanza nascosta e la scelta: arrestarlo, lasciarlo andare o provare a
+  ucciderlo (con il tavolo e i tuoi crimini).
+- **Aldoria cambia con la storia (9.0).** Cinque città: all'inizio, con la Corona riforgiata, con il Campione, dopo il
+  vero finale e dopo l'Atto II. Il fiume che si secca, i manifesti, le statue, il memoriale, le mura dei nomi, i
+  cantieri: tutto si può guardare. Nonno Remo racconta una storia diversa per ogni fase, il Banditore, i
+  sopravvissuti, gli scribi di Eldora, i muratori; la gente saluta il Campione. Il libro della dimensione A502 nel
+  letto del fiume.
+- **Le cronache di Aldoria** nel menu di pausa: i capitoli dell'Atto I, i segreti di Tolomino, i numeri della Gazzetta,
+  il Killer Dragon, il libro A502, da rileggere.
+- **Le partite della 1.8 si aprono ancora** (nel browser la 8.18 le ricomincia da zero): i capitoli dei frammenti già
+  presi contano come fatti, e chi ha già riforgiato la Corona ha l'Atto I finito.
+- Dati riesportati dalla 9.0.3 (173 zone, 387 modelli, 185 pezzi dell'eroe).
+
 ## 1.8 · contenuti di Voxelia 8.12.1
 
 **Aggiornato alla 8.12.1: il vero finale, la Minaccia del Regno e l'Atto II.**

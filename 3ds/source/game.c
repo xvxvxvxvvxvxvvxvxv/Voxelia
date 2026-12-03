@@ -381,7 +381,13 @@ static bool stTired(void) {
 	return true;
 }
 // costo di un attacco: dipende dall'arma (pugnale 10, spada 14, ascia 18, martello 22...)
-float atkCost(void) { static const float STW[8] = {14, 10, 18, 22, 14, 15, 10, 16}; return STW[P.eq[SL_W].used ? itemType(&P.eq[SL_W]) : 1]; }
+// 3DS 1.9: la fatica delle 12 armi dell'armeria (8.19) viene da STW del browser
+float atkCost(void) {
+	static const float STW[8] = {14, 10, 18, 22, 14, 15, 10, 16};
+	int t = P.eq[SL_W].used ? itemType(&P.eq[SL_W]) : 1; if (t < 8) return STW[t];
+	J *eq = jget(jget(jget(dataRoot(), "HERO"), "EQT"), "w"); const char *k = jstr(jat(eq, t), "");
+	return jgn(jget(jget(dataRoot(), "X9"), "STW"), k, 16);
+}
 void dodge(void) {
 	if (!started || P.dgc > 0 || P.dmk || P.hp <= 0) return;
 	if (stTired()) return;
@@ -392,6 +398,7 @@ void dodge(void) {
 	if (P.moving) { P.dmk = 1; P.dmt = .34f; P.dmv = 7.6f; P.iv = .36f; stUse(20); }
 	else { dx = -dx; dy = -dy; P.dmk = 1; P.dmt = .18f; P.dmv = 7; P.iv = .22f; stUse(12); }
 	P.dmx = dx; P.dmy = dy; P.dmm = 1; P.ndmh = 0;
+	rxOnDodge();
 	P.dgc = .42f * torCdMul();
 	if (NFX < 64) FX[NFX++] = (Fx){FX_TRAIL, P.px, P.py, 0, .3f, .3f, 0, P.px + dx * 2.6f, P.py + dy * 2.6f, 0};
 	whoosh();
@@ -539,11 +546,13 @@ void npcMarks(void) {
 		}
 		e->qm = m;
 	}
+	{ extern void t12Marks(void); t12Marks(); }
 }
 
 /* ---------------- storia ---------------- */
 static int shardCount(void) { int n = 0; for (int i = 0; i < NSHARD; i++) if (P.sh & (1u << i)) n++; return n; }
 void storyObj(char *out, int n) {
+	{ extern bool t12Obj(char *, int); if (P.st >= 1 && P.st <= 2 && t12Obj(out, n)) return; }   // 8.18: l'Atto I
 	if (P.st >= 5 && t10Obj(out, n)) return;
 	switch (P.st) {
 	case 0: snprintf(out, n, "Parla con il Re Aldric, nel castello di Aldoria (a nord-ovest della città)."); break;
@@ -563,7 +572,8 @@ static void kingGifts(void) {
 	gain(a); gain(b);
 }
 void storyStep(int s) {
-	if (s == 1 && P.st == 0) { P.st = 1; uiOpenText("La missione del Re", STORY_INTRO, NULL); }
+	{ extern bool t12Forge(void); if (s == 3 && P.st == 2 && !t12Forge()) return; }   // 8.18: la Corona si riforgia alla fine del capitolo 7
+	if (s == 1 && P.st == 0) { P.st = 1; extern void t12Oath(void); t12Oath(); }
 	else if (s == 3 && P.st == 2) {
 		P.st = 3; P.g += 1000; gainXP(800);
 		uiOpenText("La Corona di Voxel", STORY_FORGE, NULL);
@@ -635,6 +645,7 @@ void act(Ent *e) {
 	}
 	case K_PO:
 		if (e->seal) { msg("Una grata di ferro chiude la scala. Tira le due leve del piano nello stesso momento."); tone(150, .2f, W_SQUARE, .05f); return; }
+		{ extern bool t12PoBlock(Ent *); if (t12PoBlock(e)) return; }   // 8.18 e 8.20: i dungeon dell'Atto I, la casa blu
 		if (e->lock[0] && !hasUnl(e->lock)) { msg("%s", e->lockMsg ? e->lockMsg : "Il passaggio è sbarrato."); tone(150, .2f, W_SQUARE, .05f); return; }
 		if (torExit(e)) return;   // 7.44: uscire dalla Torre chiude la prova
 		if (!e->xo && malAsk(e)) return;   // 7.44: le maledizioni, prima di entrare in un dungeon
@@ -679,10 +690,10 @@ void heroInteractBtn(void) { if (IT) act(IT); }
 /* ---------------- 7.19: ogni arma ha le sue mosse (catena di tre colpi e colpo caricato) ---------------- */
 enum { SH_ARC, SH_LINE, SH_CIRC, SH_PROJ, SH_CHAIN };
 enum { HV_DASH, HV_SPIN, HV_LEAP, HV_SLAM, HV_WAVE, HV_NOVA };
-typedef struct { const char *n; u8 sh; float r, a, w, m, d, h, kb, stn; } CMove;
-typedef struct { const char *n; CMove c3[3]; struct { const char *n; u8 k; float r, m, cd, ar, a, kb, stn; u8 n2; } hv; u32 col; } CWeap;
+typedef struct { const char *n; u8 sh; float r, a, w, m, d, h, kb, stn, bld, vul, slw, pull; u8 ch; } CMove;
+typedef struct { const char *n; CMove c3[3]; struct { const char *n; u8 k; float r, m, cd, ar, a, kb, stn; u8 n2; float bld, vul, slw, ls; } hv; u32 col; } CWeap;
 // stesso ordine dei tipi d'arma: spada, pugnale, ascia, martello, lancia, tridente, bastone, falce
-static const CWeap CBW[8] = {
+static CWeap CBW[24] = {
 	{"Spada", {{"Fendente", SH_ARC, 1.75f, 140, 0, 1, .34f, .48f, .25f}, {"Montante", SH_ARC, 1.75f, 110, 0, 1.1f, .34f, .48f, .25f}, {"Colpo del cavaliere", SH_LINE, 2.2f, 0, 1, 1.6f, .42f, .5f, 1.1f}},
 		{"Turbine", HV_SPIN, 2.3f, 1.05f, 5, 0, 0, 0, 0, 2}, 0xe6f0ff},
 	{"Pugnale", {{"Taglio", SH_ARC, 1.5f, 110, 0, .85f, .24f, .45f, .1f}, {"Rovescio", SH_ARC, 1.5f, 110, 0, .85f, .24f, .45f, .1f}, {"Doppia pugnalata", SH_LINE, 1.9f, 0, .8f, 1.45f, .34f, .5f, .2f}},
@@ -704,9 +715,39 @@ typedef struct { bool on; int step; float t0, d; bool hit, perf, autoMv; float d
 static CCur CUR;
 static float spinM;
 static int cbStep = -1; static float cbEnd = -9, cbBufT = -9, pressT = -9, hvCd = 0, spin2T = -1;
-static bool cbBuf = false, charging = false;
+static bool cbBuf = false, charging = false, cbPerf = false;
 Ent *LOCK = NULL;
-static const CWeap *cbW(void) { return &CBW[P.eq[SL_W].used ? itemType(&P.eq[SL_W]) : 1]; }
+// 3DS 1.9: le 12 armi dell'armeria (8.19, src/combattimento/8zzzzzzb_mosse.js) arrivano da CBW del browser
+static int NCBW = 8;
+static u8 cbSh(const char *s) { return !strcmp(s, "line") ? SH_LINE : !strcmp(s, "circ") ? SH_CIRC : !strcmp(s, "proj") ? SH_PROJ : !strcmp(s, "chain") ? SH_CHAIN : SH_ARC; }
+static u8 cbHv(const char *s) { return !strcmp(s, "dash") ? HV_DASH : !strcmp(s, "leap") ? HV_LEAP : !strcmp(s, "slam") ? HV_SLAM : !strcmp(s, "wave") ? HV_WAVE : !strcmp(s, "nova") ? HV_NOVA : HV_SPIN; }
+static void cbLoad(void) {
+	static bool done; if (done) return; done = true;
+	J *eq = jget(jget(jget(dataRoot(), "HERO"), "EQT"), "w"), *cb = jget(jget(dataRoot(), "X9"), "CBW");
+	for (int i = 8; eq && i < eq->n && i < 24; i++) {
+		J *w = jget(cb, jstr(jat(eq, i), "")); if (!w) { CBW[i] = CBW[0]; NCBW = i + 1; continue; }
+		CWeap *W = &CBW[i]; memset(W, 0, sizeof *W); W->n = jgs(w, "n", "Arma");
+		const char *c = jgs(w, "c", "230,230,240"); int r = 230, g = 230, b = 240; sscanf(c, "%d,%d,%d", &r, &g, &b); W->col = (r << 16) | (g << 8) | b;
+		for (int k = 0; k < 3; k++) { J *m = jat(jget(w, "c3"), k); if (!m) continue; CMove *v = &W->c3[k]; J *st = jget(m, "st");
+			v->n = jgs(m, "n", ""); v->sh = cbSh(jgs(m, "sh", "arc")); v->r = jgn(m, "r", 1.7f); v->a = jgn(m, "a", 120); v->w = jgn(m, "w", .7f); v->m = jgn(m, "m", 1);
+			v->d = jgn(m, "d", .34f); v->h = jgn(m, "h", .48f); v->kb = jgn(m, "kb", 0); v->stn = jgn(st, "stn", 0); v->bld = jgn(st, "bld", 0); v->vul = jgn(st, "vul", 0); v->slw = jgn(st, "slw", 0);
+			v->pull = jgn(m, "pull", 0); v->ch = (u8)jgn(m, "ch", 3); }
+		J *h = jget(w, "hv"), *st = jget(h, "st");
+		W->hv.n = jgs(h, "n", ""); W->hv.k = cbHv(jgs(h, "k", "spin")); W->hv.r = jgn(h, "r", 2.5f); W->hv.m = jgn(h, "m", 1.5f); W->hv.cd = jgn(h, "cd", 6);
+		W->hv.ar = jgn(h, "ar", 0); W->hv.a = jgn(h, "a", 70); W->hv.kb = jgn(h, "kb", 0); W->hv.stn = jgn(st, "stn", 0); W->hv.n2 = (u8)jgn(h, "n2", 0);
+		W->hv.bld = jgn(st, "bld", 0); W->hv.vul = jgn(st, "vul", 0); W->hv.slw = jgn(st, "slw", 0); W->hv.ls = jgn(h, "ls", 0);
+		NCBW = i + 1;
+	}
+}
+static const CWeap *cbW(void) { cbLoad(); int t = P.eq[SL_W].used ? itemType(&P.eq[SL_W]) : 1; return &CBW[t < NCBW ? t : 0]; }
+// gli effetti dei colpi dell'armeria: sanguinamento, corazza spezzata, rallentamento
+static float cbBld, cbVul, cbSlw;
+static void cbFx(Ent *e, float bld, float vul, float slw) {
+	if (e->k != K_EN) return;
+	if (bld > 0) { e->sBl = gtime + bld; e->sBd = fmaxf(1, roundf(atkV() * .12f)); }
+	if (vul > 0) { e->t1.vlT = gtime + vul; flt(e->px, e->py, "Corazza spezzata", 0xffb04a); }
+	if (slw > 0) e->sSl = gtime + slw;
+}
 const char *cbMoveName(void) { const CWeap *W = cbW(); int st = CUR.on ? CUR.step : (gtime - cbEnd < .65f ? (cbStep + 1) % 3 : 0); return W->c3[clampi(st, 0, 2)].n; }
 const char *cbHeavyName(void) { return cbW()->hv.n; }
 float cbCharge(void) { return charging ? clampf((gtime - pressT - .25f) / .9f, 0, 1) : -1; }
@@ -735,6 +776,7 @@ static void fxArc(float x, float y, float a0, float sp, float r, u32 c) { if (NF
 static void cbHurt(Ent *e, float m, float kb, float stn, float dx, float dy) {
 	Roll r = roll(m); hurtE(e, r.d, r.cr);
 	if (e->k != K_EN) return;
+	cbFx(e, cbBld, cbVul, cbSlw);
 	if (kb && !e->boss) mv(&e->px, &e->py, dx * kb * .5f, dy * kb * .5f);
 	if (stn > 0) { e->cdt = fmaxf(e->cdt, stn); flt(e->px, e->py, "Stordito", 0xffe08a); }
 }
@@ -749,6 +791,8 @@ static void cbPvp(float m, u8 sh, float r, float a, float w, float ox, float oy,
 static void cbStrike(void) {
 	const CWeap *W = cbW(); const CMove *mv0 = &W->c3[CUR.step];
 	float cr = CUR.perf ? 1.3f : 1, dx = CUR.dx, dy = CUR.dy, ox = P.px, oy = P.py; int n = 0;
+	cr *= rxCounterMul();   // 8.13: il contrattacco dopo la schivata perfetta
+	cbBld = mv0->bld; cbVul = mv0->vul; cbSlw = mv0->slw;
 	if (mv0->sh == SH_PROJ) {
 		if (NPJ < 64) PJ[NPJ++] = (Proj){ox + dx * .4f, oy + dy * .4f, dx * 12, dy * 12, mv0->r / 12, -atkV() * mv0->m * cr, W->col};
 		whoosh(); tone(720, .06f, W_SINE, .05f); return;
@@ -757,7 +801,7 @@ static void cbStrike(void) {
 		Ent *tg = NULL; float bd = mv0->r;
 		for (int i = 0; i < NENT; i++) { Ent *e = &ents[i]; if (e->k != K_EN) continue; float d = dist(e, ox, oy); if (d < bd) { bd = d; tg = e; } }
 		float fx = ox, fy = oy; Ent *done[3] = {0};
-		for (int k = 0; tg && k < 3; k++) {
+		for (int k = 0; tg && k < (mv0->ch ? mv0->ch : 3) && k < 3; k++) {
 			done[k] = tg;
 			if (NFX < 64) FX[NFX++] = (Fx){FX_TRAIL, fx, fy, 0, .35f, .35f, 0, tg->px, tg->py, 0};
 			float tx = tg->px, ty = tg->py;
@@ -769,7 +813,11 @@ static void cbStrike(void) {
 		tone(1200, .08f, W_SAW, .04f); return;
 	}
 	for (int i = 0; i < NENT; i++) { Ent *e = &ents[i]; if (e->k != K_EN) continue;
-		if (inShape(e->px, e->py, eRad(e), mv0->sh, mv0->r, mv0->a, mv0->w, ox, oy, dx, dy)) { cbHurt(e, mv0->m * cr, mv0->kb, mv0->stn, dx, dy); n++; } }
+		if (inShape(e->px, e->py, eRad(e), mv0->sh, mv0->r, mv0->a, mv0->w, ox, oy, dx, dy)) { cbHurt(e, mv0->m * cr, mv0->kb, mv0->stn, dx, dy); n++;
+			if (mv0->pull > 0 && !e->boss && e->k == K_EN) mv(&e->px, &e->py, -dx * mv0->pull, -dy * mv0->pull);   // l'Uncino del Falcione
+			if (e->k == K_EN && CUR.step == 2 && !e->boss) rxStagger(e);   // 8.13: il terzo colpo fa barcollare
+			rxHitstop(mv0->m >= 1.4f || CUR.step == 2 ? .07f : .04f, e); } }
+	cbBld = cbVul = cbSlw = 0;
 	cbPvp(mv0->m * cr, mv0->sh, mv0->r, mv0->a, mv0->w, ox, oy, dx, dy);
 	float A = atan2f(dy, dx);
 	if (mv0->sh == SH_ARC) fxArc(ox, oy, A - mv0->a * PI_F / 360, mv0->a * PI_F / 180, mv0->r * .85f, W->col);
@@ -784,13 +832,19 @@ static void cbDo(int step, bool perf, bool autoMv) {
 	CUR = (CCur){true, step, gtime, mv0->d, false, perf, autoMv, dx, dy};
 	cbStep = step;
 	P.dr[0] = dx; P.dr[1] = dy; P.face = faceOf(dx, dy); P.sw = .2f; P.swc++;
-	if (!autoMv) { float s = .22f; if (!blk(P.px + dx * s, P.py)) P.px += dx * s; if (!blk(P.px, P.py + dy * s)) P.py += dy * s; }
+	if (!autoMv) {   // 8.13: l'affondo, più lungo col terzo colpo; si ferma davanti al nemico
+		float s = step == 2 ? .5f : .32f; int ne = nearestEnemy(s + 1.2f);
+		if (ne >= 0) { float d = dist(&ents[ne], P.px, P.py) - eRad(&ents[ne]) - .45f; s = fminf(s, fmaxf(0, d)); }
+		mv(&P.px, &P.py, dx * s, dy * s);
+		if (s > .2f) sparks(P.px, P.py, 3, 0xb8a888, 30);
+	}
 	if (perf) { flt(P.px, P.py, "Perfetto!", 0xffe28a); tone(980, .05f, W_TRIANGLE, .05f); }
 }
 // premere A: la mossa seguente della catena (entro 0,65 s dalla fine della precedente; entro 0,2 s è «perfetta»)
 static void cbPress(void) {
 	if (P.dmk) return;
-	if (CUR.on) { float k = (gtime - CUR.t0) / CUR.d; if (k > .35f && !cbBuf) { cbBuf = true; cbBufT = gtime; } return; }
+	// 8.13: una pressione in qualsiasi momento prenota la mossa dopo; è «perfetta» solo se arriva dopo il colpo
+	if (CUR.on) { if (!cbBuf) { cbBuf = true; cbBufT = gtime; cbPerf = CUR.hit; } return; }
 	float since = gtime - cbEnd; bool chain = cbStep >= 0 && since < .65f;
 	cbDo(chain ? (cbStep + 1) % 3 : 0, chain && since < .2f, false);
 }
@@ -802,6 +856,8 @@ static void cbHeavy(float lv) {
 	stUse(26 + lv * 14);
 	CUR.on = false; cbBuf = false;
 	float cm = .65f + .85f * lv, dx, dy; cbDir(W->hv.r, &dx, &dy);
+	cbBld = W->hv.bld; cbVul = W->hv.vul; cbSlw = W->hv.slw;
+	if (W->hv.ls > 0) { P.hp = fminf(P.mx, P.hp + P.mx * W->hv.ls); flt(P.px, P.py, "Risucchio", 0x9aff9a); }
 	P.dr[0] = dx; P.dr[1] = dy; P.face = faceOf(dx, dy); P.sw = .3f; P.swc++;
 	hvCd = W->hv.cd;
 	char b[40]; snprintf(b, sizeof b, "%s!", W->hv.n); flt(P.px, P.py, b, 0xffd84a);
@@ -830,6 +886,7 @@ static void cbHeavy(float lv) {
 		tone(200, .15f, W_SQUARE, .05f);
 	}
 	spinM = W->hv.m * cm;
+	cbBld = cbVul = cbSlw = 0;
 }
 void heroAttackRelease(void) {
 	if (!charging) return;
@@ -863,11 +920,16 @@ static void cbUpdate(float dt, bool aHeld) {
 	if (!CUR.on) return;
 	stT = gtime;
 	float k = (gtime - CUR.t0) / CUR.d;
-	if (!CUR.hit && k >= cbW()->c3[CUR.step].h) { CUR.hit = true; cbStrike(); }
-	if (k >= 1) {
+	// 8.13: il colpo arriva a circa un terzo della mossa (le armi pesanti un po' dopo)
+	const CMove *m0 = &cbW()->c3[CUR.step]; float hk = m0->h * (m0->m >= 1.4f ? .85f : .73f);
+	if (!CUR.hit && k >= hk) { CUR.hit = true; cbStrike(); }
+	// dopo il colpo la coda della mossa si salta: se hai già premuto parte la mossa dopo, se ti muovi cammini
+	bool tail = CUR.hit && k >= hk + .12f && (cbBuf || (P.moving && !CUR.autoMv));
+	if (k >= 1 || tail) {
 		CUR.on = false; cbEnd = gtime;
-		if (cbBuf && gtime - cbBufT < .6f) { cbBuf = false; cbDo((CUR.step + 1) % 3, gtime - cbBufT < .22f, false); }
+		if (cbBuf && gtime - cbBufT < .8f) { cbBuf = false; cbDo((CUR.step + 1) % 3, cbPerf, false); }
 		else cbBuf = false;
+		cbPerf = false;
 	}
 }
 bool cbBusy(void) { return CUR.on || charging; }
@@ -1015,6 +1077,9 @@ void gameUpdate(float dt) {
 	if (pendingMsgT > 0 && (pendingMsgT -= dt) <= 0) msg("%s", pendingMsg);
 	if (shake > 0) shake = fmaxf(0, shake - dt);
 	if (uiBlocking() || zonePending) { P.moving = 0; return; }
+	dt *= rxScale(dt);   // 8.13: fermo immagine e rallentatore
+	if (dt <= 0) return;
+	rxTick(dt);
 
 	P.at -= dt; P.sk -= dt; P.pc -= dt; P.fl -= dt; P.sw -= dt; P.bA -= dt; P.bD -= dt;
 	if (!(P.moving && RUNNING) && !P.dmk && gtime - stT > .65f) { STA = fminf(stMax(), STA + dt * (P.moving ? 30 : 42)); if (STEX && STA >= stMax() * .3f) STEX = false; }
@@ -1129,13 +1194,14 @@ void gameUpdate(float dt) {
 				fxAdd(FX_WARN, e->px, e->py, 2.6f, 1.1f, e->at * 1.5f);
 				tone(70, .3f, W_SAW, .05f);
 			}
-			if (d > e->r * .9f) enMove(e, d, dt * spK);
+			if (rxBusy(e)) { if (rxStaggered(e)) e->cdt = fmaxf(e->cdt, .3f); }
+			else if (d > e->r * .9f) enMove(e, d, dt * spK);
 			else if (e->cdt <= 0) {
 				e->cdt = e->cd;
 				float dd = d > .001f ? d : 1;
 				e->atkT = gtime; e->atkD[0] = (P.px - e->px) / dd; e->atkD[1] = (P.py - e->py) / dd;
 				e->face = faceOf(e->atkD[0], e->atkD[1]);
-				if (b->rng) shoot(e); else hurtP(e->at);
+				if (b->rng) shoot(e); else rxWind(e);   // 8.13: prima l'avviso, poi il colpo (react.c)
 				if (P.hp <= 0 && !started) return;
 			}
 		}
@@ -1196,6 +1262,7 @@ void newGame(int df, const char *name) {
 	lastDay = 0;
 	recalc();
 	loadZone("town", NULL);
+	{ extern void t12NewGame(void); t12NewGame(); }   // 8.14: il prologo
 #ifdef VOX_TEST
 	P.lv = 6; P.pot = 9; P.g = 5000; recalc(); P.hp = P.mx;
 	P.eq[SL_W] = mkItem(6, 2, SL_W);

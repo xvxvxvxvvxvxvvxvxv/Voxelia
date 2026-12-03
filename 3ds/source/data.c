@@ -41,6 +41,16 @@ Item mkItem(int lv, int minR, int slot) {
 	const char **a; int na;
 	switch (s) { case SL_W: a = SLW; na = 8; break; case SL_H: a = SLH; na = 4; break; case SL_C: a = SLC; na = 4; break; default: a = SLS; na = 3; }
 	it.s = s; it.r = r; it.v = v; it.p = v * 5; it.used = 1;
+	// 3DS 1.9: i nomi dalla tabella SL della 9.0.3 (con l'armeria della 8.19); i pezzi di fazione hanno un nome solo
+	J *sl = jget(jget(DROOT, "SL"), s == SL_W ? "w" : s == SL_H ? "h" : s == SL_C ? "c" : "s");
+	if (sl && sl->n > 0) {
+		const char *b = jstr(jat(sl, fri(0, sl->n - 1)), "Spada");
+		bool fac = false; J *fl = jget(jget(jget(DROOT, "X9"), "ARM8N"), s == SL_H ? "h" : s == SL_C ? "c" : "-");
+		JFOR(q, fl) if (!strcmp(jstr(jat(q, 0), ""), b)) fac = true;
+		if (fac) snprintf(it.n, sizeof it.n, "%s", b);
+		else if (r >= 3 && strstr(b, "draconic")) snprintf(it.n, sizeof it.n, "%s", b);
+		else snprintf(it.n, sizeof it.n, "%s%s", b, RS[r > 3 ? 3 : r]);
+	} else
 	snprintf(it.n, sizeof it.n, "%s%s", a[fri(0, na - 1)], RS[r > 3 ? 3 : r]);
 	if (r >= 2 && frnd() < .6f) { if (s == SL_W) it.cr = fri(2, 4 + r * 2); else it.hp = (int)roundf(fri(5, 12) * (r - 1) + lv * 2); }
 	itemRollEl(&it);   // 7.55: le armi rare in su a volte nascono con un elemento
@@ -63,8 +73,12 @@ Item mkUniq(int et, int lv) {
 }
 // tipo del modello dal nome, come itype() dell'originale: arma 0..7 (swd dag axe ham spr tri stf scy), elmo 0..3 (helm crn hood mask),
 // corazza 0..2 (plate mail robe), scudo 0..2 (kite buck pav)
+static int eqtIdx(const char *sl, const char *ty) { int i = 0; JFOR(q, jget(jget(jget(DROOT, "HERO"), "EQT"), sl)) { if (!strcmp(jstr(q, ""), ty)) return i; i++; } return -1; }
 int itemType(const Item *it) {
 	const char *n = it->n;
+	// 3DS 1.9: i pezzi dell'armeria (8.19) prima dei nomi classici, come itype() del browser
+	{ const char *sl = it->s == SL_W ? "w" : it->s == SL_H ? "h" : it->s == SL_C ? "c" : "s";
+	  JFOR(q, jget(jget(jget(DROOT, "X9"), "ARM8N"), sl)) if (strstr(n, jstr(jat(q, 0), "\x01"))) { int k = eqtIdx(sl, jstr(jat(q, 1), "")); if (k >= 0) return k; } }
 	switch (it->s) {
 	case SL_W:
 		if (strstr(n, "Pugnale") || strstr(n, "Daga") || strstr(n, "Coltello")) return 1;
@@ -217,7 +231,7 @@ void dataInit(void) {
 
 /* ================= modelli animati ================= */
 AModel *MDL = NULL; int NMDL = 0;
-QBox *HERO[1280]; u8 HERON[1280];
+QBox *HERO[1280]; u16 HERON[1280]; int HNC = 1, HNH = 1, HNW = 1, HNS = 1;
 void modelsLoad(void) {
 	size_t len; u8 *b = (u8 *)readFile("romfs:/models.bin", &len);
 	if (b && len > 6 && !memcmp(b, "VXM1", 4)) {
@@ -236,14 +250,16 @@ void modelsLoad(void) {
 		}
 	}
 	u8 *h = (u8 *)readFile("romfs:/hero.bin", &len);
-	if (h && len > 6 && !memcmp(h, "VXH1", 4)) {
+	// 3DS 1.9: l'eroe a pezzi (VXH2): un corpo per corazza ed elmo, poi le armi e gli scudi
+	if (h && len > 6 && !memcmp(h, "VXH2", 4)) {
 		int n = h[4] | h[5] << 8; size_t o = 6;
-		for (int i = 0; i < n && i < 1280 && o < len; i++) {
-			HERON[i] = h[o];
-			HERO[i] = malloc(sizeof(QBox) * (h[o] ? h[o] : 1));   // copia allineata (nel file i blocchi iniziano a indirizzi dispari)
-			memcpy(HERO[i], h + o + 1, sizeof(QBox) * h[o]);
-			o += 1 + h[o] * sizeof(QBox);
+		for (int i = 0; i < n && i < 1280 && o + 2 <= len; i++) {
+			int nb = h[o] | h[o + 1] << 8; HERON[i] = nb;
+			HERO[i] = malloc(sizeof(QBox) * (nb ? nb : 1));   // copia allineata (nel file i blocchi iniziano a indirizzi dispari)
+			memcpy(HERO[i], h + o + 2, sizeof(QBox) * nb);
+			o += 2 + nb * sizeof(QBox);
 		}
 		free(h);
+		J *hr = jget(DROOT, "HERO"); HNC = (int)jgn(hr, "nc", 1); HNH = (int)jgn(hr, "nh", 1); HNW = (int)jgn(hr, "nw", 1); HNS = (int)jgn(hr, "ns", 1);
 	}
 }

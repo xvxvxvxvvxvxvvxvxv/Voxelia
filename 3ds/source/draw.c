@@ -5,7 +5,8 @@
 #define EMIT(v, stmt) do { float _e = gEmit; gEmit = (v); stmt; gEmit = _e; } while (0)
 extern bool TITLE_MODE;
 extern QBox *HERO[1280];
-extern u8 HERON[1280];
+extern u16 HERON[1280];
+extern int HNC, HNH, HNW, HNS;
 
 // direzione 0..7 come faceOf() dell'originale: 0 = +y, 2 = -x, 4 = -y, 6 = +x
 int faceOf(float dx, float dy) {
@@ -42,12 +43,15 @@ void drawModelFrame(int mdl, int frame, float px, float py, float zo, int white,
 
 // eroe: corpo, corazza, elmo, scudo e arma dal tipo dell'oggetto; i colori segnaposto diventano quelli della rarità
 void drawHeroModel(float px, float py, float zo, int fc, int c, int h, int w, int s, int tyw, int tyh, int tyc, int tys, bool walk, float ph, bool sw, u8 alpha) {
-	int ci = c < 0 ? 0 : clampi(tyc, 0, 2) + 1, hi = h < 0 ? 0 : clampi(tyh, 0, 3) + 1, si = s < 0 ? 0 : clampi(tys, 0, 2) + 1;
-	int idx = ((((ci * 5 + hi) * 4 + si) * 8 + clampi(tyw, 0, 7)) * 2 + (sw ? 1 : 0));
-	const QBox *B = HERO[idx]; int n = HERON[idx];
-	if (!B) return;
+	// 3DS 1.9: corpo (corazza ed elmo), arma e scudo sono tre pezzi a parte
+	int ci = c < 0 ? 0 : clampi(tyc, 0, HNC - 2) + 1, hi = h < 0 ? 0 : clampi(tyh, 0, HNH - 2) + 1;
+	int part[3] = {ci * HNH + hi, HNC * HNH + clampi(tyw, 0, HNW - 1), s < 0 ? -1 : HNC * HNH + HNW + clampi(tys, 0, HNS - 1)};
+	(void)sw;
 	float sn = sinf(ph), la = fmaxf(0, sn) * 2.6f, lb = fmaxf(0, -sn) * 2.6f;
 	int rot = (fc >> 1) & 3; bool odd = fc & 1;
+	for (int pi = 0; pi < 3; pi++) {
+	if (part[pi] < 0 || !HERO[part[pi]]) continue;
+	const QBox *B = HERO[part[pi]]; int n = HERON[part[pi]];
 	for (int i = 0; i < n; i++) {
 		const QBox *q = &B[i];
 		float x = q->x / 256.f, y = q->y / 256.f, z = q->z / 8.f, bw = q->w / 256.f, bd = q->d / 256.f, bh = q->h / 8.f;
@@ -61,6 +65,7 @@ void drawHeroModel(float px, float py, float zo, int fc, int c, int h, int w, in
 		for (int r2 = 0; r2 < rot; r2++) { float nx = -(y + bd), ny = x, nw = bd, nd = bw; x = nx; y = ny; bw = nw; bd = nd; }
 		if (odd) boxR(px, py, x, y, z + zo, bw, bd, bh, col, 1, alpha);
 		else boxA(px + x, py + y, z + zo, bw, bd, bh, col, 1, alpha);
+	}
 	}
 }
 
@@ -101,7 +106,7 @@ void drawPeers(void) {
 
 void drawEntity(Ent *e) {
 	float u;
-	if (e->k == K_EN) thDraw(e);   // 8.6: la guardia, lo scudo dei Campioni, la carica che si prepara
+	if (e->k == K_EN) { thDraw(e); rxDraw(e); }   // 8.6: la guardia, lo scudo dei Campioni, la carica che si prepara
 	switch (e->k) {
 	case K_X: xDraw(e); return;
 	case K_TC: {

@@ -187,6 +187,7 @@ void uiOpenText(const char *ti, const char *tx, const char *sub) {
 static const char *npcLineText(Ent *e) {
 	static char b[300];
 	int id = e->nid;
+	{ extern const char *t12Line(Ent *); const char *o = t12Line(e); if (o) return o; }   // 1.9: Atto I, Killer Dragon, Aldoria che cambia
 	if (id < 0) return NVLINES ? VLINES[npcLine % NVLINES] : "...";
 	const NpcDef *d = &NPCS[id];
 	if (!strcmp(d->id, "re")) {
@@ -374,6 +375,7 @@ static void buildQuest(void) {
 	snprintf(PT, sizeof PT, "Missioni");
 	char so[200]; storyObj(so, sizeof so);
 	snprintf(PB, sizeof PB, "Storia: %s", so);
+	{ extern void t12QuestNote(char *, int); t12QuestNote(PB, sizeof PB); }   // 8.20: il Killer Dragon
 	if (!P.nq) opt("Nessuna missione secondaria: cerca chi ha il ! sopra la testa", A_NOP, 0)->col = C_MU;
 	for (int i = 0; i < P.nq; i++) {
 		const QuestDef *T = &QT[P.q[i].id]; char pr[48], b[96];

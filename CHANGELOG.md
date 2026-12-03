@@ -7,6 +7,18 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 ---
 
 <<<<<<< HEAD
+## 8.20.2 — Andorra in Palermo style (December 3, 2026)
+
+- **The Montalbo quarter is rebuilt in Palermo style.**
+  - **The palazzi:** tall, packed side by side, in ochre, sand and old-rose tufa. They have wrought-iron balconies, green shutters, light cornices and arched doorways. On top are roof terraces with pots and white laundry, or tiled roofs.
+  - **The church:** it has three red domes.
+  - **The Quattro Canti:** a square where the two straight streets cross, with the fountain and four statues.
+  - **The Vucciria:** the fish market, with striped stalls and crates of ice.
+  - **The streets:** washing hung between the houses, votive shrines with little candles, colourful boats bobbing in the cove, the seafront with its palm trees and streets of grey lava stone.
+- The clues, the characters and Teo's blue house stay where they were.
+
+---
+
 ## 8.20.1 — The harbour master's log (December 3, 2026)
 
 - **The Killer Dragon's third clue is now inside the Harbour Master's office**, no longer on the street in front of it. It looks like a real log book: a big open ledger on a wooden lectern, with written pages, a red ribbon, an inkwell and a quill.

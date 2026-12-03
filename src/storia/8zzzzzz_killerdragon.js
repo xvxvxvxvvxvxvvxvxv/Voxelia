@@ -50,24 +50,61 @@ Object.assign(NPCS,{
 const KDTEO={marisol:T88('Il giaccone chiaro con la toppa rossa? È Teo, quello della scientifica. Un bravo ragazzo, gentile con tutti. Compra il ghiaccio ogni settimana, e i rotoli di plastica grandi, quelli da imballaggio. Dice che gli servono per il lavoro.','The light jacket with the red patch? That\'s Teo, from forensics. A good lad, kind to everyone. He buys ice every week, and the big rolls of plastic, the packing kind. Says he needs them for work.'),
   teo:T88('Teo Lanza, della scientifica di Andorra. Lavoro con l\'Ispettore Carlo: lui cerca il Macellaio, io guardo i sacchi, le corde, i nodi. Sei qui per il caso? Allora ci rivedremo. Abito nella casa blu, in fondo alla via, se ti serve qualcosa.','Teo Lanza, Andorra forensics. I work with Inspector Carlo: he hunts the Butcher, I look at the sacks, the ropes, the knots. Here for the case? Then we\'ll meet again. I live in the blue house at the end of the street, if you need anything.')};
 
-/* ---------- Montalbo, il quartiere di Andorra: il molo, il mercato del pesce, le case colorate, la casa blu ---------- */
+/* ---------- Montalbo, il quartiere di Andorra (8.20.2: in stile Palermo) ----------
+   Palazzi di tufo color ocra e sabbia con i balconi di ferro battuto e le persiane verdi, le cornici chiare, le terrazze con
+   i vasi; la chiesa con le cupole rosse; la piazza dei Quattro Canti con la fontana e le statue; il mercato del pesce come
+   una Vucciria, con le bancarelle a strisce; i panni stesi tra le case, le edicole votive, le barche colorate nella cala,
+   il lungomare con le palme. Le strade sono di pietra lavica grigia. */
 function genMontalbo({R4,D,F,H,gate,N2,scat,fence,n}){
   for(let y=38;y<n-1;y++)for(let x=1;x<n-1;x++){M[y][x]=2;DEC[y][x]=''}
   const pier=(x0,y0,w,h)=>{for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++)if(x>0&&y>0&&x<n-1&&y<n-1){M[y][x]=4;DEC[y][x]='~'}};
+  // il lungomare, il molo, il Cassaro (la via dritta verso il mare), via Maqueda che lo incrocia, i vicoli
   R4(1,33,n-2,5,4);pier(21,36,4,10);pier(17,44,12,2);pier(36,36,3,6);
-  R4(22,1,3,32,4);R4(1,18,n-2,2,4);R4(8,8,2,25,4);R4(38,8,2,25,4);
-  // il mercato del pesce: bancarelle, casse di ghiaccio, il pesce appeso
-  R4(27,24,15,8,4);for(const[x,y]of[[28,25],[29,25],[33,25],[34,25],[38,25],[39,25],[28,29],[29,29],[38,29],[39,29]]){M[y][x]=6;DEC[y][x]='ʍ'}for(const[x,y]of[[31,30],[36,30],[41,26]])D(x,y,'k');
-  // le case colorate, con i tetti di coppi
-  const C=[['#f2a65a','#c8583a'],['#7ad0c8','#b84a32'],['#f2d35a','#c8583a'],['#e87a9a','#a8402a'],['#9ad06a','#c8583a'],['#f0e4d0','#b85a3a'],['#d89ae8','#c8583a']];let k=0;
-  for(const[x,y]of[[2,2],[11,2],[26,2],[33,2],[41,2],[2,10],[12,10],[26,10],[32,10],[41,10],[2,21],[12,21]]){const c=C[k++%C.length];H({x,y,w:5,h:5,wall:c[0],roof:c[1],ht:22+(k%3)*4})}
-  // la casa blu di Teo, in fondo alla via
-  H({x:12,y:26,w:7,h:5,wall:'#5a8ad8',roof:'#2a4a8a',ht:26,to:'in_teo',dx:15});
+  R4(22,1,3,32,4);R4(1,18,n-2,2,4);R4(8,1,2,32,4);R4(38,1,2,32,4);R4(10,8,12,2,4);R4(25,8,6,2,4);R4(40,8,7,2,4);R4(1,8,7,2,4);R4(10,25,12,1,4);R4(1,25,7,1,4);
+  // i Quattro Canti: la piazza all'incrocio, con la fontana e le quattro statue
+  R4(19,15,9,8,4);for(let y=17;y<=19;y++)for(let x=22;x<=24;x++){const e=x!==23||y!==18;M[y][x]=e?6:2;DEC[y][x]=e?'ɸ':'ɷ'}for(const[x,y]of[[19,15],[27,15],[19,22],[27,22]])F(x,y,'Y');
+  // la Vucciria: il mercato del pesce, con le bancarelle a strisce e le casse di ghiaccio
+  R4(27,24,15,8,4);for(const[x,y]of[[28,25],[29,25],[33,25],[34,25],[38,25],[39,25],[28,29],[29,29],[38,29],[39,29],[33,29]]){M[y][x]=6;DEC[y][x]='ʍ'}for(const[x,y]of[[31,30],[36,30],[41,26],[27,27]])D(x,y,'k');
+  // i palazzi: ocra, sabbia, rosa antico, giallo, con le terrazze (t:1) o i coppi
+  const C=['#d8b878','#e4cfa0','#e8c4a8','#e8d08a','#dcc090','#e0b890','#d4c4a0'],R=['#b8583a','#a8503a','#c0643e'];let k=0;
+  const P2=(x,y,w,h)=>{const c=C[k%C.length];H({x,y,w,h,st:'pal',wall:c,roof:R[k%3],ht:44+(k*7%3)*8,t:k%2});k++};
+  for(const[x,y,w,h]of[[1,1,7,7],[10,1,5,7],[16,1,6,7],[25,1,6,7],[40,1,7,7],[1,10,7,8],[10,10,4,8],[15,10,4,5],[25,10,3,5],[28,11,4,7],[33,11,5,7],[40,10,7,8],
+    [1,20,7,5],[10,20,4,5],[15,20,4,5],[28,20,4,4],[33,20,5,4],[40,20,7,4],[1,26,7,6],[19,24,3,8],[43,25,4,7]])P2(x,y,w,h);
+  // la chiesa con le cupole rosse
+  H({x:31,y:1,w:7,h:9,st:'cup',wall:'#d8b47a',roof:'#c0402a',ht:32});
+  // la casa blu di Teo, una palazzina stretta in fondo alla via
+  H({x:12,y:26,w:7,h:5,st:'pal',wall:'#5a8ad8',roof:'#2a4a8a',ht:30,t:1,to:'in_teo',dx:15});
   gate(23,n-3,'porto');for(const e of ents)if(e.k==='po'&&e.to==='porto')e.n=T88('Nave per Aldoria','Ship to Aldoria');
   N2('kd_marisol',31,27);N2('teo',36,28);N2('kd_pescatore',24,40);
   return[23,34]}
-Z.montalbo={n:T88('Andorra · Il quartiere di Montalbo','Andorra · The Montalbo quarter'),lv:6,N:48,a:'#e2cf96',b:'#dbc78e',bg:'#7fd0f0',mus:'town',pt:'mote',gen:genMontalbo,rd:['#d8c8a8','#cfbf9f'],wl:'#e8dcc4',wh:22,dist:1};
-const KDPALM=[[6,34],[13,34],[19,33],[29,34],[33,34],[43,34],[5,17],[16,17],[30,17],[45,17],[27,32],[42,32]];
+Z.montalbo={n:T88('Andorra · Il quartiere di Montalbo','Andorra · The Montalbo quarter'),lv:6,N:48,a:'#cbbb9a',b:'#c3b392',bg:'#7fd0f0',mus:'town',pt:'mote',gen:genMontalbo,rd:['#8e8a82','#86827a'],wl:'#d8c8a0',wh:22,dist:1};
+// i palazzi: muro di tufo, zoccolo, cornici, balconi di ferro battuto con le persiane verdi, portoni ad arco, terrazze con i vasi
+function kdPal(x,y,h,b){const hs=(a,c)=>(((x*7349+y*1931+a*911)>>>0)%(c||100))/(c||100),fy=y===b.y+b.h-1,fx=x===b.x+b.w-1,lx=x===b.x,ty=y===b.y,edge=fy||fx||lx||ty,ht=b.ht,W=b.wall,CR='#efe4c8',FE='#24242a',SH=b.wall==='#5a8ad8'?'#e8e4dc':'#4a6a3a';
+  box(x,y,0,1,1,ht,W,.84+h*.12);if(edge)box(x,y,0,1,1,5,eqDk(W,.22),.85);
+  if(fy){box(x,y+.97,15.4,1,.08,.9,CR);box(x+.1+hs(1)*.4,y+.985,6+hs(2)*18,.4,.03,3,eqDk(W,.1))}if(fx&&!fy)box(x+.97,y,15.4,.08,1,.9,CR);
+  box(x-.03,y-.03,ht-1.6,1.06,1.06,1.6,CR);
+  const fac=(dirY)=>{const X=dirY?x:x,Y=y,ofs=(px,py,pw,pd)=>dirY?[x+px,y+py,pw,pd]:[x+py,y+px,pd,pw];
+    const k=dirY?(x-b.x):(y-b.y);if(dirY&&x===b.dx){const [a,c,w2,d2]=ofs(.18,.95,.64,.08);box(a,c,0,w2,d2,11,'#5a3a22');const [a2,c2,w3,d3]=ofs(.12,.94,.76,.1);box(a2,c2,11,w3,d3,1.4,CR);return}
+    if(k%2===1){const [a,c,w2,d2]=ofs(.28,.96,.44,.06);box(a,c,1.5,w2,d2,8,'#3a2a1e')}
+    if(k%2!==0)return;for(const z of[18,31,44]){if(z+9>ht-2)break;let [a,c,w2,d2]=ofs(.3,.97,.4,.06);box(a,c,z,w2,d2,8,'#1a1410');[a,c,w2,d2]=ofs(.16,.99,.13,.06);box(a,c,z,w2,d2,8,SH);[a,c,w2,d2]=ofs(.71,.99,.13,.06);box(a,c,z,w2,d2,8,SH);
+      [a,c,w2,d2]=ofs(.1,1,.8,.3);box(a,c,z-.7,w2,d2,.7,'#cfc4ac');[a,c,w2,d2]=ofs(.1,1.27,.8,.03);box(a,c,z+2.6,w2,d2,.35,FE);for(const q of[.12,.34,.56,.78]){[a,c,w2,d2]=ofs(q,1.27,.03,.03);box(a,c,z,w2,d2,2.6,FE)}
+      if(hs(z,5)===0){[a,c,w2,d2]=ofs(.6,1.05,.16,.14);box(a,c,z,w2,d2,.9,'#b85a32');box(a-.02,c-.02,z+.9,w2+.04,d2+.04,1.2,'#4a8a3a')}}};
+  if(fy)fac(true);if(fx&&!fy)fac(false);
+  if(b.t){box(x,y,ht,1,1,.5,'#cfc0a0');if(edge)box(x+(fx?.85:0),y+(fy?.85:0),ht+.5,fx||lx?.15:1,fy||ty?.15:1,2.4,W);if(!edge&&hs(40,6)===0){box(x+.35,y+.35,ht+.5,.3,.3,1.2,'#b85a32');box(x+.28,y+.28,ht+1.7,.44,.44,1.6,'#4a8a3a')}if(!edge&&hs(41,9)===0)box(x+.2,y+.3,ht+.5,.6,.4,3,'#e8e8e8')}
+  else box(x-.03,y-.03,ht,1.06,1.06,3.2,b.roof,.9)}
+// la chiesa: muri di pietra, archi ciechi, tre cupole rosse sul tetto piatto
+function kdCup(x,y,h,b){const fy=y===b.y+b.h-1,fx=x===b.x+b.w-1,ht=b.ht,CR='#efe0c0';box(x,y,0,1,1,ht,b.wall,.84+h*.12);box(x-.02,y-.02,ht-1.5,1.04,1.04,1.5,CR);box(x,y,ht,1,1,.6,'#d8c8a0');
+  if(fy&&(x-b.x)%2===1){box(x+.3,y+.97,6,.4,.06,12,eqDk(b.wall,.18));box(x+.25,y+.965,18,.5,.07,1.2,CR);box(x+.42,y+.975,8,.16,.06,6,'#2a2420')}
+  if(fx&&!fy&&(y-b.y)%2===1){box(x+.97,y+.3,6,.06,.4,12,eqDk(b.wall,.18))}
+  if(fy&&x===b.x+3){box(x-.1,y+.95,0,1.2,.1,15,'#5a3a22');box(x-.2,y+.94,15,1.4,.12,1.6,CR)}
+  // le cupole si disegnano dall'ultima casella della chiesa (quella davanti), così il resto del tetto non le copre
+  if(fx&&fy)for(const dy of[b.y+1,b.y+4,b.y+7]){const x=b.x+3,y=dy,z=ht+.6;box(x-.3,y-.3,z,1.6,1.6,12,b.wall);box(x-.35,y-.35,z+12,1.7,1.7,1.6,'#efe0c0');let zz=z+13.6;for(const[r,hh]of[[1.7,10],[1.5,9],[1.2,8],[.8,7],[.35,5]]){box(x+.5-r/2,y+.5-r/2,zz,r,r,hh,b.roof);zz+=hh}}}
+{const b0=bld;bld=function(x,y,h){const b=TB[BM[y]&&BM[y][x]];if(b&&b.st==='pal'){kdPal(x,y,h,b);return}if(b&&b.st==='cup'){kdCup(x,y,h,b);return}return b0(x,y,h)}}
+// i panni stesi tra le case, le edicole votive, le barche nella cala
+const KDPANNI=[[11.5,9],[13.5,9],[17.5,9],[19.5,9],[27.5,9],[42.5,9],[44.5,9],[3.5,9],[5.5,9],[11.5,19],[16.5,19],[3.5,25.5]];
+const KDEDI=[[20.5,15.1],[25.6,15.1],[6.5,8.1]];
+const KDBARCHE=[[18,40,'#2a6ad8'],[28,41,'#d8402a'],[31,39,'#f0d040'],[41,40,'#2aa87a']];
+const KDPALM=[[3,34],[8,34],[13,34],[18,34],[28,34],[33,34],[38,34],[44,34]];
 Z.in_teo={lv:0,N:12,bg:'#101418',mus:'b_biblioteca',int:1,out:'montalbo',n:T88('La casa blu di Teo','Teo\'s blue house'),fl:'#9a8a72',fl2:'#92826a',wall:'#c8d4e4',np:[],lay:[
   '############','#SS....bb..#','#.......k..#','#.T.......S#','#.TT......S#','#..........#','#..........#','#ʘ........k#','#..........#','#..........#','#..........#','#####D######']};
 Z.in_stanza={lv:0,N:12,bg:'#06080a',mus:'b_biblioteca',int:1,out:'in_teo',n:T88('La stanza nascosta','The hidden room'),fl:'#c8d0d4',fl2:'#c0c8cc',wall:'#dce4e8',np:[],lay:[
@@ -90,6 +127,9 @@ const KDLOOK={registro:[[-.14,-.12,0,.28,.24,.6,'#4a2e16'],[-.04,-.04,.6,.08,.08
 KDLOOK.registro=KDLOOK.registro.map(q=>[q[0]*1.4,q[1]*1.4,q[2]*1.7,q[3]*1.4,q[4]*1.4,q[5]*1.7,q[6]]);
 {const e0=ent;ent=function(e){if(e&&e.k==='kdi'){const L=(KDLOOK[e.look]||SECL[e.look]||SECL.note).slice();if(!kdO().i[e.id]&&dist(e,P)<3.6){const u=Math.sin(t*4+e.px)*2;L.push([-.03,-.03,(KDLOOK[e.look]?19:7)+u,.06,.06,.06,'#ffb0a0',1.6])}drawL(KDLOOK[e.look]?isoOrder(L,0):L,e.px,e.py,0,0);return}
   if(e&&e.k==='kdp'){drawL(isoOrder(KDPL,0),e.px,e.py,0,0);return}
+  if(e&&e.k==='kdl'){const C=['#e8e4dc','#c0282a','#3a6ad8','#f0d040','#7ac87a'];const L=[[-.01,-1.15,33,.02,2.3,.12,'#4a4a4a']];for(let i=0;i<4;i++){const c=C[(i+(e.px|0))%5];L.push([-.16,-.85+i*.48,30.2,.32,.03,2.8,c])}drawL(L,e.px,e.py,0,0);return}
+  if(e&&e.k==='kde'){drawL([[-.22,-.04,15,.44,.08,5.4,'#efe4c8'],[-.16,.02,15.6,.32,.06,4,'#3a5a9a'],[-.05,.06,16,.1,.04,2.8,'#f0e8e0'],[-.08,.05,18.6,.16,.04,.8,'#f2d35a'],[-.2,.03,14.2,.4,.12,.8,'#c0282a'],[-.14,.06,15,.03,.03,.8,'#fff2a0',1.6],[.11,.06,15,.03,.03,.8,'#fff2a0',1.6]],e.px,e.py,0,0);return}
+  if(e&&e.k==='kdb'){const b2=Math.sin(t*1.6+e.px)*.4,c=e.c;drawL(isoOrder([[-.25,-.7,-1+b2,.5,1.4,1.6,'#f0ece0'],[-.28,-.72,.6+b2,.56,1.44,.5,c],[-.18,-.6,1.1+b2,.36,1.2,.3,'#8a6a42'],[-.04,-.04,1.4+b2,.08,.08,9,'#6a4a2a'],[-.2,.62,.6+b2,.4,.2,1.4,c]],0),e.px,e.py,0,0);return}
   if(e&&e.k==='kdr'){const L=KDR[e.t];if(e.t==='telo'){g.globalAlpha=.42;drawL(L,e.px,e.py,0,0);g.globalAlpha=1}else drawL(isoOrder(L,0),e.px,e.py,0,0);return}return e0(e)}}
 // la palma: tronco un po' piegato, foglie a stella, le noci di cocco
 const KDPL=[[-.05,-.05,0,.11,.11,8,'#8a6a3a'],[-.03,-.03,8,.11,.11,8,'#7a5a32'],[0,0,16,.11,.11,7,'#8a6a3a'],[-.01,-.01,23,.13,.13,1.6,'#5a8a2a'],
@@ -110,7 +150,7 @@ function kdCheck(){const o=kdO();let b='';
 function kdPlace(k){const o=kdO();
   for(const id in KDI){const q=KDI[id];if(q.z!==k||ents.some(e=>e.k==='kdi'&&e.id===id))continue;const on=(KDP.porto.includes(id)&&o.s>=1)||(k==='montalbo'&&o.s>=3)||(k==='in_teo'&&o.s>=4)||(k==='in_stanza'&&o.s>=5);if(on)ents.push({k:'kdi',id,look:q.look,n:'',px:q.x+.5,py:q.y+.5})}
   if(k==='porto'&&o.s>=3&&o.s<7&&!ents.some(e=>e.k==='po'&&e.to==='montalbo'))ents.push(po(24,49,'montalbo',{n:T88('Nave per Andorra','Ship to Andorra')}));
-  if(k==='montalbo'){for(const[x,y]of KDPALM)if(M[y]&&M[y][x]!==2&&!ents.some(e=>e.k==='kdp'&&(e.px|0)===x&&(e.py|0)===y))ents.push({k:'kdp',n:'',px:x+.5,py:y+.5});if(o.s>=6)ents=ents.filter(e=>e.nid!=='teo')}
+  if(k==='montalbo'){if(!ents.some(e=>e.k==='kdl')){for(const[x,y]of KDPANNI)ents.push({k:'kdl',n:'',px:x,py:y});for(const[x,y]of KDEDI)ents.push({k:'kde',n:'',px:x,py:y});for(const[x,y,c]of KDBARCHE)ents.push({k:'kdb',n:'',px:x+.5,py:y+.5,c})}for(const[x,y]of KDPALM)if(M[y]&&M[y][x]!==2&&!ents.some(e=>e.k==='kdp'&&(e.px|0)===x&&(e.py|0)===y))ents.push({k:'kdp',n:'',px:x+.5,py:y+.5});if(o.s>=6)ents=ents.filter(e=>e.nid!=='teo')}
   if(k==='in_teo'&&o.s>=5&&!ents.some(e=>e.k==='po'&&e.to==='in_stanza'))ents.push(po(10,1,'in_stanza',{st:'door',n:T88('Dietro la libreria','Behind the bookcase')}));
   if(k==='in_stanza'){for(const[t2,x,y]of KDRP)if(!ents.some(e=>e.k==='kdr'&&e.t===t2&&e.px===x&&e.py===y))ents.push({k:'kdr',t:t2,n:'',px:x,py:y});if(o.s===6&&!ents.some(e=>e.nid==='teo')){const e=mkNpc('teo',7,9);e.fc0=4;ents.push(e)}}}
 {const l0=loadPost;loadPost=function(k){l0(k);try{kdPlace(k);if(k==='porto'&&LFROM==='montalbo'){P.px=24.5;P.py=47.5}}catch(x){console.warn('Killer Dragon',x)}}}

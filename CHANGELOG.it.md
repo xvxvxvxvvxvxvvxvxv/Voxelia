@@ -6,6 +6,18 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ---
 
 <<<<<<< HEAD
+## 8.20.2 — Andorra in stile Palermo (3 dicembre 2026)
+
+- **Il quartiere di Montalbo è rifatto in stile Palermo.**
+  - **I palazzi:** sono alti, di tufo color ocra, sabbia e rosa antico, fitti uno accanto all'altro. Hanno i balconi di ferro battuto, le persiane verdi, le cornici chiare e i portoni ad arco. Sopra ci sono le terrazze con i vasi e i panni bianchi, oppure i tetti di coppi.
+  - **La chiesa:** ha tre cupole rosse.
+  - **I Quattro Canti:** una piazza all'incrocio delle due vie dritte, con la fontana e quattro statue.
+  - **La Vucciria:** il mercato del pesce, con le bancarelle a strisce e le casse di ghiaccio.
+  - **Le vie:** i panni stesi tra le case, le edicole votive con i lumini, le barche colorate che dondolano nella cala, il lungomare con le palme e le strade di pietra lavica grigia.
+- Gli indizi, i personaggi e la casa blu di Teo restano dov'erano.
+
+---
+
 ## 8.20.1 — Il registro della capitaneria (3 dicembre 2026)
 
 - **Il terzo indizio del Killer Dragon ora è dentro la Capitaneria di Porto**, non più sulla strada davanti. Ha la forma di un registro vero: un librone aperto su un leggio di legno, con le pagine scritte, il nastro rosso, il calamaio e la penna d'oca.

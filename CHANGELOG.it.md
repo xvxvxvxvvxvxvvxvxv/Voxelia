@@ -5,6 +5,15 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.0.2 — La Storia nuova anche online, e i filmati nella tua lingua (3 dicembre 2026)
+
+- **Corretto: sul server tornava la Storia vecchia.** L'Atto I (Le voci di Aldoria, dalla 8.18) si spegneva da solo appena giocavi collegato a un server con un codice stanza: niente Ciambellano, niente capitoli, niente avvertimenti di Malakar, nessun incappucciato a guardarti, e il vero finale vecchio al posto di quello nuovo con la Gazzetta. Da soli funzionava, quindi si vedeva solo online. Ora la Storia nuova è uguale online e da soli. Nel mondo condiviso i dungeon restano aperti a tutti, così si entra ancora insieme agli amici; capitoli, dialoghi, missioni e filmati ci sono tutti.
+- **I filmati in inglese mentre si scrivono.** Il testo sotto un filmato si scriveva in italiano e si traduceva una frase alla volta: la frase che si stava scrivendo restava in italiano finché non era finita. Ora la riga si traduce tutta prima e si scrive nella tua lingua, con il suo ritmo (anche il sogno al motel). Tradotta una riga che mancava nell'inizio di Tomorrow.
+- **Pulizia:** tolti quattro filmati che non si potevano più vedere: due copie vecchie del prologo (quello che si vede è il rifatto della 8.14) e i due filmati di Voxelia Dimension (la modalità non c'è più dalla 8.4). Le tre musiche del prologo restano.
+- Per chi sviluppa: `tools/prova_atto1.js` prova l'Atto I anche collegati a un server (35 prove).
+
+---
+
 ## 9.0.1 — Le mura dei nomi dal verso giusto (3 dicembre 2026)
 
 - **Le mura dei nomi erano girate al contrario:** i nomi incisi stavano dalla parte del muro e non si vedevano. Ora sono verso la strada e stanno su tratti di muro che nessun edificio copre.

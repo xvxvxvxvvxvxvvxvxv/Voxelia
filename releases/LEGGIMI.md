@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-160 versions, newest first.
+161 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [9.0.2](voxelia_v9.0.2.html) | December 3, 2026 | The new Story (Act I) works online too; cutscenes typed in your language; dead cutscenes removed | 4,623 KB |
 | [9.0.1](voxelia_v9.0.1.html) | December 3, 2026 | The wall of names, posters, eye, memorial and statue facing the right way | 4,641 KB |
 | [9.0.0](voxelia_v9.0.0.html) | December 3, 2026 | Aldoria changes with the story: five phases, the drying river, earthquakes, the book of dimension A502 | 4,637 KB |
 | [8.20.2](voxelia_v8.20.2.html) | December 3, 2026 | Andorra's Montalbo quarter rebuilt in Palermo style | 4,586 KB |

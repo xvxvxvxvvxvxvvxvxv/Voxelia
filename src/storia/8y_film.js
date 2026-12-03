@@ -188,4 +188,4 @@ function filmDraw(dt){const C=CN;C.t+=dt;let s=0,a0=0;while(s<C.L.length&&C.t>a0
     const fa=Math.max(0,1-lt/.6,S2.cut?0:1-(D-lt)/.6);if(fa>0){g.fillStyle=`rgba(0,0,0,${Math.min(1,fa)})`;g.fillRect(0,0,W,H)}
     if(S2.flash){const k=S2.flash(lt);if(k>0){g.fillStyle=`rgba(255,250,235,${Math.min(1,k)})`;g.fillRect(0,0,W,H)}}}
   catch(err){console.warn('film',err)}finally{t=T0}
-  const n=Math.min(S2.tx.length,Math.floor(Math.max(0,lt-.6)*40)),tx=S2.tx.slice(0,n),key=s+':'+tx;if(key!==C.shown){C.shown=key;const el=$('ctx');if(el)el.innerHTML=(S2.who&&n?`<b class="fwho">${esc(S2.who)}</b>`:'')+esc(tx)}}
+  const full=cineTx(S2),n=Math.min(full.length,Math.floor(Math.max(0,lt-.6)*40)),tx=full.slice(0,n),key=s+':'+tx;if(key!==C.shown){C.shown=key;const el=$('ctx');if(el){el.classList.toggle('nol',SET.lang!=='it');el.innerHTML=(S2.who&&n?`<b class="fwho">${esc(cineTx(S2,'who'))}</b>`:'')+esc(tx)}}}

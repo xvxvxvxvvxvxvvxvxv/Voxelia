@@ -151,7 +151,7 @@ Come il giocatore vive la storia. Codici: `P` prologo, `A1` Atto I, `V` la verit
 
 ### A1 · Atto I · Le voci di Aldoria (dalla 8.18)
 
-Variabile: **`P.a1x`** (`s` il passo su tutti i capitoli, `ch` capitoli finiti, `cu` apparizioni, `leg` leggende, `tol` segreti di Tolomino, `np` Gazzetta letta). File: `storia/8zzzzzu_atto1.js`. Comincia dopo il giuramento (`P.st >= 1`); ogni capitolo dal 2 aspetta il frammento del dungeon prima.
+Variabile: **`P.a1x`** (`s` il passo su tutti i capitoli, `ch` capitoli finiti, `cu` apparizioni, `leg` leggende, `tol` segreti di Tolomino, `np` Gazzetta letta). File: `storia/8zzzzzu_atto1.js`. Comincia dopo il giuramento (`P.st >= 1`); ogni capitolo dal 2 aspetta il frammento del dungeon prima. Dalla 9.0.2 vale anche collegati a un server con un codice stanza; nel mondo condiviso i dungeon restano aperti a tutti (`a1Shared`).
 
 | Codice | Capitolo | Personaggi | Apre | Culto |
 |---|---|---|---|---|

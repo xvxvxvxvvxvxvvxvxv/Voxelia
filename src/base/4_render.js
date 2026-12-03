@@ -1078,6 +1078,10 @@ const DCI=[{d:6.5,tx:'Una notte qualunque, nella Foresta di Elmwood. Nessun rumo
   {d:6.5,tx:'Per tornare a casa dovrai rimettere in ordine la storia, un\'epoca dopo l\'altra.',f:'title'}];
 const DCF=[{d:6.5,tx:'L\'ultima epoca è in ordine. La Cabina riparte, come una nave tra le correnti del tempo.',f:'vortex'},
   {d:7,tx:'Atterra all\'alba, nello stesso punto della Foresta di Elmwood. La porta si apre: sei a casa.',f:'home'},{d:9,tx:'',f:'end'},{d:5,tx:'Fine. Grazie per aver viaggiato con Voxelia Dimension.',f:'title'}];
+// 9.0.2: il testo di una scena nella lingua scelta, intero, prima di scriverlo lettera per lettera. Prima si scriveva
+// l'italiano e la traduzione arrivava dopo, frase per frase: la frase che si stava scrivendo restava in italiano finché
+// non era finita, e il ritmo era quello del testo italiano. Il riquadro è segnato «nol», così non si traduce due volte.
+function cineTx(S2,f){const v=S2[f||'tx']||'';if(SET.lang==='it'||typeof trText!=='function'||!v)return v;const k='__tr_'+(f||'tx');if(!S2[k]||S2[k][0]!==SET.lang)S2[k]=[SET.lang,trText(v)];return S2[k][1]}
 function playCine(L,mus,cb){auInit();CN={L,t:0,cb,shown:''};$('menu').style.display='none';let el=$('cine2');
   if(!el){el=document.createElement('div');el.id='cine2';el.innerHTML='<div class="itx" id="ctx"></div><button class="iskip" onclick="cineSkip()">Salta ▸</button>';document.body.appendChild(el)}el.style.display='flex';music(mus)}
 function cineSkip(){if(!CN)return;const cb=CN.cb;CN=null;const el=$('cine2');if(el)el.style.display='none';if(cb)cb()}
@@ -1101,7 +1105,7 @@ function cineDraw(dt){const C=CN;C.t+=dt;let s=0,a0=0;while(s<C.L.length&&C.t>a0
   if(f==='title'||f==='end'){g.setTransform(DPR,0,0,DPR,0,0);const a=Math.min(1,lt/1.2);g.globalAlpha=a;g.textAlign='center';g.font=`bold ${Math.round(Math.min(W,H)/11)}px Georgia,serif`;g.lineWidth=6;g.strokeStyle='#0a0a2a';
     const T=f==='end'?(DIM&&DIM.end?DIM.end:'Fine'):'VOXELIA DIMENSION';g.strokeText(T,W/2,H*.34);g.fillStyle='#9ad0ff';g.fillText(T,W/2,H*.34);g.globalAlpha=1}
   g.setTransform(DPR,0,0,DPR,0,0);const fa=Math.max(0,1-lt/.7,1-(D-lt)/.7);if(fa>0){g.fillStyle=`rgba(0,0,0,${fa})`;g.fillRect(0,0,W,H)}
-  const n=Math.min(S2.tx.length,Math.floor(Math.max(0,lt-.6)*42)),tx=S2.tx.slice(0,n);if(tx!==C.shown){C.shown=tx;const el=$('ctx');if(el)el.textContent=tx}}
+  const full=cineTx(S2),n=Math.min(full.length,Math.floor(Math.max(0,lt-.6)*42)),tx=full.slice(0,n);if(tx!==C.shown){C.shown=tx;const el=$('ctx');if(el){el.classList.toggle('nol',SET.lang!=='it');el.textContent=tx}}}
 /* menu: scelta della modalità */
 function mode(m){const a=$('msel'),b=$('mstory'),c=$('mdim');if(!a)return;a.hidden=!!m;b.hidden=m!=='story';c.hidden=m!=='dim';menuAnim(m==='story'?b:m==='dim'?c:a);if(m==='dim')dimMenu();tone(520,.05,'triangle')}
 function dimMenu(){const sv=LS.get(DIMK,null),d=sv&&sv.d,dn=d?ERAK.filter(k=>d.era[k]&&d.era[k].done).length:0,el=$('mdimb');if(!el)return;
@@ -1395,7 +1399,7 @@ function dreamStart(){DREAM={ph:'approach',t:0,i:-1,shown:''};let el=$('dreamtx'
   if(AU.ac&&SET.sf)try{const t0=AU.ac.currentTime;for(let k=0;k<3;k++){vtone(t0+k*1.2,60,1.1,'sawtooth',1.6,.05);vtone(t0+k*1.2+.55,69,.6,'sawtooth',.6,.05)}}catch(_){}}
 function dreamTick(dt){const D2=DREAM;if(!D2)return;for(const k in KEYS)KEYS[k]=0;P.path=[];P.tg=null;D2.t+=dt;const f=ents.find(e=>e.k==='figura'),el=$('dreamtx');
   if(D2.ph==='approach'&&f){const d=dist(f,P);if(d>2.2){f.px+=(P.px-f.px)/d*.9*dt;f.py+=(P.py-f.py)/d*.9*dt}else{D2.ph='talk';D2.i=0;D2.t=0}}
-  if(D2.ph==='talk'){const L=DLINES[D2.i]||'',n=Math.min(L.length,Math.floor(D2.t*24));if(el&&el.textContent!==L.slice(0,n))el.textContent=L.slice(0,n);if(D2.t>L.length/24+2.2){D2.i++;D2.t=0;if(D2.i>=DLINES.length){D2.ph='vanish';D2.t=0}}}
+  if(D2.ph==='talk'){const L=cineTx({tx:DLINES[D2.i]||''}),n=Math.min(L.length,Math.floor(D2.t*24));if(el){el.classList.toggle('nol',SET.lang!=='it');if(el.textContent!==L.slice(0,n))el.textContent=L.slice(0,n)}if(D2.t>L.length/24+2.2){D2.i++;D2.t=0;if(D2.i>=DLINES.length){D2.ph='vanish';D2.t=0}}}
   if(D2.ph==='vanish'){if(el)el.textContent='';if(f){if(cineOK())sparks(f.px,f.py,30,['#1a0a0a','#ff2a2a','#3a2a2a'],80);ents.splice(ents.indexOf(f),1);flash('#2a0000',.6,500);P.dream=P.dream||{msg:'turmsi lahig uoi',tr:0};
       banner('Un messaggio inciso nella ruggine','«turmsi lahig uoi» · aggiunto al diario','pergamena');save()}if(D2.t>4.5){D2.ph='wake';const r=P.room||1;DREAM=null;if(el)el.style.display='none';irisGo(()=>{load('in_stanza'+r);msg('Ti svegli di soprassalto, madido di sudore. Era solo un sogno... o no?')})}}}
 function dreamTranslate(){if(!P.dream)return;P.dream.tr=1;PA={ti:'Il Saggio della Biblioteca',tx:'«Turmsi lahig uoi»... è eldoriano antico, la lingua dei primi re di Aldoria.\n\nSignifica: «Il re nasconde ciò che sta sotto».\n\nDove l\'hai letto? No... non dirmelo. Certe parole è meglio non pronunciarle ad alta voce dentro queste mura.'};pn('txt');jingle([60,63,67],.15,'sine');save()}

@@ -8,7 +8,6 @@
      Corona), il quartiere vecchio nella notte della nebbia, il cortile del castello quando la Corona va in pezzi, le
      schegge che cadono nei boschi, nelle sabbie e tra i ghiacci, il cancello murato, e l'eroe che arriva in città. */
 for(const k in FILMS)for(const s of FILMS[k].L){delete s.sepia;delete s.vis}
-delete FILMS.dim_inizio;delete FILMS.dim_fine;
 // una scheggia che cade dal cielo e si pianta per terra (x,y in caselle; c il colore; ti il momento dell'impatto)
 function f814Shard(x,y,lt,c,ti){const rgb=rgbOf(c);if(lt<ti){const k=lt/ti,z=520*(1-k)*(1-k),ox=(1-k)*5;
     for(let i=1;i<9;i++)fGlow(x+ox+i*.22*(1-k),y-i*.1,z+i*26,rgb,16-i,.5*(1-i/9));box(x+ox-.12,y-.12,z,.24,.24,16,c,1.6);fGlow(x+ox,y,z+8,rgb,34,.8)}

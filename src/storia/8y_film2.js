@@ -118,41 +118,7 @@ function frFilm(id){const n=Math.max(1,Math.min(6,(P&&P.sh?Math.max(1,P.sh.index
 
 /* ---- tutti i filmati ---- */
 const FILMS={
-  /* il prologo: la storia della Corona, dall'inizio */
-  prologo:{n:'Il Regno Perduto · prologo',mus:'castello',L:[
-    {d:8,st:'town',dusk:.35,sepia:1,mus:'castello',cam:[[17.5,61,1.45],[24.5,61.4,1.6]],tx:'Mille anni fa, Aldric il Primo fondò Aldoria sulle rive del mare, dove la pietra incontra la luce.',drop:['*'],
-      act:[fA('pri',{n:'aldric_primo',go:[[17.5,62.5],[27.5,62.6]],v:.85,t0:.5}),fA('m1',{n:'muratore',go:[[15.8,63.4],[25.8,63.4]],v:.85,t0:.5}),fA('m2',{n:'muratore',go:[[14.6,62.4],[24.6,62.4]],v:.85,t0:.5})]},
-    {d:8,set:'altare',bg:['#1a1030','#4a2a5a'],mus:'intro',cam:[[0,0,1.3],[0,0,1.6]],tx:'Per tenere unito il regno forgiò la Corona di Voxel: sei gemme, sei terre, un solo cuore.',
-      act:[fA('pri',{n:'aldric_primo',p:[0,1.6],f:'N',talk:[3,8]})],
-      flash:fFlash(4.2,.7),
-      // 7.12: le sei gemme volano verso la corona e si posano ognuna sulla sua punta; intanto il cerchio d'oro prende forma sopra l'altare
-      fx:lt=>{const k=fSmooth(lt/4.2),sp=lt*.5,cs=1.35,zc=40+Math.sin(lt*2)*2,beam=fSmooth((lt-.6)/1.5);
-        if(beam>0)for(let j=0;j<5;j++)fGlow(0,0,13+j*6,'255,220,140',22+j*3,.07*beam);
-        fGlow(0,0,zc+4,'255,225,140',50+50*k,.1+.14*k+.05*Math.sin(lt*3));
-        const ca=k<1?fSmooth((k-.55)/.45):1;if(ca>0){g.globalAlpha=ca;for(const b of fCrownL(sp,k<1?['#d4af37']:FCOL,cs,zc))box(b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]);g.globalAlpha=1}
-        if(k<1)for(let i=0;i<6;i++){const[gx,gy,gz]=fCrownGem(i,sp,cs,zc),a=Math.atan2(gy,gx)+(1-k)*1.6,r=fLerp(7,Math.hypot(gx,gy),k),z=fLerp(70,gz,k),q=.27+(1-k)*.12;
-          g.globalAlpha=fSmooth(lt/1.2);box(Math.cos(a)*r-q/2,Math.sin(a)*r-q/2,z,q,q,q*12,FCOL[i],1.3);g.globalAlpha=1;fGlow(Math.cos(a)*r,Math.sin(a)*r,z+3,rgbOf(FCOL[i]),22,.22)}}},
-    {d:10,set:'sotto',bg:['#0c1024','#04030a'],stars:1,mus:'vecchia',cam:[[-2.4,-2.4,1.2],[5.9,5.9,1.2]],ease:u=>fSmooth((u-.14)/.6),tx:'Ma sotto le strade della città qualcosa dormiva. Aldric il Primo lo chiuse nella pietra, e giurò che nessuno dei suoi eredi lo avrebbe mai svegliato.',act:[]},
-    {d:8.5,st:'town',mus:'town',drop:['v2','araldo'],cam:[[35.5,43,1.05],[35.5,37,1.15]],tx:'Per secoli Aldoria prosperò. I mercati erano pieni, le campane suonavano, e i figli del re crescevano insieme.',
-      act:[fA('k1',{n:'aldric_k',go:[[35.5,45.5],[35.5,39.6],[31.4,39.5],[31.4,32.5]],v:1.9,t0:.4}),fA('k2',{n:'malakar_k',go:[[36.5,46],[36.5,39.6],[40.5,39.5],[40.4,32.4]],v:1.9,t0:.6}),
-        fA('c1',{n:'giardiniere',go:[[42.5,31.5],[40.5,31.5],[38.5,30.5]],v:.9,t0:1}),fA('c2',{n:'mv_fiori',go:[[31.5,32.5],[33.5,32.5]],v:.7,t0:2})]},
-    {d:8,st:'town',night:.85,tint:'rgba(40,0,60,.35)',mus:'cittadella',cam:[[8.5,17,1.05],[8.5,15.5,1.25]],drop:['*'],flash:lt=>(lt*1.7)%3<.12?.55:0,
-      tx:'Ma Malakar, fratello del Re Aldric, studiò le arti proibite. Così racconta il Re: bramava il potere della Corona, e divenne il Re Lich.',
-      act:[fA('lich',{boss:'lich',p:[8.5,14.8],f:'cam',s:1.3,in:[.3,2.2],free:1})],fx:lt=>fMotes(8.5,14.8,lt,16,'#c46bff',2.2,90)},
-    {d:8.5,st:'vecchia',night:.8,fire:1,fog:.6,mus:'culto',cam:[[84,19,1.3],[79.5,19.5,1.25]],tx:'Una notte la nebbia salì da sotto Aldoria Vecchia. Fuoco. Urla. Poi, il silenzio.',
-      tint:lt=>`rgba(5,5,10,${fSmooth((lt-5)/3)*.55})`,
-      act:[fA('f1',{n:'fuggiasco',go:[[89.5,20.5],[74.5,20.5]],v:1.8,t0:.3}),fA('f2',{n:'fuggiasca',go:[[90.5,21.5],[75.5,21.5]],v:1.6,t0:.8}),fA('f3',{n:'bimbo1',go:[[91.5,20.6],[76.5,20.6]],v:1.7,t0:1.4})]},
-    {d:7.5,set:'schegge',bg:['#0a0612','#3a1a4a'],stars:1,mus:'boss',cam:[[0,0,1],[0,0,.9]],tx:'In quella stessa notte la Corona andò in pezzi. Sei frammenti volarono lontano, nei luoghi più oscuri del regno.',act:[]},
-    {d:9,set:'signori',bg:['#05060c','#1a1430'],stars:1,mus:'dungeon',cam:[[0,0,.85],[0,0,.95]],tx:'La Tana dei Goblin, la Cripta Dimenticata, la Piramide di Khem, le Caverne di Cristallo, la Fucina Infernale, l\'Abisso Sommerso: ogni frammento è custodito da un signore terribile.',act:[]},
-    {d:8,set:'vuoto',bg:['#120620','#2a0a3a'],stars:1,mus:'cittadella',cam:[[0,0,.95],[0,0,1.1]],tx:'Dalla sua Cittadella del Vuoto, Malakar attende che il regno cada nell\'ombra. E i dungeon rinascono, più forti, a ogni ciclo.',
-      act:[fA('lich',{boss:'lich',p:[0,0],f:'cam',s:1.2,free:1,zf:lt=>Math.sin(lt*1.4)*3})],
-      over:lt=>{const ea=.5+.5*Math.sin(lt*2);g.fillStyle=`rgba(255,40,60,${.35+ea*.4})`;g.beginPath();g.ellipse(W*.44,H*.16,26,9,0,0,6.3);g.ellipse(W*.56,H*.16,26,9,0,0,6.3);g.fill()}},
-    {d:8.5,st:'town',dusk:.6,mus:'notte',cam:[[5,53,1.25],[4,52,1.45]],drop:['moreau'],tx:'Il Re fece murare il vecchio quartiere e diede la colpa al fratello. Ma ad Aldoria i segreti non dormono mai a lungo.',
-      act:[fA('re',{n:'aldric_y',p:[6.5,54.5],f:[-1,-.6]}),fA('g1',{n:'ronda',go:[[7.5,50.5],[3.4,51.3]],v:1.1,t0:.4,f:[-1,0]}),fA('g2',{n:'ronda',go:[[8.5,51.5],[3.4,53.3]],v:1.1,t0:.8,f:[-1,0]}),fA('muro',{L:lt=>fWallUp(lt),p:[1.3,53.6],free:1,noshadow:1}),fA('mu',{n:'muratore',p:[3.02,52.15],f:[-1,0],an:'hammer'}),
-        fA('mu2',{n:'muratore',go:[[7.5,55.5],[3.3,54.2]],v:.8,t0:.6,f:[-1,-.6]}),fA('mat',{L:()=>fBrickPile(),p:[3.6,53.7],free:1,noshadow:1})]},
-    {d:9.5,st:'town',mus:'intro',drop:['v2','araldo'],cam:[[36,44,1.2],[32,37.5,1]],tx:'Il Re Aldric cerca un eroe capace di riunire la Corona. Quell\'eroe sei tu.',title:'VOXELIA',big:1,tt:3.4,
-      act:[fA('hero',{hero:1,go:[[35.5,46.5],[35.5,39.7],[31.6,39.4],[31.4,35.6],[28.5,35.5]],v:1.45,t0:.3})]}]},
-
+  /* (il prologo è in storia/8zzzzzs_filmati814.js, quello rifatto nella 8.14: le versioni vecchie sono state tolte nella 9.0.2) */
   /* il giuramento: il Re affida all'eroe la missione */
   giuramento:{n:'Il giuramento',mus:'castello',L:[
     Object.assign({d:8,cam:[[7.5,10,1.15],[7.5,5.5,1.45]],who:'Re Aldric',tx:'«Avvicinati, eroe. Quello che sto per dirti non lo sa nessuno, fuori da queste mura.»',
@@ -304,34 +270,7 @@ FSET.vortice=(S2,lt,sc,cam)=>{g.setTransform(DPR,0,0,DPR,0,0);const R=Math.max(W
     g.fillStyle=c;g.font=`bold ${Math.round(Math.max(12,Math.min(18,W/52)))}px Georgia,serif`;g.fillText(E4.n,x,y-4);g.fillStyle='#e8ecf4';g.font=`italic ${Math.round(Math.max(10,Math.min(14,W/66)))}px Georgia,serif`;g.fillText(E4.y,x,y+16);
     if(S2.done){g.strokeStyle='#ffd84a';g.lineWidth=3;g.beginPath();g.moveTo(x-w/2+10,y-2);g.lineTo(x-w/2+16,y+5);g.lineTo(x-w/2+27,y-9);g.stroke()}}
   g.globalAlpha=1};
-Object.assign(FILMS,{
-  /* Voxelia Dimension: una notte nella Foresta di Elmwood arriva la cabina blu */
-  dim_inizio:{n:'Voxelia Dimension · la cabina blu',mus:'dimintro',L:[
-    {d:7.5,st:'forest',night:.8,cam:[[14.5,18.8,1.3],[17,18.4,1.4]],tx:'Una notte qualunque, nella Foresta di Elmwood. Nessun rumore, solo il vento tra gli alberi.',
-      act:[fA('hero',{hero:1,go:[[11.5,18.5],[17.5,18.5]],v:.95,t0:.4})],fx:lt=>fFireflies(16,18,lt,14,4)},
-    {d:7.5,st:'forest',night:.8,cam:[[18.6,18.4,1.4],[19.6,18,1.55]],tx:'Poi, dal nulla, un suono impossibile. E una cabina blu, apparsa in mezzo agli alberi.',sfx:()=>fVworp(900),
-      act:[fA('hero',{hero:1,p:[17.5,18.5],f:'cab'}),fCab({p:[20.5,17.5],al:lt=>fMat(lt,1,4)})],shake:lt=>lt>1&&lt<5?.25:0,
-      fx:lt=>{if(lt>.8)fGlow(20.5,17.5,30,'160,200,255',60+70*fSmooth((lt-.8)/2),.45*(1-fMat(lt,1,4)*.5)+.12*Math.sin(lt*7));fFireflies(17,18,lt,8,4)}},
-    {d:7.5,st:'forest',night:.8,cam:[[19.4,18.7,1.55],[20.4,18.3,1.8]],tx:'La porta si aprì da sola. Una forza invisibile ci trascinò dentro.',flash:fFlash(6.6,.9),
-      act:[fCab({p:[20.5,17.5]}),fDoor(20.5,17.5,lt=>fSmooth((lt-.4)/1.1)),fA('hero',{hero:1,go:[[17.5,18.5],[20.5,19.4],[20.5,18.3]],v:1.05,t0:1.6,out:[5.3,1.2]})],
-      fx:lt=>{const k=fSmooth((lt-.4)/1.1);if(k<=0)return;fGlow(20.5,18.2,4,'255,240,200',90*k,.45*k);
-        for(let i=0;i<24;i++){const u=(lt*.6+i/24)%1,a=i*2.4,r=3.2*(1-u);g.globalAlpha=k;box(20.5+Math.cos(a)*r-.04,18.1+Math.sin(a)*r*.7-.04,4+u*14+(i%4)*3,.08,.08,1.5,'#cfe4ff',1.5);g.globalAlpha=1}}},
-    {d:8.5,st:'dim_hub',night:.35,cam:[[8.2,11.8,1.9],[8,9.3,1.02]],tx:'Dentro era immensa, più grande di quanto fosse possibile. E la cabina partì, attraverso il tempo.',flash:fFlash(7.4,1),
-      act:[fA('hero',{hero:1,go:[[8.5,13.6],[8.5,10.6]],v:.85,t0:.6,in:[.2,1],f:lt=>lt<4.3?'N':lt<5.4?'W':lt<6.4?'E':'N'})],
-      shake:lt=>lt>5.6?.5:0,tint:lt=>`rgba(70,110,255,${.28*fSmooth((lt-5.6)/1.6)})`,fx:lt=>fGlow(8,8,40,'120,240,255',110,.3+.12*Math.sin(lt*4))},
-    {d:7.5,set:'vortice',bg:['#05061a','#120a2a'],cam:[[0,0,1.25],[0,0,1.4]],tx:'Per tornare a casa dovrai rimettere in ordine la storia, un\'epoca dopo l\'altra.',title:'VOXELIA DIMENSION',big:1,tt:3.4,act:[]}]},
-  /* Voxelia Dimension: le epoche sono in ordine, la cabina riporta l'eroe a casa all'alba */
-  dim_fine:{n:'Voxelia Dimension · ritorno a casa',mus:'dimend',L:[
-    {d:7,set:'vortice',bg:['#05061a','#120a2a'],done:1,cam:[[0,0,1.3],[0,0,1.15]],tx:'L\'ultima epoca è in ordine. La Cabina riparte, come una nave tra le correnti del tempo.',act:[]},
-    {d:8.5,st:'forest',night:.4,dusk:.55,tint:'rgba(255,160,90,.08)',cam:[[19.6,18.6,1.55],[20,19,1.45]],tx:'Atterra all\'alba, nello stesso punto della Foresta di Elmwood. La porta si apre: sei a casa.',sfx:()=>fVworp(400),
-      act:[fCab({p:[20.5,17.5],al:lt=>fMat(lt,.5,3.6)}),fDoor(20.5,17.5,lt=>fSmooth((lt-4.3)/.9)),fA('hero',{hero:1,go:[[20.5,18.3],[19.5,19.6]],v:.8,t0:5.6,in:[5,.8],f:'cam'})],
-      shake:lt=>lt>.5&&lt<4?.2:0},
-    {d:9,st:'forest',night:.3,dusk:.5,tint:'rgba(255,160,90,.08)',cam:[[19.3,19.2,1.5],[20.6,19.5,1.3]],tt:4,sfx:()=>fVworp(1300),
-      get tx(){return(typeof DCF!=='undefined'&&DCF[2].tx)||'La cabina riparte tra gli alberi, e con lei il viaggio.'},
-      get title(){return typeof DIM!=='undefined'&&DIM&&DIM.end?'«'+DIM.end+'»':'Bentornato a casa'},
-      act:[fCab({p:[20.5,17.5],al:lt=>1-fMat(lt,1.4,4)}),fDoor(20.5,17.5,lt=>1-fSmooth((lt-.2)/.8)),fA('hero',{hero:1,go:[[19.5,19.6],[24.5,20.6]],v:.9,t0:5.6,f:'cab'})]},
-    {d:6.5,st:'forest',night:.15,dusk:.45,tint:'rgba(255,170,100,.06)',cam:[[24.3,21.6,1.25],[23.8,23.6,.95]],tx:'Fine. Grazie per aver viaggiato con Voxelia Dimension.',title:'VOXELIA DIMENSION',big:1,tt:3.6,
-      act:[fA('hero',{hero:1,go:[[24.5,20.6],[24.5,22.5],[27.5,26.5]],v:.9,t0:0})],fx:lt=>fFireflies(25,23,lt,6,4)}]}});
+/* (i filmati di Voxelia Dimension, dim_inizio e dim_fine, sono stati tolti nella 9.0.2: la modalità non c'è più dalla 8.4) */
 const FLIST=()=>['giuramento','a1_arrivo',...SHARDS.map(s=>'fr_'+s),'forgia','caduta','campione','ricordo','settimo','verita','arresto','ciamb_divorato','verofinale','tempesta','arrembaggio','tesoro'];
 
 /* ---- dove partono nella storia ---- */

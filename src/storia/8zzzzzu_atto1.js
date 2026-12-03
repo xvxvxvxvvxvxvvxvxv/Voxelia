@@ -5,11 +5,13 @@
    del Ciambellano con la Gazzetta di Aldoria (8zzzzzw_ciambellano.js). P.st resta com'era.
    Lo stato sta in P.a1x: s (il passo, contato su tutti i capitoli), ch (capitoli finiti), cu (apparizioni viste),
    leg (leggende ascoltate), tol (segreti di Tolomino), np (la Gazzetta letta).
-   Vale solo nella Storia giocata da soli: nel mondo condiviso i dungeon restano aperti e il capitolo non c'è.
+   9.0.2: vale anche collegati al server con un codice stanza (prima lì si spegneva e tornavano dialoghi, missioni e
+   filmati della Storia vecchia). Nel mondo condiviso i dungeon restano aperti a tutti, per giocarci insieme.
    Le partite della Storia di prima della 8.18 (senza a1x) non si aprono più: si ricomincia da zero.
    TRADUZIONE: ogni testo passa da T88(italiano, inglese) (storia/8zzzzs_atto2.js). */
 XSV.add('a1x');
-const a1On=()=>!!(th86Mode()&&!NET.tm);
+const a1On=()=>!!th86Mode();
+const a1Shared=()=>!!(typeof NET!=='undefined'&&NET.ok&&NET.code);
 function a1Fix(){if(!P)return{s:0,ch:{},cu:{},leg:{},tol:{},np:0};let o=P.a1x;if(!o||typeof o!=='object')o=P.a1x={s:0,ch:{},cu:{},leg:{},tol:{},np:0};
   o.s=o.s|0;for(const k of['ch','cu','leg','tol'])if(!o[k]||typeof o[k]!=='object')o[k]={};o.np=o.np|0;return o}
 {const n0=newP;newP=function(){const p=n0();p.a1x={s:0,ch:{},cu:{},leg:{},tol:{},np:0};return p}}
@@ -56,7 +58,7 @@ function a1Cur(){if(!a1On()||!P||(P.st|0)<1)return null;let s=a1Fix().s;for(let 
 const a1T=()=>{const c=a1Cur();return c?A1C[c.c].passi[c.p]:null};
 const a1Ready=()=>{const T=a1T();return!!T&&(!T.req||T.req())};
 function a1Obj(){const T=a1T();if(!T)return'';if(T.req&&!T.req())return T.rq||'';const o=a1Fix();return T.ob+(T.t==='kill'||T.t==='col'?' ('+(o.kc|0)+'/'+T.n+')':'')}
-function a1Open(dg){if(!a1On())return true;const C=A1C.find(c=>c.dg===dg);return!C||!!a1Fix().ch[C.id]}
+function a1Open(dg){if(!a1On()||a1Shared())return true;const C=A1C.find(c=>c.dg===dg);return!C||!!a1Fix().ch[C.id]}
 function a1Adv(){const c=a1Cur();if(!c)return;const C=A1C[c.c],T=C.passi[c.p],o=a1Fix();o.s++;o.kc=0;
   try{if(T.fine)T.fine()}catch(x){console.warn('atto I',x)}
   if(c.p===C.passi.length-1){o.ch[C.id]=1;const d=DG[C.dg];setTimeout(()=>banner(T88('Atto I · {0}','Act I · {0}').replace('{0}',C.ti),(d?T88('Si apre: {0}','Now open: {0}').replace('{0}',d.n):''),'pergamena'),400);jingle([67,72,76,79],.14,'triangle')}

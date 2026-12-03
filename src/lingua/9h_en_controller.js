@@ -43,3 +43,7 @@ Object.assign(ENX,{
 "🎮 Controller {0} collegato · i comandi si cambiano in Impostazioni → Comandi":"🎮 {0} controller connected · change the controls in Settings → Controls",
 "🎮 Controller scollegato":"🎮 Controller disconnected",
 });
+/* 9.0.2: frasi che mancavano (trovate dalla prova dei filmati in inglese) */
+Object.assign(ENX,{
+"Ricostruisci ciò che è andato perduto.":"Rebuild what was lost.",
+});

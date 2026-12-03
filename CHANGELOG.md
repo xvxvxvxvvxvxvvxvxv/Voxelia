@@ -6,6 +6,15 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.0.2 — The new Story online too, and cutscenes in your language (December 3, 2026)
+
+- **Fixed: on the server the old Story came back.** Act I (The Voices of Aldoria, since 8.18) switched itself off whenever you played connected to a server with a room code: no Chamberlain, no chapters, no Malakar warnings, no cult watching you, and the old true ending instead of the new one with the Gazette. Alone it worked, so it only showed online. Now the new Story is the same online and alone. In a shared world the dungeons stay open to everyone, so friends can still go in together; the chapters, dialogue, quests and cutscenes are all there.
+- **Cutscenes in English while they type.** The text under a cutscene was typed in Italian and translated a sentence at a time: the sentence being written stayed Italian until it was finished. Now the whole line is translated first and typed in your language, at its own pace (the dream at the motel too). One missing line of the Tomorrow intro is translated.
+- **Clean-up:** four cutscenes that could never play are gone: two old copies of the prologue (the one you see is the 8.14 remake) and the two Voxelia Dimension cutscenes (the mode has been gone since 8.4). The prologue's three songs stay.
+- For developers: `tools/prova_atto1.js` checks Act I connected to a server too (35 tests).
+
+---
+
 ## 9.0.1 — The wall of names the right way round (December 3, 2026)
 
 - **The wall of names was facing the wrong way:** the carved names were on the side towards the wall and couldn't be seen. Now they face the street and sit on stretches of wall that no building hides.

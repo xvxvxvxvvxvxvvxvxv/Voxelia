@@ -5,6 +5,14 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.0.1 — Il Voxeliaverse subito, dal pannello sviluppatore (5 dicembre 2026)
+
+- Nel pannello sviluppatore, scheda «⚔ Eroe e storia», c'è la riga **🌌 Il Voxeliaverse**: «Sblocca subito» dà la settima
+  gemma sulla Corona e il libro A502 (le porte della Riva secca si aprono), «Vai alla Riva secca» ci porta l'eroe.
+- Per chi sviluppa: una prova nuova in `tools/prova_voxeliaverse.js` (32 prove).
+
+---
+
 ## 10.0.0 — Atto III · La guerra delle realtà (4 dicembre 2026)
 
 La storia di Voxelia arriva al suo finale.

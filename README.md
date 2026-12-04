@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 10.0.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 10.0.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -1020,6 +1020,7 @@ a translation of their own. The game's logic never sees the translation.
 | `atto3/8zzzzzzz_a3f_filmati.js` | The eleven films of Act III, the end credits and "To be continued..." |
 | `atto3/8zzzzzzz_a3g_phobes.js` | The Phobes crystal: the fused gems, the skill, the bonus and the title |
 | `voxeliaverse/8zzzzx_realta.js` | The four Aldorias of "what if...": the old maps rebuilt, the walled doors, the chapters (people, clues, bosses, pages) |
+| `voxeliaverse/8zzzzz_dev_vv.js` | Developer panel (10.0.1): unlock the Voxeliaverse right away (seventh gem and book A502) and go to the Dry Bank |
 | `sistemi/8zzzzh_menu.js` | The menu fits the window: the Crown fills the screen, the other screens shrink instead of scrolling |
 | `sistemi/8zzzzi_avvisi.js` | The game's on-screen labels (events, active food, wars…) don't cover the hero box, windows or the end of battle |
 | `sistemi/8zzzzj_intralcio.js` | Pets walk behind the hero; R, the green button and clicks pick doors, items and characters first |

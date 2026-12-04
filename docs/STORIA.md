@@ -124,7 +124,7 @@ Qui la cronologia del mondo e l'ordine di gioco coincidono: i dettagli sono nell
 |---|---|
 | M-900 | Con le sei schegge riunite l'eroe entra nel Cuore della Corona. L'Eco ("tutto quello che la Corona ha visto") gli fa da guida nelle sei stanze. |
 | M-910 | Al centro si apre il **settimo frammento, quello dei Fondatori**: "Il mondo si scompone". |
-| M-920 | La stanza dietro la Corona: il camino, la libreria, la nota di Vael ("alla millesima realtà ho smesso di contare"). Le realtà infinite del Voxeliaverse. |
+| M-920 | Il Voxeliaverse (9.1): la Riva secca, dove il fiume di Aldoria continua nel vuoto; l'uomo senza forma e le quattro Aldorie del «e se...» del libro A502 (il trono del Ciambellano, la Regina di Pietra, Thalassa sommersa, la città degli occhi chiusi). «L'ultima pagina»: il fiume è il confine fra le Aldorie, e il letto asciutto è la strada dell'uomo senza forma. |
 
 ### Era 10 · Mille anni dopo: Tomorrow
 
@@ -240,7 +240,8 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | C-10 | Le sei schegge: Rubino (Malakar), Diamante (vero finale), Smeraldo (Tomorrow: boss di un dungeon di liv. 20+), Ametista (un mondo di Studio finito), Topazio (un mondo della community finito), Zaffiro (Atto II) | ognuna nella sua modalità |
 | C-20 | Il Cuore della Corona: le sei stanze degli enigmi, con l'Eco come guida | tutte e sei le schegge |
 | C-30 | Il settimo frammento, quello dei Fondatori: "Il mondo si scompone" | sei stanze risolte (`cu9().f7`) |
-| C-40 | La stanza dietro la Corona e le realtà del Voxeliaverse | settima gemma nel menu |
+| C-40 | La Riva secca e le quattro Aldorie del «e se...» (mappe delle versioni 2.0, 4.0, 5.1, 6.0) | settima gemma nel menu; porte aperte con il libro A502 (`P.alc.lib`) |
+| C-50 | «L'ultima pagina»: l'uomo senza forma spiega il fiume e il confine; aggancio all'Atto III | le quattro pagine (`P.vv.p`) → `P.vv.fin` |
 
 ### L · Capitoli laterali (si fanno in parallelo)
 

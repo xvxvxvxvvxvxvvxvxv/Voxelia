@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.0.5** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.1.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -244,7 +244,7 @@ The menu is the **Voxel Crown** in 3D: each gem leads to a mode.
 | Topaz | **Community worlds** | Worlds published on the server by other players: play them, rate them, comment on them. |
 | Diamond | **Prologue and cutscenes** | The prologue and the story scenes you've already seen. On the server also the [previous versions](#previous-versions). |
 | Sapphire | **Act II · The Buried City** | Broken since 8.4, when Aldoria 3026 was removed: it becomes whole again when you finish Act II (8.8), and from then on it leads to the Story. |
-| Colorless (the seventh) | **Behind the Crown · The Voxeliaverse** | It appears after you take the seventh fragment in the Heart of the Crown (8.9): turn the Crown to the small point between the Diamond and the Ruby. |
+| Colorless (the seventh) | **The Voxeliaverse · The Aldorias of "what if..."** | It appears after you take the seventh fragment in the Heart of the Crown (8.9): turn the Crown to the small point between the Diamond and the Ruby. |
 
 ### The Heart of the Crown and the seventh fragment
 
@@ -267,29 +267,24 @@ world comes apart"), 20,000 gold, the Reunited Crown, and the door to the Voxeli
 
 ### The Voxeliaverse
 
-Behind the Crown there's a room: you enter it from the menu, turning the Crown to the seventh gem, with your Story hero.
-Since 8.15 it's a zone of the game like the others: the isometric view (or the game's 3D view), you move with a click or
-the keyboard, and you fight with the game's combat. In the room there are:
+Since 9.1 the Voxeliaverse continues the story: it is the **Aldorias of "what if..."**, the ones where the story went
+another way. You enter from the menu by turning the Crown to the seventh gem, with your Story hero, or right after the
+seventh fragment's film.
 
-- **the fireplace**: you sit, meditate and the fire takes you into an **unknown reality**, a new one on every journey;
-- **the library**: the glowing books are realities already written (you see their name and how dangerous they are).
-  "Look for another book" always finds new ones. *No one has ever truly counted them.*
-- the round window with the stars, the seventh fragment on its pedestal, a table with an open book (a note from Vael),
-  and the door that takes you back to the menu.
-
-Every reality is born from a number, and everything comes from that number: completely random names (the reality, its
-people, its founder, its creatures, its guardian), an island floating in the sky (scattered hills, rock terraces,
-craters full of liquid, very tall spires or canyons with ridges, with a still sea or without), trees, crystals, giant
-mushrooms, corals or boulders in the reality's colors, and the sky (day, sunset, night or a sun of another color).
-
-- **The mystery.** Three beams of light are the three signs; each is guarded by its creatures. Read all three and the
-  guardian wakes in the middle of the island: defeat it and take the Heart of the reality (gold for your hero).
-- **The creatures** have random names and the reality's colors: the leaping ball, the charging beast, the giant, the
-  eye that shoots from afar, and the guardian, a boss. You fight them with your hero, weapons and potions.
-- **Saving a reality.** When the guardian falls you can save the reality: it stays at the top of the library and when
-  you return it's as you left it (signs read, guardian defeated). The purple door asks before you leave without saving.
-  If you die in a reality you wake up in the room, without losing anything.
-
+- **The Dry Bank.** The dry bed of Aldoria's river goes on into the purple void. The formless man waits there, and
+  there are four mud doors, one for each page of the book of dimension A502. The doors only open if you have found the
+  book, buried in Aldoria's river after Act II. The fifth door takes you back to the menu.
+- **The four Aldorias.** Each one is built with the real map of Aldoria from an old version of the game:
+  - *The Chamberlain's throne* (what if the hero had never come?): the village of 2.0;
+  - *The Stone Queen* (what if Elara had not gone down into the fog?): the city of 4.0;
+  - *Thalassa sunken* (what if Aldric had listened to his brother?): the city with the river of 5.1;
+  - *The city of closed eyes* (what if Malakar had not broken the Crown?): the first big city of 6.0.
+- **Each Aldoria is a short chapter.** You listen to people you know, changed by their choices, look at three clues,
+  and then that reality's boss arrives. Defeat it and it leaves a page of the book: its door on the Dry Bank lights up.
+  House doors and gates are walled up; the purple door takes you back to the Bank. If you die in a reality you wake up
+  on the Dry Bank, without losing anything.
+- **The last page.** With the four pages the formless man explains why only in your Aldoria did the river dry up. You
+  can read it again from the Journal.
 
 ---
 
@@ -793,7 +788,7 @@ The sources live in folders, one per part of the game:
 | `src/combattimento/` | Combat, bosses, dungeons, companions, elements and chimeras |
 | `src/tomorrow/` | Tomorrow: the endless world, villages, factions and wars |
 | `src/corona/` | The Crown menu, the shards, the Heart of the Crown and the Album |
-| `src/voxeliaverse/` | The Voxeliaverse: the room behind the Crown and the realities (in the normal game since 8.15) |
+| `src/voxeliaverse/` | The Voxeliaverse (9.1): the Dry Bank and the Aldorias of "what if..." on the maps of the old versions |
 | `src/studio/` | Voxelia Studio (the editor) and the Community worlds |
 | `src/grafica/` | The 3D view, virtual reality and graphics options |
 | `src/sistemi/` | Parts shared by the whole game: events, crafting, pets, photos, menu, fixes |
@@ -981,8 +976,9 @@ a translation of their own. The game's logic never sees the translation.
 | `combattimento/8zzzzk_bilancio.js` | Balancing: Champions per floor, Crypt, Forge, Jade Temple, Tomorrow at high levels (8.1); enemies, Champions and prices that follow your level (8.3) |
 | `corona/8zzzzh_corona80.js` | The Reunited Crown: the six shards, the Heart of the Crown and the Album |
 | `corona/8zzzzu_cuore89.js` | The Heart of the Crown remade (8.9): the six puzzle rooms, the Echo as a guide, the seventh fragment and its cutscene |
-| `voxeliaverse/8zzzzw_stanza.js` | The room behind the Crown (8.15: a zone of the game, isometric) and the seventh, colorless gem on the menu's Crown |
-| `voxeliaverse/8zzzzx_realta.js` | The realities of the Voxeliaverse (8.15: zones of the game, isometric): names, islands, skies, creatures, signs, guardian, saving, the fireplace and the library |
+| `voxeliaverse/8zzzzv_mappe.js` | The maps of Aldoria from versions 2.0, 4.0, 5.1 and 6.0, as data (written by `tools/mappe_vecchie.js`) |
+| `voxeliaverse/8zzzzw_riva.js` | The Dry Bank: the formless man, the four doors, the entrance from the seventh gem and after the film, the ending "The last page" |
+| `voxeliaverse/8zzzzx_realta.js` | The four Aldorias of "what if...": the old maps rebuilt, the walled doors, the chapters (people, clues, bosses, pages) |
 | `sistemi/8zzzzh_menu.js` | The menu fits the window: the Crown fills the screen, the other screens shrink instead of scrolling |
 | `sistemi/8zzzzi_avvisi.js` | The game's on-screen labels (events, active food, wars…) don't cover the hero box, windows or the end of battle |
 | `sistemi/8zzzzj_intralcio.js` | Pets walk behind the hero; R, the green button and clicks pick doors, items and characters first |
@@ -1014,6 +1010,8 @@ node tools/prova.js     # the modes, the saves after a restart and two players o
 node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
 node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
+node tools/prova_voxeliaverse.js  # the Voxeliaverse (9.1): old maps, Dry Bank, the four Aldorias, the ending
+node tools/mappe_vecchie.js  # copies Aldoria's maps again from the old versions in releases/
 node tools/prova_missioni.js  # side quests in line with the new Story (9.0.4)
 node tools/prova_aldoria.js  # Aldoria changes with the story (9.0): phases, river, characters, earthquakes, book A502
 node tools/prova_killer.js  # the Killer Dragon quest (8.20): clues, zones, the three endings

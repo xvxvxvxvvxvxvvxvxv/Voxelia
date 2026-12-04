@@ -5,6 +5,23 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.1.0 — Il Voxeliaverse rifatto: le Aldorie del «e se...» (4 dicembre 2026)
+
+Il Voxeliaverse adesso continua la storia. Al posto della stanza dietro la Corona e delle realtà fatte a caso ci sono le Aldorie in cui la storia è andata in un altro modo, costruite con le mappe vere delle versioni vecchie del gioco.
+
+- **La Riva secca.** Dal settimo frammento (subito dopo il filmato, oppure dalla settima gemma della Corona nel menu) si arriva sul letto asciutto del fiume di Aldoria, che continua nel vuoto viola. Lì aspetta l'uomo senza forma, e ci sono quattro porte di fango, una per ogni pagina del libro della dimensione A502. Le porte si aprono solo se il libro l'hai trovato nel fiume di Aldoria.
+- **Quattro Aldorie del «e se...»**, ognuna sulla mappa di una versione vecchia:
+  - **Il trono del Ciambellano** (e se l'eroe non fosse mai arrivato?): il villaggio della 2.0, con quattro case e una fontana. Il culto ha preso il trono e il vecchio Re è morto aspettando un eroe.
+  - **La Regina di Pietra** (e se Elara non fosse scesa nella nebbia?): la città della 4.0. I pozzi sono murati, i fratelli in esilio, e sotto la città l'Abominio non l'ha mai fermato nessuno.
+  - **Thalassa sommersa** (e se Aldric avesse ascoltato il fratello?): la città con il fiume della 5.1. Aldoria è in festa con due re, ma dal mare arrivano i relitti di Thalassa.
+  - **La città degli occhi chiusi** (e se Malakar non avesse spezzato la Corona?): la prima città grande della 6.0. La gente ha le palpebre cucite, Malakar è in cella e il Re sorride, con l'Occhio aperto sopra la Corona.
+- **Un capitolo per Aldoria:** le persone che conosci, cambiate dalle loro scelte; tre indizi da guardare; il boss di quella realtà; e la pagina del libro, che accende la sua porta sulla Riva secca. Le porte delle case e i cancelli sono murati; la porta viola riporta alla Riva. Se muori in una realtà ti svegli sulla Riva secca, senza perdere niente.
+- **«L'ultima pagina».** Con le quattro pagine l'uomo senza forma ti dice perché solo nella tua Aldoria il fiume si è seccato: il fiume è il confine fra le Aldorie, e adesso il letto asciutto è la sua strada. «Ora sai dove aspettarmi.» Si rilegge dal Diario.
+- Le realtà salvate del Voxeliaverse di prima non ci sono più.
+- Per chi sviluppa: `tools/mappe_vecchie.js` copia le mappe dalle build in `releases/` in `src/voxeliaverse/8zzzzv_mappe.js`; `node tools/prova_voxeliaverse.js` (20 prove). La prova del vecchio Voxeliaverse è tolta da `tools/prova.js`.
+
+---
+
 ## 9.0.5 — Le braccia che si muovono camminando (4 dicembre 2026)
 
 - **Quando l'eroe cammina, ora muove anche le braccia.** Ogni braccio va avanti insieme alla gamba opposta, e si alza un po' quando è davanti. Arma e scudo seguono la mano. Vale anche per gli altri giocatori in multigiocatore.

@@ -6,6 +6,23 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.1.0 — The Voxeliaverse rebuilt: the Aldorias of "what if..." (December 4, 2026)
+
+The Voxeliaverse now continues the story. Instead of the room behind the Crown and the random realities, there are the Aldorias where the story went another way, built with the real maps of the old versions of the game.
+
+- **The Dry Bank.** From the seventh fragment (right after the film, or from the seventh gem of the Crown in the menu) you arrive on the dry bed of Aldoria's river, which goes on into the purple void. The formless man waits there, and there are four mud doors, one for each page of the book of dimension A502. The doors only open if you have found the book in Aldoria's river.
+- **Four Aldorias of "what if..."**, each on the map of an old version:
+  - **The Chamberlain's throne** (what if the hero had never come?): the village of 2.0, with four houses and a fountain. The cult has taken the throne and the old King died waiting for a hero.
+  - **The Stone Queen** (what if Elara had not gone down into the fog?): the city of 4.0. The wells are walled up, the brothers in exile, and beneath the city nobody ever stopped the Abomination.
+  - **Thalassa sunken** (what if Aldric had listened to his brother?): the city with the river of 5.1. Aldoria is celebrating with two kings, but the wrecks of Thalassa wash in from the sea.
+  - **The city of closed eyes** (what if Malakar had not broken the Crown?): the first big city of 6.0. People have their eyelids sewn shut, Malakar is in a cell and the King smiles, with the Eye open above the Crown.
+- **One chapter per Aldoria:** the people you know, changed by their choices; three clues to look at; that reality's boss; and the page of the book, which lights up its door on the Dry Bank. House doors and gates are walled up; the purple door takes you back to the Bank. If you die in a reality you wake up on the Dry Bank, without losing anything.
+- **"The last page".** With the four pages the formless man tells you why only in your Aldoria did the river dry up: the river is the border between the Aldorias, and now the dry bed is his road. "Now you know where to wait for me." You can read it again from the Journal.
+- The saved realities of the old Voxeliaverse are gone.
+- For developers: `tools/mappe_vecchie.js` copies the maps from the builds in `releases/` into `src/voxeliaverse/8zzzzv_mappe.js`; `node tools/prova_voxeliaverse.js` (20 tests). The test of the old Voxeliaverse has been removed from `tools/prova.js`.
+
+---
+
 ## 9.0.5 — Arms that swing while walking (December 4, 2026)
 
 - **When the hero walks, the arms now move too.** Each arm swings forward together with the opposite leg, and lifts a little when it's in front. The weapon and shield follow the hand. This also applies to the other players in multiplayer.

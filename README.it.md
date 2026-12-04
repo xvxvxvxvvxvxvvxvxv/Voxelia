@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 9.0.5** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 9.1.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -244,7 +244,7 @@ Il menu è la **Corona di Voxel** in 3D: ogni gemma porta a una modalità.
 | Topazio | **Mondi della community** | I mondi pubblicati dagli altri giocatori sul server: si giocano, si votano, si commentano. |
 | Diamante | **Prologo e filmati** | Il prologo e le scene della storia già viste. Sul server anche le [versioni precedenti](#versioni-precedenti). |
 | Zaffiro | **Atto II · La città sepolta** | Spezzato dalla 8.4, quando è stata tolta Aldoria 3026: torna intero quando finisci l'Atto II (8.8), e da lì porta alla Storia. |
-| Senza colore (la settima) | **Dietro la Corona · Il Voxeliaverse** | Compare quando prendi il settimo frammento nel Cuore della Corona (8.9): si gira la Corona fino alla punta piccola fra il Diamante e il Rubino. |
+| Senza colore (la settima) | **Il Voxeliaverse · Le Aldorie del «e se...»** | Compare quando prendi il settimo frammento nel Cuore della Corona (8.9): si gira la Corona fino alla punta piccola fra il Diamante e il Rubino. |
 
 ### Il Cuore della Corona e il settimo frammento
 
@@ -267,29 +267,24 @@ filmato («Il mondo si scompone»), 20.000 monete, la Corona Riunita e la porta 
 
 ### Il Voxeliaverse
 
-Dietro la Corona c'è una stanza: ci si entra dal menu, girando la Corona fino alla settima gemma, con l'eroe della
-Storia. Dalla 8.15 è una zona del gioco come le altre: la vista isometrica (o la vista 3D del gioco), ci si muove con il
-clic o con la tastiera e si combatte con il combattimento del gioco. Nella stanza ci sono:
+Dalla 9.1 il Voxeliaverse continua la storia: sono le **Aldorie del «e se...»**, quelle in cui la storia è andata in un
+altro modo. Ci si entra dal menu girando la Corona fino alla settima gemma, con l'eroe della Storia, oppure subito dopo
+il filmato del settimo frammento.
 
-- **il camino**: ti siedi, mediti e il fuoco ti porta in una **realtà ignota**, nuova a ogni viaggio;
-- **la libreria**: i libri che brillano sono realtà già scritte (si vedono il nome e quanto sono pericolose), e «Cerca un
-  altro libro» ne trova sempre di nuovi. *Nessuno le ha mai contate davvero.*
-- la finestra rotonda con le stelle, il settimo frammento sul piedistallo, un tavolino con un libro aperto (una nota di
-  Vael) e la porta che riporta al menu.
-
-Ogni realtà nasce da un numero, e da quel numero viene tutto: nomi del tutto a caso (la realtà, il popolo, chi l'ha
-fondata, le creature, il guardiano), un'isola sospesa nel cielo (colli sparsi, terrazze di roccia, crateri pieni di
-liquido, guglie altissime o canyon con le creste, con il mare fermo o senza), alberi, cristalli, funghi giganti, coralli
-o massi con i colori della realtà, e il cielo (giorno, tramonto, notte o un sole di un altro colore).
-
-- **Il mistero.** Tre raggi di luce sono i tre segni, ognuno protetto dalle sue creature. Letti tutti e tre, in mezzo
-  all'isola si sveglia il guardiano: sconfitto lui, si prende il Cuore della realtà (e monete per il tuo eroe).
-- **Le creature** hanno nomi a caso e i colori della realtà: la palla che salta, la bestia che carica, il gigante,
-  l'occhio che spara da lontano, e il guardiano, un boss. Si combattono con il tuo eroe, le sue armi e le pozioni.
-- **Salvare una realtà.** Quando il guardiano cade si può salvare la realtà: resta in cima alla libreria e tornandoci la
-  ritrovi com'era (i segni letti, il guardiano sconfitto). La porta viola chiede prima di andare via senza salvare. Se
-  muori in una realtà ti svegli nella stanza, senza perdere niente.
-
+- **La Riva secca.** Il letto asciutto del fiume di Aldoria continua nel vuoto viola. Lì aspetta l'uomo senza forma, e
+  ci sono quattro porte di fango, una per ogni pagina del libro della dimensione A502. Le porte si aprono solo se hai
+  trovato il libro, sepolto nel fiume di Aldoria dopo l'Atto II. La quinta porta riporta al menu.
+- **Le quattro Aldorie.** Ognuna è costruita con la mappa vera di Aldoria di una versione vecchia del gioco:
+  - *Il trono del Ciambellano* (e se l'eroe non fosse mai arrivato?): il villaggio della 2.0;
+  - *La Regina di Pietra* (e se Elara non fosse scesa nella nebbia?): la città della 4.0;
+  - *Thalassa sommersa* (e se Aldric avesse ascoltato il fratello?): la città con il fiume della 5.1;
+  - *La città degli occhi chiusi* (e se Malakar non avesse spezzato la Corona?): la prima città grande della 6.0.
+- **Ogni Aldoria è un capitolo breve.** Ascolti le persone che conosci, cambiate dalle loro scelte, guardi tre indizi
+  e poi arriva il boss di quella realtà. Sconfitto lui, lascia una pagina del libro: la porta sulla Riva secca si
+  accende. Le porte delle case e i cancelli sono murati; la porta viola riporta alla Riva. Se muori in una realtà ti
+  svegli sulla Riva secca, senza perdere niente.
+- **L'ultima pagina.** Con le quattro pagine l'uomo senza forma ti spiega perché solo nella tua Aldoria il fiume si è
+  seccato. Si rilegge dal Diario.
 
 ---
 
@@ -795,7 +790,7 @@ I sorgenti stanno in cartelle, una per parte del gioco:
 | `src/combattimento/` | Combattimento, boss, dungeon, compagni, elementi e chimere |
 | `src/tomorrow/` | Tomorrow: il mondo senza fine, i borghi, le fazioni e le guerre |
 | `src/corona/` | Il menu della Corona, i frammenti, il Cuore della Corona e l'Album |
-| `src/voxeliaverse/` | Il Voxeliaverse: la stanza dietro la Corona e le realtà (nel gioco normale dalla 8.15) |
+| `src/voxeliaverse/` | Il Voxeliaverse (9.1): la Riva secca e le Aldorie del «e se...» sulle mappe delle versioni vecchie |
 | `src/studio/` | Voxelia Studio (l'editor) e i Mondi della community |
 | `src/grafica/` | La vista 3D, la realtà virtuale e le opzioni grafiche |
 | `src/sistemi/` | Le parti comuni a tutto il gioco: eventi, mestieri, animali, foto, menu, correzioni |
@@ -984,8 +979,9 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `combattimento/8zzzzk_bilancio.js` | Il bilanciamento: Campioni per piano, Cripta, Fucina, Tempio di Giada, Tomorrow ai livelli alti (8.1); nemici, Campioni e prezzi che seguono il tuo livello (8.3) |
 | `corona/8zzzzh_corona80.js` | La Corona Riunita: i sei frammenti, il Cuore della Corona e l'Album |
 | `corona/8zzzzu_cuore89.js` | Il Cuore della Corona rifatto (8.9): le sei stanze degli enigmi, l'Eco come guida, il settimo frammento e il suo filmato |
-| `voxeliaverse/8zzzzw_stanza.js` | La stanza dietro la Corona (8.15: una zona del gioco, in isometrica) e la settima gemma, senza colore, sulla Corona del menu |
-| `voxeliaverse/8zzzzx_realta.js` | Le realtà del Voxeliaverse (8.15: zone del gioco, in isometrica): nomi, isole, cieli, creature, segni, guardiano, salvataggio, il camino e la libreria |
+| `voxeliaverse/8zzzzv_mappe.js` | Le mappe di Aldoria delle versioni 2.0, 4.0, 5.1 e 6.0, come dati (scritto da `tools/mappe_vecchie.js`) |
+| `voxeliaverse/8zzzzw_riva.js` | La Riva secca: l'uomo senza forma, le quattro porte, l'entrata dalla settima gemma e dopo il filmato, il finale «L'ultima pagina» |
+| `voxeliaverse/8zzzzx_realta.js` | Le quattro Aldorie del «e se...»: le mappe vecchie ricostruite, le porte murate, i capitoli (persone, indizi, boss, pagine) |
 | `sistemi/8zzzzh_menu.js` | Il menu si adatta alla finestra: la Corona riempie lo schermo, le altre schermate si rimpiccioliscono invece di scorrere |
 | `sistemi/8zzzzi_avvisi.js` | Le scritte del gioco (eventi, cibo attivo, guerre…) non coprono il riquadro dell'eroe, le finestre e la fine della battaglia |
 | `sistemi/8zzzzj_intralcio.js` | Gli animali da compagnia camminano dietro all'eroe; R, il pulsante verde e il clic scelgono prima porte, oggetti e personaggi |
@@ -1005,6 +1001,8 @@ node tools/prova.js     # le modalità, i salvataggi dopo un riavvio e due gioca
 node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, culto, Tolomino, fase segreta, Gazzetta
 node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bottino, nomi in inglese
 node tools/prova_modelli.js  # ogni personaggio, nemico ed equipaggiamento dell'eroe confrontato con un disegno esatto (9.0.3)
+node tools/prova_voxeliaverse.js  # il Voxeliaverse (9.1): mappe vecchie, Riva secca, le quattro Aldorie, il finale
+node tools/mappe_vecchie.js  # ricopia le mappe di Aldoria dalle versioni vecchie in releases/
 node tools/prova_missioni.js  # le missioni secondarie allineate alla Storia nuova (9.0.4)
 node tools/prova_aldoria.js  # Aldoria che cambia con la storia (9.0): fasi, fiume, personaggi, terremoti, libro A502
 node tools/prova_killer.js  # la missione del Killer Dragon (8.20): indizi, zone, i tre finali

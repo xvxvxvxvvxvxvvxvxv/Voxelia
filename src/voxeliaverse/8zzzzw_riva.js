@@ -97,3 +97,37 @@ function vvFinClose(){const el=$('vvfin');if(el)el.style.display='none'}
 {const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(e&&e.nid==='senzaforma'&&Zk==='vvriva'&&VVR.every(r=>vvO().p[r]))h=a2Ins(h,`<div class="qb"><b>📜 ${esc(T88('L\'ultima pagina','The last page'))}</b><br><button onclick="cl();vvFinale()">${esc(vvO().fin?T88('Riascolta','Listen again'):T88('Ascolta','Listen'))}</button></div>`)}catch(_){}return h}}
 {const s0=secretsHTML;secretsHTML=function(){let h=s0();try{if(P&&P.vv&&P.vv.fin)h+=`<h4>🌌 ${esc(T88('Il Voxeliaverse: l\'ultima pagina','The Voxeliaverse: the last page'))}</h4><p class="mu">${esc(T88('Il fiume è il confine fra le Aldorie. Il letto asciutto è la strada dell\'uomo senza forma.','The river is the border between the Aldorias. The dry bed is the formless man\'s road.'))}</p><button onclick="vvFinale()">${esc(T88('Rileggi','Read again'))}</button>`}catch(_){}return h}}
 [['L\'ULTIMA PAGINA','THE LAST PAGE'],['Riascolta','Listen again'],['Ascolta','Listen'],['Rileggi','Read again']].forEach(([a,b])=>T88(a,b));
+
+/* ---------- 9.2 · la guerra fra le realtà, nelle parole dell'uomo senza forma ---------- */
+const VVGUERRA=[
+  T88('Mentre tu dormivi nella tua Aldoria, in altre cento Aldorie si combatteva. Non contro i goblin, non contro i lich: contro la stessa cosa, ovunque.','While you slept in your Aldoria, in a hundred other Aldorias there was fighting. Not against goblins, not against liches: against the same thing, everywhere.'),
+  T88('Ho visto un\'Aldoria dove Brunilde guida un esercito di scribi armati di campane. Un\'altra dove il Leviatano combatte dalla nostra parte. Un\'altra ancora che è caduta in una notte sola, e di cui non resta neanche il fiume.','I have seen an Aldoria where Brunilde leads an army of scribes armed with bells. Another where the Leviathan fights on our side. Yet another that fell in a single night, and of which not even the river remains.'),
+  T88('Le realtà che resistono si sono unite. Passano da un confine all\'altro lungo i fiumi asciutti, come quello su cui stai camminando adesso. Sono tante. Non abbastanza.','The realities that hold out have joined together. They pass from one border to the next along the dried rivers, like the one you are walking on now. There are many of them. Not enough.'),
+  T88('Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri per sconfiggerlo.','It\'s still too early for you. First I must show you some things. Then we will join the others to defeat it.')];
+const VVCHI=[T88('Sconfiggere chi?','Defeat whom?'),T88('Non ancora. Scoprire chi è sarà una rivelazione pesante, e non so se tu sarai pronto a riceverla.','Not yet. Finding out who it is will be a heavy revelation, and I don\'t know if you will be ready to receive it.')];
+// dopo ogni pagina l'uomo senza forma dice un pezzo in più, di sé e della guerra
+const VVSFN=[
+  T88('Quattro porte, quattro Aldorie che conosci senza esserci mai stato. Ognuna ti insegnerà una cosa che ti servirà in guerra.','Four doors, four Aldorias you know without ever having been there. Each one will teach you something you will need in the war.'),
+  T88('Una pagina. Hai visto cosa succede quando qualcuno sceglie diversamente. Il nemico vive di queste scelte: di ogni porta lasciata chiusa.','One page. You\'ve seen what happens when someone chooses differently. The enemy lives on these choices: on every door left shut.'),
+  T88('Due pagine. Una volta anch\'io avevo una forma sola, e un\'Aldoria sola. Il nemico me l\'ha presa. Da allora le guardo tutte, per non perderne un\'altra.','Two pages. Once I too had a single shape, and a single Aldoria. The enemy took it from me. Since then I watch them all, so as not to lose another.'),
+  T88('Tre pagine. Nelle realtà vicine si combatte già sui ponti. Ho promesso agli altri che non sarei tornato da solo.','Three pages. In the nearby realities they are already fighting on the bridges. I promised the others I wouldn\'t come back alone.')];
+{const f0=vvSfLine;vvSfLine=function(){if(!vvLibro())return f0();const n=VVR.filter(r=>vvO().p[r]).length;return n<4?VVSFN[n]:f0()}}
+let VVWAR=null;
+function vvGuerra(){VVWAR={pg:VVGUERRA,i:0,chi:0};pn('npc')}
+function vvWarPage(){const A=VVWAR;if(!A)return;if(A.i<A.pg.length-1){A.i++;pn('npc');return}A.chi=1;pn('npc')}
+function vvChi(){if(!VVWAR)VVWAR={pg:VVGUERRA,i:VVGUERRA.length-1};VVWAR.chi=2;vvO().q=1;save();pn('npc')}
+{const a0=act;act=function(e){if(e&&e.k==='npc')VVWAR=null;return a0(e)}}
+{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(!e||e.nid!=='senzaforma'||Zk!=='vvriva')return h;const A=VVWAR,tit='🌌 '+T88('La guerra fra le realtà','The war between realities');
+  if(A){if(A.chi===2){h=a1Line(h,VVCHI[1],tit+' · '+VVCHI[0]);return h.replace(/<div class="dlgo">[\s\S]*$/,`<div class="dlgo"><button onclick="VVWAR=null;pn('npc')">${esc(T88('Fine','Done'))}</button></div>`)}
+    if(A.chi===1){h=a1Line(h,A.pg[A.pg.length-1],tit);return h.replace(/<div class="dlgo">[\s\S]*$/,`<div class="dlgo"><button onclick="vvChi()">«${esc(VVCHI[0])}»</button> <button onclick="VVWAR=null;pn('npc')">${esc(T88('Fine','Done'))}</button></div>`)}
+    h=a1Line(h,A.pg[A.i],tit);return h.replace(/<div class="dlgo">[\s\S]*$/,`<div class="dlgo"><button onclick="vvWarPage()">${esc(T88('Continua','Continue'))} ▸</button><span class="mu"> ${A.i+1}/${A.pg.length}</span></div>`)}
+  if(vvLibro())h=a2Ins(h,`<div class="qb"><b>${esc(tit)}</b><br><button onclick="vvGuerra()">${esc(vvO().q?T88('Riascolta','Listen again'):T88('Ascolta','Listen'))}</button></div>`)}catch(x){console.warn('Voxeliaverse',x)}return h}}
+T88('La guerra fra le realtà','The war between realities');
+// il finale parla anche della guerra
+VVFIN.push(T88('Nel vuoto, lontano, una realtà si spegne. Poi un\'altra si accende, come se qualcuno avesse risposto a un segnale. La guerra ti aspetta. Ma non ancora.','In the void, far away, a reality goes out. Then another lights up, as if someone had answered a signal. The war is waiting for you. But not yet.'));
+// l'obiettivo in alto, alla Riva secca
+{const s0=storyObj;storyObj=function(sh){try{if(P&&Zk==='vvriva'){const n=VVR.filter(r=>vvO().p[r]).length,V=T88('Voxeliaverse · {0}','Voxeliaverse · {0}');
+  if(!vvLibro())return V.replace('{0}',T88('Trova il libro A502, sepolto nel fiume di Aldoria','Find the book A502, buried in the river of Aldoria'));
+  if(n<4)return V.replace('{0}',T88('Apri una porta di fango: pagine {0}/4','Open a mud door: pages {0}/4').replace('{0}',n));
+  if(!vvO().fin)return V.replace('{0}',T88('Parla con l\'uomo senza forma: l\'ultima pagina','Talk to the formless man: the last page'));
+  return V.replace('{0}',T88('Continua nell\'Atto III','Continues in Act III'))}}catch(_){}return s0(sh)}}

@@ -59,6 +59,13 @@ const PROVE=[
     load('vv_ciamb','vvriva');await new Promise(z=>setTimeout(z,500));if(!visti.includes('vv_ciamb_a'))throw new Error('manca l\\u2019arrivo nella realtà');visti.length=0;load('vvriva','vv_ciamb');load('vv_ciamb','vvriva');await new Promise(z=>setTimeout(z,500));if(visti.length)throw new Error('ripartono: '+visti.join(','))`],
   ['i filmati si rivedono dal menu',`${NUOVA}${H}f7();filmPlay=(id,cb)=>{fMark(id);if(cb)cb()};load('vvriva','town');await new Promise(z=>setTimeout(z,500));filmMenu();const t=$('fmenu').innerText;if(!/Voxeliaverse/.test(t)||!t.includes(FILMS.vv_prologo.n))throw new Error('nel menu dei filmati manca il Voxeliaverse')`],
   ['i filmati sono tradotti',`${NUOVA}const ids=['vv_prologo',...VVR.flatMap(r=>['vv_'+r+'_a','vv_'+r+'_m','vv_'+r+'_b'])];for(const id of ids){const F=FILMS[id];for(const k of[F.n,...F.L.flatMap(s=>[s.tx,s.who].filter(Boolean))])if(i18En(k)===k&&ENX[k]==null)throw new Error(id+': non tradotto: '+k.slice(0,40))}`],
+  ['la guerra: il dialogo con l\\u2019uomo senza forma',`${NUOVA}${H}f7();P.alc={lib:1};vvO().pr=1;load('vvriva','town');try{cl()}catch(_){}const sf=ents.find(e=>e.nid==='senzaforma');PA=sf;act(sf);pn('npc');if(!/vvGuerra/.test($('pn').innerHTML))throw new Error('manca il pulsante della guerra');
+    vvGuerra();let n=0;while(VVWAR&&VVWAR.i<VVWAR.pg.length-1&&n++<10){if(!$('pn').innerText.trim())throw new Error('pagina vuota');vvWarPage()}if(!/Prima devo mostrarti alcune cose/.test($('pn').innerText))throw new Error('manca «Prima devo mostrarti alcune cose»');
+    vvWarPage();if(!/Sconfiggere chi\\?/.test($('pn').innerText))throw new Error('manca la domanda «Sconfiggere chi?»');vvChi();if(!/Non ancora/.test($('pn').innerText)||!/rivelazione pesante/.test($('pn').innerText))throw new Error('manca la risposta');if(!vvO().q)throw new Error('non si segna')`],
+  ['la guerra: battute nuove dopo ogni pagina',`${NUOVA}${H}f7();P.alc={lib:1};const v=[];for(const p of[{},{ciamb:1},{ciamb:1,pietra:1},{ciamb:1,pietra:1,thal:1}]){vvO().p=p;v.push(vvSfLine())}if(new Set(v).size!==4)throw new Error('le battute non cambiano: '+v.join(' | '))`],
+  ['la guerra è tradotta',`${NUOVA}for(const k of[...VVGUERRA,VVCHI[0],VVCHI[1],...VVSFN])if(i18En(k)===k)throw new Error('non tradotto: '+k.slice(0,40))`],
+  ['l\\u2019obiettivo alla Riva secca',`${NUOVA}${H}f7();vvO().pr=1;load('vvriva','town');P.alc={lib:0};if(!/libro/i.test(storyObj()))throw new Error('senza libro: '+storyObj());P.alc={lib:1};if(!/0\\/4/.test(storyObj()))throw new Error('con il libro: '+storyObj());
+    vvO().p={ciamb:1,pietra:1,thal:1,occhi:1};if(!/uomo senza forma/i.test(storyObj()))throw new Error('con 4 pagine: '+storyObj())`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

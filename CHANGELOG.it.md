@@ -5,6 +5,23 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.0.4 — Le missioni secondarie seguono la Storia nuova (4 dicembre 2026)
+
+- **«Il cancello sbarrato» del Moreau non c'è più nella Storia:** il cancello del Borgo delle Ceneri lo apre il Moreau stesso, nel capitolo «Le campane della notte» dell'Atto I. Se l'avevi già presa, sparisce dal diario. Se il cancello era già aperto, il Moreau nel capitolo non dice più «ti apro il cancello», ma ti manda subito dalla Vecchia Ada.
+- **Le missioni nei dungeon ancora chiusi aspettano.** Prima si potevano prendere subito anche se il posto non si poteva ancora raggiungere. Ora arrivano quando la storia apre il dungeon. Sono 21 missioni:
+  - nella Cripta: Lia, Gilda, Gerald, l'Astronomo;
+  - nell'Abisso: Nino, Baldo, Anselmo, il Capitano Ferro;
+  - nelle Caverne di Cristallo e nella Fucina: Borin, Mira, Ottavia;
+  - nella Piramide: Gerald, con la Sfinge;
+  - nella Tana: le missioni dei ratti.
+- **Dopo il vero finale:**
+  - il Moreau non dice più che «nessuno sa cosa sia successo quella notte»: ora lo sanno tutti. Dopo l'Atto II parla degli scribi e di Aldoria Vecchia che si ripopola;
+  - «La verità su Vexmoor» non parla più dell'incendio: Vexmoor non c'entrava, ma il suo spettro va comunque messo in pace.
+- Fuori dalla Storia (multigiocatore, Tomorrow, dimensioni) le missioni restano com'erano.
+- Per chi sviluppa: `node tools/prova_missioni.js` (8 prove).
+
+---
+
 ## 9.0.3 — Modelli puliti, niente sfarfallio, caricamenti veri, e la Storia che parte come deve (3 dicembre 2026)
 
 - **Modelli senza sovrapposizioni né sfarfallio.** In molti modelli i pezzi si attraversavano: dove si sovrapponevano i colori sfarfallavano o venivano sbagliati. Ora ogni modello viene tagliato dove i pezzi si toccano e disegnato da dietro in avanti, così si vede solo la parte che sta davvero davanti. Vale con ogni qualità grafica, anche «Bassa». Gli oggetti alla stessa profondità mantengono un ordine fisso e non si scambiano più di posto da un fotogramma all'altro.

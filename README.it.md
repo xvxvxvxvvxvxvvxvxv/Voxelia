@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 9.0.3** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 9.0.4** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -975,6 +975,7 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `storia/8zzzzzv_tolomino.js` | Il Palazzo di Tolomino ad Aldoria Vecchia e i suoi sei segreti (8.18) |
 | `storia/8zzzzzw_ciambellano.js` | Il culto e il Ciambellano nella battaglia finale, la fase segreta, il vero finale riscritto e la Gazzetta di Aldoria (8.18) |
 | `sistemi/8zzzzzx_dev118.js` | La scheda «📖 Atto I» del pannello sviluppatore (8.18) |
+| `storia/8zzzzzz_missioni.js` | Le missioni secondarie seguono la Storia nuova (9.0.4): niente «Il cancello sbarrato», le missioni nei dungeon chiusi aspettano, il Moreau e Vexmoor dopo la verità |
 | `storia/8zzzzzz_aldoria_fasi.js` | Aldoria che cambia con la storia (9.0): le cinque fasi, il fiume che cala, lo scarico, decorazioni, personaggi, Nonno Remo, i terremoti e il libro della dimensione A502 |
 | `storia/8zzzzzz_killerdragon.js` | La missione del Killer Dragon (8.20): gli indizi al Porto, il quartiere di Montalbo ad Andorra, la casa blu di Teo e la stanza nascosta, i tre finali |
 | `storia/8zzzzzz_senzaforma.js` | L'uomo senza forma del diario di Tolomino: il suo modello che cambia (12 fasi), non ancora in nessuna zona (8.19.3) |
@@ -1004,6 +1005,7 @@ node tools/prova.js     # le modalità, i salvataggi dopo un riavvio e due gioca
 node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, culto, Tolomino, fase segreta, Gazzetta
 node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bottino, nomi in inglese
 node tools/prova_modelli.js  # ogni personaggio, nemico ed equipaggiamento dell'eroe confrontato con un disegno esatto (9.0.3)
+node tools/prova_missioni.js  # le missioni secondarie allineate alla Storia nuova (9.0.4)
 node tools/prova_aldoria.js  # Aldoria che cambia con la storia (9.0): fasi, fiume, personaggi, terremoti, libro A502
 node tools/prova_killer.js  # la missione del Killer Dragon (8.20): indizi, zone, i tre finali
 node tools/bilancia.js  # un robot gioca i dungeon e dice quanta vita costa ogni nemico ("storia" per la sola Storia)

@@ -6,6 +6,23 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.0.4 — Side quests follow the new Story (December 4, 2026)
+
+- **The Moreau's "The barred gate" is gone from the Story:** the Moreau himself opens the Ash Borough gate, in the Act I chapter "The Bells of the Night". If you had already taken it, it disappears from your journal. If the gate was already open, the Moreau no longer says "I'll open the gate for you" in that chapter, and sends you straight to Old Ada.
+- **Quests in dungeons that are still closed now wait.** Before, you could take them right away even though you couldn't reach the place yet. Now they come when the story opens the dungeon. There are 21 of them:
+  - in the Crypt: Lia, Gilda, Gerald, the Astronomer;
+  - in the Abyss: Nino, Baldo, Anselmo, Captain Ferro;
+  - in the Crystal Caverns and the Forge: Borin, Mira, Ottavia;
+  - in the Pyramid: Gerald, with the Sphinx;
+  - in the Den: the rat quests.
+- **After the true ending:**
+  - the Moreau no longer says that "nobody knows what happened that night": now everyone knows. After Act II he talks about the scribes and Old Aldoria filling up again;
+  - "The truth about Vexmoor" no longer talks about the fire: Vexmoor had nothing to do with it, but his ghost still needs to be laid to rest.
+- Outside the Story (multiplayer, Tomorrow, dimensions) quests stay as they were.
+- For developers: `node tools/prova_missioni.js` (8 tests).
+
+---
+
 ## 9.0.3 — Clean models, no flicker, real loading screens, and the Story starts properly (December 3, 2026)
 
 - **Models without overlaps or flicker.** Many models had pieces passing through each other, so they flickered or showed the wrong colour wherever they overlapped. Every model is now cut where pieces meet and drawn back to front, so you only see the part that is really in front. This works at every graphics quality, Low included. Objects at the same depth also keep a fixed drawing order, so they no longer swap places from one frame to the next.

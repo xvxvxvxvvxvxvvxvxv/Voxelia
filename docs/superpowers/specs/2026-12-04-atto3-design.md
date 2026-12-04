@@ -95,7 +95,12 @@ morirete—» → Malakar lo infilza.
 - **Musiche (7):** la crepa, la guerra, l'addio a Ugo, l'ombra, la rivelazione, il funerale, il trono.
 
 ## Dopo la fine
-- Aldoria ricostruisce: al posto della fontana un memoriale con i nomi dei caduti. Mamma Rosa ha frasi nuove.
+- **Aldoria disastrata: abbiamo vinto, ma a che prezzo.** Il cielo diventa triste e la città perde colore (toni spenti,
+  grigi). Edifici rotti, case in fiamme, terreno bruciato. Il danno cresce verso il centro:
+  - Aldoria centrale (la piazza della fontana e intorno): danni gravi, in condizioni pietose;
+  - i quartieri e le zone più lontane di Aldoria: danni lievi ma visibili.
+  La città continua a funzionare: negozi, missioni, porte e personaggi restano raggiungibili.
+- Sulle macerie della fontana un memoriale con i nomi dei caduti. Mamma Rosa ha frasi nuove.
 - La bottega di Ugo resta aperta come «La bottega di Ugo», tenuta dalla sua apprendista: stessi oggetti.
 - Il Viandante non c'è più in piazza; la Riva secca è vuota.
 - Il cristallo Phobes (vedi sotto). Il titolo «Portatore di Phobes». Si può rivedere tutto da «Prologo e filmati».

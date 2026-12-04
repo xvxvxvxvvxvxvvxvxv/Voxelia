@@ -38,7 +38,7 @@ function a3Fuochi(cx,cy,R,n,seed){const L=[];for(let i=0;i<n*4&&L.length<n;i++){
   else L=[[-.2,-.2,0,.4,.4,1,'#555']];
   drawL(L.length>4?isoOrder(L,0):L,e.px,e.py,0)}}
 /* ---- i ponti fra le realtà ---- */
-Z.a3ponti={n:T88('I ponti fra le realtà','The bridges between realities'),lv:24,N:44,bg:'#05030a',a:'#4a5a3a',b:'#44543a',o:'#2a3a24',wl:'#05030a',wh:0,rd:['#4a3a7a','#43357a'],dist:1,nolamp:1,mus:'vv_guerra',a3z:1,
+Z.a3ponti={n:T88('I ponti fra le realtà','The bridges between realities'),lv:24,N:44,bg:'#05030a',a:'#4a5a3a',b:'#44543a',o:'#2a3a24',wl:'#05030a',wh:0,rd:['#4a3a7a','#43357a'],dist:1,nolamp:1,mus:'a3_guerra',a3z:1,
   gen:({n})=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){M[y][x]=9;DEC[y][x]=''}
     // le isole (le stesse del prologo) e i ponti di luce
     const isl=VVISOLE.map(q=>[q[0],q[1],Math.max(2,q[7])]);for(const[x,y,s]of isl)for(let v=y-s;v<=y+s;v++)for(let u=x-s;u<=x+s;u++)if(u>0&&v>0&&u<n-1&&v<n-1)M[v][u]=0;
@@ -50,7 +50,7 @@ function a3Eserciti(){const COL=['#c0282a','#3a6ad8','#2a8a4a','#d4af37'];
   VVISOLE.forEach((q,i)=>{const s=Math.max(2,q[7]);ents.push({k:'a3d',a3x:1,kind:'casa',c:q[4],px:q[0]-s+.8,py:q[1]-s+.8});ents.push({k:'a3d',a3x:1,kind:'torre',c:q[4],px:q[0]+s-.6,py:q[1]-s+.6})});
   let n=0;for(let y=0;y<N&&n<26;y+=2)for(let x=0;x<N&&n<26;x+=3)if(M[y][x]===4&&a3H(x,y,7)<.3){ents.push({k:'a3d',a3x:1,kind:'soldato',c:COL[n%4],px:x+.5,py:y+.5});n++}}
 /* ---- il vuoto ---- */
-Z.a3vuoto={n:T88('Il vuoto','The void'),lv:26,N:32,bg:'#020104',a:'#1a1424',b:'#161020',o:'#0a0610',wl:'#020104',wh:0,rd:['#2a1e44','#241a3a'],dist:1,nolamp:1,mus:'vv_guerra',a3z:1,
+Z.a3vuoto={n:T88('Il vuoto','The void'),lv:26,N:32,bg:'#020104',a:'#1a1424',b:'#161020',o:'#0a0610',wl:'#020104',wh:0,rd:['#2a1e44','#241a3a'],dist:1,nolamp:1,mus:'a3_ombra',a3z:1,
   gen:({n})=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x+.5-16,y+.5-16);M[y][x]=d<11.5?(d<3?4:0):9;DEC[y][x]=''}return[16,26]}};
 {const s0=a3Setup;a3Setup=function(){s0.apply(this,arguments);try{if(Zk==='a3vuoto')for(let i=0;i<12;i++){const a=i/12*6.283,r=12.5+a3H(i,9,1)*2;ents.push({k:'a3d',a3x:1,kind:'cubo',c:['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i%8],px:16+Math.cos(a)*r,py:16+Math.sin(a)*r})}}catch(_){}}}
 // le zone nuove contano come zone dell'atto anche per le altre parti del gioco (niente missioni, banner, morte)

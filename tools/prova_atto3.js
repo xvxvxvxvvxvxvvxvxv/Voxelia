@@ -84,6 +84,10 @@ PROVE.push(
   ['dopo: il memoriale con i nomi',`${NUOVA}${H}${FINE}await va('town');const m=ents.find(e=>e.k==='a3mem');if(!m)throw new Error('niente memoriale');act(m);await dorme(100);const t=(PA&&PA.tx)||'';for(const n of['Ugo','Aldric','Tommaso'])if(!t.includes(n))throw new Error('manca '+n+': '+t.slice(0,80))`],
   ['dopo: le porte della città funzionano',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');const n0=ents.filter(e=>e.k==='po').length;${FINE}await va('town');const n1=ents.filter(e=>e.k==='po').length;if(n1<n0)throw new Error('porte '+n0+' → '+n1)`],
   ['dopo: Mamma Rosa ricorda Tommaso',`${NUOVA}${H}${FINE}await va('in_house1');const r=npc('rosa');if(!r)throw new Error('manca Rosa');const h=npcHTML(r);if(/non sta mai fermo/.test(h)||!/Tommaso/.test(h))throw new Error('non ricorda Tommaso')`]);
+// 10.0 · le musiche (Task 6)
+PROVE.push(
+  ['musiche: i sette brani esistono e si generano',`${NUOVA}${H}const K=['a3_crepa','a3_guerra','a3_ugo','a3_ombra','a3_viandante','a3_funerale','a3_trono'];for(const k of K){const T=TRK[k];if(!T)throw new Error('manca '+k);songPrep(T);if(!T.bars||!T.bars.length)throw new Error('vuoto '+k)}`],
+  ['musiche: ogni zona della guerra ha il suo brano',`${NUOVA}${H}if(!/^a3_/.test(Z.a3ponti.mus)||!/^a3_/.test(Z.a3vuoto.mus))throw new Error(Z.a3ponti.mus+' '+Z.a3vuoto.mus);atto(2);await va('town');if(!/^a3_/.test(a3Mus()||''))throw new Error('in città in guerra: '+a3Mus())`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

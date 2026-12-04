@@ -28,7 +28,7 @@ function vvGen(r){return({H,gate,n})=>{const m=VVMAP[VVRM[r]];
   try{vvCapitolo(r)}catch(e){console.warn('Voxeliaverse',r,e)}
   return[sx,sy]}}
 for(const r of VVR){const m=VVMAP[VVRM[r]];
-  Z['vv_'+r]={n:VVPORTE[r].n,lv:20,N:m.N,a:m.col.a,b:m.col.b,o:m.col.o||'#8b8f99',bg:VVTINTA[r].bg,wl:m.col.o||'#8b8f99',wh:30,rd:['#a89a84','#9e917c'],gen:vvGen(r),dist:1,nolamp:1,mus:r==='occhi'?'notte':'citta',vvz:1,vvr:r}}
+  Z['vv_'+r]={n:VVPORTE[r].n,lv:20,N:m.N,a:m.col.a,b:m.col.b,o:m.col.o||'#8b8f99',bg:VVTINTA[r].bg,wl:m.col.o||'#8b8f99',wh:30,rd:['#a89a84','#9e917c'],gen:vvGen(r),dist:1,nolamp:1,mus:'vv_'+r,vvz:1,vvr:r}}
 // la «zona» dietro le porte murate: non ci si entra mai (le porte hanno un lucchetto che non si apre)
 Z.vvmuro={n:T88('Una porta murata','A walled door'),lv:0,N:9,int:1,bg:'#07050c',fl:'#3a2a3a',fl2:'#342634',wall:'#2a1e3a',lay:['#########','#.......#','#.......#','#.......#','####.####'],np:[],out:'vvriva'};
 const vvIn=()=>typeof Zk==='string'&&Zk.startsWith('vv');

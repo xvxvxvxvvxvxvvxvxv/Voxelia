@@ -66,6 +66,9 @@ const PROVE=[
   ['la guerra è tradotta',`${NUOVA}for(const k of[...VVGUERRA,VVCHI[0],VVCHI[1],...VVSFN])if(i18En(k)===k)throw new Error('non tradotto: '+k.slice(0,40))`],
   ['l\\u2019obiettivo alla Riva secca',`${NUOVA}${H}f7();vvO().pr=1;load('vvriva','town');P.alc={lib:0};if(!/libro/i.test(storyObj()))throw new Error('senza libro: '+storyObj());P.alc={lib:1};if(!/0\\/4/.test(storyObj()))throw new Error('con il libro: '+storyObj());
     vvO().p={ciamb:1,pietra:1,thal:1,occhi:1};if(!/uomo senza forma/i.test(storyObj()))throw new Error('con 4 pagine: '+storyObj())`],
+  ['le musiche nuove',`${NUOVA}const K=['vv_riva','vv_guerra','vv_ciamb','vv_pietra','vv_thal','vv_occhi'];for(const k of K){const T=TRK[k];if(!T||!T.sng||!T.parts)throw new Error('manca il brano '+k);
+      for(const p in T.parts){const q=T.parts[p];const tot=q.m.trim().split(/\\s+/).reduce((a,x)=>a+(+x.split(':')[1]),0);if(tot!==16*q.ch.length)throw new Error(k+' '+p+': battute sbagliate '+tot)}music(k)}
+    if(Z.vvriva.mus!=='vv_riva')throw new Error('la Riva non usa il suo brano');for(const r of VVR)if(Z['vv_'+r].mus!=='vv_'+r)throw new Error(r+' non usa il suo brano');if(FILMS.vv_prologo.mus!=='vv_guerra')throw new Error('il prologo non usa la guerra')`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

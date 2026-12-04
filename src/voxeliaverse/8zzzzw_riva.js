@@ -16,7 +16,7 @@ const VVPORTE={
   occhi:{ti:T88('E se Malakar non avesse spezzato la Corona?','What if Malakar had not broken the Crown?'),n:T88('La città degli occhi chiusi','The city of closed eyes'),c:'#6a2a8a'},
   menu:{ti:T88('Torna alla Corona','Back to the Crown'),n:T88('La porta della Corona','The Crown\'s door'),c:'#d4af37'}};
 const VVPOS={ciamb:[3,4],pietra:[6,2],thal:[10,2],occhi:[13,4],menu:[8,14]};
-Z.vvriva={n:T88('La Riva secca','The Dry Bank'),lv:20,N:17,bg:'#07050c',a:'#9a8462',b:'#927c5c',o:'#2a1e3a',wl:'#0d0a14',wh:1,rd:['#8a7a5a','#82724f'],gen:vvRivaGen,dist:1,nolamp:1,mus:'notte',vvz:1};
+Z.vvriva={n:T88('La Riva secca','The Dry Bank'),lv:20,N:17,bg:'#07050c',a:'#9a8462',b:'#927c5c',o:'#2a1e3a',wl:'#0d0a14',wh:1,rd:['#8a7a5a','#82724f'],gen:vvRivaGen,dist:1,nolamp:1,mus:'vv_riva',vvz:1};
 function vvRivaGen({n}){for(let y=0;y<n;y++)for(let x=0;x<n;x++){const bordo=!x||!y||x===n-1||y===n-1;M[y][x]=bordo?1:0;DEC[y][x]=''}
   // le porte stanno sul letto del fiume; il vuoto viola tutto intorno (i bordi)
   for(const r in VVPOS){const[x,y]=VVPOS[r];ents.push({k:'vvp',r,n:VVPORTE[r].n,px:x+.5,py:y+.5})}

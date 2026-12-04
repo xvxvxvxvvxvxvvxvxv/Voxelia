@@ -6,6 +6,17 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.2.1 — The right buttons for the controller and the keyboard (December 4, 2026)
+
+- **Key prompts follow what you're using.** Touch the controller and its buttons appear; press a key or move the mouse and the keyboard and mouse come back. The switch is instant.
+- **Your controller's symbols:** A/B/X/Y for Xbox, ✕/○/□/△ for PlayStation, the Nintendo buttons, with their colours. If you changed the keys in Settings → Controls it shows yours, for the keyboard too.
+- **Where it changes:** the bar and the wheel, the skill buttons, messages, hints (horse, digging, taming, 3D view, Tomorrow), the help and the loading-screen tips. In Italian and in English.
+- With the controller "key" becomes "button" and "WASD" becomes "left stick". Actions without a button of their own (Leaderboard, Players, some Tomorrow keys) point to the wheel button, from where you reach them.
+- Voxelia Studio and Settings stay as they were.
+- For developers: `node tools/prova_tasti.js` (16 tests).
+
+---
+
 ## 9.2.0 — The Voxeliaverse: real chapters, films, music and the war between realities (December 4, 2026)
 
 - **Real chapters in every Aldoria of "what if...".** Instead of "talk to two people and look at three lecterns", each reality has 7–9 steps: dialogues, places to reach, things to find, waves of enemies, a register to read, the boss and the page. **The objective is always written at the top**, with the count when needed, and there's a "!" above the person to listen to. Dialogues are read page by page, with the portrait, as in Act I.

@@ -5,6 +5,17 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.2.1 — I tasti giusti per il controller e per la tastiera (4 dicembre 2026)
+
+- **Le scritte dei tasti seguono quello che usi.** Se tocchi il controller compaiono i suoi pulsanti; se premi un tasto o muovi il mouse tornano tastiera e mouse. Il cambio è immediato.
+- **I simboli del tuo controller:** A/B/X/Y per Xbox, ✕/○/□/△ per PlayStation, i pulsanti Nintendo, con i loro colori. Se hai cambiato i tasti in Impostazioni → Comandi mostra quelli tuoi, anche per la tastiera.
+- **Dove cambia:** la barra e la ruota, i pulsanti delle abilità, i messaggi, i suggerimenti (cavallo, scavo, domare, vista 3D, Tomorrow), l'aiuto e i consigli della schermata di caricamento. In italiano e in inglese.
+- Col controller «tasto» diventa «pulsante» e «WASD» diventa «levetta sinistra». Le azioni senza un pulsante proprio (Classifica, Giocatori, alcuni tasti di Tomorrow) indicano il pulsante della ruota, da cui si raggiungono.
+- Voxelia Studio e Impostazioni restano come prima.
+- Per chi sviluppa: `node tools/prova_tasti.js` (16 prove).
+
+---
+
 ## 9.2.0 — Il Voxeliaverse: capitoli veri, filmati, musiche e la guerra fra le realtà (4 dicembre 2026)
 
 - **Capitoli veri in ogni Aldoria del «e se...».** Al posto di «parla con due persone e guarda tre leggii» ogni realtà ha 7–9 passi: dialoghi, posti da raggiungere, cose da trovare, ondate di nemici, un registro da leggere, il boss e la pagina. **L'obiettivo è sempre scritto in alto**, con il conto quando serve, e sopra la persona da ascoltare c'è il «!». I dialoghi si leggono a pagine, con il ritratto, come nell'Atto I.

@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.2.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.2.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -188,6 +188,10 @@ In menus, windows, dialogues and the pause menu a gold frame shows the chosen bu
 D-pad and press A to use it. Every action can be moved to another button in Settings → Controls → Controller (press
 **Change** and then the button; the buttons light up there when you press them, to try them out), with the right symbols
 for your controller, the stick dead zone, camera speed and direction, swapped sticks and vibration when you're hit.
+
+Key prompts follow what you're using: as soon as you touch the controller, the bar, the wheel, the skills, messages and
+hints show its buttons (with your controller's symbols and colours); as soon as you press a key or move the mouse, the
+keys come back.
 
 ### Phones and tablets
 On touch devices you get the **joystick** (bottom left, it starts where you touch), the **Strike**, **Lunge**,
@@ -1013,6 +1017,7 @@ node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeo
 node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
 node tools/prova_voxeliaverse.js  # the Voxeliaverse (9.1): old maps, Dry Bank, the four Aldorias, the ending
+node tools/prova_tasti.js          # key prompts for the controller and the keyboard (9.2.1)
 node tools/mappe_vecchie.js  # copies Aldoria's maps again from the old versions in releases/
 node tools/prova_missioni.js  # side quests in line with the new Story (9.0.4)
 node tools/prova_aldoria.js  # Aldoria changes with the story (9.0): phases, river, characters, earthquakes, book A502

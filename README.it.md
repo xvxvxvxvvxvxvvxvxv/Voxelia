@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 9.2.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 9.2.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -188,6 +188,10 @@ levetta o la croce e lo premi con A. Ogni azione si sposta su un altro pulsante 
 (premi **Cambia** e poi il pulsante; lì i pulsanti si illuminano quando li premi, per provarli), con i simboli giusti per il
 tuo controller, la zona morta delle levette, velocità e verso della telecamera, levette scambiate e vibrazione quando
 vieni colpito.
+
+Le scritte dei tasti seguono quello che usi: appena tocchi il controller la barra, la ruota, le abilità, i messaggi e i
+suggerimenti mostrano i suoi pulsanti (con i simboli e i colori del tuo controller); appena premi un tasto o muovi il
+mouse tornano i tasti.
 
 ### Telefoni e tablet
 Sui dispositivi touch compaiono il **joystick** (in basso a sinistra, parte dal punto in cui tocchi), i pulsanti
@@ -1004,6 +1008,7 @@ node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, cu
 node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bottino, nomi in inglese
 node tools/prova_modelli.js  # ogni personaggio, nemico ed equipaggiamento dell'eroe confrontato con un disegno esatto (9.0.3)
 node tools/prova_voxeliaverse.js  # il Voxeliaverse (9.1): mappe vecchie, Riva secca, le quattro Aldorie, il finale
+node tools/prova_tasti.js          # le scritte dei tasti col controller e con la tastiera (9.2.1)
 node tools/mappe_vecchie.js  # ricopia le mappe di Aldoria dalle versioni vecchie in releases/
 node tools/prova_missioni.js  # le missioni secondarie allineate alla Storia nuova (9.0.4)
 node tools/prova_aldoria.js  # Aldoria che cambia con la storia (9.0): fasi, fiume, personaggi, terremoti, libro A502

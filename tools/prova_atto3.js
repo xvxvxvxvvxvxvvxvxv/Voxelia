@@ -7,7 +7,7 @@ const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),FILT
 const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;SET.cine=0;SET.lang='it';begin(1,null);try{cl()}catch(e){}`;
 // H: dorme; FILM: i filmati partono e finiscono subito (si segna quali); atto(s): Storia finita, Voxeliaverse finito, Atto III al passo s;
 // va(z): entra nella zona z e aspetta; uccidi(): fa morire i nemici dell'atto presenti; dici(): ascolta il dialogo del passo fino in fondo
-const H=`const dorme=(ms)=>new Promise(r=>setTimeout(r,ms||80));window.__film=[];
+const H=`const dorme=(ms)=>new Promise(r=>setTimeout(r,ms||80));window.__film=[];window.__fp0=window.__fp0||filmPlay;window.__err=window.__err||[];
   filmPlay=function(id,cb){window.__film.push(id);if(cb)setTimeout(cb,0)};
   const atto=(s,o)=>{P.te=2;P.st=6;P.a88=Object.assign(P.a88||{},{s:8});P.vv={fin:1,p:{ciamb:1,pietra:1,thal:1,occhi:1},pr:1,c:{}};P.a3=Object.assign({s:s|0,kc:0,got:[],dead:{}},o||{})};
   const va=async(z)=>{load(z);await dorme(250)};
@@ -88,10 +88,23 @@ PROVE.push(
 PROVE.push(
   ['musiche: i sette brani esistono e si generano',`${NUOVA}${H}const K=['a3_crepa','a3_guerra','a3_ugo','a3_ombra','a3_viandante','a3_funerale','a3_trono'];for(const k of K){const T=TRK[k];if(!T)throw new Error('manca '+k);songPrep(T);if(!T.bars||!T.bars.length)throw new Error('vuoto '+k)}`],
   ['musiche: ogni zona della guerra ha il suo brano',`${NUOVA}${H}if(!/^a3_/.test(Z.a3ponti.mus)||!/^a3_/.test(Z.a3vuoto.mus))throw new Error(Z.a3ponti.mus+' '+Z.a3vuoto.mus);atto(2);await va('town');if(!/^a3_/.test(a3Mus()||''))throw new Error('in città in guerra: '+a3Mus())`]);
+// 10.0 · i filmati e i titoli (Task 7)
+PROVE.push(
+  ['filmati: ogni inquadratura si disegna e il filmato finisce',`${NUOVA}${H}atto(3);await va('town');const F0=window.__fp0;for(const id of A3FILM){if(!FILMS[id])throw new Error('manca '+id);let ok=0;F0(id,()=>ok=1);await dorme(150);
+      let a=0;for(const s of FILMS[id].L){if(!CN)break;CN.t=a+Math.min(s.d-.2,2.2);await dorme(160);CN&&(CN.t=a+s.d-.15);await dorme(120);a+=s.d}if(CN)cineSkip();await dorme(400);if(!ok)throw new Error(id+' non finisce');
+      if(window.__err.length)throw new Error(id+': '+window.__err[0])}`],
+  ['filmati: nessun attore doppio',`${NUOVA}${H}for(const id of A3FILM)FILMS[id].L.forEach((s,i)=>{const ids=(s.act||[]).map(a=>a.id);if(new Set(ids).size!==ids.length)throw new Error(id+'#'+i+' attori doppi: '+ids);for(const a of s.act||[])if(a.n&&!(s.drop||[]).includes(a.n))throw new Error(id+'#'+i+' '+a.n+' non è tolto dal palco')})`],
+  ['filmati: il Viandante si svela solo alla fine',`${NUOVA}${H}const re=/Viandante|Wanderer/;const k=A3FILM.indexOf('a3_rivela');for(const id of A3FILM.slice(0,k))for(const s of FILMS[id].L)if(re.test((s.tx||'')+(s.who||'')))throw new Error(id+': '+s.tx);
+    for(const T of A3S)if(re.test((T.tx||'')+(T.ob||'')+(T.ti||'')))throw new Error('passo: '+T.ob);for(const k2 of Object.keys(E).filter(q=>q.startsWith('a3_')))if(re.test(E[k2].n))throw new Error('nemico '+k2);if(!FILMS.a3_rivela.L.some(s=>re.test(s.who||'')))throw new Error('la rivelazione non lo nomina')`],
+  ['filmati: il discorso del Viandante è intero',`${NUOVA}${H}const t=FILMS.a3_rivela.L.map(s=>s.tx).join(' ');for(const f of['Non sono io il cattivo','VOI CREDETE CHE SIA IO IL MOSTRO','con le vostre stesse mani','per secoli','tutto il male che avete causato','soltanto il giudice','MORIRETE TUTTI PER QUELLO CHE AVETE FATTO','1.934.328','estinzione','il reset di tutte le realtà fino alla seguente','porre fine al loop','ormai è tardi','NULLA','siete nati per uccidere','Per mio fratello. Per Ugo. Per il piccolo Tommaso'])if(!t.includes(f))throw new Error('manca: '+f)`],
+  ['filmati: titoli, funerali, trono e «Continua», poi Aldoria',`${NUOVA}${H}const i=A3S.findIndex(q=>q.end);atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');await dorme(500);if(!a3O().fin)throw new Error('non finito');
+    if(!$('a3tit')||$('a3tit').style.display==='none')throw new Error('niente titoli');if(!$('a3tit').textContent.includes('Tommaso'))throw new Error('i titoli non ricordano i caduti');a3TitoliSalta();await dorme(200);
+    if(!window.__film.includes('a3_dopo')||!window.__film.includes('a3_trono'))throw new Error('filmati: '+window.__film);if(!$('a3cont')||$('a3cont').style.display==='none')throw new Error('niente «Continua»');a3ContinuaFine();await dorme(1500);if(Zk!=='town')throw new Error('zona '+Zk)`],
+  ['filmati: si rivedono dal menu',`${NUOVA}${H}for(const id of A3FILM)fMark(id);filmMenu();const t=$('fmenu').textContent;if(!/Atto III/.test(t))throw new Error('niente sezione');filmMenuClose()`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;
-  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));
+  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(m.type()==='warning'&&/Atto III/.test(m.text()))err.push(m.text().slice(0,160))});
     await p.goto(FILE);await p.waitForTimeout(1200);
     try{await p.evaluate('(async()=>{'+code+'})()')}catch(e){err.push(e.message.split('\n')[0])}
     if(err.length){ko=1;console.log('✗ '+n+' — '+err.join(' | '))}else console.log('✓ '+n);await p.close()}

@@ -5,6 +5,22 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.2.0 — Il Voxeliaverse: capitoli veri, filmati, musiche e la guerra fra le realtà (4 dicembre 2026)
+
+- **Capitoli veri in ogni Aldoria del «e se...».** Al posto di «parla con due persone e guarda tre leggii» ogni realtà ha 7–9 passi: dialoghi, posti da raggiungere, cose da trovare, ondate di nemici, un registro da leggere, il boss e la pagina. **L'obiettivo è sempre scritto in alto**, con il conto quando serve, e sopra la persona da ascoltare c'è il «!». I dialoghi si leggono a pagine, con il ritratto, come nell'Atto I.
+  - **Il trono del Ciambellano:** Ugo ti prende per un pellegrino, Lia ti manda a cercare le tre candele bianche della Luce, otto guardiani del culto difendono il tempio, e nel registro del culto scopri che il vecchio Re è stato avvelenato. Alla fontana senti il Ciambellano parlare con l'Occhio.
+  - **La Regina di Pietra:** Marcus ti arresta, Tommaso ti fa uscire di cella, i tre pozzi murati contano a voce bassa, Elara ti vieta di aprirli. Con il piccone di Nino apri il pozzo grande.
+  - **Thalassa sommersa:** al balcone ci sono i due Re insieme. Poi i relitti verdi sulla riva, la lettera mai spedita del Moreau, gli uomini-pesce, e la campana di giada di Malakar.
+  - **La città degli occhi chiusi:** Marcus ti prende per un fantasma, prendi la chiave alle guardie cieche e liberi Malakar dalla cella, poi spegni i quattro lumi dell'Occhio.
+- **I filmati.** Un **prologo** la prima volta che arrivi alla Riva secca: centinaia di realtà sospese nel vuoto come isole, eserciti che marciano sui ponti fra l'una e l'altra, isole che si spengono, e un'ombra enorme ai margini che non si vede mai bene. Poi un filmato all'arrivo, uno a metà e uno alla fine di ogni Aldoria: il Ciambellano alla fontana, l'arresto, i due Re sul balcone, Malakar che spezza la Corona. Si rivedono da «Prologo e filmati».
+- **La guerra fra le realtà.** L'uomo senza forma, alla Riva secca, racconta delle Aldorie che combattono e di quelle già cadute: «Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri per sconfiggerlo.» Puoi chiedergli **«Sconfiggere chi?»**, e lui risponde: «Non ancora. Scoprire chi è sarà una rivelazione pesante, e non so se tu sarai pronto a riceverla.» Dopo ogni pagina ti svela un pezzo in più, di sé e della guerra.
+- **Sei brani nuovi:** la Riva secca, la guerra (nel prologo) e uno per ogni Aldoria.
+- Alla Riva secca anche lì l'obiettivo è scritto in alto (trova il libro, apri una porta, ascolta l'ultima pagina).
+- Chi aveva già fatto una realtà nella 9.1 la rifà con i passi nuovi, ma tiene la pagina e non riprende la ricompensa due volte.
+- Per chi sviluppa: `node tools/prova_voxeliaverse.js` (31 prove).
+
+---
+
 ## 9.1.0 — Il Voxeliaverse rifatto: le Aldorie del «e se...» (4 dicembre 2026)
 
 Il Voxeliaverse adesso continua la storia. Al posto della stanza dietro la Corona e delle realtà fatte a caso ci sono le Aldorie in cui la storia è andata in un altro modo, costruite con le mappe vere delle versioni vecchie del gioco.

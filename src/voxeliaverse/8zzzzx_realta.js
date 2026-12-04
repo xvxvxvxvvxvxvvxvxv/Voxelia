@@ -203,6 +203,8 @@ const VVGEN={ciamb:T88('In questa realtà nessuno ti conosce. Ti guardano come s
   else if(e.kind==='pozzo')L=[[-.45,-.45,0,.9,.9,5,'#8a8a94'],[-.4,-.4,5,.8,.8,.6,'#c8c4b8'],[-.06,.42,2,.12,.04,2,'#3a2a2a'],[-.05,-.05,5.6,.1,.1,2+f*2,'#c8a8ff',1.5]];
   else if(e.kind==='relitto')L=[[-.35,-.12,0,.7,.24,1.6,'#2a8a6a'],[-.25,-.1,1.6,.5,.2,.6,'#3aa07a'],[-.1,.13,.6,.2,.02,.6,'#d4af37'],[-.03,-.03,2.2,.06,.06,1+f,'#9affd8',1.5]];
   else if(e.kind==='lume')L=[[-.06,-.06,0,.12,.12,22,'#2a1a1a'],[-.2,-.2,22,.4,.4,4,'#3a1a1a'],[-.14,.0,23,.28,.22,2.4,'#ff2a2a',1.8],[-.05,.21,23.6,.1,.02,1.2,'#1a0a0a']];
-  else L=[[-.05,-.05,0,.1,.1,3.4,'#f4f0e0'],[-.03,-.03,3.4,.06,.06,.8+f*.4,'#fff6d8',1.8],[-.15,-.15,0,.3,.3,.15,'#c8b898']];
+  else L=[[-.08,-.08,0,.16,.16,9,'#f4f0e0'],[-.05,-.05,9,.1,.1,1.6+f,'#fff6d8',1.9],[-.2,-.2,0,.4,.4,.3,'#c8b898']];
+  // sopra ogni cosa da prendere, una scintilla che si vede da lontano
+  if(e.k==='vvo')L=L.concat([[-.07,-.07,26+Math.sin(t*3+e.i)*2,.14,.14,.6,'#d8c8ff',2],[-.03,-.03,24+Math.sin(t*3+e.i)*2,.06,.06,4,'#c8a8ff',1.6]]);
   drawL(L.length>4?isoOrder(L,0):L,e.px,e.py,0)}}
 [['Fine','Done'],['Continua','Continue'],['Ascolta','Listen']].forEach(([a,b])=>T88(a,b));

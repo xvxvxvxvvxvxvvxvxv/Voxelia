@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 9.1.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 9.2.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -981,6 +981,8 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `corona/8zzzzu_cuore89.js` | Il Cuore della Corona rifatto (8.9): le sei stanze degli enigmi, l'Eco come guida, il settimo frammento e il suo filmato |
 | `voxeliaverse/8zzzzv_mappe.js` | Le mappe di Aldoria delle versioni 2.0, 4.0, 5.1 e 6.0, come dati (scritto da `tools/mappe_vecchie.js`) |
 | `voxeliaverse/8zzzzw_riva.js` | La Riva secca: l'uomo senza forma, le quattro porte, l'entrata dalla settima gemma e dopo il filmato, il finale «L'ultima pagina» |
+| `voxeliaverse/8zzzzv_musiche.js` | I sei brani del Voxeliaverse (9.2): la Riva secca, la guerra, le quattro Aldorie |
+| `voxeliaverse/8zzzzy_filmati.js` | I filmati del Voxeliaverse (9.2): il prologo della guerra fra le realtà, arrivo, metà e fine di ogni Aldoria |
 | `voxeliaverse/8zzzzx_realta.js` | Le quattro Aldorie del «e se...»: le mappe vecchie ricostruite, le porte murate, i capitoli (persone, indizi, boss, pagine) |
 | `sistemi/8zzzzh_menu.js` | Il menu si adatta alla finestra: la Corona riempie lo schermo, le altre schermate si rimpiccioliscono invece di scorrere |
 | `sistemi/8zzzzi_avvisi.js` | Le scritte del gioco (eventi, cibo attivo, guerre…) non coprono il riquadro dell'eroe, le finestre e la fine della battaglia |

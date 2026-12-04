@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.1.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.2.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -978,6 +978,8 @@ a translation of their own. The game's logic never sees the translation.
 | `corona/8zzzzu_cuore89.js` | The Heart of the Crown remade (8.9): the six puzzle rooms, the Echo as a guide, the seventh fragment and its cutscene |
 | `voxeliaverse/8zzzzv_mappe.js` | The maps of Aldoria from versions 2.0, 4.0, 5.1 and 6.0, as data (written by `tools/mappe_vecchie.js`) |
 | `voxeliaverse/8zzzzw_riva.js` | The Dry Bank: the formless man, the four doors, the entrance from the seventh gem and after the film, the ending "The last page" |
+| `voxeliaverse/8zzzzv_musiche.js` | The six tracks of the Voxeliaverse (9.2): the Dry Bank, the war, the four Aldorias |
+| `voxeliaverse/8zzzzy_filmati.js` | The films of the Voxeliaverse (9.2): the prologue of the war between realities, arrival, middle and end of each Aldoria |
 | `voxeliaverse/8zzzzx_realta.js` | The four Aldorias of "what if...": the old maps rebuilt, the walled doors, the chapters (people, clues, bosses, pages) |
 | `sistemi/8zzzzh_menu.js` | The menu fits the window: the Crown fills the screen, the other screens shrink instead of scrolling |
 | `sistemi/8zzzzi_avvisi.js` | The game's on-screen labels (events, active food, wars…) don't cover the hero box, windows or the end of battle |

@@ -6,6 +6,22 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.2.0 — The Voxeliaverse: real chapters, films, music and the war between realities (December 4, 2026)
+
+- **Real chapters in every Aldoria of "what if...".** Instead of "talk to two people and look at three lecterns", each reality has 7–9 steps: dialogues, places to reach, things to find, waves of enemies, a register to read, the boss and the page. **The objective is always written at the top**, with the count when needed, and there's a "!" above the person to listen to. Dialogues are read page by page, with the portrait, as in Act I.
+  - **The Chamberlain's throne:** Ugo takes you for a pilgrim, Lia sends you to find the three white candles of the Light, eight cult guardians defend the temple, and in the cult's register you find out that the old King was poisoned. At the fountain you hear the Chamberlain talking to the Eye.
+  - **The Stone Queen:** Marcus arrests you, Tommaso gets you out of the cell, the three walled wells count in low voices, Elara forbids you to open them. With Nino's pickaxe you open the big well.
+  - **Thalassa sunken:** the two Kings are together on the balcony. Then the green wrecks on the bank, the Moreau's letter never sent, the fish-men, and Malakar's jade bell.
+  - **The city of closed eyes:** Marcus takes you for a ghost, you take the key from the blind guards and free Malakar from his cell, then put out the four lamps of the Eye.
+- **The films.** A **prologue** the first time you reach the Dry Bank: hundreds of realities floating in the void like islands, armies marching on the bridges between them, islands going dark, and an enormous shadow at the edges that you never see clearly. Then a film on arrival, one halfway through and one at the end of each Aldoria: the Chamberlain at the fountain, the arrest, the two Kings on the balcony, Malakar breaking the Crown. You can watch them again from "Prologue and films".
+- **The war between realities.** On the Dry Bank, the formless man tells you about the Aldorias that are fighting and those that have already fallen: "It's still too early for you. First I must show you some things. Then we will join the others to defeat it." You can ask him **"Defeat whom?"**, and he answers: "Not yet. Finding out who it is will be a heavy revelation, and I don't know if you will be ready to receive it." After each page he reveals a little more, about himself and the war.
+- **Six new tracks:** the Dry Bank, the war (in the prologue) and one for each Aldoria.
+- On the Dry Bank too the objective is written at the top (find the book, open a door, listen to the last page).
+- Anyone who had already done a reality in 9.1 does it again with the new steps, but keeps the page and doesn't get the reward twice.
+- For developers: `node tools/prova_voxeliaverse.js` (31 tests).
+
+---
+
 ## 9.1.0 — The Voxeliaverse rebuilt: the Aldorias of "what if..." (December 4, 2026)
 
 The Voxeliaverse now continues the story. Instead of the room behind the Crown and the random realities, there are the Aldorias where the story went another way, built with the real maps of the old versions of the game.

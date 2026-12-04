@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-165 versions, newest first.
+166 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [9.2.0](voxelia_v9.2.0.html) | December 4, 2026 | The Voxeliaverse: real chapters with objectives, films, six new tracks, the war between realities | 4,726 KB |
 | [9.1.0](voxelia_v9.1.0.html) | December 4, 2026 | The Voxeliaverse rebuilt: the Aldorias of "what if..." on the maps of versions 2.0, 4.0, 5.1 and 6.0 | 4,682 KB |
 | [9.0.5](voxelia_v9.0.5.html) | December 4, 2026 | The hero swings their arms while walking | 4,662 KB |
 | [9.0.4](voxelia_v9.0.4.html) | December 4, 2026 | Side quests follow the new Story: no more "The barred gate", quests in closed dungeons wait | 4,660 KB |

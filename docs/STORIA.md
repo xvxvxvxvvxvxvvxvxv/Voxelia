@@ -241,6 +241,7 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | C-20 | Il Cuore della Corona: le sei stanze degli enigmi, con l'Eco come guida | tutte e sei le schegge |
 | C-30 | Il settimo frammento, quello dei Fondatori: "Il mondo si scompone" | sei stanze risolte (`cu9().f7`) |
 | C-40 | La Riva secca e le quattro Aldorie del «e se...» (mappe delle versioni 2.0, 4.0, 5.1, 6.0) | settima gemma nel menu; porte aperte con il libro A502 (`P.alc.lib`) |
+| C-45 | La guerra fra le realtà: il prologo del Voxeliaverse (centinaia di realtà contro un nemico comune, un'ombra che non si vede mai bene); l'uomo senza forma: «Per te è ancora presto». «Sconfiggere chi?» «Non ancora. Scoprire chi è sarà una rivelazione pesante.» | prima volta alla Riva secca (`P.vv.pr`); il dialogo (`P.vv.q`) |
 | C-50 | «L'ultima pagina»: l'uomo senza forma spiega il fiume e il confine; aggancio all'Atto III | le quattro pagine (`P.vv.p`) → `P.vv.fin` |
 
 ### L · Capitoli laterali (si fanno in parallelo)

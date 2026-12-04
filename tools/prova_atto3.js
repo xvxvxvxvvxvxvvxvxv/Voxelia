@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+/* Prove dell'Atto III · La guerra delle realtà (10.0). Uso, dalla cartella del progetto:
+   sh build.sh && node tools/prova_atto3.js [parte del nome]   */
+const path=require('path');
+let chromium;try{({chromium}=require('playwright'))}catch(e){console.error('✗ manca Playwright: npm i -D playwright && npx playwright install chromium');process.exit(2)}
+const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),FILTRO=process.argv[2]||'';
+const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;SET.cine=0;SET.lang='it';begin(1,null);try{cl()}catch(e){}`;
+// H: dorme; FILM: i filmati partono e finiscono subito (si segna quali); atto(s): Storia finita, Voxeliaverse finito, Atto III al passo s;
+// va(z): entra nella zona z e aspetta; uccidi(): fa morire i nemici dell'atto presenti; dici(): ascolta il dialogo del passo fino in fondo
+const H=`const dorme=(ms)=>new Promise(r=>setTimeout(r,ms||80));window.__film=[];
+  filmPlay=function(id,cb){window.__film.push(id);if(cb)setTimeout(cb,0)};
+  const atto=(s,o)=>{P.te=2;P.st=6;P.a88=Object.assign(P.a88||{},{s:8});P.vv={fin:1,p:{ciamb:1,pietra:1,thal:1,occhi:1},pr:1,c:{}};P.a3=Object.assign({s:s|0,kc:0,got:[],dead:{}},o||{})};
+  const va=async(z)=>{load(z);await dorme(250)};
+  const nemici=()=>ents.filter(e=>e.k==='en'&&e.a3k);
+  const uccidi=()=>{for(const e of nemici()){e.hp=0;kill(e)}};
+  const dici=async()=>{a3Talk();await dorme(30);for(let i=0;i<40&&A3SAY;i++){a3Page();await dorme(5)}await dorme(30)};
+  const npc=id=>ents.find(e=>e.k==='npc'&&e.nid===id);`;
+const PROVE=[
+  ['non parte prima del finale del Voxeliaverse',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');if(a3On())throw new Error('a3On vero senza il Voxeliaverse');if(window.__film.some(f=>f.startsWith('a3_')))throw new Error('è partito '+window.__film)`],
+  ['dopo il finale parte con la crepa in città',`${NUOVA}${H}atto(0);await va('town');await dorme(400);if(a3O().s<1)throw new Error('passo '+a3O().s);if(FILMS.a3_crepa&&!window.__film.includes('a3_crepa'))throw new Error('niente filmato: '+window.__film)`],
+  ['il dialogo avanza solo con la persona giusta',`${NUOVA}${H}atto(1);await va('town');const sf=npc('senzaforma');if(!sf)throw new Error('l\\'uomo senza forma non è alla crepa');
+    if(Math.hypot(sf.px-36.5,sf.py-36.5)>5)throw new Error('lontano dalla crepa: '+sf.px+','+sf.py);const u=npc('ugo');if(u&&/a3Talk/.test(npcHTML(u)))throw new Error('Ugo offre il dialogo del passo');
+    if(!/a3Talk/.test(npcHTML(sf)))throw new Error('niente «Ascolta»');await dici();if(a3O().s!==2)throw new Error('passo '+a3O().s)`],
+  ['una battaglia conta i nemici e avanza',`${NUOVA}${H}atto(2);await va('town');const T=a3T();if(T.t!=='kill')throw new Error('il passo 2 non è una battaglia');if(!nemici().length)throw new Error('nessun nemico');
+    for(let i=0;i<60&&a3O().s===2;i++){uccidi();await dorme(20)}if(a3O().s!==3)throw new Error('passo '+a3O().s+', contati '+a3O().kc+'/'+T.n);if(a3O().kc)throw new Error('il conto non riparte')`],
+  ['uscire e rientrare fa ripartire la battaglia',`${NUOVA}${H}atto(2);await va('town');uccidi();await dorme(30);if(!a3O().kc)throw new Error('non ha contato');await va('in_tavern');await va('town');
+    if(a3O().kc!==0)throw new Error('conto rimasto a '+a3O().kc);if(!nemici().length)throw new Error('nessun nemico al ritorno')`],
+  ['morire in battaglia: si riparte senza perdere niente',`${NUOVA}${H}atto(2);await va('town');uccidi();await dorme(30);const g=P.g;P.hp=0;die();await dorme(1500);
+    if(P.hp<P.mx)throw new Error('vita '+P.hp);if(a3O().s!==2||a3O().kc!==0)throw new Error('passo/conto '+a3O().s+'/'+a3O().kc);if(P.g<g)throw new Error('monete perse');if(Zk!=='town')throw new Error('zona '+Zk)`],
+  ['obiettivo in alto e il «!»',`${NUOVA}${H}atto(3);await va('town');const o=storyObj();if(!/Atto III/.test(o)||!/Malakar/.test(o))throw new Error(o);await va('in_castle');npcMarks();const m=npc('malakar_re');if(!m||m.qm!=='!')throw new Error('niente «!» su Malakar')`],
+  ['Elara è al castello quando serve',`${NUOVA}${H}atto(5);await va('in_castle');if(!npc('elara'))throw new Error('manca Elara');await dici();if(a3O().s!==6)throw new Error('passo '+a3O().s)`],
+  ['i filmati dei caduti segnano chi muore',`${NUOVA}${H}const i=A3S.findIndex(q=>q.dead==='tommaso');atto(i);await va('town');await dorme(400);if(!a3O().dead.tommaso)throw new Error('Tommaso non risulta caduto');if(a3O().s!==i+1)throw new Error('passo '+a3O().s)`],
+  ['chi è caduto non torna',`${NUOVA}${H}atto(A3S.length-3,{dead:{ugo:1,tommaso:1,aldric:1}});await va('town');if(npc('ugo')||npc('tommaso'))throw new Error('ancora in città');await va('cas_prigioni');if(npc('aldric_p'))throw new Error('Aldric ancora in cella')`],
+  ['la crepa porta alla battaglia della Riva',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='vvriva');atto(i,{dead:{tommaso:1}});await va('town');const po=ents.find(e=>e.k==='a3po');if(!po)throw new Error('nessun portale nella piazza');
+    act(po);await dorme(900);if(Zk!=='vvriva')throw new Error('zona '+Zk);if(!nemici().length)throw new Error('nessun nemico sulla Riva');if(npc('senzaforma'))throw new Error('l\\'uomo senza forma è sulla Riva')`]];
+// 10.0 · i compagni (Task 2)
+PROVE.push(
+  ['compagni: nella prima battaglia due soldati',`${NUOVA}${H}stFix().b={};atto(2);await va('town');const C=ents.filter(e=>e.a3c);if(C.length!==2||!C.every(e=>/^guardia/.test(e.nid)))throw new Error('compagni: '+C.map(e=>e.nid))`],
+  ['compagni: alle mura ci sono tutti i radunati',`${NUOVA}${H}stFix().b={};const i=A3S.findIndex((q,j)=>q.t==='kill'&&j>5);atto(i);await va('town');const C=ents.filter(e=>e.a3c).map(e=>e.nid);
+    for(const id of['malakar_re','aldric_p','lia','ugo'])if(!C.includes(id))throw new Error('manca '+id+': '+C);if(C.includes('elara'))throw new Error('Elara combatte')`],
+  ['compagni: seguono l\'eroe',`${NUOVA}${H}const i=A3S.findIndex((q,j)=>q.t==='kill'&&j>5);atto(i);await va('town');ents=ents.filter(e=>!(e.k==='en'));const c=ents.find(e=>e.nid==='malakar_re');
+    const sp=a3Spot(P.px+7,P.py)||a3Spot(P.px-7,P.py);P.px=sp[0];P.py=sp[1];P.path=[];const d0=Math.hypot(c.px-P.px,c.py-P.py);await dorme(2500);const d1=Math.hypot(c.px-P.px,c.py-P.py);if(!(d1<d0-1.5))throw new Error('distanza '+d0.toFixed(1)+' → '+d1.toFixed(1))`],
+  ['compagni: colpiscono e abbattono un nemico',`${NUOVA}${H}const i=A3S.findIndex((q,j)=>q.t==='kill'&&j>5);atto(i);await va('town');P.hp=P.mx=1e9;const kc=a3O().kc;for(const e of nemici()){e.hp=Math.min(e.hp,40)}await dorme(4000);
+    if(a3O().kc<=kc)throw new Error('nessun nemico abbattuto dai compagni ('+kc+'→'+a3O().kc+')')`],
+  ['compagni: i caduti non combattono',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3ponti');atto(i,{dead:{tommaso:1,aldric:1}});await va('town');a3O().kc=0;const C=a3Squad().map(c=>c.id);if(C.includes('aldric_p'))throw new Error('Aldric caduto combatte');if(!C.includes('ugo'))throw new Error('manca Ugo')`],
+  ['compagni: gli alleati risparmiati combattono col loro aspetto',`${NUOVA}${H}const d=Object.keys(DG).find(k=>DG[k].boss&&E[DG[k].boss]);stFix().b={[d]:1};const i=A3S.findIndex((q,j)=>q.t==='kill'&&j>5);atto(i);await va('town');
+    const a=ents.find(e=>e.a3c&&e.nid==='al48_'+d);if(!a)throw new Error('alleato assente');if(a.m!==E[DG[d].boss].m)throw new Error('aspetto diverso');if(ents.some(e=>e.a3c&&/^guardia/.test(e.nid)))throw new Error('ci sono anche i soldati')`],
+  ['compagni: fuori dalle battaglie non ci sono',`${NUOVA}${H}atto(3);await va('town');if(ents.some(e=>e.a3c))throw new Error('compagni fuori battaglia')`]);
+// 10.0 · i nemici e l'ombra (Task 3)
+PROVE.push(
+  ['nemici: hanno tutti un modello e si disegnano',`${NUOVA}${H}atto(3);await va('town');const T=Object.keys(E).filter(k=>k.startsWith('a3_'));if(T.length<8)throw new Error('pochi tipi: '+T);
+    for(const k of T){if(!E[k].m||!E[k].m.length)throw new Error('senza modello: '+k);const e=a3Mk(k,P.px|0,(P.py|0)+2);ents.push(e)}await dorme(400)`],
+  ['nemici: la forza segue il livello dell\'eroe',`${NUOVA}${H}atto(3);await va('town');P.lv=5;const a=a3Mk('a3_cav',30,30);P.lv=40;const b=a3Mk('a3_cav',30,30);if(!(b.mx>a.mx*2))throw new Error(a.mx+' → '+b.mx)`],
+  ['ombra: tre fasi',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');const o=ents.find(e=>e.a3b);if(!o)throw new Error('niente ombra');if(o.t!=='a3_ombra')throw new Error(o.t);
+    if(a3Fase(o)!==1)throw new Error('fase iniziale '+a3Fase(o));o.hp=o.mx*.6;await dorme(300);if(a3Fase(o)!==2)throw new Error('fase a 60%: '+a3Fase(o));o.hp=o.mx*.3;await dorme(300);if(a3Fase(o)!==3)throw new Error('fase a 30%: '+a3Fase(o));
+    if(/Viandante|Wanderer/.test(o.n))throw new Error('il nome svela il Viandante')`],
+  ['ombra: in fase 1 chiama altre realtà',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');const n0=ents.filter(e=>e.k==='en').length;await dorme(7500);if(!(ents.filter(e=>e.k==='en').length>n0))throw new Error('nessuna evocazione')`]);
+const sel=PROVE.filter(([n])=>n.includes(FILTRO));
+if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
+(async()=>{const b=await chromium.launch();let ko=0;
+  for(const[n,code]of sel){const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));
+    await p.goto(FILE);await p.waitForTimeout(1200);
+    try{await p.evaluate('(async()=>{'+code+'})()')}catch(e){err.push(e.message.split('\n')[0])}
+    if(err.length){ko=1;console.log('✗ '+n+' — '+err.join(' | '))}else console.log('✓ '+n);await p.close()}
+  await b.close();if(ko){console.log('Qualcosa non va.');process.exit(1)}console.log('Tutto a posto ('+sel.length+' prove).')})();

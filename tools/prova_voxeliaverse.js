@@ -27,15 +27,6 @@ const PROVE=[
   ['i personaggi delle realtà si raggiungono',`${NUOVA}${H}f7();for(const r of VVR){load('vv_'+r,'vvriva');try{cl()}catch(_){}const L=ents.filter(e=>e.k==='npc');if(!L.length)throw new Error(r+': nessun personaggio');for(const e of L)if(!arriva(e))throw new Error(r+': '+e.nid+' non si raggiunge')}`],
   ['niente missioni secondarie nelle realtà',`${NUOVA}${H}f7();P.lv=30;for(const r of VVR){load('vv_'+r,'vvriva');for(const e of ents.filter(q=>q.k==='npc'))if(qAvail(e.nid))throw new Error(r+': '+e.nid+' offre '+qAvail(e.nid))}`],
   ['morire in una realtà riporta alla Riva',`${NUOVA}${H}f7();P.alc={lib:1};load('vv_occhi','vvriva');try{cl()}catch(_){}const g=P.g,x=P.xp;P.hp=0;die();await new Promise(z=>setTimeout(z,1500));try{cl()}catch(_){}if(Zk!=='vvriva')throw new Error('si risveglia in '+Zk);if(P.hp<=0||P.g!==g||P.xp!==x)throw new Error('ha perso qualcosa');if(!started)throw new Error('la partita è finita')`],
-  ['i capitoli si fanno fino alla pagina',`${NUOVA}${H}f7();P.alc={lib:1};P.lv=30;recalc();DEV.god=1;for(const r of VVR){load('vv_'+r,'vvriva');try{cl()}catch(_){}const C=VVC[r],boss=()=>ents.find(e=>e.vvb===r);
-      if(boss())throw new Error(r+': il boss c\\u2019è da subito');const ids=Object.keys(C.t);for(const id of ids){const e=ents.find(q=>q.nid===id);if(!e)throw new Error(r+': manca '+id);if(!arriva(e))throw new Error(r+': '+id+' non si raggiunge');PA=e;act(e);pn('npc');cl()}
-      await new Promise(z=>setTimeout(z,120));if(boss())throw new Error(r+': il boss arriva prima degli indizi');const I=ents.filter(e=>e.k==='vvi');if(I.length!==C.i.length)throw new Error(r+': indizi '+I.length);
-      for(const e of I){if(!arriva(e))throw new Error(r+': indizio non raggiungibile');act(e);if(!PA||!PA.tx)throw new Error(r+': indizio senza testo');cl()}const b=boss();if(!b||!b.boss)throw new Error(r+': il boss non arriva');if(!arriva(b))throw new Error(r+': il boss non si raggiunge');
-      kill(b);const pg=ents.find(e=>e.k==='vvpag'&&e.r===r);if(!pg)throw new Error(r+': il boss non lascia la pagina');act(pg);if(!vvO().p[r])throw new Error(r+': la pagina non si prende');
-      load('vv_'+r,'vvriva');try{cl()}catch(_){}if(boss()||ents.some(e=>e.k==='vvpag'))throw new Error(r+': rientrando boss o pagina doppi')}
-    load('vvriva','vv_occhi');for(const r of VVR)if(!vvO().p[r])throw new Error('manca la pagina '+r)`],
-  ['un capitolo a metà si salva',`${NUOVA}${H}f7();P.alc={lib:1};load('vv_ciamb','vvriva');try{cl()}catch(_){}const e=ents.find(q=>q.nid==='ugo');PA=e;act(e);pn('npc');cl();save();const s=LS.get(SAVEK,null);if(!s.p.vv||!s.p.vv.c||!s.p.vv.c.ciamb||!s.p.vv.c.ciamb.t.includes('ugo'))throw new Error('non si salva')`],
-  ['i capitoli sono tradotti',`${NUOVA}for(const r of VVR){const C=VVC[r];const L=[C.intro,C.pre,C.g,...Object.values(C.t).flat(),...C.i.flatMap(q=>[q[2],q[3]]),E[C.b[0]].n,VVPORTE[r].n,VVPORTE[r].ti];for(const k of L)if(i18En(k)===k)throw new Error(r+': non tradotto: '+k.slice(0,40))}`],
   ['il finale solo con quattro pagine',`${NUOVA}${H}f7();P.alc={lib:1};vvO().p={ciamb:1,pietra:1,thal:1};load('vvriva','town');const sf=ents.find(e=>e.nid==='senzaforma');PA=sf;act(sf);pn('npc');if(/L.ultima pagina/.test($('pn').innerText))throw new Error('il finale si apre con tre pagine');cl();
       vvO().p.occhi=1;PA=sf;act(sf);pn('npc');if(!/L.ultima pagina/.test($('pn').innerText))throw new Error('manca il pulsante del finale');const g=P.g;vvFinale();const w=$('vvfin');if(!w||w.style.display==='none')throw new Error('il finale non si apre');
       for(let i=0;i<VVFIN.length;i++){vvFinShow(i);if(!w.innerText.includes(VVFIN[i].slice(0,20)))throw new Error('pagina '+i+' non si vede')}if(!/aspettarmi/.test(VVFIN.join(' ')))throw new Error('manca «Ora sai dove aspettarmi»');vvFinClose();
@@ -43,6 +34,23 @@ const PROVE=[
   ['il finale si salva',`${NUOVA}${H}f7();P.alc={lib:1};vvO().p={ciamb:1,pietra:1,thal:1,occhi:1};vvFinale();vvFinClose();save();const s=LS.get(SAVEK,null);if(!s.p.vv||!s.p.vv.fin)throw new Error('non si salva');for(const r of VVR)if(!s.p.vv.p[r])throw new Error('pagina non salvata '+r)`],
   ['i salvataggi del Voxeliaverse di prima',`${NUOVA}${H}const o=cr80();o.vxv={b:[{s:4242,sv:1,n:'Zorkla'}],n:3,k:1};LS.set(CRK80,o);f7();load('vvriva','town');for(let i=0;i<3;i++)upd(1/30);draw();cr7Sync()`],
   ['il finale è tradotto',`${NUOVA}for(const k of[...VVFIN,...Object.values(VVSF).flat()])if(i18En(k)===k)throw new Error('non tradotto: '+k.slice(0,40))`],
+  ['i capitoli si fanno passo dopo passo fino alla pagina',`${NUOVA}${H}f7();P.alc={lib:1};P.lv=30;recalc();DEV.god=1;SET.film=0;const W=ms=>new Promise(z=>setTimeout(z,ms));
+    for(const r of VVR){load('vv_'+r,'vvriva');try{cl()}catch(_){}let giri=0;
+      while(vvT(r)&&giri++<30){const T=vvT(r),s0=vvC(r).s;if(!storyObj().includes(T.ob.slice(0,15)))throw new Error(r+' passo '+s0+': obiettivo in alto sbagliato: '+storyObj());
+        if(T.t==='talk'){npcMarks();const e=ents.find(q=>q.k==='npc'&&q.nid===T.who);if(!e)throw new Error(r+': manca '+T.who);if(e.qm!=='!')throw new Error(r+': manca il «!» su '+T.who);if(!arriva(e))throw new Error(r+': '+T.who+' non si raggiunge');
+          PA=e;act(e);pn('npc');if(!/vvTalk/.test($('pn').innerHTML))throw new Error(r+': manca «Ascolta» su '+T.who);vvTalk();await W(60);for(let i=0;i<9&&VVSAY;i++)vvPage();cl()}
+        else if(T.t==='go'){const m=ents.find(q=>q.k==='vvm');if(!m)throw new Error(r+': manca il segno del passo «vai»');if(!arriva(m))throw new Error(r+': il segno non si raggiunge');P.px=m.px;P.py=m.py;upd(1/30);await W(60);try{cl()}catch(_){}}
+        else if(T.t==='col'){const L=ents.filter(q=>q.k==='vvo');if(L.length!==T.n)throw new Error(r+': oggetti '+L.length+'/'+T.n);for(const q of L){if(!arriva(q))throw new Error(r+': un oggetto non si raggiunge');act(q)}try{cl()}catch(_){}}
+        else if(T.t==='kill'){const L=ents.filter(q=>q.vvk===r);if(L.length!==T.n)throw new Error(r+': nemici '+L.length+'/'+T.n);for(const q of L)kill(q);try{cl()}catch(_){}}
+        else if(T.t==='look'){const q=ents.find(q=>q.k==='vvi');if(!q||!arriva(q))throw new Error(r+': manca il leggio');act(q);if(!PA||!PA.tx)throw new Error(r+': il leggio non ha testo');cl()}
+        else if(T.t==='boss'){const b=ents.find(q=>q.vvb===r);if(!b||!b.boss)throw new Error(r+': manca il boss');if(!arriva(b))throw new Error(r+': il boss non si raggiunge');kill(b)}
+        else if(T.t==='page'){const q=ents.find(q=>q.k==='vvpag');if(!q)throw new Error(r+': manca la pagina');act(q);await W(60);try{cl()}catch(_){}}
+        if(vvC(r).s===s0)throw new Error(r+': il passo '+s0+' ('+T.t+') non va avanti')}
+      if(!vvO().p[r])throw new Error(r+': nessuna pagina');load('vv_'+r,'vvriva');try{cl()}catch(_){}if(ents.some(e=>e.vvb||e.vvk||e.k==='vvpag'))throw new Error(r+': rientrando ci sono boss, nemici o pagina')}`],
+  ['un capitolo si riprende dal passo giusto',`${NUOVA}${H}f7();P.alc={lib:1};const c=vvC('ciamb');c.s=3;c.kc=3;save();load('vv_ciamb','vvriva');try{cl()}catch(_){}if(ents.filter(q=>q.vvk==='ciamb').length!==5)throw new Error('ondata: '+ents.filter(q=>q.vvk==='ciamb').length);
+    load('vvriva','vv_ciamb');load('vv_ciamb','vvriva');if(ents.filter(q=>q.vvk==='ciamb').length!==5)throw new Error('ondata doppia o persa')`],
+  ['i capitoli della 9.1 si azzerano tenendo la pagina',`${NUOVA}${H}f7();P.vv={p:{ciamb:1},c:{ciamb:{t:['ugo'],i:[0,1,2],b:1}}};const c=vvC('ciamb');if(c.s!==0||c.v!==2)throw new Error('non si azzera');if(!vvO().p.ciamb)throw new Error('ha perso la pagina')`],
+  ['i capitoli sono tradotti',`${NUOVA}for(const r of VVR){for(const T of VVS[r])for(const k of[T.ob,T.ti,T.tx,T.it].filter(Boolean))if(i18En(k)===k)throw new Error(r+': non tradotto: '+k.slice(0,40));if(i18En(VVGEN[r])===VVGEN[r])throw new Error(r+': battuta generica non tradotta')}`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

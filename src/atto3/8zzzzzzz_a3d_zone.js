@@ -8,7 +8,8 @@
 // la piazza in pezzi: le caselle della vasca diventano macerie camminabili
 const A3RUB=new Set();
 const a3Rotta=()=>Zk==='town'&&A3RUB.size>0;
-function a3Rompi(){A3RUB.clear();if(Zk!=='town'||!(a3War()||a3Fin()))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}}
+let A3RUBL=null;  // le macerie della città vera (i filmati, nel palco, possono cambiarle: finito il filmato tornano queste)
+function a3Rompi(){A3RUB.clear();A3RUBL=null;if(Zk!=='town'||!(a3War()||a3Fin()))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}A3RUBL=new Set(A3RUB)}
 const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;return v-Math.floor(v)};
 {const f0=floor;floor=function(x,y,c,h){if(Zk==='town'&&A3RUB.size&&A3RUB.has(y*N+x)){
   box(x,y,-.2,1,1,.2,(x+y)&1?'#3a3430':'#33302c');const r=a3H(x,y,1),q=a3H(x,y,2);
@@ -57,3 +58,6 @@ Z.a3vuoto={n:T88('Il vuoto','The void'),lv:26,N:32,bg:'#020104',a:'#1a1424',b:'#
 T88('Il vuoto','The void');T88('I ponti fra le realtà','The bridges between realities');
 // cambiando zona (o salvataggio) le macerie della piazza si ricalcolano da capo
 {const l0=loadPost;loadPost=function(k){A3RUB.clear();return l0.apply(this,arguments)}}
+// in guerra la gente che passeggia per la città è al castello con Elara: restano chi ha da fare (negozi, missioni, la storia)
+{const s0=a3Setup;a3Setup=function(){s0.apply(this,arguments);try{if(Zk!=='town'||!a3War())return;const tieni=new Set(A3S.map(q=>q.who).filter(Boolean));
+  ents=ents.filter(e=>!(e.k==='npc'&&e.wd&&!e.a3c&&!e.a3x&&!tieni.has(e.nid)&&!(NPCS[e.nid]&&(NPCS[e.nid].qs||NPCS[e.nid].role))))}catch(_){}}}

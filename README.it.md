@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 9.2.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 10.0.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -289,6 +289,29 @@ il filmato del settimo frammento.
   svegli sulla Riva secca, senza perdere niente.
 - **L'ultima pagina.** Con le quattro pagine l'uomo senza forma ti spiega perché solo nella tua Aldoria il fiume si è
   seccato. Si rilegge dal Diario.
+
+### L'Atto III · La guerra delle realtà (10.0)
+
+Dopo «L'ultima pagina» del Voxeliaverse, la prima volta che torni ad Aldoria la fontana della piazza crolla e al suo
+posto si apre una crepa: dalle altre realtà, prese dall'ombra del prologo, arriva la guerra. È il finale della Storia.
+
+- **Il raduno.** L'uomo senza forma ti chiede di radunare tutti: Re Malakar al castello, suo fratello Aldric in cella,
+  la Regina Elara, Lia al tempio, Ugo alla bottega. L'obiettivo è sempre in alto, e il «!» indica chi ascoltare.
+- **Le battaglie.** La piazza, le mura di Aldoria, la Riva secca, i ponti fra le realtà (le isole del prologo,
+  giocabili), il vuoto. I personaggi radunati, e i boss che hai risparmiato, **combattono accanto a te**. Se muori
+  riparti dall'inizio della battaglia senza perdere niente; se esci, la battaglia ricomincia da capo.
+- **Undici filmati e sette brani nuovi**, i titoli di coda e una scena dopo i titoli. Si rivedono da «Prologo e filmati».
+- **Il cristallo Phobes.** Alla fine le sette gemme si fondono (quelle che ti mancano le completa la storia): l'abilità
+  Phobes (tasto 5, o il pulsante 💠), +20% di vita e di danno, il titolo «Portatore di Phobes».
+
+<details>
+<summary><b>Attenzione: questa parte racconta il finale</b></summary>
+
+Nella guerra cadono il piccolo Tommaso, Aldric e Ugo. L'ombra, vinta, è il Viandante dei dilemmi della piazza, cioè
+l'uomo senza forma: Malakar lo infilza con il bastone. Dopo la fine Aldoria è grigia e in rovina (molto al centro, poco
+ai bordi e nei quartieri), ma funziona: al posto della fontana c'è il memoriale dei caduti, e la bottega di Ugo la tiene
+la sua apprendista, Nina.
+</details>
 
 ---
 
@@ -795,6 +818,7 @@ I sorgenti stanno in cartelle, una per parte del gioco:
 | `src/tomorrow/` | Tomorrow: il mondo senza fine, i borghi, le fazioni e le guerre |
 | `src/corona/` | Il menu della Corona, i frammenti, il Cuore della Corona e l'Album |
 | `src/voxeliaverse/` | Il Voxeliaverse (9.1): la Riva secca e le Aldorie del «e se...» sulle mappe delle versioni vecchie |
+| `src/atto3/` | L'Atto III · La guerra delle realtà (10.0): il motore dei passi, i compagni, i nemici e l'ombra, le zone, Aldoria dopo, musiche, filmati, Phobes |
 | `src/studio/` | Voxelia Studio (l'editor) e i Mondi della community |
 | `src/grafica/` | La vista 3D, la realtà virtuale e le opzioni grafiche |
 | `src/sistemi/` | Le parti comuni a tutto il gioco: eventi, mestieri, animali, foto, menu, correzioni |
@@ -987,6 +1011,14 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `voxeliaverse/8zzzzw_riva.js` | La Riva secca: l'uomo senza forma, le quattro porte, l'entrata dalla settima gemma e dopo il filmato, il finale «L'ultima pagina» |
 | `voxeliaverse/8zzzzv_musiche.js` | I sei brani del Voxeliaverse (9.2): la Riva secca, la guerra, le quattro Aldorie |
 | `voxeliaverse/8zzzzy_filmati.js` | I filmati del Voxeliaverse (9.2): il prologo della guerra fra le realtà, arrivo, metà e fine di ogni Aldoria |
+| `atto3/8zzzzzzz_a3_stato.js` | L'Atto III (10.0): lo stato (`P.a3`), i 21 passi su più zone, dialoghi, battaglie, morte e ritorno, i portali della guerra |
+| `atto3/8zzzzzzz_a3a_musiche.js` | I sette brani dell'Atto III e quale suona dove |
+| `atto3/8zzzzzzz_a3b_compagni.js` | I compagni che combattono accanto all'eroe (Malakar, Aldric, Lia, Ugo, gli alleati o i soldati) |
+| `atto3/8zzzzzzz_a3c_nemici.js` | Le realtà assimilate (otto nemici) e l'ombra con le sue tre fasi |
+| `atto3/8zzzzzzz_a3d_zone.js` | La piazza spaccata con la crepa, i ponti fra le realtà, il vuoto, i fuochi e le macerie |
+| `atto3/8zzzzzzz_a3e_dopo.js` | Aldoria dopo la guerra: grigia, i danni dal centro ai bordi, il memoriale, la bottega di Ugo, le voci della gente |
+| `atto3/8zzzzzzz_a3f_filmati.js` | Gli undici filmati dell'Atto III, i titoli di coda e «Continua...» |
+| `atto3/8zzzzzzz_a3g_phobes.js` | Il cristallo Phobes: le gemme fuse, l'abilità, il bonus e il titolo |
 | `voxeliaverse/8zzzzx_realta.js` | Le quattro Aldorie del «e se...»: le mappe vecchie ricostruite, le porte murate, i capitoli (persone, indizi, boss, pagine) |
 | `sistemi/8zzzzh_menu.js` | Il menu si adatta alla finestra: la Corona riempie lo schermo, le altre schermate si rimpiccioliscono invece di scorrere |
 | `sistemi/8zzzzi_avvisi.js` | Le scritte del gioco (eventi, cibo attivo, guerre…) non coprono il riquadro dell'eroe, le finestre e la fine della battaglia |
@@ -1009,6 +1041,7 @@ node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bo
 node tools/prova_modelli.js  # ogni personaggio, nemico ed equipaggiamento dell'eroe confrontato con un disegno esatto (9.0.3)
 node tools/prova_voxeliaverse.js  # il Voxeliaverse (9.1): mappe vecchie, Riva secca, le quattro Aldorie, il finale
 node tools/prova_tasti.js          # le scritte dei tasti col controller e con la tastiera (9.2.1)
+node tools/prova_atto3.js          # l'Atto III (10.0): passi, compagni, nemici, zone, Aldoria dopo, musiche, filmati, Phobes, il giro completo
 node tools/mappe_vecchie.js  # ricopia le mappe di Aldoria dalle versioni vecchie in releases/
 node tools/prova_missioni.js  # le missioni secondarie allineate alla Storia nuova (9.0.4)
 node tools/prova_aldoria.js  # Aldoria che cambia con la storia (9.0): fasi, fiume, personaggi, terremoti, libro A502

@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.2.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 10.0.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -289,6 +289,32 @@ seventh fragment's film.
   on the Dry Bank, without losing anything.
 - **The last page.** With the four pages the formless man explains why only in your Aldoria did the river dry up. You
   can read it again from the Journal.
+
+### Act III · The War of Realities (10.0)
+
+After "The last page" of the Voxeliaverse, the first time you come back to Aldoria the fountain in the square collapses
+and a crack opens in its place: from the other realities, taken by the shadow from the prologue, comes the war. It is
+the ending of Story Mode.
+
+- **The gathering.** The formless man asks you to gather everyone: King Malakar at the castle, his brother Aldric in
+  his cell, Queen Elara, Lia at the temple, Ugo at his shop. The objective is always at the top, and the "!" shows who
+  to listen to.
+- **The battles.** The square, the walls of Aldoria, the Dry Bank, the bridges between realities (the islands from the
+  prologue, now playable), the void. The characters you gathered, and the bosses you spared, **fight beside you**. If you
+  die you start the battle again without losing anything; if you leave, the battle starts over.
+- **Eleven films and seven new tracks**, the end credits and a scene after the credits. You can watch them again from
+  "Prologue and films".
+- **The Phobes crystal.** At the end the seven gems fuse (the ones you're missing are completed by the story): the
+  Phobes skill (key 5, or the 💠 button), +20% health and damage, the title "Bearer of Phobes".
+
+<details>
+<summary><b>Warning: this part tells the ending</b></summary>
+
+In the war little Tommaso, Aldric and Ugo fall. The shadow, once defeated, is the Wanderer of the square's dilemmas,
+that is the formless man: Malakar runs him through with his staff. After the ending Aldoria is grey and in ruins (badly
+in the centre, lightly at the edges and in the districts), but it works: the memorial to the fallen stands where the
+fountain was, and Ugo's shop is run by his apprentice, Nina.
+</details>
 
 ---
 
@@ -793,6 +819,7 @@ The sources live in folders, one per part of the game:
 | `src/tomorrow/` | Tomorrow: the endless world, villages, factions and wars |
 | `src/corona/` | The Crown menu, the shards, the Heart of the Crown and the Album |
 | `src/voxeliaverse/` | The Voxeliaverse (9.1): the Dry Bank and the Aldorias of "what if..." on the maps of the old versions |
+| `src/atto3/` | Act III · The War of Realities (10.0): the step engine, the companions, the enemies and the shadow, the zones, Aldoria afterwards, music, films, Phobes |
 | `src/studio/` | Voxelia Studio (the editor) and the Community worlds |
 | `src/grafica/` | The 3D view, virtual reality and graphics options |
 | `src/sistemi/` | Parts shared by the whole game: events, crafting, pets, photos, menu, fixes |
@@ -984,6 +1011,14 @@ a translation of their own. The game's logic never sees the translation.
 | `voxeliaverse/8zzzzw_riva.js` | The Dry Bank: the formless man, the four doors, the entrance from the seventh gem and after the film, the ending "The last page" |
 | `voxeliaverse/8zzzzv_musiche.js` | The six tracks of the Voxeliaverse (9.2): the Dry Bank, the war, the four Aldorias |
 | `voxeliaverse/8zzzzy_filmati.js` | The films of the Voxeliaverse (9.2): the prologue of the war between realities, arrival, middle and end of each Aldoria |
+| `atto3/8zzzzzzz_a3_stato.js` | Act III (10.0): the state (`P.a3`), the 21 steps across several zones, dialogues, battles, death and return, the war portals |
+| `atto3/8zzzzzzz_a3a_musiche.js` | The seven tracks of Act III and which plays where |
+| `atto3/8zzzzzzz_a3b_compagni.js` | The companions who fight beside the hero (Malakar, Aldric, Lia, Ugo, the allies or the soldiers) |
+| `atto3/8zzzzzzz_a3c_nemici.js` | The assimilated realities (eight enemies) and the shadow with its three phases |
+| `atto3/8zzzzzzz_a3d_zone.js` | The broken square with the crack, the bridges between realities, the void, fires and rubble |
+| `atto3/8zzzzzzz_a3e_dopo.js` | Aldoria after the war: grey, damage from the centre to the edges, the memorial, Ugo's shop, what people say |
+| `atto3/8zzzzzzz_a3f_filmati.js` | The eleven films of Act III, the end credits and "To be continued..." |
+| `atto3/8zzzzzzz_a3g_phobes.js` | The Phobes crystal: the fused gems, the skill, the bonus and the title |
 | `voxeliaverse/8zzzzx_realta.js` | The four Aldorias of "what if...": the old maps rebuilt, the walled doors, the chapters (people, clues, bosses, pages) |
 | `sistemi/8zzzzh_menu.js` | The menu fits the window: the Crown fills the screen, the other screens shrink instead of scrolling |
 | `sistemi/8zzzzi_avvisi.js` | The game's on-screen labels (events, active food, wars…) don't cover the hero box, windows or the end of battle |
@@ -1018,6 +1053,7 @@ node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, 
 node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
 node tools/prova_voxeliaverse.js  # the Voxeliaverse (9.1): old maps, Dry Bank, the four Aldorias, the ending
 node tools/prova_tasti.js          # key prompts for the controller and the keyboard (9.2.1)
+node tools/prova_atto3.js          # Act III (10.0): steps, companions, enemies, zones, Aldoria afterwards, music, films, Phobes, the full run
 node tools/mappe_vecchie.js  # copies Aldoria's maps again from the old versions in releases/
 node tools/prova_missioni.js  # side quests in line with the new Story (9.0.4)
 node tools/prova_aldoria.js  # Aldoria changes with the story (9.0): phases, river, characters, earthquakes, book A502

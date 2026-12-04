@@ -6,6 +6,32 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.0.0 — Act III · The War of Realities (December 4, 2026)
+
+The story of Voxelia reaches its ending.
+
+- **Act III.** After "The last page" of the Voxeliaverse, the fountain of Aldoria collapses and a crack opens in its
+  place: the realities taken by the shadow from the prologue pour into the city. The formless man asks you to gather
+  everyone.
+- **Six chapters, twenty-one steps:** the crack, the gathering (King Malakar, his brother Aldric in his cell, Queen Elara,
+  Lia, Ugo, little Tommaso), the walls of Aldoria, the Dry Bank, the bridges between realities, the void. The objective is
+  always at the top, the "!" shows who to listen to, dialogues come in pages.
+- **Your companions fight with you:** Malakar with his staff, Aldric, Lia, Ugo and the bosses you spared (or the soldiers
+  of Aldoria). If you die you start the battle again, without losing anything.
+- **New zones:** the broken square with the crack, fires and rubble; the bridges between realities, with the islands from
+  the prologue and the armies of the other realities; the void, where the shadow waits, a three-phase boss.
+- **Eight new enemies**, the assimilated realities: knights, soldiers, broken mages, wraiths, the corrupted kings of the
+  Aldorias.
+- **Eleven films, the end credits and a scene after the credits**, with **seven new tracks**. Some characters don't come
+  home. You can watch everything again from "Prologue and films".
+- **The Phobes crystal:** the seven gems fuse (the story completes the ones you're missing). The Phobes skill (key 5 or the
+  💠 button), +20% health and damage, the title "Bearer of Phobes".
+- **Aldoria after the war:** the sky is grey and the city has lost its colour; heavy damage in the centre, light at the
+  edges and in the districts, but everything keeps working. The memorial stands where the fountain was.
+- For developers: `node tools/prova_atto3.js` (48 tests, including a full run of the act).
+
+---
+
 ## 9.2.1 — The right buttons for the controller and the keyboard (December 4, 2026)
 
 - **Key prompts follow what you're using.** Touch the controller and its buttons appear; press a key or move the mouse and the keyboard and mouse come back. The switch is instant.

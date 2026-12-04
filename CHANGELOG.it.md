@@ -5,6 +5,30 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.0.0 — Atto III · La guerra delle realtà (4 dicembre 2026)
+
+La storia di Voxelia arriva al suo finale.
+
+- **L'Atto III.** Dopo «L'ultima pagina» del Voxeliaverse, la fontana di Aldoria crolla e al suo posto si apre una
+  crepa: le realtà prese dall'ombra del prologo entrano in città. L'uomo senza forma ti chiede di radunare tutti.
+- **Sei capitoli, ventuno passi:** la crepa, il raduno (Re Malakar, suo fratello Aldric in cella, la Regina Elara, Lia,
+  Ugo, il piccolo Tommaso), le mura di Aldoria, la Riva secca, i ponti fra le realtà, il vuoto. L'obiettivo è sempre in
+  alto, il «!» indica chi ascoltare, i dialoghi sono a pagine.
+- **I compagni combattono con te:** Malakar con il bastone, Aldric, Lia, Ugo e i boss che hai risparmiato (o i soldati di
+  Aldoria). Se muori riparti dall'inizio della battaglia, senza perdere niente.
+- **Zone nuove:** la piazza spaccata con la crepa, i fuochi e le macerie; i ponti fra le realtà, con le isole del
+  prologo e gli eserciti delle altre realtà; il vuoto, dove aspetta l'ombra, un boss in tre fasi.
+- **Otto nemici nuovi**, le realtà assimilate: cavalieri, soldati, maghi spezzati, spettri, i re corrotti delle Aldorie.
+- **Undici filmati, i titoli di coda e una scena dopo i titoli**, con **sette brani nuovi**. Alcuni personaggi non
+  tornano a casa. Tutto si rivede da «Prologo e filmati».
+- **Il cristallo Phobes:** le sette gemme si fondono (quelle che mancano le completa la storia). L'abilità Phobes (tasto 5
+  o il pulsante 💠), +20% di vita e di danno, il titolo «Portatore di Phobes».
+- **Aldoria dopo la guerra:** il cielo è grigio e la città ha perso colore; danni gravi al centro, lievi ai bordi e nei
+  quartieri, ma tutto continua a funzionare. Al posto della fontana c'è il memoriale.
+- Per chi sviluppa: `node tools/prova_atto3.js` (48 prove, compreso un giro completo dell'atto).
+
+---
+
 ## 9.2.1 — I tasti giusti per il controller e per la tastiera (4 dicembre 2026)
 
 - **Le scritte dei tasti seguono quello che usi.** Se tocchi il controller compaiono i suoi pulsanti; se premi un tasto o muovi il mouse tornano tastiera e mouse. Il cambio è immediato.

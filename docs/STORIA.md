@@ -1,6 +1,6 @@
 # Voxelia — La timeline della storia
 
-Ricostruita dal codice della 8.17.1, aggiornata alla 9.0.0 (Aldoria che cambia con la storia) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
+Ricostruita dal codice della 8.17.1, aggiornata alla 10.0.0 (l'Atto III, la guerra delle realtà) (i testi veri del gioco, non il README). Serve per due cose: sapere cosa è
 successo e in che ordine, e avere dei "posti liberi" numerati dove aggiungere eventi nuovi.
 
 Il documento ha quattro parti:
@@ -126,6 +126,18 @@ Qui la cronologia del mondo e l'ordine di gioco coincidono: i dettagli sono nell
 | M-910 | Al centro si apre il **settimo frammento, quello dei Fondatori**: "Il mondo si scompone". |
 | M-920 | Il Voxeliaverse (9.1): la Riva secca, dove il fiume di Aldoria continua nel vuoto; l'uomo senza forma e le quattro Aldorie del «e se...» del libro A502 (il trono del Ciambellano, la Regina di Pietra, Thalassa sommersa, la città degli occhi chiusi). «L'ultima pagina»: il fiume è il confine fra le Aldorie, e il letto asciutto è la strada dell'uomo senza forma. |
 
+### Era 9b · Atto III, la guerra delle realtà (10.0)
+
+| Codice | Evento |
+|---|---|
+| M-930 | La fontana di Aldric il Primo crolla: al suo posto una crepa con un portale. Dalla crepa (e dallo scarico fognario, il «terzo piano delle prigioni») entrano le realtà assimilate dall'ombra. |
+| M-940 | Il raduno: Re Malakar libera Aldric e gli rende la spada; Elara porta le famiglie al castello; Lia, Ugo e gli alleati (i boss risparmiati) combattono con l'eroe. |
+| M-950 | Le mura di Aldoria: cade **il piccolo Tommaso**, venuto di nascosto con la spada di legno. |
+| M-960 | La Riva secca: cade **Aldric**, davanti al fratello. |
+| M-970 | I ponti fra le realtà: l'uomo senza forma «va avanti ad aprire la strada»; cade **Ugo**, tra le braccia dell'eroe. |
+| M-980 | Il vuoto: l'ombra con l'occhio rosso cade. È **il Viandante** (quello dei dilemmi in piazza), cioè **l'uomo senza forma**. Il suo discorso (1 futuro su 1.934.328 realtà, l'estinzione, il reset); Malakar lo infilza con il bastone. |
+| M-990 | Le sette gemme diventano il **cristallo Phobes**. I funerali in piazza; Aldoria grigia e in rovina, ma viva. L'eroe sul trono nel vuoto, il cristallo che gira come una moneta. «Continua...» |
+
 ### Era 10 · Mille anni dopo: Tomorrow
 
 | Codice | Evento |
@@ -244,6 +256,19 @@ Lo stato non sta nell'eroe ma in tutto il gioco (`cr80()`, chiave `voxelia_crown
 | C-45 | La guerra fra le realtà: il prologo del Voxeliaverse (centinaia di realtà contro un nemico comune, un'ombra che non si vede mai bene); l'uomo senza forma: «Per te è ancora presto». «Sconfiggere chi?» «Non ancora. Scoprire chi è sarà una rivelazione pesante.» | prima volta alla Riva secca (`P.vv.pr`); il dialogo (`P.vv.q`) |
 | C-50 | «L'ultima pagina»: l'uomo senza forma spiega il fiume e il confine; aggancio all'Atto III | le quattro pagine (`P.vv.p`) → `P.vv.fin` |
 
+### A3 · Atto III: la guerra delle realtà (10.0)
+Parte dopo `P.vv.fin`, la prima volta in città. Salvataggio: **`P.a3`** (`s` passo, `kc` contati, `dead` caduti, `fin`, `ph` Phobes). File: `src/atto3/`.
+
+| Codice | Passo | Dove | Chi cade |
+|---|---|---|---|
+| A3-10 | Filmato *La crepa*; l'uomo senza forma: «Raduna tutti»; tieni la piazza (12) | piazza | |
+| A3-20 | Il raduno: Malakar, Aldric (in cella), Elara, Lia, Ugo, Tommaso (resta a casa); filmato | castello, prigioni, tempio, città | |
+| A3-30 | Le mura di Aldoria (20), con i compagni; filmato *Tommaso* | città | Tommaso |
+| A3-40 | La Riva secca (18); filmato *Aldric* | Riva secca | Aldric |
+| A3-50 | I ponti fra le realtà (24); filmato *Ugo* e il suo addio a pagine | ponti | Ugo |
+| A3-60 | Il vuoto: l'ombra (tre fasi); *La rivelazione*; *Phobes* | vuoto | il Viandante |
+| A3-70 | Titoli di coda, *I funerali*, *Il trono nel vuoto*, «Continua...»; Aldoria dopo (grigia, danni dal centro ai bordi, memoriale, la bottega di Ugo tenuta da Nina) | | |
+
 ### L · Capitoli laterali (si fanno in parallelo)
 
 | Codice | Capitolo | Quando si apre | Variabile | File |
@@ -313,14 +338,16 @@ nuovo evento.
 | Filo | Dove si trova | Dove potrebbe andare |
 |---|---|---|
 | La costellazione dell'Occhio sorge ogni cento anni. "La prossima..." e il resto è cancellato. | Segreto e7 | dopo A2-80, o come evento del cielo |
-| "Ogni notte un vassoio giù nelle prigioni, al terzo piano sotterraneo. Ma le prigioni hanno un piano solo." | Segreto c12 (Pippo) | fra V-80 e V-90, o in A2 (il passaggio dei re) |
+| "Ogni notte un vassoio giù nelle prigioni, al terzo piano sotterraneo. Ma le prigioni hanno un piano solo." | Segreto c12 (Pippo) | in parte chiuso nell'Atto III (le realtà escono dallo scarico sotto le prigioni); il vassoio resta aperto |
 | Il Moreau non ricorda più il suo vero nome. A Eldora i nomi sono tutto. | Il Moreau, Atto II | dopo A2-80 (il Registro potrebbe avere il suo nome) |
 | Il culto dell'Occhio: chi erano, dove sono finiti? | Malakar, stanza del culto | dopo V-110 |
 | Lord Vexmoor: colpevole o capro espiatorio? | mo4 | V-10 |
 | I Fondatori: chi erano, che rapporto hanno con Eldora e con l'Occhio? | Eco della Corona | Era 0, C-20 |
 | Thalassa è stata fondata "mille anni fa", proprio quando il Prefetto seppelliva Eldora. Coincidenza? | Tavolette di Giada | M-260, L-30 |
 | I 312 "trasferiti" di Aldoria Vecchia: trasferiti dove? | Segreto c10 | fra V-50 e V-70 |
-| Gli alleati (i boss risparmiati) vengono all'incoronazione, ma poi non fanno niente nella storia. | Scelte | dopo V-110, in A2 |
+| ~~Gli alleati (i boss risparmiati) non fanno niente nella storia.~~ Chiuso nella 10.0: combattono nell'Atto III. | Scelte | A3-30 |
 | Fra la sesta scheggia e la Cittadella (A1-80 → A1-100) c'è solo un dialogo. | Atto I | A1-85, A1-95 |
 | Fra il Campione (A1-110) e la verità (V-50) il gioco non spinge il giocatore: deve trovare 27 segreti da solo. | Atto I → V | A1-115, V-45 |
-| Il libro della dimensione A502 e il viandante senza forma: «Questa è l'unica in cui il fiume si è seccato. Vuol dire che sto arrivando.» Lo scarico fognario chiuso dall'interno. | AL-4 | Atto III (l'uomo senza forma, il terzo piano delle prigioni) |
+| ~~Il libro della dimensione A502 e il viandante senza forma.~~ Chiuso nella 10.0: il viandante senza forma è il Viandante, il nemico dell'Atto III. | AL-4 | A3-60 |
+| Il cristallo Phobes può «creare»: che cosa aspetta l'eroe sul trono nel vuoto? «Continua...» | A3-70 | il seguito |
+| Il prequel dei Fondatori. | Era 0 | prima di tutto |

@@ -100,6 +100,8 @@ PROVE.push(
   ['filmati: titoli, funerali, trono e «Continua», poi Aldoria',`${NUOVA}${H}const i=A3S.findIndex(q=>q.end);atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');await dorme(500);if(!a3O().fin)throw new Error('non finito');
     if(!$('a3tit')||$('a3tit').style.display==='none')throw new Error('niente titoli');if(!$('a3tit').textContent.includes('Tommaso'))throw new Error('i titoli non ricordano i caduti');a3TitoliSalta();await dorme(200);
     if(!window.__film.includes('a3_dopo')||!window.__film.includes('a3_trono'))throw new Error('filmati: '+window.__film);if(!$('a3cont')||$('a3cont').style.display==='none')throw new Error('niente «Continua»');a3ContinuaFine();await dorme(1500);if(Zk!=='town')throw new Error('zona '+Zk)`],
+  ['filmati: rivisti in città, la piazza resta spaccata',`${NUOVA}${H}atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});await va('town');const n0=A3RUB.size;if(!n0)throw new Error('niente macerie');let ok=0;window.__fp0('a3_crepa',()=>ok=1);await dorme(300);cineSkip();await dorme(300);
+    if(!ok)throw new Error('il filmato non finisce');if(A3RUB.size!==n0)throw new Error('macerie '+n0+' → '+A3RUB.size)`],
   ['filmati: si rivedono dal menu',`${NUOVA}${H}for(const id of A3FILM)fMark(id);filmMenu();const t=$('fmenu').textContent;if(!/Atto III/.test(t))throw new Error('niente sezione');filmMenuClose()`]);
 // 10.0 · il cristallo Phobes (Task 8)
 const GEMME=n=>'{const o=LS.get(CRK80,{})||{};o.g={};const K=GEM80.map(q=>q.k);for(let i=0;i<Math.min(6,'+n+');i++)o.g[K[i]]=1;o.cu9=Object.assign(o.cu9||{},{f7:'+n+'>=7?1:0});LS.set(CRK80,o)}';
@@ -111,6 +113,16 @@ PROVE.push(
     if(near.some(e=>ents.includes(e)&&e.hp>0))throw new Error('i vicini restano in piedi');if(far.some(e=>e.hp<e.mx))throw new Error('colpito anche il lontano');const p2=a3Spot(P.px+1,P.py);const e2=mk('a3_cav',p2[0]-.5,p2[1]-.5);ents.push(e2);a3PhobesUsa();await dorme(100);if(e2.hp<e2.mx)throw new Error('nessuna ricarica')`],
   ['phobes: titolo e bonus restano',`${NUOVA}${H}atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});delete P.a3.ph;recalc();const m0=P.mx;a3Phobes();recalc();if(!(P.mx>=Math.round(m0*1.19)))throw new Error('vita '+m0+' → '+P.mx);
     if(!titFix().own.phobes)throw new Error('niente titolo');if(!XSV.has('a3'))throw new Error('P.a3 non si salva')`]);
+// 10.0 · il giro completo (Task 9)
+PROVE.push(
+  ['giro completo: dalla crepa ai titoli, a Aldoria dopo',`${NUOVA}${H}stFix().b={};atto(0);delete P.a3;P.a3=undefined;P.hp=P.mx=1e9;const visti=[];{const a0=a3Adv;a3Adv=function(){visti.push(a3O().s);return a0.apply(this,arguments)}}await va('town');
+    for(let k=0;k<200;k++){const T=a3T();if(!T)break;P.hp=1e9;
+      if(Zk!==T.z){const po=ents.find(e=>e.k==='a3po'&&e.to===T.z);if(po){act(po);await dorme(900)}else{await va(T.z)}await dorme(400);continue}
+      if(T.t==='talk'){await dici();continue}if(T.t==='kill'){uccidi();await dorme(60);continue}if(T.t==='boss'){const b=ents.find(e=>e.a3b);if(b){b.hp=0;kill(b)}await dorme(200);continue}
+      await dorme(500)}
+    if(!a3O().fin)throw new Error('fermo al passo '+a3O().s+' ('+(a3T()&&a3T().ob)+') in '+Zk);a3TitoliSalta();await dorme(300);a3ContinuaFine();await dorme(1600);
+    const o=a3O();if(!(o.dead.ugo&&o.dead.aldric&&o.dead.tommaso))throw new Error('caduti '+JSON.stringify(o.dead));if(!o.ph)throw new Error('niente Phobes');if(Zk!=='town')throw new Error('zona '+Zk);
+    if(!ents.some(e=>e.k==='a3mem'))throw new Error('niente memoriale');visti.push(A3S.length-1);const vs=new Set(visti);if(vs.size!==A3S.length)throw new Error('passi fatti '+[...vs].sort((a,b)=>a-b))`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

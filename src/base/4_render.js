@@ -1246,7 +1246,12 @@ if(SET.lang==null)SET.lang='it';if(SET.rk==null)SET.rk='v';if(SET.rw==null)SET.r
 function heroAnim(L,e,mov){const sw=e===P?P.sw:(e.sw||0);
   if(sw>0){const k=Math.min(1,Math.max(0,1-sw/.25)),up=k<.45?k/.45:Math.max(0,1-(k-.45)/.55);return L.map(q=>q[0]+q[3]/2>.18&&q[2]>7?[q[0],q[1]+k*.22,q[2]+up*8-(k>.6?2:0),q[3],q[4],q[5],q[6]]:q)}
   if(!mov){const b=Math.sin(t*2.2+e.px)*.6;return L.map(q=>q[2]>=8.5?[q[0],q[1],q[2]+b,q[3],q[4],q[5],q[6]]:q)}return L}
-function walkLegs(L,ph){const s=Math.sin(ph),a=Math.max(0,s)*2.6,b=Math.max(0,-s)*2.6;return L.map(q=>{if(q[2]<.5&&q[5]>3){const lift=q[0]+q[3]/2<0?a:b;return[q[0],q[1],q[2]+lift,q[3],q[4],Math.max(1,q[5]-lift),q[6]]}return q})}
+// 9.0.5: camminando le braccia oscillano, ognuna in avanti insieme alla gamba opposta (con quello che tengono in mano)
+function walkLegs(L,ph){const s=Math.sin(ph),a=Math.max(0,s)*2.6,b=Math.max(0,-s)*2.6,sw=s*.22;return L.map(q=>{const cx=q[0]+q[3]/2;
+  if(q[2]<.5&&q[5]>3){const lift=cx<0?a:b;return[q[0],q[1],q[2]+lift,q[3],q[4],Math.max(1,q[5]-lift),q[6]]}
+  if(cx>.18&&q[2]>5){const r=[q[0],q[1]+sw,q[2]+Math.max(0,s)*1.6,q[3],q[4],q[5],q[6]];if(q.length>7)r.push(q[7]);return r}
+  if(cx<-.25&&q[2]>=5&&q[2]<=22){const r=[q[0],q[1]-sw,q[2]+Math.max(0,-s)*1.6,q[3],q[4],q[5],q[6]];if(q.length>7)r.push(q[7]);return r}
+  return q})}
 /* ---- mappa di Aldoria e guida turistica ---- */
 let TOWNMAP=null;
 const ZB=[

@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 9.0.3** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 9.0.5** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -972,6 +972,7 @@ a translation of their own. The game's logic never sees the translation.
 | `storia/8zzzzzv_tolomino.js` | The Palace of Tolomino in Old Aldoria and its six secrets (8.18) |
 | `storia/8zzzzzw_ciambellano.js` | The cult and the Chamberlain in the final battle, the secret phase, the rewritten true ending and the Aldoria Gazette (8.18) |
 | `sistemi/8zzzzzx_dev118.js` | The developer panel's "📖 Act I" tab (8.18) |
+| `storia/8zzzzzz_missioni.js` | Side quests follow the new Story (9.0.4): no "The barred gate", quests in closed dungeons wait, the Moreau and Vexmoor after the truth |
 | `storia/8zzzzzz_aldoria_fasi.js` | Aldoria changes with the story (9.0): the five phases, the drying river, the outlet, decorations, characters, Grandpa Remo, the earthquakes and the book of dimension A502 |
 | `storia/8zzzzzz_killerdragon.js` | The Killer Dragon quest (8.20): clues at the Port, the Montalbo quarter of Andorra, Teo's blue house and hidden room, the three endings |
 | `storia/8zzzzzz_senzaforma.js` | The man without form, from Tolomino's diary: his shifting model (12 phases), not placed in any zone yet (8.19.3) |
@@ -1013,6 +1014,7 @@ node tools/prova.js     # the modes, the saves after a restart and two players o
 node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
 node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
+node tools/prova_missioni.js  # side quests in line with the new Story (9.0.4)
 node tools/prova_aldoria.js  # Aldoria changes with the story (9.0): phases, river, characters, earthquakes, book A502
 node tools/prova_killer.js  # the Killer Dragon quest (8.20): clues, zones, the three endings
 node tools/bilancia.js  # a robot plays the dungeons and reports how much health each enemy costs ("storia" for Story only)

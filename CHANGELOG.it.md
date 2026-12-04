@@ -5,6 +5,50 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.2.1 — I tasti giusti per il controller e per la tastiera (4 dicembre 2026)
+
+- **Le scritte dei tasti seguono quello che usi.** Se tocchi il controller compaiono i suoi pulsanti; se premi un tasto o muovi il mouse tornano tastiera e mouse. Il cambio è immediato.
+- **I simboli del tuo controller:** A/B/X/Y per Xbox, ✕/○/□/△ per PlayStation, i pulsanti Nintendo, con i loro colori. Se hai cambiato i tasti in Impostazioni → Comandi mostra quelli tuoi, anche per la tastiera.
+- **Dove cambia:** la barra e la ruota, i pulsanti delle abilità, i messaggi, i suggerimenti (cavallo, scavo, domare, vista 3D, Tomorrow), l'aiuto e i consigli della schermata di caricamento. In italiano e in inglese.
+- Col controller «tasto» diventa «pulsante» e «WASD» diventa «levetta sinistra». Le azioni senza un pulsante proprio (Classifica, Giocatori, alcuni tasti di Tomorrow) indicano il pulsante della ruota, da cui si raggiungono.
+- Voxelia Studio e Impostazioni restano come prima.
+- Per chi sviluppa: `node tools/prova_tasti.js` (16 prove).
+
+---
+
+## 9.2.0 — Il Voxeliaverse: capitoli veri, filmati, musiche e la guerra fra le realtà (4 dicembre 2026)
+
+- **Capitoli veri in ogni Aldoria del «e se...».** Al posto di «parla con due persone e guarda tre leggii» ogni realtà ha 7–9 passi: dialoghi, posti da raggiungere, cose da trovare, ondate di nemici, un registro da leggere, il boss e la pagina. **L'obiettivo è sempre scritto in alto**, con il conto quando serve, e sopra la persona da ascoltare c'è il «!». I dialoghi si leggono a pagine, con il ritratto, come nell'Atto I.
+  - **Il trono del Ciambellano:** Ugo ti prende per un pellegrino, Lia ti manda a cercare le tre candele bianche della Luce, otto guardiani del culto difendono il tempio, e nel registro del culto scopri che il vecchio Re è stato avvelenato. Alla fontana senti il Ciambellano parlare con l'Occhio.
+  - **La Regina di Pietra:** Marcus ti arresta, Tommaso ti fa uscire di cella, i tre pozzi murati contano a voce bassa, Elara ti vieta di aprirli. Con il piccone di Nino apri il pozzo grande.
+  - **Thalassa sommersa:** al balcone ci sono i due Re insieme. Poi i relitti verdi sulla riva, la lettera mai spedita del Moreau, gli uomini-pesce, e la campana di giada di Malakar.
+  - **La città degli occhi chiusi:** Marcus ti prende per un fantasma, prendi la chiave alle guardie cieche e liberi Malakar dalla cella, poi spegni i quattro lumi dell'Occhio.
+- **I filmati.** Un **prologo** la prima volta che arrivi alla Riva secca: centinaia di realtà sospese nel vuoto come isole, eserciti che marciano sui ponti fra l'una e l'altra, isole che si spengono, e un'ombra enorme ai margini che non si vede mai bene. Poi un filmato all'arrivo, uno a metà e uno alla fine di ogni Aldoria: il Ciambellano alla fontana, l'arresto, i due Re sul balcone, Malakar che spezza la Corona. Si rivedono da «Prologo e filmati».
+- **La guerra fra le realtà.** L'uomo senza forma, alla Riva secca, racconta delle Aldorie che combattono e di quelle già cadute: «Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri per sconfiggerlo.» Puoi chiedergli **«Sconfiggere chi?»**, e lui risponde: «Non ancora. Scoprire chi è sarà una rivelazione pesante, e non so se tu sarai pronto a riceverla.» Dopo ogni pagina ti svela un pezzo in più, di sé e della guerra.
+- **Sei brani nuovi:** la Riva secca, la guerra (nel prologo) e uno per ogni Aldoria.
+- Alla Riva secca anche lì l'obiettivo è scritto in alto (trova il libro, apri una porta, ascolta l'ultima pagina).
+- Chi aveva già fatto una realtà nella 9.1 la rifà con i passi nuovi, ma tiene la pagina e non riprende la ricompensa due volte.
+- Per chi sviluppa: `node tools/prova_voxeliaverse.js` (31 prove).
+
+---
+
+## 9.1.0 — Il Voxeliaverse rifatto: le Aldorie del «e se...» (4 dicembre 2026)
+
+Il Voxeliaverse adesso continua la storia. Al posto della stanza dietro la Corona e delle realtà fatte a caso ci sono le Aldorie in cui la storia è andata in un altro modo, costruite con le mappe vere delle versioni vecchie del gioco.
+
+- **La Riva secca.** Dal settimo frammento (subito dopo il filmato, oppure dalla settima gemma della Corona nel menu) si arriva sul letto asciutto del fiume di Aldoria, che continua nel vuoto viola. Lì aspetta l'uomo senza forma, e ci sono quattro porte di fango, una per ogni pagina del libro della dimensione A502. Le porte si aprono solo se il libro l'hai trovato nel fiume di Aldoria.
+- **Quattro Aldorie del «e se...»**, ognuna sulla mappa di una versione vecchia:
+  - **Il trono del Ciambellano** (e se l'eroe non fosse mai arrivato?): il villaggio della 2.0, con quattro case e una fontana. Il culto ha preso il trono e il vecchio Re è morto aspettando un eroe.
+  - **La Regina di Pietra** (e se Elara non fosse scesa nella nebbia?): la città della 4.0. I pozzi sono murati, i fratelli in esilio, e sotto la città l'Abominio non l'ha mai fermato nessuno.
+  - **Thalassa sommersa** (e se Aldric avesse ascoltato il fratello?): la città con il fiume della 5.1. Aldoria è in festa con due re, ma dal mare arrivano i relitti di Thalassa.
+  - **La città degli occhi chiusi** (e se Malakar non avesse spezzato la Corona?): la prima città grande della 6.0. La gente ha le palpebre cucite, Malakar è in cella e il Re sorride, con l'Occhio aperto sopra la Corona.
+- **Un capitolo per Aldoria:** le persone che conosci, cambiate dalle loro scelte; tre indizi da guardare; il boss di quella realtà; e la pagina del libro, che accende la sua porta sulla Riva secca. Le porte delle case e i cancelli sono murati; la porta viola riporta alla Riva. Se muori in una realtà ti svegli sulla Riva secca, senza perdere niente.
+- **«L'ultima pagina».** Con le quattro pagine l'uomo senza forma ti dice perché solo nella tua Aldoria il fiume si è seccato: il fiume è il confine fra le Aldorie, e adesso il letto asciutto è la sua strada. «Ora sai dove aspettarmi.» Si rilegge dal Diario.
+- Le realtà salvate del Voxeliaverse di prima non ci sono più.
+- Per chi sviluppa: `tools/mappe_vecchie.js` copia le mappe dalle build in `releases/` in `src/voxeliaverse/8zzzzv_mappe.js`; `node tools/prova_voxeliaverse.js` (20 prove). La prova del vecchio Voxeliaverse è tolta da `tools/prova.js`.
+
+---
+
 ## 9.0.5 — Le braccia che si muovono camminando (4 dicembre 2026)
 
 - **Quando l'eroe cammina, ora muove anche le braccia.** Ogni braccio va avanti insieme alla gamba opposta, e si alza un po' quando è davanti. Arma e scudo seguono la mano. Vale anche per gli altri giocatori in multigiocatore.

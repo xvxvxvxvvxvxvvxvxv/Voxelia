@@ -1,233 +1,210 @@
-/* ================= IL VOXELIAVERSE: LE REALTÀ (8.15: nel gioco normale, in vista isometrica) =================
-   Dalla stanza dietro la Corona (8zzzzw_stanza.js) si viaggia nelle realtà: i LIBRI della libreria sono realtà già
-   scritte (si vedono il nome e il pericolo, e ci si può tornare), il CAMINO apre una realtà ignota, nuova a ogni viaggio.
-   Dalla 8.15 una realtà è una zona del gioco come le altre: vista isometrica (o la vista 3D del gioco, se è accesa),
-   l'eroe con il suo equipaggiamento, il combattimento del gioco (d'azione o classico), la mappa, le pozioni.
-   Ogni realtà nasce da un numero (il seme) e da quel numero viene tutto, sempre uguale per lo stesso seme:
-   - il NOME e i nomi dentro (il popolo, chi l'ha fondata, le creature, il guardiano): sillabe a caso;
-   - un'ISOLA sospesa nel nulla (oltre il bordo c'è il cielo), di cinque forme: colli sparsi, terrazze di roccia, crateri
-     con dentro il liquido, guglie altissime, canyon con le creste. Il mare fermo (o no), alberi, cristalli, funghi
-     giganti, coralli o massi con i colori della realtà; il cielo (giorno, tramonto, notte o un sole di un altro colore);
-   - le CREATURE: due o tre specie con un nome a caso e i colori della realtà (la palla che salta, la bestia che carica,
-     il gigante, l'occhio che spara da lontano) e il GUARDIANO, un boss;
-   - il MISTERO: tre segni (obelischi con un raggio di luce), ognuno protetto dalle sue creature; letti tutti e tre, in
-     mezzo all'isola si sveglia il guardiano, e dietro di lui c'è il Cuore della realtà. Preso il Cuore la realtà è
-     svelata (monete all'eroe). Dopo il guardiano la realtà si può SALVARE: resta in cima alla libreria e si ritrova
-     com'era. La porta viola riporta nella stanza; chi muore in una realtà si risveglia nella stanza, senza perdere niente. */
-const VXV={o:null};
-function vxv(){if(!VXV.o){let o={};try{o=cr80()}catch(_){}let v=o.vxv;if(!v||typeof v!=='object')v={};v.b=Array.isArray(v.b)?v.b:[];v.n=v.n|0;v.k=v.k|0;VXV.o=v}return VXV.o}
-function vxvSave(){try{const o=cr80();o.vxv=vxv();LS.set(CRK80,o)}catch(e){console.warn('Voxeliaverse',e)}}
-/* ---- il caso, sempre uguale per lo stesso seme ---- */
-function vxRng(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-const vxH2=(x,z,s)=>{let h=Math.imul(x|0,374761393)+Math.imul(z|0,668265263)+Math.imul(s|0,-2048144789)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
-function vxNoise(x,z,s){const xi=Math.floor(x),zi=Math.floor(z),fx=x-xi,fz=z-zi,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);const a=vxH2(xi,zi,s),b=vxH2(xi+1,zi,s),c=vxH2(xi,zi+1,s),d=vxH2(xi+1,zi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
-function vxFbm(x,z,s,o){let r=0,a=.5,f=1,n=0;for(let i=0;i<(o||4);i++){r+=vxNoise(x*f,z*f,s+i*101)*a;n+=a;a*=.5;f*=2.03}return r/n}
-const vxPk=(R,a)=>a[R()*a.length|0];
-function vxHsl(h,s,l){h=((h%1)+1)%1;const f=n=>{const k=(n+h*12)%12,a=s*Math.min(l,1-l);return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return'#'+[f(0),f(8),f(4)].map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,'0')).join('')}
-const vxRgb=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
-/* ---- i nomi: sillabe a caso, nomi che nessuno ha mai sentito ---- */
-const VXN={on:['v','th','k','m','r','s','z','dr','gr','l','n','sh','x','b','f','h','y','kh','vr','q','t','g','j','ch','w','d','p'],vo:['a','e','i','o','u','a','e','o','ae','ei','ou','y','io','ia','ue'],mid:['n','r','l','m','s','th'],co:['','','n','r','th','sh','l','m','k','s','x','v','rn','sk','nd']};
-// due o tre sillabe; dentro il nome al massimo una consonante in fondo alla sillaba, così si riesce a pronunciare
-function vxName(R,n){n=n||2+(R()<.45?1:0);let s='';for(let i=0;i<n;i++){if(i>0||R()<.8){let o=vxPk(R,VXN.on);if(/[^aeiouy]$/.test(s)&&o.length>1)o=o[0];s+=o}let v=vxPk(R,VXN.vo);if(/[aeiouy]$/.test(s)&&v.length>1)v=v[0];s+=v;
-    if(i===n-1){if(R()<.7)s+=vxPk(R,VXN.co)}else if(R()<.28)s+=vxPk(R,VXN.mid);if(i===0&&n>2&&R()<.15)s+="'"}
-  s=s.replace(/(.)\1+/g,'$1').replace(/^y(?=[^aeiou])/,'Y').slice(0,10).replace(/'$/,'');return s.charAt(0).toUpperCase()+s.slice(1)}
-/* ---- una realtà: tutto quello che si sa prima di entrarci (per la libreria) ---- */
-const VXT=[['colli','hills'],['terrazze','terraces'],['crateri','craters'],['guglie','spires'],['canyon','canyons']];
-const VXTM=[['giorno','day'],['tramonto','sunset'],['notte','night'],['un sole strano','a strange sun']];
-const VXFL=[['alberi','trees'],['cristalli','crystals'],['funghi','mushrooms'],['coralli','corals'],['massi','boulders']];
-const vxMus=n=>{try{for(const k of n)if(typeof TRK!=='undefined'&&TRK[k]){music(k);return}}catch(_){}};
-function vxRealDesc(seed,ign){const R=vxRng(seed*7+13),d={seed,ign:!!ign};
-  d.name=vxName(R,2+(R()<.5?1:0));d.people=vxName(R,2);d.founder=vxName(R,2+(R()<.3?1:0));
-  d.type=R()*5|0;d.time=R()<.42?0:R()<.45?1:R()<.6?2:3;R();d.grav=1;d.liq=R()<.38;d.moons=d.time===0?(R()<.3?1:0):(R()*4|0);
-  d.flora=[R()*5|0];if(R()<.55)d.flora.push(R()*5|0);d.flora=[...new Set(d.flora)];if(d.type===3)d.flora=d.flora.filter(f=>f!==4);if(!d.flora.length)d.flora=[0];
-  d.dan=ign?Math.min(5,2+(R()*4|0)):1+(R()*4|0);d.hue=R();d.hue2=(d.hue+.25+R()*.5)%1;d.acc=vxHsl(d.hue2,.85,.62);d.col=vxHsl(d.hue,.5,.42);
-  // le creature: due o tre specie, con forme diverse; almeno una combatte da vicino
-  const SH=['blob','quad','alto','volo'],n=d.dan>2?3:2,sh=[];while(sh.length<n){const s=vxPk(R,SH);if(!sh.includes(s))sh.push(s)}if(sh.every(s=>s==='volo'))sh[0]='blob';
-  d.sp=sh.map((s,i)=>({i,sh:s,n:vxName(R,2+(R()<.35?1:0)),seed:(seed*31+i*977)>>>0,col:vxHsl(d.hue+(R()-.5)*.3,.35+R()*.3,.25+R()*.2),col2:vxHsl(d.hue+(R()-.5)*.4,.3,.16+R()*.12),acc:vxHsl(R(),.9,.6),sc:.85+R()*.35}));
-  d.gsh=R()<.6?'alto':vxPk(R,SH.filter(s=>s!=='volo'));d.gn=vxName(R,3);
-  const GE=[['che custodisce il Cuore','who guards the Heart'],['l\'Ultimo dei {P}','the Last of the {P}'],['che non dorme mai','who never sleeps'],['dalle sette ombre','of the seven shadows'],['che ricorda tutto','who remembers everything'],['il Contatore','the Counter']];
-  const ge=vxPk(R,GE);d.gt=[ge[0].replace('{P}',d.people),ge[1].replace('{P}',d.people)];
-  // che cosa rende strana questa realtà: diventa il suo soprannome e una frase dei segni
-  const F=[];const kk=[['','',''],['una','one'],['due','two'],['tre','three']][d.moons]||['',''];
-  if(d.time===2)F.push([['dove il sole non è mai sorto','where the sun never rose'],['il sole non è mai sorto, e la notte non sa di essere notte','the sun has never risen, and the night doesn\'t know it is night']]);
-  if(d.time===1)F.push([['del tramonto che non finisce','of the endless sunset'],['il tramonto dura da mille anni','the sunset has lasted a thousand years']]);
-  if(d.time===3)F.push([['del sole di un altro colore','of the sun of another color'],['il sole è di un colore che non ha nome','the sun is a color that has no name']]);
-  if(d.liq)F.push([['dove il mare non si muove','where the sea never moves'],['il mare è fermo da sempre, e ci si cammina sopra come su un vetro','the sea has always been still, and you walk on it as if on glass']]);
-  if(d.flora.includes(1))F.push([['dove le pietre cantano','where the stones sing'],['le pietre crescono, e di notte cantano piano','the stones grow, and at night they sing softly']]);
-  if(d.flora.includes(2))F.push([['dei funghi giganti','of the giant mushrooms'],['i funghi sono alti come torri, e respirano','the mushrooms are as tall as towers, and they breathe']]);
-  if(d.moons>1)F.push([['dalle '+kk[0]+' lune','of the '+kk[1]+' moons'],['ci sono '+kk[0]+' lune, e nessuna gira dalla stessa parte','there are '+kk[1]+' moons, and none of them turns the same way']]);
-  if(d.type===3)F.push([['dove le guglie toccano il cielo','where the spires touch the sky'],['le guglie sono più vecchie del cielo','the spires are older than the sky']]);
-  if(d.type===2)F.push([['dei crateri che ricordano','of the craters that remember'],['ogni cratere è il ricordo di una stella caduta','every crater is the memory of a fallen star']]);
-  F.push([['dove il vento ha un nome','where the wind has a name'],['il vento ha un nome, ma nessuno lo pronuncia','the wind has a name, but no one says it']]);
-  const f1=F[R()*Math.max(1,F.length-1)|0]||F[0],f2=vxPk(R,F);d.ep=T88('La realtà '+f1[0][0],'The reality '+f1[0][1]);d.X=f2[1];
-  // i segni e il Cuore: le frasi, con i nomi di questa realtà
-  const K=1000+(R()*90000|0),V={N:d.name,P:d.people,F:d.founder,E:d.sp[0].n,G:d.gn,X:d.X[0],Xe:d.X[1]};
-  const fill=(p)=>{let a=p[0],b=p[1];for(const k in V){a=a.split('{'+k+'}').join(V[k]);b=b.split('{'+k+'}').join(k==='X'?V.Xe:V[k])}a=a.split('{K}').join(K.toLocaleString('it-IT'));b=b.split('{K}').join(K.toLocaleString('en-US'));return T88(a,b)};
-  const S1=[["Il primo segno. «Qui viveva il popolo dei {P}. Dicevano che {N} era nata da un sogno di {F}, e che il sogno non è ancora finito.»","The first sign. “Here lived the people of the {P}. They said {N} was born from a dream of {F}'s, and that the dream has not ended yet.”"],
-    ["Il primo segno. «Siamo i {P}. Se leggi queste parole, {N} ti ha lasciato entrare. Non succede a molti.»","The first sign. “We are the {P}. If you are reading these words, {N} has let you in. That doesn't happen to many.”"],
-    ["Il primo segno. «I {E} non sono sempre stati così. Una volta ci aiutavano a portare la luce. Poi il Cuore ha cominciato a battere troppo forte.»","The first sign. “The {E} were not always like this. Once they helped us carry the light. Then the Heart began to beat too loudly.”"],
-    ["Il primo segno. Le lettere sono consumate, come se tante mani le avessero toccate. Si legge solo: «{F} è arrivato da una porta che non c'era.»","The first sign. The letters are worn, as if many hands had touched them. Only this can be read: “{F} came through a door that wasn't there.”"]];
-  const S2=[["Il secondo segno. «{F} ha contato le realtà per tutta la vita. Arrivato a {K}, si è accorto che ne nascevano più di quante riuscisse a contarne, e ha smesso.»","The second sign. “{F} counted the realities all their life. Having reached {K}, they realized more were being born than they could count, and stopped.”"],
-    ["Il secondo segno. «Il Cuore è dove la terra è più alta. Lo custodisce {G}, che una volta era uno di noi.»","The second sign. “The Heart lies where the land is highest. It is guarded by {G}, who was once one of us.”"],
-    ["Il secondo segno. Una frase incisa più a fondo delle altre: «Quelli venuti da fuori portavano una corona con sette punte.»","The second sign. One phrase carved deeper than the others: “Those who came from outside wore a crown with seven points.”"],
-    ["Il secondo segno. «In {N} {X}. Noi ci siamo abituati. Tu no, e questo ti salverà.»","The second sign. “In {N} {X}. We got used to it. You haven't, and that will save you.”"]];
-  const S3=[["Il terzo segno. «Abbiamo chiuso il Cuore dietro tre segni, perché nessuno lo prendesse senza conoscerci. Adesso ci conosci.»","The third sign. “We locked the Heart behind three signs, so that no one would take it without knowing us. Now you know us.”"],
-    ["Il terzo segno. Il nome di {N} è inciso qui per l'ultima volta. Sotto, scritto a mano, qualcuno ha aggiunto: «Vael è passato di qui.»","The third sign. The name {N} is carved here for the last time. Beneath it, by hand, someone has added: “Vael passed through here.”"],
-    ["Il terzo segno. «Quando i segni si accendono tutti e tre, {G} si sveglia. Non odiarlo: ha solo aspettato troppo a lungo.»","The third sign. “When all three signs are lit, {G} wakes. Do not hate them: they have only waited too long.”"]];
-  d.signs=[fill(vxPk(R,S1)),fill(vxPk(R,S2)),fill(vxPk(R,S3))];
-  d.fin=fill(["Il Cuore di {N} batte nella tua mano. Per un attimo senti le voci dei {P}, tutte insieme; poi solo la tua. La realtà è svelata, ed è scritta nella libreria: potrai tornarci quando vuoi.","The Heart of {N} beats in your hand. For a moment you hear the voices of the {P}, all together; then only your own. The reality is unveiled, and it is written in the library: you can return whenever you like."]);
-  return d}
-/* ---- una realtà diventa una zona del gioco ---- */
-const VX2={d:null,k:null,lit:[0,0,0],woke:0,boss:null,bossDead:0,won:0,saved:0,from:null,SG:[],C:null,kills:0};
-const vx2K=d=>'vxr:'+d.seed;
-function vx2Lv(d){let lv=1;try{lv=P&&P.lv||(LS.get(SAVEK,null)||{p:{lv:1}}).p.lv||1}catch(_){}return Math.max(2,Math.round(lv*.55)+d.dan*2)}
-// le creature: i corpi del gioco, con i colori e i nomi della realtà
-const VX2ST={blob:{hp:30,at:6,xp:9,sp:1.6,r:1.1,cd:1.2,ag:7},quad:{hp:32,at:7,xp:10,sp:2.7,r:1.1,cd:1,ag:8},alto:{hp:70,at:12,xp:18,sp:1.4,r:1.3,cd:1.5,ag:6},volo:{hp:34,at:9,xp:14,sp:1.6,r:4.5,cd:1.8,ag:8}};
-function vx2Mob(s){const k=s.sc;if(s.sh==='blob')return blob(s.col,1.05*k);if(s.sh==='quad')return beast(s.col,1.1*k,s.col2);if(s.sh==='alto')return hum(s.col,s.col2,1.2*k,[3,s.acc]);return elem(s.col,.95*k)}
-function vx2Reg(d){const k=vx2K(d),hu=d.hue,tm=d.time;
-  d.sp.forEach((s,i)=>{E[k+':'+i]=Object.assign({n:s.n,m:vx2Mob(s)},VX2ST[s.sh],s.sh==='volo'?{rng:s.acc}:{})});
-  const g0=d.sp[0];E[k+':g']={n:d.gn,hp:380,at:16,xp:220,sp:1.6,r:1.8,cd:1.5,ag:14,boss:1,slam:1,m:d.gsh==='quad'?drake(g0.col,g0.col2,1.5):hum(g0.col,g0.col2,2,[10,d.acc])};
-  const sky=tm===0?[vxHsl(hu+.55,.55,.42),vxHsl(hu+.55,.5,.66),vxHsl(hu+.5,.45,.86)]:tm===1?[vxHsl(.75,.35,.3),vxHsl(.03,.6,.55),vxHsl(.09,.75,.72)]:tm===2?[vxHsl(hu+.6,.5,.05),vxHsl(hu+.6,.45,.12),vxHsl(hu+.55,.4,.2)]:[vxHsl(d.hue2,.5,.2),vxHsl(d.hue2,.55,.42),vxHsl(d.hue2+.05,.5,.64)];
-  SKY[k]=sky;const mus=tm===2?'notte':tm===1?'desert':tm===3?'inter':'forest';
-  Z[k]={n:d.name,lv:vx2Lv(d),N:56,a:vxHsl(hu,.4,.44),b:vxHsl(hu+.03,.37,.4),o:vxHsl(hu+.15,.45,.33),bg:sky[0],pool:vxHsl(d.hue2,.55,.45),rd:[vxHsl(hu+.08,.22,.5),vxHsl(hu+.08,.22,.46)],
-    wl:vxHsl(hu+.5,.1,.42),wh:30,mus:TRK[mus]?mus:'forest',pt:'mote',gen:vx2Gen,dist:1,nolamp:1,vx2:d,en:[]};
-  d._c={rock:vxHsl(hu+.5,.12,.4),rock2:vxHsl(hu+.5,.1,.32),rock3:vxHsl(hu+.45,.14,.5),rui:vxHsl(hu+.6,.08,.6),rui2:vxHsl(hu+.6,.08,.48),wood:vxHsl(hu+.9,.3,.26),
-    leaf:vxHsl(hu+.15,.5,.36),leaf2:vxHsl(hu+.25,.5,.3),cry:vxHsl(d.hue2,.75,.58),cry2:vxHsl(d.hue2+.08,.8,.72),stem:vxHsl(hu+.1,.15,.78),cap:vxHsl(d.hue2+.5,.6,.46),spot:vxHsl(d.hue2,.8,.8),
-    cor1:vxHsl(d.hue2+.1,.75,.58),cor2:vxHsl(d.hue2-.15,.75,.52),acc:d.acc,dim:'#9a9aa8'};
-  return k}
-/* ---- l'isola ---- */
-function vx2Gen({n}){const k=Zk,d=Z[k].vx2,R=vxRng((d.seed^0x51ed)>>>0),sd=d.seed>>>0,c=(n-1)/2,RAD=n/2-3,st=(vxv().b.find(b=>b.s===d.seed&&b.sv&&b.st)||{}).st||null;
-  Object.assign(VX2,{d,k,lit:[0,0,0],woke:0,boss:null,bossDead:0,won:0,saved:st?1:0,SG:[],C:[c|0,c|0],kills:0});
-  const IN=(x,y)=>x>0&&y>0&&x<n-1&&y<n-1&&M[y][x]!==9,set=(x,y,v,ch)=>{if(IN(x,y)){M[y][x]=v;DEC[y][x]=ch||''}};
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const rr=Math.hypot(x-c,y-c)/RAD+(vxFbm(x/9,y/9,sd+7,3)-.5)*.42;M[y][x]=rr>1||x<1||y<1||x>n-2||y>n-2?9:0;DEC[y][x]=''}
-  // la forma della terra
-  const CR=[];if(d.type===2)for(let i=0;i<4;i++){const a=R()*6.283,r=6+R()*13;CR.push([c+Math.cos(a)*r,c+Math.sin(a)*r,2.5+R()*2])}
-  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){if(M[y][x]===9)continue;const rr=Math.hypot(x-c,y-c)/RAD,hv=vxH2(x,y,sd),f=R();let ch='';
-    if(d.type===0){if(f<.12)ch='f'}
-    else if(d.type===1){const b=vxFbm(x/11,y/11,sd+3,3)*6;if(Math.abs(b-Math.round(b))<.08&&hv>.22)ch='r';else if(f<.05)ch='f'}
-    else if(d.type===2){let inC=0;for(const[qx,qy,r]of CR){const t=Math.hypot(x-qx,y-qy);if(Math.abs(t-r)<.6&&hv>.18)ch='r';if(t<r-.6)inC=1}if(inC&&!ch){M[y][x]=2;continue}if(!ch&&f<.06)ch='f'}
-    else if(d.type===3){if(vxFbm(x/6,y/6,sd+11,3)>.66&&hv>.35)ch='s';else if(f<.07)ch='f'}
-    else{const rg=1-Math.abs(vxFbm(x/13,y/13,sd+5,4)*2-1);if(rg>.88)ch='r';else if(f<.06)ch='f'}
-    if(!ch&&rr>.86&&hv>.8)ch='r';
-    if(ch){M[y][x]=1;DEC[y][x]=ch}else if(d.liq&&vxFbm(x/10,y/10,sd+21,3)>.64)M[y][x]=2}
-  // dove stanno i segni, la porta, il Cuore
-  const a0=R()*6.283,SG=[0,1,2].map(i=>{const a=a0+i*2.094+(R()-.5)*.4,r=RAD*(.56+R()*.08);return[Math.round(c+Math.cos(a)*r),Math.round(c+Math.sin(a)*r)]});
-  const sa=a0+1.047+(R()-.5)*.3,SP=[Math.round(c+Math.cos(sa)*RAD*.74),Math.round(c+Math.sin(sa)*RAD*.74)],C=[Math.round(c),Math.round(c)];
-  const clear=(px,py,r)=>{for(let y=py-r;y<=py+r;y++)for(let x=px-r;x<=px+r;x++)if(IN(x,y)&&Math.hypot(x-px,y-py)<=r+.3){M[y][x]=0;DEC[y][x]=''}};
-  // i sentieri: dal centro alla porta e a ogni segno (sul liquido, un ponte)
-  const path=(ax,ay,bx,by)=>{const L=Math.hypot(bx-ax,by-ay),m=Math.ceil(L*2);for(let i=0;i<=m;i++){const x=Math.round(ax+(bx-ax)*i/m+Math.sin(i*.35+sd)*.6),y=Math.round(ay+(by-ay)*i/m);
-    for(const[u,v]of[[0,0],[1,0],[0,1]]){const X=x+u,Y=y+v;if(!IN(X,Y))continue;if(M[Y][X]===2)M[Y][X]=4;else if(M[Y][X]===1){M[Y][X]=0;DEC[Y][X]=''}}}};
-  path(C[0],C[1],SP[0],SP[1]);for(const p of SG)path(C[0],C[1],p[0],p[1]);
-  clear(C[0],C[1],4);clear(SP[0],SP[1],2);for(const p of SG)clear(p[0],p[1],3);
-  // l'altare del Cuore, con le colonne in cerchio
-  for(let j=0;j<8;j++){const a=j/8*6.283+.39,x=Math.round(C[0]+Math.cos(a)*3.6),y=Math.round(C[1]+Math.sin(a)*3.6);if(IN(x,y)&&j%4!==1){M[y][x]=1;DEC[y][x]='p'}}
-  M[C[1]][C[0]]=6;DEC[C[1]][C[0]]='';ents.push({k:'vx2d',s:'altar',px:C[0]+.5,py:C[1]+.5},{k:'vx2',s:'heart',px:C[0]+.5,py:C[1]+1.5});
-  // i tre segni: l'obelisco (non si passa) e davanti il posto dove si legge
-  SG.forEach(([x,y],j)=>{M[y][x]=6;DEC[y][x]='';ents.push({k:'vx2d',s:'obel',j,px:x+.5,py:y+.5},{k:'vx2',s:'sign',j,px:x+.5,py:y+1.5});
-    for(let i=0;i<5;i++){const a=i/5*6.283+R(),r=2.6+R(),u=Math.round(x+Math.cos(a)*r),v=Math.round(y+Math.sin(a)*r);if(IN(u,v)&&M[v][u]===0&&(u!==x||v!==y+1)&&R()<.7){M[v][u]=1;DEC[v][u]='p'}}});
-  VX2.SG=SG;VX2.C=C;
-  // la porta per tornare nella stanza
-  ents.push(po(SP[0],SP[1],'vx2stanza',{st:'void',n:T88('Torna dietro la Corona','Back behind the Crown')}));
-  // lo stato di una realtà salvata
-  if(st){VX2.lit=[0,1,2].map(i=>st.lit&&st.lit[i]?1:0);if(st.boss){VX2.woke=1;VX2.bossDead=1}if(st.heart)VX2.won=1}
-  // le creature: le guardie dei segni e quelle che girano
-  // 8.15.4: solo dove si arriva a piedi dal centro (prima, nei canyon e tra le guglie, qualche creatura o forziere
-  // finiva in una conca chiusa dalle rocce: un forziere che non si poteva aprire, una creatura che non si poteva colpire)
-  const RCH=bfs(C[0],C[1]+1);
-  const free=(x0,y0,r0,r1)=>{for(let t2=0;t2<40;t2++){const a=R()*6.283,r=r0+R()*(r1-r0),x=Math.round(x0+Math.cos(a)*r),y=Math.round(y0+Math.sin(a)*r);if(IN(x,y)&&M[y][x]===0&&RCH[y*n+x]>=0&&!ents.some(e=>(e.px|0)===x&&(e.py|0)===y))return[x,y]}return null};
-  SG.forEach(([x,y],j)=>{if(VX2.lit[j])return;const g=2+(d.dan>3?1:0)+(d.dan>4?1:0);for(let i=0;i<g;i++){const q=free(x,y,1.5,3.5);if(!q)continue;const e=mk(k+':'+(i%d.sp.length),q[0],q[1]);e.vxg=j;ents.push(e)}});
-  let w=st&&st.boss?Math.ceil((4+d.dan)/2):4+d.dan;for(let i=0;i<w*3&&w>0;i++){const q=free(c,c,6,RAD*.85);if(!q||Math.hypot(q[0]-SP[0],q[1]-SP[1])<8)continue;ents.push(mk(k+':'+(R()*d.sp.length|0),q[0],q[1]));w--}
-  for(let i=0;i<2;i++){const q=free(c,c,6,RAD*.8);if(q&&Math.hypot(q[0]-SP[0],q[1]-SP[1])>8)ents.push({k:'ch',px:q[0]+.5,py:q[1]+.5})}
-  // si parte accanto alla porta, verso il centro
-  const dx=Math.sign(C[0]-SP[0]),dy=Math.sign(C[1]-SP[1]);return nearFree(SP[0]+dx,SP[1]+dy)}
-/* ---- il disegno: rocce, guglie, colonne e la vegetazione della realtà (al posto degli alberi del gioco) ---- */
-{const w0=wall;wall=function(x,y,h){const z=ZZ;if(!z||!z.vx2)return w0(x,y,h);vx2Wall(x,y,h,z.vx2)}}
-{const o0=openW;openW=function(x,y){const z=ZZ;if(z&&z.vx2)return true;return o0(x,y)}}
-function vx2Wall(x,y,h,d){const C=d._c,ch=DEC[y][x],v=vxH2(x,y,d.seed);
-  if(ch==='r'){const ht=12+v*20;box(x+.04,y+.04,0,.92,.92,ht,(x+y)%3?C.rock:C.rock2,.9+h*.15);box(x+.18,y+.18,ht,.64,.64,4+v*5,C.rock3);return}
-  if(ch==='s'){const ht=44+v*56;box(x+.12,y+.12,0,.76,.76,ht*.45,C.rock2,.95);box(x+.2,y+.2,ht*.45,.6,.6,ht*.35,C.rock);box(x+.3,y+.3,ht*.8,.4,.4,ht*.2,C.rock3,1.05);return}
-  if(ch==='p'){const ht=v<.3?8+v*20:22+v*18;box(x+.2,y+.2,0,.6,.6,ht,C.rui,.95+h*.1);if(v>.3)box(x+.12,y+.12,ht,.76,.76,4,C.rui2);return}
-  const f=d.flora[(v*d.flora.length)|0];
-  if(f===0){const tall=10+v*8;box(x+.4,y+.4,0,.2,.2,tall,C.wood);if(v>.55){box(x+.12,y+.12,tall,.76,.76,8,C.leaf,1);box(x+.22,y+.22,tall+8,.56,.56,8,C.leaf2,1.05);box(x+.34,y+.34,tall+16,.32,.32,7,C.leaf,1.1)}else{box(x+.05,y+.05,tall-2,.9,.9,13,C.leaf,.9+h*.2);box(x+.22,y+.22,tall+11,.56,.56,7,C.leaf2,1.08)}return}
-  if(f===1){box(x+.15,y+.3,0,.2,.2,16+v*16,C.cry,1.35);box(x+.5,y+.18,0,.18,.18,24+v*20,C.cry2,1.45);box(x+.42,y+.55,0,.16,.16,11+v*8,C.cry,1.35);if(NK>.3)nlight(x+.5,y+.5,16,46,rgbOf(C.cry),.45);return}
-  if(f===2){const tall=12+v*22,r=.42+v*.12;box(x+.4,y+.4,0,.2,.2,tall,C.stem);box(x+.5-r,y+.5-r,tall,r*2,r*2,5,C.cap,1.02);box(x+.5-r*.6,y+.5-r*.6,tall+5,r*1.2,r*1.2,3,C.cap,1.08);box(x+.3,y+.62,tall+2,.08,.08,3,C.spot,1.5);box(x+.62,y+.3,tall+2,.08,.08,3,C.spot,1.5);if(NK>.3)nlight(x+.5,y+.5,tall,40,rgbOf(C.spot),.3);return}
-  if(f===3){const c=v<.5?C.cor1:C.cor2;box(x+.4,y+.4,0,.14,.14,14+v*8,c,1.2);box(x+.25,y+.4,8,.12,.12,9,c,1.25);box(x+.55,y+.35,6,.12,.12,12,c,1.25);box(x+.4,y+.55,12,.1,.1,8,c,1.3);return}
-  box(x+.08,y+.12,0,.84,.78,9+v*8,C.rock,.95+h*.1);box(x+.2,y+.22,9+v*8,.6,.55,5,C.rock3)}
-// i disegni delle cose della realtà: l'obelisco (le rune e il raggio finché non è letto) e l'altare del Cuore
-function vx2Deco(e){const d=VX2.d;if(!d||!d._c)return;const C=d._c,L=[];const q=(a,b,z,w,dd,h,c,l)=>L.push([a,b,z,w,dd,h,c,l]);
-  if(e.s==='obel'){const lit=VX2.lit[e.j];q(-.42,-.42,0,.84,.84,6,C.rui2);q(-.26,-.26,6,.52,.52,48,C.rui);q(-.18,-.18,54,.36,.36,6,C.rui2);
-    for(let i=0;i<4;i++){q(-.08,.26,12+i*10,.16,.03,4,lit?C.dim:C.acc,lit?.9:1.6);q(.26,-.08,12+i*10,.03,.16,4,lit?C.dim:C.acc,lit?.9:1.6)}
-    drawL(L,e.px,e.py,0);if(!lit){const a0=g.globalAlpha;g.globalAlpha=a0*(.25+.12*Math.sin(t*3+e.j));box(e.px-.1,e.py-.1,60,.2,.2,170,C.acc,1.8);g.globalAlpha=a0;nlight(e.px,e.py,60,80,rgbOf(C.acc),.7)}return}
-  if(e.s==='altar'){q(-.48,-.48,0,.96,.96,5,C.rui2);q(-.36,-.36,5,.72,.72,10,C.rui);q(-.44,-.44,15,.88,.88,3,C.rui2);drawL(L,e.px,e.py,0);
-    if(!VX2.won){const z=26+Math.sin(t*2)*2,on=VX2.woke,c=on?C.acc:'#6a6a78',a0=g.globalAlpha;if(!on)g.globalAlpha=a0*.7;
-      box(e.px-.16,e.py-.16,z,.32,.32,12,c,on?1.7:1);box(e.px-.24,e.py-.06,z+3,.48,.12,6,c,on?1.5:1);box(e.px-.06,e.py-.24,z+3,.12,.48,6,c,on?1.5:1);g.globalAlpha=a0;if(on)nlight(e.px,e.py,30,110,rgbOf(C.acc),.8)}
-    else box(e.px-.1,e.py-.1,18,.2,.2,2,C.acc,1.3)}}
-/* ---- le cose che si usano ---- */
-function vx2Tip(e){const d=VX2.d;if(e.s==='sign'){if(VX2.lit[e.j])return T88('Un segno già letto','A sign already read');const n=ents.filter(q=>q.k==='en'&&q.vxg===e.j).length;return n?T88('Il segno è protetto: {0}','The sign is guarded: {0}').replace('{0}',n):T88('Leggi il segno','Read the sign')}
-  if(e.s==='heart')return VX2.won?T88('Il Cuore è tuo','The Heart is yours'):!VX2.woke?T88('Il Cuore dorme','The Heart sleeps'):!VX2.bossDead?T88('{0} protegge il Cuore','{0} protects the Heart').replace('{0}',d.gn):T88('Prendi il Cuore di {0}','Take the Heart of {0}').replace('{0}',d.name);
-  return ''}
-function vx2Sign(j){const d=VX2.d;if(!d)return;if(VX2.lit[j]){msg(T88('Questo segno l\'hai già letto','You have already read this sign'));return}
-  const n=ents.filter(e=>e.k==='en'&&e.vxg===j).length;if(n){msg(T88('Le creature di questo segno non te lo lasciano leggere: sconfiggile.','The creatures of this sign won\'t let you read it: defeat them.'));return}
-  VX2.lit[j]=1;const c=VX2.lit.filter(v=>v).length,p=VX2.SG[j];if(cineOK())sparks(p[0]+.5,p[1]+.5,26,[d.acc,'#ffffff']);try{jingle([67,71,74,79],.12,'triangle')}catch(_){}
-  pn('txt',{ti:'✦ '+T88('Segno {0} di 3','Sign {0} of 3').replace('{0}',c),sub:d.name,tx:d.signs[c-1]});
-  if(c===3&&!VX2.woke){VX2.woke=1;setTimeout(vx2Wake,700)}}
-function vx2Wake(){const d=VX2.d;if(!started||!ZZ||Zk!==VX2.k||VX2.boss)return;const[x,y]=nearFree(VX2.C[0]+2,VX2.C[1]+2);const e=mk(VX2.k+':g',x,y);e.al=1;ents.push(e);VX2.boss=e;
-  banner(d.gn,d.gt[0],'corona');if(cineOK()){shake(.35);sparks(x+.5,y+.5,40,[d.acc,'#ffffff'])}try{tone(55,.9,'sawtooth',.05)}catch(_){}music('boss');
-  msg(T88('La terra trema: in mezzo all\'isola si è svegliato {0}.','The ground shakes: in the middle of the island, {0} has woken.').replace('{0}',d.gn))}
-function vx2BossDown(){const d=VX2.d;VX2.bossDead=1;VX2.boss=null;banner(T88('{0} è caduto','{0} has fallen').replace('{0}',d.gn),T88('Il Cuore della realtà è libero','The Heart of the reality is free'),'corona');music(Z[VX2.k].mus);
-  if(!VX2.saved){const k=VX2.k,ask=()=>{if(!started||Zk!==k||VX2.saved)return;if(PM){setTimeout(ask,1000);return}vx2SaveAsk(0)};setTimeout(ask,2600)}}
-function vx2Heart(){const d=VX2.d;if(!d)return;if(VX2.won){msg(T88('Il Cuore di questa realtà è già tuo','The Heart of this reality is already yours'));return}
-  if(!VX2.woke){msg(T88('Il Cuore dorme: prima leggi i tre segni','The Heart sleeps: first read the three signs'));return}if(!VX2.bossDead){msg(T88('{0} protegge il Cuore','{0} protects the Heart').replace('{0}',d.gn));return}
-  VX2.won=1;const v=vxv(),first=!v.b.some(b=>b.s===d.seed&&b.ok);vx2SaveReal(1);if(first)v.n++;vxvSave();const gold=first?Math.round(800*d.dan*(d.ign?1.5:1)):0;if(gold){P.g+=gold;hud()}save();
-  if(cineOK())sparks(VX2.C[0]+.5,VX2.C[1]+.5,60,[d.acc,'#ffffff','#ffd66e']);try{jingle([60,64,67,72,76,79,84,88],.1,'triangle')}catch(_){}pn('vx2heart',{gold})}
-/* ---- salvare una realtà (dopo il guardiano): resta nella libreria e si ritrova com'era ---- */
-function vx2SaveReal(quiet){const d=VX2.d,v=vxv();if(!d)return;let b=v.b.find(x=>x.s===d.seed);if(!b)b={s:d.seed,f:d.ign?1:0};else v.b.splice(v.b.indexOf(b),1);v.b.unshift(b);
-  b.sv=1;b.st={lit:VX2.lit.slice(),boss:VX2.bossDead?1:0,heart:VX2.won?1:0,t:Date.now()};if(VX2.won)b.ok=1;VX2.saved=1;v.k+=VX2.kills;VX2.kills=0;vxvSave();
-  if(!quiet){msg(T88('{0} è salvata nella libreria: potrai tornarci quando vuoi.','{0} is saved in the library: you can return whenever you like.').replace('{0}',d.name));try{jingle([72,76,79],.1,'triangle')}catch(_){}}}
-function vx2SaveAsk(leaving){pn('vx2save',{leaving})}
-function vx2Back(){if(!started)return;cl();irisGo(()=>load('vx2stanza',Zk))}
-function vx2Go(d,from){if(!started)return;cl();VX2.from=from;const k=vx2Reg(d);irisGo(()=>{load(k,'vx2stanza');
-  if(VX2.saved)msg(T88('Sei tornato in {0}: è come l\'hai lasciata.','You are back in {0}: it is just as you left it.').replace('{0}',d.name));
-  else setTimeout(()=>{if(started&&Zk===k)msg(T88('Tre raggi di luce: sono i segni. Leggili per trovare il Cuore di questa realtà.','Three beams of light: they are the signs. Read them to find the Heart of this reality.'))},2500)})}
-function vx2Forget(seed,ok){const v=vxv(),b=v.b.find(x=>x.s===seed);if(!b)return;if(!ok){pn('vx2forget',{seed});return}delete b.sv;delete b.st;vxvSave();pn('vx2lib')}
-/* ---- il camino e la libreria ---- */
-function vxBooks(){const v=vxv();if(!v.i){v.i=1;for(let i=0;i<6;i++)v.b.push({s:(Math.random()*4294967295)>>>0});vxvSave()}return v.b}
-const VX2CSS=`<style>#pn .vbk{display:flex;align-items:center;gap:12px;margin:8px 0;padding:8px 10px;border:1px solid #d4af3766;border-radius:8px;background:linear-gradient(90deg,var(--bk2),transparent)}#pn .vbk>i{width:16px;height:52px;border-radius:3px;background:linear-gradient(90deg,var(--bc),var(--bk));box-shadow:0 0 12px var(--bc);flex:none}#pn .vbk>div{flex:1;min-width:0;text-align:left}#pn .vbk b{display:block;font-size:17px}#pn .vbk span{display:block;font-size:13px;opacity:.85;font-style:italic}#pn .vbk small{display:block;font-size:11px;opacity:.7;margin-top:2px}#pn .vbk em{font-style:normal;color:#ffd66e}#pn .vbk button{flex:none}</style>`;
-function vx2LibHTML(){const B=vxBooks(),v=vxv(),star=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-  const sst=b=>{const st=b.st;return' · 💾 '+esc(T88('salvata','saved'))+' · '+esc(T88('segni {0}/3','signs {0}/3').replace('{0}',(st.lit||[]).filter(x=>x).length))+(st.boss?' · '+esc(T88('guardiano sconfitto','guardian defeated')):'')+(st.heart?' · '+esc(T88('Cuore preso','Heart taken')):'')};
-  const card=b=>{const d=vxRealDesc(b.s,b.f);return`<div class="vbk" style="--bc:${d.acc};--bk:${d.col};--bk2:${d.col}55"><i></i><div><b>${b.sv?'💾 ':''}${esc(d.name)}</b><span>${esc(d.ep)}</span><small>${esc(VXT[d.type][0])} · ${esc(VXTM[d.time][0])} · <em>${star(d.dan)}</em>${b.ok?' · ✦ '+esc(T88('svelata','unveiled')):''}${b.f?' · '+esc(T88('scritta da te','written by you')):''}${b.sv&&b.st?sst(b):''}</small></div>${b.sv?`<button title="${esc(T88('Dimentica','Forget'))}" onclick="vx2Forget(${b.s})">✕</button>`:''}<button onclick="vx2Go(vxRealDesc(${b.s},${b.f?1:0}),'lib')">${esc(b.sv?T88('Torna','Return'):T88('Apri','Open'))}</button></div>`};
-  const SB=B.filter(b=>b.sv&&b.st),NB=B.filter(b=>!(b.sv&&b.st));
-  return VX2CSS+`<h3>📚 ${esc(T88('La libreria','The library'))}</h3><p>${esc(T88('Centinaia di libri, e su nessuno c\'è scritto l\'autore. Quelli che brillano sono le porte delle realtà del Voxeliaverse: nessuno le ha mai contate davvero.','Hundreds of books, and none of them names its author. The glowing ones are the doors to the realities of the Voxeliaverse: no one has ever truly counted them.'))}</p>
-  ${SB.length?`<h4>💾 ${esc(T88('Realtà salvate','Saved realities'))}</h4>${SB.map(card).join('')}<h4>📖 ${esc(T88('Libri da aprire','Books to open'))}</h4>`:''}${NB.map(card).join('')}
-  <p class="mu">${esc(T88('Realtà svelate: {0}','Realities unveiled: {0}').replace('{0}',v.n))} · ${esc(T88('Creature sconfitte: {0}','Creatures defeated: {0}').replace('{0}',v.k))}</p>
-  <button onclick="vxv().b.push({s:(Math.random()*4294967295)>>>0});vxvSave();pn('vx2lib');const p=$('pn');p.scrollTop=p.scrollHeight">📖 ${esc(T88('Cerca un altro libro','Look for another book'))}</button> <button onclick="cl()">${esc(T88('Chiudi','Close'))}</button>`}
-function vx2FireHTML(){const v=vxv();return`<h3>🔥 ${esc(T88('Il camino','The fireplace'))}</h3><p>${esc(T88('Ti siedi davanti al fuoco e chiudi gli occhi. Le fiamme fanno un rumore che somiglia a una voce. Se lasci andare il pensiero, il fuoco ti porta in una realtà ignota: una che nessuno ha mai visto, e che non sarà mai uguale due volte.','You sit by the fire and close your eyes. The flames make a sound like a voice. If you let your thoughts go, the fire takes you into an unknown reality: one no one has ever seen, and that will never be the same twice.'))}</p>
-  <p class="mu">${esc(T88('Le realtà ignote sono più pericolose dei libri. Dopo il guardiano puoi salvarle: la libreria le scrive per te.','Unknown realities are more dangerous than the books. After the guardian you can save them: the library writes them down for you.'))}${v.n?' · '+esc(T88('Realtà svelate: {0}','Realities unveiled: {0}').replace('{0}',v.n)):''}</p>
-  <button onclick="vx2Go(vxRealDesc((Math.random()*4294967295)>>>0,1),'fire')">🔥 ${esc(T88('Medita e viaggia','Meditate and travel'))}</button> <button onclick="cl()">${esc(T88('Chiudi','Close'))}</button>`}
-function vx2SaveHTML(e){const d=VX2.d;if(!d)return'';return`<h3>💾 ${esc(T88('Salvare {0}?','Save {0}?').replace('{0}',d.name))}</h3><p>${esc(T88('{0} è caduto. Se salvi questa realtà, resta nella libreria e potrai tornarci quando vuoi: la ritroverai com\'è adesso, con i segni letti e il guardiano sconfitto.','{0} has fallen. If you save this reality, it stays in the library and you can come back whenever you like: you will find it as it is now, with the signs read and the guardian defeated.').replace('{0}',d.gn))}</p>
-  ${e&&e.leaving?`<button onclick="vx2SaveReal(1);vx2Back()">💾 ${esc(T88('Salva e torna nella stanza','Save and return to the room'))}</button> <button onclick="vx2Back()">${esc(T88('Torna senza salvare','Return without saving'))}</button> <button onclick="cl()">${esc(T88('Resta','Stay'))}</button>`
-   :`<button onclick="cl();vx2SaveReal()">💾 ${esc(T88('Salva la realtà','Save the reality'))}</button> <button onclick="cl()">${esc(T88('Non ora','Not now'))}</button>`}`}
-function vx2HeartHTML(e){const d=VX2.d,v=vxv();if(!d)return'';return`<h3>✦ ${esc(T88('Il Cuore di {0}','The Heart of {0}').replace('{0}',d.name))}</h3><p>${esc(d.fin)}</p>
-  <p class="mu">${esc(T88('Realtà svelate: {0}','Realities unveiled: {0}').replace('{0}',v.n))}${e&&e.gold?' · '+esc(T88('{0} monete al tuo eroe','{0} coins for your hero').replace('{0}',e.gold.toLocaleString('it-IT'))):''}</p>
-  <button onclick="cl()">${esc(T88('Resta ed esplora','Stay and explore'))}</button> <button onclick="vx2Back()">${esc(T88('Torna nella stanza','Back to the room'))}</button>`}
-function vx2ForgetHTML(e){const b=vxv().b.find(x=>x.s===e.seed);if(!b)return'';const d=vxRealDesc(b.s,b.f);return`<h3>${esc(T88('Dimenticare {0}?','Forget {0}?').replace('{0}',d.name))}</h3><p>${esc(T88('Il libro torna come nuovo: la prossima volta i segni saranno da leggere e il guardiano di nuovo sveglio.','The book becomes new again: next time the signs will be unread and the guardian awake again.'))}</p><button onclick="vx2Forget(${e.seed},1)">${esc(T88('Dimentica','Forget'))}</button> <button onclick="pn('vx2lib')">${esc(T88('Annulla','Cancel'))}</button>`}
-{const p0=pn;pn=function(m,arg){const F={vx2lib:vx2LibHTML,vx2fire:vx2FireHTML,vx2save:vx2SaveHTML,vx2heart:vx2HeartHTML,vx2forget:vx2ForgetHTML}[m];if(F&&started){if(arg!==undefined)PA=arg;edPanel(m,F(PA));return}return p0(m,arg)}}
-/* ---- gli agganci al gioco ---- */
-ITK.add('vx2');
-{const e0=ent;ent=function(e){if(e&&e.k==='vx2d'){vx2Deco(e);return}if(e&&e.k==='vx2'){vx2Draw(e);return}return e0(e)}}
-{const n0=nearAt;nearAt=function(L,mx,my){return n0(L.filter(e=>e.k!=='vx2d'),mx,my)}}
-{const a0=act;act=function(e){if(e&&e.k==='po'&&e.to==='vx2stanza'&&ZZ&&ZZ.vx2&&VX2.bossDead&&!VX2.saved){vx2SaveAsk(1);return}if(!e||e.k!=='vx2')return a0(e);
-  if(e.s==='sign')vx2Sign(e.j);else if(e.s==='heart')vx2Heart();else if(typeof vx2RoomAct==='function')vx2RoomAct(e)}}
-// il segno che si legge e il Cuore: un cerchio di luce per terra e la scritta quando sei vicino
-function vx2Draw(e){if(e.s==='sign'||e.s==='heart'){const d=VX2.d;if(!d)return;const on=e.s==='sign'?!VX2.lit[e.j]:VX2.woke&&!VX2.won,c=on?d.acc:'#8a8a98',a0=g.globalAlpha;g.globalAlpha=a0*(on?.55+.25*Math.sin(t*3):.3);box(e.px-.32,e.py-.32,0,.64,.64,1,c,1.5);g.globalAlpha=a0}
-  else if(typeof vx2RoomDraw==='function')vx2RoomDraw(e);
-  if(!D3B&&dist(e,P)<2.2){const tx=e.s==='sign'||e.s==='heart'?vx2Tip(e):(typeof vx2RoomTip==='function'?vx2RoomTip(e):'');if(tx){const sx=PX(e.px,e.py),sy=PY(e.px,e.py,0);g.textAlign='center';g.font='bold 10px Georgia,serif';label(tx,sx,sy-34,'#f0e8ff')}}}
-// la luce della realtà (notte, tramonto, il sole strano) e il guardiano che cade
-{const u0=upd;upd=function(dt){u0(dt);if(!started||!ZZ||!ZZ.vx2)return;const tm=ZZ.vx2.time;NK=tm===2?.92:tm===3?.35:0;DK=tm===1?.85:0;
-  if(VX2.boss&&!VX2.bossDead&&!ents.includes(VX2.boss))vx2BossDown()}}
-{const k0=kill;kill=function(e){if(ZZ&&ZZ.vx2&&e&&e.k==='en'&&ents.includes(e))VX2.kills++;return k0(e)}}
-// chi muore in una realtà si sveglia nella stanza, senza perdere niente
-{const d0=die;die=function(){if(started&&ZZ&&ZZ.vx2){const d=VX2.d;P.hp=P.mx;P.path=[];P.tg=null;VX2.kills=0;irisGo(()=>{load('vx2stanza',Zk);pn('txt',{ti:T88('La realtà ti respinge','The reality pushes you out'),sub:d.name,
-    tx:T88('Ti svegli davanti al fuoco, con l\'odore di {0} ancora addosso. La realtà è sempre lì: puoi tornarci.','You wake by the fire, with the scent of {0} still on you. The reality is still there: you can go back.').replace('{0}',d.name)})});return}return d0()}}
-for(const x of[...VXT,...VXTM,...VXFL])T88(x[0],x[1]);
-T88('Torna nella stanza','Back to the room');T88('Apri','Open');T88('Torna','Return');T88('salvata','saved');T88('Dimentica','Forget');T88('Chiudi','Close');T88('Una realtà ignota','An unknown reality');
+/* ================= 9.1 · IL VOXELIAVERSE: LE ALDORIE DEL «E SE...» =================
+   Quattro realtà, una per pagina del libro della dimensione A502, ognuna costruita con la mappa di Aldoria di una
+   versione vecchia del gioco (VVMAP, in 8zzzzv_mappe.js), ridisegnata con la grafica di oggi:
+   - vv_ciamb  · «Il trono del Ciambellano» (e se l'eroe non fosse mai arrivato?)  · il villaggio della 2.0
+   - vv_pietra · «La Regina di Pietra» (e se Elara non fosse scesa nella nebbia?)  · la città della 4.0
+   - vv_thal   · «Thalassa sommersa» (e se Aldric avesse ascoltato il fratello?)   · la città con il fiume della 5.1
+   - vv_occhi  · «La città degli occhi chiusi» (e se Malakar non avesse spezzato la Corona?) · la prima città grande della 6.0
+   Le porte delle case e i cancelli portano in posti di un'altra epoca: sono murati. Una porta viola riporta alla Riva
+   secca. Chi muore in una realtà si risveglia alla Riva secca, senza perdere niente. I capitoli sono più sotto. */
+const VVRM={ciamb:'v20',pietra:'v40',thal:'v51',occhi:'v60'};
+// i colori di ogni realtà: il cielo e una tinta sul terreno
+const VVTINTA={ciamb:{bg:'#3a2a3a'},pietra:{bg:'#6a6e78'},thal:{bg:'#5a8ab8'},occhi:{bg:'#2a1a3a'}};
+const VVTETTI=['#8a3a2a','#3a5a8a','#5a3a6a','#2a6a4a','#6a4a2a','#4a4a54','#a8402f','#2f6a4a'];
+// i personaggi della 2.0 avevano solo un nome: si usano quelli di oggi
+const VVOLDNPC={Mercante:'ugo',Guaritore:'lia'};
+const VVMURO=T88('In questa realtà la porta è murata. Dall\'altra parte non c\'è niente: solo il rumore del fiume che non c\'è.','In this reality the door is walled up. On the other side there is nothing: only the sound of a river that isn\'t there.');
+const VVOLTRE=T88('Oltre le mura c\'è solo il vuoto viola. Questa Aldoria finisce qui.','Beyond the walls there is only the purple void. This Aldoria ends here.');
+function vvGen(r){return({H,gate,n})=>{const m=VVMAP[VVRM[r]];
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=+m.M[y][x];M[y][x]=c===3?0:c;const d=m.D[y][x];DEC[y][x]=d&&d!==' '?d:''}
+  m.TB.forEach((b,i)=>H({x:b.x,y:b.y,w:b.w,h:b.h,st:b.st||undefined,wall:b.wall||['#c8b89a','#d8c8a0','#b8a890','#e0d0b0'][i%4],roof:b.roof||VVTETTI[i%VVTETTI.length],ht:b.ht||26,to:b.to?'vvmuro':undefined,dx:b.dx}));
+  for(const[x,y]of m.gt){if(ents.some(e=>e.k==='po'&&(e.px|0)===x&&(e.py|0)===y))continue;const bordo=x<=1||y<=1||x>=n-2||y>=n-2;
+    if(bordo)gate(x,y,'vvmuro',{lock:'vvmai',lockMsg:VVOLTRE});else ents.push(po(x,y,'vvmuro',{lock:'vvmai',lockMsg:VVMURO}))}
+  for(const e of ents)if(e.k==='po'&&e.to==='vvmuro'){e.lock='vvmai';if(!e.lockMsg)e.lockMsg=VVMURO;e.n=''}
+  // la porta viola di ritorno, accanto al punto di partenza
+  const[sx,sy]=m.sp;let rx=sx,ry=sy;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[2,0],[-2,0]]){const u=sx+a,v=sy+b;if(u>0&&v>0&&u<n-1&&v<n-1&&WK(M[v][u])&&!ents.some(e=>(e.px|0)===u&&(e.py|0)===v)){rx=u;ry=v;break}}
+  ents.push(po(rx,ry,'vvriva',{st:'door',n:T88('La porta viola','The purple door')}));
+  for(const[id0,x,y]of m.np){const id=VVOLDNPC[id0]||id0;if(NPCS[id]&&!ents.some(e=>e.nid===id))ents.push(mkNpc(id,x,y))}
+  try{vvCapitolo(r)}catch(e){console.warn('Voxeliaverse',r,e)}
+  return[sx,sy]}}
+for(const r of VVR){const m=VVMAP[VVRM[r]];
+  Z['vv_'+r]={n:VVPORTE[r].n,lv:20,N:m.N,a:m.col.a,b:m.col.b,o:m.col.o||'#8b8f99',bg:VVTINTA[r].bg,wl:m.col.o||'#8b8f99',wh:30,rd:['#a89a84','#9e917c'],gen:vvGen(r),dist:1,nolamp:1,mus:'vv_'+r,vvz:1,vvr:r}}
+// la «zona» dietro le porte murate: non ci si entra mai (le porte hanno un lucchetto che non si apre)
+Z.vvmuro={n:T88('Una porta murata','A walled door'),lv:0,N:9,int:1,bg:'#07050c',fl:'#3a2a3a',fl2:'#342634',wall:'#2a1e3a',lay:['#########','#.......#','#.......#','#.......#','####.####'],np:[],out:'vvriva'};
+const vvIn=()=>typeof Zk==='string'&&Zk.startsWith('vv');
+// nelle realtà nessuno offre missioni secondarie
+{const q0=qAvail;qAvail=function(nid){if(vvIn())return null;return q0(nid)}}
+// morire nel Voxeliaverse: ci si risveglia alla Riva secca, senza perdere niente
+{const d0=die;die=function(){if(started&&P&&vvIn()){P.hp=P.mx;try{sceneDeath()}catch(_){}const da=Zk;setTimeout(()=>{irisGo(()=>load('vvriva',da));msg(T88('Ti risvegli sulla Riva secca. L\'uomo senza forma ti guarda: «Le Aldorie degli altri non perdonano.»','You wake up on the Dry Bank. The formless man is watching you: "Other people\'s Aldorias don\'t forgive."'))},600);return}return d0()}}
+
+/* ---------- i capitoli (9.2): passi, obiettivi, dialoghi a pagine ---------- */
+Object.assign(E,{
+  vv_ciamb:{n:T88('Il Ciambellano dell\'Occhio','The Chamberlain of the Eye'),hp:1500,at:32,xp:1600,sp:1.6,r:4.5,cd:1.5,ag:14,boss:1,rng:'#d4af37',sum:'ombra',m:hum('#2a1a2a','#e0c8a8',1.8,[7,'#b0201a'])},
+  vv_abom:{n:T88('L\'Abominio, mai fermato','The Abomination, never stopped'),hp:1900,at:34,xp:1800,sp:1.4,r:2.4,cd:1.6,ag:14,boss:1,slam:1,sum:'ombra',m:kraken('#4a2a5a',1.7)},
+  vv_bocca:{n:T88('La bocca dell\'Occhio','The mouth of the Eye'),hp:1900,at:34,xp:1800,sp:1.3,r:2.4,cd:1.5,ag:14,boss:1,slam:1,sum:'uomo_pesce',m:kraken('#1a5a5a',1.8)},
+  vv_aldric:{n:T88('Aldric, con l\'Occhio aperto','Aldric, with the Eye open'),hp:2200,at:38,xp:2200,sp:1.8,r:4.5,cd:1.4,ag:14,boss:1,slam:1,rng:'#c0282a',sum:'ombra',m:hum('#7a1a2a','#e8c8a0',1.9,[7,'#d4af37'])}});
+E.vv_cieco={n:T88('Guardia cieca','Blind guard'),hp:260,at:18,xp:140,sp:1.9,r:1.3,cd:1.1,ag:12};
+{const set=(k,f)=>{try{const m=f();if(m)E[k].m=m}catch(x){console.warn('modello',k,x)}};
+  set('vv_cieco',()=>mHum({s:1.05,sk:'#c8a888',tp:'#5a1a2a',lg:'#2a1a1a',ey:'#3a1a1a',x:[['hd',-.1,.13,25,.2,.02,.6,'#1a1a1a'],...WP.spear('#8a8a92')]}));
+  set('vv_ciamb',()=>npcModel('ciambellano',{},{px:1,py:1}));
+  set('vv_aldric',()=>{const m=npcModel('re',{},{px:1,py:1});if(m&&Array.isArray(m)){m.push([-.05,.12,40,.1,.04,3,'#ff2a2a',1.8])}return m})}
+// lo stato di un capitolo: P.vv.c[r]={s:passo,kc:contati,got:[raccolti],v:2}; quello della 9.1 (senza v:2) si azzera
+function vvC(r){const o=vvO();if(!o.c||typeof o.c!=='object')o.c={};let c=o.c[r];if(!c||typeof c!=='object'||c.v!==2)c=o.c[r]={s:0,kc:0,got:[],v:2};
+  c.s=c.s|0;c.kc=c.kc|0;c.got=Array.isArray(c.got)?c.got:[];return c}
+const vvR=()=>ZZ&&ZZ.vvr;
+function vvT(r){r=r||vvR();if(!r||!VVS[r])return null;return VVS[r][vvC(r).s]||null}
+// i passi di ogni realtà. t: talk (chi), go (dove), col (oggetti da prendere), kill (ondata), look (da leggere), boss, page
+const VVS={
+ ciamb:[
+  {t:'talk',who:'ugo',ob:T88('Parla con il mercante Ugo','Talk to Ugo the merchant'),ti:T88('Un pellegrino','A pilgrim'),
+   tx:T88('«Un pellegrino? Non ne passano da anni. Mettiti al riparo prima del tramonto: di notte qui si cammina solo con una candela nera in mano.\n\nIl vecchio Re è morto aspettando un eroe. Ogni mattina mandava un ragazzo sulla strada del sud a guardare. Non è mai venuto nessuno.\n\nAdesso comanda il Ciambellano, e il tempio è suo. Se cerchi qualcuno che parli ancora della Luce, prova con la guaritrice. Sta zitta, ma ricorda.»',
+     '"A pilgrim? None have come through for years. Get under cover before sunset: at night here you only walk with a black candle in your hand.\n\nThe old King died waiting for a hero. Every morning he sent a boy out onto the south road to look. No one ever came.\n\nNow the Chamberlain rules, and the temple is his. If you want someone who still speaks of the Light, try the healer. She keeps quiet, but she remembers."')},
+  {t:'talk',who:'lia',ob:T88('Parla con la guaritrice Lia','Talk to Lia the healer'),ti:T88('Le candele bianche','The white candles'),
+   tx:T88('«Tu non porti una candela nera. Allora non sei dei loro.\n\nQuando il Ciambellano ha preso il tempio, ho nascosto le ultime tre candele bianche della Luce, nel villaggio. Se si accendono tutte e tre davanti al tempio, il culto non può restare dentro.\n\nTrovale. Una vicino a una casa, una nell\'erba alta, una dove nessuno guarda mai: in basso.»',
+     '"You aren\'t carrying a black candle. So you aren\'t one of them.\n\nWhen the Chamberlain took the temple, I hid the last three white candles of the Light, here in the village. If all three are lit in front of the temple, the cult can\'t stay inside.\n\nFind them. One near a house, one in the tall grass, one where nobody ever looks: down low."')},
+  {t:'col',n:3,it:T88('Candela bianca','White candle'),ob:T88('Trova le 3 candele bianche della Luce','Find the 3 white candles of the Light'),at:[[4,8],[20,14],[9,20]],
+   tx:T88('Le tre candele bianche si accendono da sole, una dopo l\'altra. Dalla porta del tempio esce un urlo, poi il rumore di molti passi.','The three white candles light by themselves, one after another. A scream comes from the temple door, then the sound of many footsteps.')},
+  {t:'kill',e:'cult_adepto',n:8,at:[19,8],ob:T88('Sconfiggi i guardiani del culto davanti al tempio','Defeat the cult guardians in front of the temple'),
+   tx:T88('L\'ultimo guardiano cade sui gradini. La porta del tempio è aperta, e dentro, su un leggio, c\'è un libro rilegato in nero.','The last guardian falls on the steps. The temple door is open, and inside, on a lectern, there is a book bound in black.')},
+  {t:'look',at:[19,7],ob:T88('Leggi il registro del culto, nel tempio','Read the cult\'s register, in the temple'),ti:T88('Il registro del culto','The cult\'s register'),
+   tx:T88('Pagine e pagine di nomi, e accanto a ogni nome una data. In fondo, con un inchiostro più scuro: «Re Aldric. Il veleno nel vino della sera, una goccia al giorno, perché sembri l\'attesa a ucciderlo. Stanotte alla fontana, per chiudere il conto con l\'Occhio.»',
+     'Pages and pages of names, and next to each name a date. At the end, in darker ink: "King Aldric. Poison in his evening wine, one drop a day, so that it looks as if the waiting killed him. Tonight at the fountain, to settle the account with the Eye."')},
+  {t:'go',at:[12,13],ob:T88('Vai alla fontana e aspetta','Go to the fountain and wait'),film:'vv_ciamb_m',
+   tx:T88('Il Ciambellano è alla fontana, e parla con l\'acqua come si parla a qualcuno: «Nessun eroe, come ti avevo promesso. La Corona resta in sei pezzi, e il regno è tuo.» Poi alza gli occhi. E ti vede.','The Chamberlain is at the fountain, talking to the water the way you talk to someone: "No hero, as I promised you. The Crown stays in six pieces, and the kingdom is yours." Then he looks up. And he sees you.')},
+  {t:'boss',e:'vv_ciamb',at:[12,14],ob:T88('Sconfiggi il Ciambellano dell\'Occhio','Defeat the Chamberlain of the Eye')},
+  {t:'page',ob:T88('Prendi la pagina del libro A502','Take the page of the book A502')}],
+ pietra:[
+  {t:'talk',who:'marcus',ob:T88('Parla con il Capitano Marcus','Talk to Captain Marcus'),ti:T88('In nome della Regina','In the name of the Queen'),film:'vv_pietra_m',
+   tx:T88('«Fermo. Uno straniero che guarda i pozzi è uno straniero che vuole aprirli.\n\nLa Regina è stata chiara: niente pozzi, niente cantine, niente domande. Sei in arresto.\n\nNon guardarmi così. Anch\'io avevo un figlio, ad Aldoria Vecchia.»',
+     '"Halt. A stranger who looks at the wells is a stranger who wants to open them.\n\nThe Queen was clear: no wells, no cellars, no questions. You are under arrest.\n\nDon\'t look at me like that. I had a son too, in Old Aldoria."')},
+  {t:'talk',who:'tommaso',ob:T88('Parla con Tommaso, fuori dalla cella','Talk to Tommaso, outside the cell'),ti:T88('Il bambino con la chiave','The boy with the key'),
+   tx:T88('«Ssst. Ho preso la chiave dalla cintura del Capitano mentre dormiva. Non lo dire a nessuno.\n\nTu sei quello che parlava dei pozzi, vero? Io li sento, la notte. Chiamano. Chiamano un nome, Nella, Nella. Ma qui non c\'è nessuna Nella.\n\nVai ad ascoltarli anche tu. Così non sono l\'unico.»',
+     '"Shh. I took the key off the Captain\'s belt while he was sleeping. Don\'t tell anyone.\n\nYou\'re the one who was talking about the wells, right? I hear them, at night. They call. They call a name, Nella, Nella. But there\'s no Nella here.\n\nGo and listen to them too. Then I won\'t be the only one."')},
+  {t:'col',n:3,it:T88('Pozzo ascoltato','Well listened to'),ob:T88('Ascolta le voci nei 3 pozzi murati','Listen to the voices in the 3 walled wells'),at:[[14,16],[30,14],[38,30]],kind:'pozzo',
+   tx:T88('Dal terzo pozzo la voce è più chiara: sono bambini. Contano, come si conta a nascondino. Sono arrivati a ventimila.','From the third well the voice is clearer: they are children. They are counting, the way you count at hide-and-seek. They have reached twenty thousand.')},
+  {t:'talk',who:'elara',ob:T88('Vai dalla Regina Elara, davanti al castello','Go to Queen Elara, in front of the castle'),ti:T88('La Regina di Pietra','The Stone Queen'),
+   tx:T88('«Li hai sentiti. Lo so. Tutti li sentono, prima o poi.\n\nLa notte della nebbia avevo la mano sulla porta delle cantine. Non sono scesa. Ho scelto la città, e i bambini sono rimasti sotto. Da allora non apro più niente.\n\nTi proibisco di aprire quei pozzi. Ti proibisco di farmi sentire di nuovo quanto avevo torto.»',
+     '"You heard them. I know. Everyone hears them, sooner or later.\n\nOn the night of the fog I had my hand on the cellar door. I didn\'t go down. I chose the city, and the children stayed below. Since then I open nothing.\n\nI forbid you to open those wells. I forbid you to make me hear again how wrong I was."')},
+  {t:'talk',who:'nino',ob:T88('Parla con il Pescatore Nino','Talk to Nino the fisherman'),ti:T88('Il piccone','The pickaxe'),
+   tx:T88('«La Regina ha detto di no, eh? Lo dice a tutti.\n\nTieni. È il piccone di mio padre: ha murato lui il pozzo grande, in piazza, e non ha più dormito una notte intera.\n\nSe lo apri, quello che c\'è sotto uscirà. Ma almeno smetterà di contare.»',
+     '"The Queen said no, eh? She says it to everyone.\n\nHere. It\'s my father\'s pickaxe: he walled up the big well, in the square, and never slept a whole night again.\n\nIf you open it, whatever is down there will come out. But at least it will stop counting."')},
+  {t:'kill',e:'sepolto88',n:8,at:[24,24],ob:T88('Apri il pozzo grande e affronta ciò che esce','Open the big well and face what comes out'),
+   tx:T88('Le ombre si sciolgono nella luce del giorno. Dal fondo del pozzo, però, sale un respiro enorme, e la piazza trema.','The shadows melt in the daylight. From the bottom of the well, though, rises an enormous breath, and the square shakes.')},
+  {t:'boss',e:'vv_abom',at:[24,25],ob:T88('Sconfiggi l\'Abominio','Defeat the Abomination')},
+  {t:'page',ob:T88('Prendi la pagina del libro A502','Take the page of the book A502')}],
+ thal:[
+  {t:'talk',who:'araldo',ob:T88('Parla con l\'Araldo della Piazza','Talk to the Herald of the Square'),ti:T88('Il balcone dei due Re','The balcony of the two Kings'),
+   tx:T88('«Udite, udite! Oggi Aldoria festeggia trent\'anni di pace sotto i suoi due Re!\n\nUno straniero? Ancora meglio: i Re vogliono conoscere tutti quelli che arrivano. Davanti al castello, al balcone. Su, su!\n\nE mi raccomando: non parlare di Thalassa. Porta male.»',
+     '"Hear ye, hear ye! Today Aldoria celebrates thirty years of peace under its two Kings!\n\nA stranger? Even better: the Kings want to meet everyone who arrives. In front of the castle, at the balcony. Come on, come on!\n\nAnd please: don\'t talk about Thalassa. It\'s bad luck."')},
+  {t:'go',at:[5,11],ob:T88('Vai al balcone dei due Re, davanti al castello','Go to the balcony of the two Kings, in front of the castle'),film:'vv_thal_m',
+   tx:T88('Aldric e Malakar sorridono alla folla, fianco a fianco. Ma quando la festa si sposta, Malakar guarda il mare, e il sorriso gli scivola via.','Aldric and Malakar smile at the crowd, side by side. But when the celebration moves on, Malakar looks at the sea, and the smile slides off his face.')},
+  {t:'col',n:5,it:T88('Relitto di Thalassa','Wreck of Thalassa'),ob:T88('Raccogli 5 relitti sulla riva del fiume','Collect 5 wrecks on the river bank'),riva:1,kind:'relitto',
+   tx:T88('Cinque pezzi di legno verde giada, con il segno del serpente piumato. Sono tutti caldi, come se fossero appena usciti da un incendio sott\'acqua.','Five pieces of jade-green wood, with the sign of the feathered serpent. They are all warm, as if they had just come out of a fire under water.')},
+  {t:'talk',who:'moreau',ob:T88('Porta i relitti al Moreau','Take the wrecks to the Moreau'),ti:T88('La lettera mai spedita','The letter never sent'),
+   tx:T88('«Qui nessuno mi chiama "il Moreau": ho ancora il mio nome, e una casa. Malakar ci ha svegliati in tempo, la notte della nebbia.\n\nQuesti li ho visti anch\'io, la mattina dopo. E ho trovato questa, nel cestino della biblioteca. Una lettera di Malakar al fratello: «Abbiamo salvato Aldoria e condannato Thalassa. L\'Occhio non dorme: ha solo cambiato porta.»\n\nNon l\'ha mai spedita. Forse perché il fratello lo sapeva già.»',
+     '"Here nobody calls me "the Moreau": I still have my name, and a house. Malakar woke us in time, the night of the fog.\n\nI saw these too, the morning after. And I found this, in the library\'s wastebasket. A letter from Malakar to his brother: "We saved Aldoria and doomed Thalassa. The Eye doesn\'t sleep: it has only changed doors."\n\nHe never sent it. Maybe because his brother already knew."')},
+  {t:'kill',e:'uomo_pesce',n:10,riva:1,ob:T88('Difendi la riva dagli uomini-pesce','Defend the bank from the fish-men'),
+   tx:T88('L\'ultimo uomo-pesce torna nell\'acqua senza un rumore. Sulla riva, ad aspettarti, c\'è Malakar.','The last fish-man slips back into the water without a sound. On the bank, waiting for you, is Malakar.')},
+  {t:'talk',who:'malakar_p',ob:T88('Parla con Malakar, sulla riva','Talk to Malakar, on the bank'),ti:T88('La campana di giada','The jade bell'),
+   tx:T88('«Mio fratello mi ha ascoltato. È stato l\'unico giorno della sua vita in cui l\'ha fatto, e ci ha salvati tutti. Tutti tranne loro.\n\nQuesta campana viene dal Tempio di Giada. È arrivata a riva da sola. Se la suoni dove l\'acqua è più profonda, quello che ha mangiato Thalassa salirà a sentire.\n\nIo non ho il coraggio. Tu sì.»',
+     '"My brother listened to me. It was the only day of his life that he did, and it saved us all. All except them.\n\nThis bell comes from the Jade Temple. It washed up on the bank by itself. If you ring it where the water is deepest, what ate Thalassa will rise to listen.\n\nI don\'t have the courage. You do."')},
+  {t:'go',riva:1,ob:T88('Suona la campana di giada dove l\'acqua è più profonda','Ring the jade bell where the water is deepest'),
+   tx:T88('La campana suona una nota sola, lunghissima. Il fiume smette di scorrere. Poi l\'acqua si apre.','The bell rings a single, very long note. The river stops flowing. Then the water opens.')},
+  {t:'boss',e:'vv_bocca',riva:1,ob:T88('Sconfiggi la bocca dell\'Occhio','Defeat the mouth of the Eye')},
+  {t:'page',ob:T88('Prendi la pagina del libro A502','Take the page of the book A502')}],
+ occhi:[
+  {t:'talk',who:'marcus',ob:T88('Parla con il Capitano Marcus','Talk to Captain Marcus'),ti:T88('Un fantasma','A ghost'),film:'vv_occhi_m',
+   tx:T88('«Chi c\'è? Hai una voce che non conosco. Un fantasma, forse. Qui ne passano tanti.\n\nNon guardare in alto. Il Re dice che se guardi l\'Occhio, l\'Occhio guarda te. Per questo ci ha dato l\'ago e il filo, a tutti, da bambini.\n\nIo non vedo niente da vent\'anni. E dormo benissimo.»',
+     '"Who\'s there? You have a voice I don\'t know. A ghost, maybe. Plenty pass through here.\n\nDon\'t look up. The King says that if you look at the Eye, the Eye looks at you. That\'s why he gave us the needle and thread, all of us, as children.\n\nI haven\'t seen anything for twenty years. And I sleep beautifully."')},
+  {t:'talk',who:'moreau',ob:T88('Parla con il Moreau, a ovest','Talk to the Moreau, in the west'),ti:T88('Uno che ci vede','Someone who can see'),
+   tx:T88('«Un nome? Qui nessuno ha un nome. L\'Occhio li ha mangiati tutti, la notte della nebbia.\n\nMa c\'è uno che ci vede ancora. Lo tengono in cella sotto il castello, e le guardie cieche hanno la chiave. Dicono che fosse il fratello del Re.\n\nDicono che la notte della nebbia avesse la Corona in mano. E che l\'abbia rimessa giù.»',
+     '"A name? Nobody here has a name. The Eye ate them all, the night of the fog.\n\nBut there is one who can still see. They keep him in a cell under the castle, and the blind guards have the key. They say he was the King\'s brother.\n\nThey say that on the night of the fog he had the Crown in his hands. And that he put it down."')},
+  {t:'kill',e:'vv_cieco',n:6,at:[12,30],ob:T88('Prendi la chiave della cella alle guardie cieche','Take the cell key from the blind guards'),
+   tx:T88('L\'ultima guardia cieca lascia cadere una chiave di ferro. Non ti ha mai visto: ti ha sentito respirare.','The last blind guard drops an iron key. It never saw you: it heard you breathe.')},
+  {t:'go',at:[8,14],ob:T88('Apri la cella sotto il castello','Open the cell under the castle'),
+   tx:T88('La chiave gira. Dentro, un uomo con la barba lunga e gli occhi aperti, gli unici occhi aperti di tutta Aldoria. Sulle sbarre ha graffiato mille tacche, una per notte.','The key turns. Inside, a man with a long beard and open eyes, the only open eyes in all of Aldoria. On the bars he has scratched a thousand marks, one for each night.')},
+  {t:'talk',who:'malakar_p',ob:T88('Parla con Malakar','Talk to Malakar'),ti:T88('Il coraggio che non ho avuto','The courage I didn\'t have'),
+   tx:T88('«Non ho avuto il coraggio. Avevo la Corona in mano, la notte della nebbia, e non l\'ho spezzata. Ho pensato: forse si può tenere chiuso in un altro modo.\n\nNon c\'era un altro modo. L\'Occhio si è aperto, e mio fratello gli ha sorriso.\n\nIn città ci sono quattro lumi rossi: sono i suoi occhi sulla strada. Spegnili, e il Re dovrà scendere a cercarti di persona.»',
+     '"I didn\'t have the courage. I had the Crown in my hands, the night of the fog, and I didn\'t break it. I thought: maybe it can be kept shut some other way.\n\nThere was no other way. The Eye opened, and my brother smiled at it.\n\nIn the city there are four red lamps: they are its eyes on the street. Put them out, and the King will have to come down and look for you himself."')},
+  {t:'col',n:4,it:T88('Lume dell\'Occhio spento','Eye lamp put out'),ob:T88('Spegni i 4 lumi dell\'Occhio','Put out the 4 lamps of the Eye'),at:[[20,20],[52,20],[20,52],[52,52]],kind:'lume',
+   tx:T88('L\'ultimo lume si spegne. In tutta la città, per un momento, c\'è buio vero. Poi dal castello scende qualcuno, sorridendo.','The last lamp goes out. In the whole city, for a moment, there is true darkness. Then someone comes down from the castle, smiling.')},
+  {t:'boss',e:'vv_aldric',at:[12,16],ob:T88('Sconfiggi Aldric con l\'Occhio aperto','Defeat Aldric with the Eye open')},
+  {t:'page',ob:T88('Prendi la pagina del libro A502','Take the page of the book A502')}]};
+// i personaggi che servono a un passo e non c'erano nella mappa vecchia, o che stanno altrove
+const VVPOSTO={pietra:{tommaso:[6,12],elara:[5,11]},thal:{malakar_p:'riva'},occhi:{malakar_p:[9,14]}};
+// le caselle di riva (accanto all'acqua), sempre le stesse
+function vvRiva(n){const out=[];for(let y=2;y<N-2;y++)for(let x=2;x<N-2;x++){if(!WK(M[y][x])||M[y][x]===2)continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>M[y+b][x+a]===2))out.push([x,y])}
+  const step=Math.max(1,Math.floor(out.length/(n+1)));return Array.from({length:n},(_,i)=>out[Math.min(out.length-1,step*(i+1))]||[N>>1,N>>1])}
+function vvAt(T,i){if(T.riva)return vvRiva(T.n||1)[i||0];return T.at&&Array.isArray(T.at[0])?T.at[i||0]:T.at}
+// una casella camminabile libera vicino a (x,y): prato o strada, niente persone, porte o cose dei passi
+function vvSpot(x,y){x=Math.round(x);y=Math.round(y);for(let r=0;r<9;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const u=x+a,v=y+b;
+  if(u<1||v<1||u>=N-1||v>=N-1||!WK(M[v][u])||M[v][u]===2||DEC[v][u])continue;
+  if(ents.some(q=>Math.hypot(q.px-(u+.5),q.py-(v+.5))<.9&&(q.k==='npc'||q.k==='po'||q.vvx||q.k==='alv'||q.k==='alg')))continue;return[u+.5,v+.5]}return null}
+// mette nella zona le cose del passo in corso (all'ingresso e a ogni passo nuovo)
+function vvSetup(r){ents=ents.filter(e=>!e.vvx);const c=vvC(r),T=vvT(r),fatto=!T;
+  const put=(id,pos)=>{let e=ents.find(q=>q.k==='npc'&&q.nid===id);const at=pos==='riva'?vvRiva(1)[0]:pos;
+    if(!e){const p=vvSpot(at?at[0]:N>>1,at?at[1]:N>>1);if(!p)return;e=mkNpc(id,p[0]-.5,p[1]-.5);ents.push(e)}else if(at){const p=vvSpot(at[0],at[1]);if(p){e.px=p[0];e.py=p[1]}}};
+  for(const id in (VVPOSTO[r]||{}))if(VVS[r].some(q=>q.who===id))put(id,VVPOSTO[r][id]);
+  for(const q of VVS[r])if(q.who&&!ents.some(e=>e.k==='npc'&&e.nid===q.who)){const sp=VVMAP[VVRM[r]].sp;put(q.who,[sp[0]+2,sp[1]+2])}
+  if(fatto)return;
+  if(T.t==='go'||T.t==='look'){const a=vvAt(T),p=vvSpot(a[0],a[1])||[a[0]+.5,a[1]+.5];ents.push({k:T.t==='go'?'vvm':'vvi',vvx:1,r,px:p[0],py:p[1],n:T.t==='look'?T.ti:''})}
+  if(T.t==='col')for(let i=0;i<T.n;i++){if(c.got.includes(i))continue;const a=vvAt(T,i),p=vvSpot(a[0],a[1]);if(p)ents.push({k:'vvo',vvx:1,r,i,kind:T.kind||'candela',n:T.it,px:p[0],py:p[1]})}
+  if(T.t==='kill'){const a=vvAt(T);for(let i=c.kc;i<T.n;i++){const p=vvSpot(a[0]+(i%4)-1,a[1]+((i>>2)%3)-1)||vvSpot(a[0],a[1]);if(!p)continue;const e=mk(T.e,p[0]-.5,p[1]-.5);e.vvk=r;e.vvx=1;e.al=1;ents.push(e)}}
+  if(T.t==='boss'){const a=vvAt(T),p=vvSpot(a[0],a[1])||[a[0]+.5,a[1]+.5];const e=mk(T.e,p[0]-.5,p[1]-.5);e.vvb=r;e.vvx=1;ents.push(e)}
+  if(T.t==='page'){const a=c.bp||vvAt(VVS[r].find(q=>q.t==='boss')),p=c.bp?c.bp:(vvSpot(a[0],a[1])||[a[0]+.5,a[1]+.5]);ents.push({k:'vvpag',vvx:1,r,n:T88('La pagina','The page'),px:p[0],py:p[1]})}}
+function vvCapitolo(r){vvSetup(r)}
+// il racconto di un passo (per i passi che non sono un dialogo)
+function vvSay(T){if(!T.tx)return;PA={ti:VVPORTE[vvR()].n,sub:T.ob,tx:T.tx};pn('txt')}
+function vvAdv(r){const c=vvC(r),T=vvT(r);c.s++;c.kc=0;c.got=[];save();const N2=vvT(r);
+  const dopo=()=>{if(started&&ZZ&&ZZ.vvr===r){vvSetup(r);try{npcMarks();hud()}catch(_){}}};
+  if(N2&&N2.film&&FILMS[N2.film]&&N2.t!=='talk'){dopo();return}
+  tone(660,.1,'triangle');dopo()}
+// i passi «vai»: quando arrivi al segno
+{const u0=upd;upd=function(dt){u0(dt);try{if(!started||!P||!vvIn()||Zk==='vvriva')return;const r=vvR(),T=vvT(r);if(!T||T.t!=='go')return;const m=ents.find(e=>e.k==='vvm');if(!m||Math.hypot(P.px-m.px,P.py-m.py)>1.4)return;
+  m.vvx=2;ents=ents.filter(e=>e!==m);const fine=()=>{vvSay(T);vvAdv(r)};if(T.film&&FILMS[T.film])filmPlay(T.film,fine);else fine()}catch(x){console.warn('Voxeliaverse',x)}}}
+// raccogliere, leggere, prendere la pagina
+function vvOggetto(e){const r=e.r,T=vvT(r),c=vvC(r);if(!T||T.t!=='col')return;c.got.push(e.i);c.kc=c.got.length;ents=ents.filter(q=>q!==e);tone(520,.08,'triangle');
+  msg(T.it+': '+c.kc+'/'+T.n);try{flt(P,'+'+T.it,'#d8c8ff')}catch(_){}save();if(c.kc>=T.n){vvSay(T);vvAdv(r)}}
+function vvLeggi(e){const r=e.r,T=vvT(r);if(!T||T.t!=='look')return;PA={ti:T.ti,sub:VVPORTE[r].n,tx:T.tx};pn('txt');tone(380,.1,'sine');vvAdv(r)}
+function vvPagina(e){const r=e.r,c=vvC(r),prima=!vvO().p[r];vvO().p[r]=1;ents=ents.filter(q=>q!==e);if(prima){try{gainXP(800)}catch(_){}P.g+=1500}c.s=VVS[r].length;save();
+  const fine=()=>{try{banner(T88('Una pagina del libro A502','A page of the book A502'),VVPORTE[r].ti,'pergamena')}catch(_){}msg(T88('La pagina è tiepida, come una mano. Torna alla porta viola: sulla Riva secca, la porta di questa Aldoria si accenderà.','The page is warm, like a hand. Go back to the purple door: on the Dry Bank, this Aldoria\'s door will light up.'));try{npcMarks();hud()}catch(_){}};
+  const F='vv_'+r+'_b';if(FILMS[F])filmPlay(F,fine);else fine()}
+ITK.add('vvo');ITK.add('vvi');ITK.add('vvpag');ITK.add('vvm');
+{const a0=act;act=function(e){if(e&&e.k==='vvo'){vvOggetto(e);return}if(e&&e.k==='vvi'){vvLeggi(e);return}if(e&&e.k==='vvpag'){vvPagina(e);return}if(e&&e.k==='vvm')return;return a0(e)}}
+// le ondate e il boss
+{const k0=kill;kill=function(e){const rk=e&&e.vvk,rb=e&&e.vvb;k0(e);try{if(rk&&vvT(rk)&&vvT(rk).t==='kill'){const T=vvT(rk),c=vvC(rk);c.kc++;msg(T.ob+': '+c.kc+'/'+T.n);save();if(c.kc>=T.n){vvSay(T);vvAdv(rk)}}
+  if(rb&&vvT(rb)&&vvT(rb).t==='boss'){const c=vvC(rb);c.bp=[e.px,e.py];vvAdv(rb)}}catch(x){console.warn('Voxeliaverse',x)}}}
+// l'obiettivo in alto
+{const s0=storyObj;storyObj=function(sh){try{if(P&&vvIn()&&Zk!=='vvriva'){const r=vvR(),T=vvT(r);if(T){const c=vvC(r);return T88('Voxeliaverse · {0}','Voxeliaverse · {0}').replace('{0}',T.ob+(T.t==='kill'||T.t==='col'?' ('+c.kc+'/'+T.n+')':''))}return T88('Voxeliaverse · Torna alla porta viola','Voxeliaverse · Go back to the purple door')}}catch(_){}return s0(sh)}}
+// il «!» sopra chi devi ascoltare
+{const m0=npcMarks;npcMarks=function(){m0();try{if(!vvIn())return;const T=vvT();for(const e of ents)if(e.k==='npc')e.qm=T&&T.t==='talk'&&e.nid===T.who?'!':''}catch(_){}}}
+// i dialoghi a pagine (come nell'Atto I)
+let VVSAY=null;
+function vvTalk(){const r=vvR(),T=vvT(r);if(!T||T.t!=='talk')return;const go=()=>{VVSAY={nid:T.who,r,s:vvC(r).s,pg:T.tx.split(/\n\n+/),i:0,ti:T.ti};if(PA&&PA.k==='npc')pn('npc')};if(T.film&&FILMS[T.film]){const pa=PA;filmPlay(T.film,()=>{PA=pa;go()})}else go()}
+function vvPage(){const A=VVSAY;if(!A)return;if(A.i<A.pg.length-1){A.i++;pn('npc');return}VVSAY=null;if(vvC(A.r).s===A.s)vvAdv(A.r);if(PA&&PA.k==='npc')pn('npc')}
+{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(!e||!vvIn()||Zk==='vvriva')return h;const r=vvR(),T=vvT(r),A=VVSAY;
+  if(A&&e.nid===A.nid){h=a1Line(h,A.pg[A.i],'🌌 '+VVPORTE[r].n+' · '+A.ti);const last=A.i>=A.pg.length-1,lab=last?T88('Fine','Done'):T88('Continua','Continue')+' ▸';
+    return h.replace(/<div class="dlgo">[\s\S]*$/,`<div class="dlgo"><button onclick="vvPage()">${esc(lab)}</button><span class="mu"> ${A.i+1}/${A.pg.length}</span></div>`)}
+  h=a1Line(h,VVGEN[r]||'...');
+  if(T&&T.t==='talk'&&e.nid===T.who)h=a2Ins(h,`<div class="qb a1qb"><b>🌌 ${esc(VVPORTE[r].n)}</b><p><i>${esc(T.ti)}</i></p><button onclick="vvTalk()">${esc(T88('Ascolta','Listen'))}</button></div>`)}catch(x){console.warn('Voxeliaverse',x)}return h}}
+{const a0=act;act=function(e){if(e&&e.k==='npc')VVSAY=null;return a0(e)}}
+// cosa dicono gli altri, in ogni realtà
+const VVGEN={ciamb:T88('In questa realtà nessuno ti conosce. Ti guardano come si guarda la pioggia.','In this reality nobody knows you. They look at you the way you look at rain.'),
+  pietra:T88('Parla piano. La Regina ha orecchie di pietra in ogni muro.','Speak softly. The Queen has stone ears in every wall.'),
+  thal:T88('Che bella giornata, vero? Non guardare il mare.','Lovely day, isn\'t it? Don\'t look at the sea.'),
+  occhi:T88('Chi c\'è? Non ti vedo. Nessuno vede più niente, qui.','Who\'s there? I can\'t see you. No one sees anything here any more.')};
+// all'arrivo in una realtà: titolo e prima riga
+{const l0=loadPost;loadPost=function(k){const r=l0.apply(this,arguments);try{const z=Z[k];if(z&&z.vvr){const rr=z.vvr,T=vvT(rr);setTimeout(()=>{try{banner(VVPORTE[rr].n,VVPORTE[rr].ti,'corona');npcMarks();hud()}catch(_){}},400)}}catch(_){}return r}}
+// gli oggetti dei passi: il segno dove andare, il leggio, le candele, i pozzi, i relitti, i lumi, la pagina
+{const e0=ent;ent=function(e){if(!e||!['vvm','vvi','vvo','vvpag'].includes(e.k))return e0(e);let L;const f=Math.sin(t*3)*.5+.5;
+  if(e.k==='vvpag'){const z=8+Math.sin(t*2)*1.5;L=[[-.18,-.02,z,.36,.04,4,'#f4ecd8',1.4],[-.14,.02,z+.6,.28,.02,.3,'#4a2a5a'],[-.14,.02,z+1.6,.24,.02,.3,'#4a2a5a'],[-.14,.02,z+2.6,.26,.02,.3,'#4a2a5a'],[-.04,-.04,0,.08,.08,.6,'#d8c8ff',1.6]]}
+  else if(e.k==='vvm')L=[[-.3,-.3,0,.6,.6,.2,'#c8a8ff',1.3+f*.4],[-.05,-.05,.2,.1,.1,26+f*4,'#d8c8ff',1.4],[-.15,-.15,30+f*4,.3,.3,.3,'#ffffff',1.8]];
+  else if(e.k==='vvi')L=[[-.06,-.06,0,.12,.12,10,'#5a3a1e'],[-.3,-.2,10,.6,.4,1,'#6a4a2a'],[-.26,.02,10.6,.52,.16,1.6,'#efe4c8'],[-.2,.18,11.4,.4,.02,.3,'#3a2a1a'],[-.2,.18,12.2,.3,.02,.3,'#3a2a1a'],[-.05,.1,13,.1,.1,1.4,'#ffd060',1.7]];
+  else if(e.kind==='pozzo')L=[[-.45,-.45,0,.9,.9,5,'#8a8a94'],[-.4,-.4,5,.8,.8,.6,'#c8c4b8'],[-.06,.42,2,.12,.04,2,'#3a2a2a'],[-.05,-.05,5.6,.1,.1,2+f*2,'#c8a8ff',1.5]];
+  else if(e.kind==='relitto')L=[[-.35,-.12,0,.7,.24,1.6,'#2a8a6a'],[-.25,-.1,1.6,.5,.2,.6,'#3aa07a'],[-.1,.13,.6,.2,.02,.6,'#d4af37'],[-.03,-.03,2.2,.06,.06,1+f,'#9affd8',1.5]];
+  else if(e.kind==='lume')L=[[-.06,-.06,0,.12,.12,22,'#2a1a1a'],[-.2,-.2,22,.4,.4,4,'#3a1a1a'],[-.14,.0,23,.28,.22,2.4,'#ff2a2a',1.8],[-.05,.21,23.6,.1,.02,1.2,'#1a0a0a']];
+  else L=[[-.08,-.08,0,.16,.16,9,'#f4f0e0'],[-.05,-.05,9,.1,.1,1.6+f,'#fff6d8',1.9],[-.2,-.2,0,.4,.4,.3,'#c8b898']];
+  // sopra ogni cosa da prendere, una scintilla che si vede da lontano
+  if(e.k==='vvo')L=L.concat([[-.07,-.07,26+Math.sin(t*3+e.i)*2,.14,.14,.6,'#d8c8ff',2],[-.03,-.03,24+Math.sin(t*3+e.i)*2,.06,.06,4,'#c8a8ff',1.6]]);
+  drawL(L.length>4?isoOrder(L,0):L,e.px,e.py,0)}}
+[['Fine','Done'],['Continua','Continue'],['Ascolta','Listen']].forEach(([a,b])=>T88(a,b));

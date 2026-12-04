@@ -6,6 +6,50 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.2.1 — The right buttons for the controller and the keyboard (December 4, 2026)
+
+- **Key prompts follow what you're using.** Touch the controller and its buttons appear; press a key or move the mouse and the keyboard and mouse come back. The switch is instant.
+- **Your controller's symbols:** A/B/X/Y for Xbox, ✕/○/□/△ for PlayStation, the Nintendo buttons, with their colours. If you changed the keys in Settings → Controls it shows yours, for the keyboard too.
+- **Where it changes:** the bar and the wheel, the skill buttons, messages, hints (horse, digging, taming, 3D view, Tomorrow), the help and the loading-screen tips. In Italian and in English.
+- With the controller "key" becomes "button" and "WASD" becomes "left stick". Actions without a button of their own (Leaderboard, Players, some Tomorrow keys) point to the wheel button, from where you reach them.
+- Voxelia Studio and Settings stay as they were.
+- For developers: `node tools/prova_tasti.js` (16 tests).
+
+---
+
+## 9.2.0 — The Voxeliaverse: real chapters, films, music and the war between realities (December 4, 2026)
+
+- **Real chapters in every Aldoria of "what if...".** Instead of "talk to two people and look at three lecterns", each reality has 7–9 steps: dialogues, places to reach, things to find, waves of enemies, a register to read, the boss and the page. **The objective is always written at the top**, with the count when needed, and there's a "!" above the person to listen to. Dialogues are read page by page, with the portrait, as in Act I.
+  - **The Chamberlain's throne:** Ugo takes you for a pilgrim, Lia sends you to find the three white candles of the Light, eight cult guardians defend the temple, and in the cult's register you find out that the old King was poisoned. At the fountain you hear the Chamberlain talking to the Eye.
+  - **The Stone Queen:** Marcus arrests you, Tommaso gets you out of the cell, the three walled wells count in low voices, Elara forbids you to open them. With Nino's pickaxe you open the big well.
+  - **Thalassa sunken:** the two Kings are together on the balcony. Then the green wrecks on the bank, the Moreau's letter never sent, the fish-men, and Malakar's jade bell.
+  - **The city of closed eyes:** Marcus takes you for a ghost, you take the key from the blind guards and free Malakar from his cell, then put out the four lamps of the Eye.
+- **The films.** A **prologue** the first time you reach the Dry Bank: hundreds of realities floating in the void like islands, armies marching on the bridges between them, islands going dark, and an enormous shadow at the edges that you never see clearly. Then a film on arrival, one halfway through and one at the end of each Aldoria: the Chamberlain at the fountain, the arrest, the two Kings on the balcony, Malakar breaking the Crown. You can watch them again from "Prologue and films".
+- **The war between realities.** On the Dry Bank, the formless man tells you about the Aldorias that are fighting and those that have already fallen: "It's still too early for you. First I must show you some things. Then we will join the others to defeat it." You can ask him **"Defeat whom?"**, and he answers: "Not yet. Finding out who it is will be a heavy revelation, and I don't know if you will be ready to receive it." After each page he reveals a little more, about himself and the war.
+- **Six new tracks:** the Dry Bank, the war (in the prologue) and one for each Aldoria.
+- On the Dry Bank too the objective is written at the top (find the book, open a door, listen to the last page).
+- Anyone who had already done a reality in 9.1 does it again with the new steps, but keeps the page and doesn't get the reward twice.
+- For developers: `node tools/prova_voxeliaverse.js` (31 tests).
+
+---
+
+## 9.1.0 — The Voxeliaverse rebuilt: the Aldorias of "what if..." (December 4, 2026)
+
+The Voxeliaverse now continues the story. Instead of the room behind the Crown and the random realities, there are the Aldorias where the story went another way, built with the real maps of the old versions of the game.
+
+- **The Dry Bank.** From the seventh fragment (right after the film, or from the seventh gem of the Crown in the menu) you arrive on the dry bed of Aldoria's river, which goes on into the purple void. The formless man waits there, and there are four mud doors, one for each page of the book of dimension A502. The doors only open if you have found the book in Aldoria's river.
+- **Four Aldorias of "what if..."**, each on the map of an old version:
+  - **The Chamberlain's throne** (what if the hero had never come?): the village of 2.0, with four houses and a fountain. The cult has taken the throne and the old King died waiting for a hero.
+  - **The Stone Queen** (what if Elara had not gone down into the fog?): the city of 4.0. The wells are walled up, the brothers in exile, and beneath the city nobody ever stopped the Abomination.
+  - **Thalassa sunken** (what if Aldric had listened to his brother?): the city with the river of 5.1. Aldoria is celebrating with two kings, but the wrecks of Thalassa wash in from the sea.
+  - **The city of closed eyes** (what if Malakar had not broken the Crown?): the first big city of 6.0. People have their eyelids sewn shut, Malakar is in a cell and the King smiles, with the Eye open above the Crown.
+- **One chapter per Aldoria:** the people you know, changed by their choices; three clues to look at; that reality's boss; and the page of the book, which lights up its door on the Dry Bank. House doors and gates are walled up; the purple door takes you back to the Bank. If you die in a reality you wake up on the Dry Bank, without losing anything.
+- **"The last page".** With the four pages the formless man tells you why only in your Aldoria did the river dry up: the river is the border between the Aldorias, and now the dry bed is his road. "Now you know where to wait for me." You can read it again from the Journal.
+- The saved realities of the old Voxeliaverse are gone.
+- For developers: `tools/mappe_vecchie.js` copies the maps from the builds in `releases/` into `src/voxeliaverse/8zzzzv_mappe.js`; `node tools/prova_voxeliaverse.js` (20 tests). The test of the old Voxeliaverse has been removed from `tools/prova.js`.
+
+---
+
 ## 9.0.5 — Arms that swing while walking (December 4, 2026)
 
 - **When the hero walks, the arms now move too.** Each arm swings forward together with the opposite leg, and lifts a little when it's in front. The weapon and shield follow the hand. This also applies to the other players in multiplayer.

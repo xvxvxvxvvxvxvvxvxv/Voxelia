@@ -68,6 +68,22 @@ PROVE.push(
   ['zone: le crepe portano avanti solo al momento giusto',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='vvriva');atto(i,{dead:{tommaso:1}});await va('vvriva');if(ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('crepa per i ponti troppo presto');
     const j=A3S.findIndex(q=>q.z==='a3ponti');atto(j,{dead:{tommaso:1,aldric:1}});await va('vvriva');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('manca la crepa per i ponti');
     const k=A3S.findIndex(q=>q.z==='a3vuoto');atto(k,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3ponti');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3vuoto'))throw new Error('manca la crepa per il vuoto')`]);
+// 10.0 · Aldoria dopo la guerra (Task 5)
+const FINE=`atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});`;
+PROVE.push(
+  ['dopo: prima della fine niente cambia',`${NUOVA}${H}atto(3);await va('town');if($('c').style.filter)throw new Error('filtro in guerra: '+$('c').style.filter);if(ents.some(e=>e.k==='a3mem'))throw new Error('memoriale prima della fine')`],
+  ['dopo: grigio nelle zone di Aldoria, non fuori',`${NUOVA}${H}${FINE}await va('town');await dorme(700);if(!/saturate/.test($('c').style.filter))throw new Error('città non grigia');
+    await va('in_tavern');await dorme(700);if(!/saturate/.test($('c').style.filter))throw new Error('taverna non grigia');await va('campi');await dorme(700);if(!/saturate/.test($('c').style.filter))throw new Error('Campi non grigi');
+    await va('vvriva');await dorme(700);if($('c').style.filter)throw new Error('grigio fuori da Aldoria')`],
+  ['dopo: più danni al centro che lontano',`${NUOVA}${H}${FINE}await va('town');if(!(a3Danno(5)>a3Danno(20)&&a3Danno(20)>a3Danno(34)&&a3Danno(34)>0))throw new Error('danno: '+[5,20,34].map(a3Danno));
+    const F=ents.filter(e=>e.k==='a3d'&&(e.kind==='fuoco'||e.kind==='maceria'));const d=e=>Math.hypot(e.px-36.5,e.py-36.5);const c=F.filter(e=>d(e)<14).length/(Math.PI*14*14),f=F.filter(e=>d(e)>24).length/(72*72-Math.PI*24*24);
+    if(!(c>f*2))throw new Error('densità centro '+c.toFixed(4)+' fuori '+f.toFixed(4));if(!F.some(e=>d(e)>24))throw new Error('nessun danno lontano');
+    await va('campi');if(!ents.some(e=>e.k==='a3d'))throw new Error('nessun segno nei Campi')`],
+  ['dopo: la bottega di Ugo resta aperta',`${NUOVA}${H}${FINE}await va('town');const a=npc('ugo_app');if(!a)throw new Error('manca la apprendista');if((NPCS.ugo_app||{}).role!=='shop')throw new Error('non vende');if(!/Ugo/.test(a.n))throw new Error('nome: '+a.n)`],
+  ['dopo: i caduti e il Viandante non ci sono',`${NUOVA}${H}${FINE}await va('town');await dorme(400);try{stPlace()}catch(_){}for(const id of['ugo','tommaso'])if(npc(id))throw new Error(id+' in città');if(ents.some(e=>e.k==='dil48'))throw new Error('il Viandante è in piazza')`],
+  ['dopo: il memoriale con i nomi',`${NUOVA}${H}${FINE}await va('town');const m=ents.find(e=>e.k==='a3mem');if(!m)throw new Error('niente memoriale');act(m);await dorme(100);const t=(PA&&PA.tx)||'';for(const n of['Ugo','Aldric','Tommaso'])if(!t.includes(n))throw new Error('manca '+n+': '+t.slice(0,80))`],
+  ['dopo: le porte della città funzionano',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');const n0=ents.filter(e=>e.k==='po').length;${FINE}await va('town');const n1=ents.filter(e=>e.k==='po').length;if(n1<n0)throw new Error('porte '+n0+' → '+n1)`],
+  ['dopo: Mamma Rosa ricorda Tommaso',`${NUOVA}${H}${FINE}await va('in_house1');const r=npc('rosa');if(!r)throw new Error('manca Rosa');const h=npcHTML(r);if(/non sta mai fermo/.test(h)||!/Tommaso/.test(h))throw new Error('non ricorda Tommaso')`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

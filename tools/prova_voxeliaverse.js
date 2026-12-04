@@ -69,6 +69,10 @@ const PROVE=[
   ['le musiche nuove',`${NUOVA}const K=['vv_riva','vv_guerra','vv_ciamb','vv_pietra','vv_thal','vv_occhi'];for(const k of K){const T=TRK[k];if(!T||!T.sng||!T.parts)throw new Error('manca il brano '+k);
       for(const p in T.parts){const q=T.parts[p];const tot=q.m.trim().split(/\\s+/).reduce((a,x)=>a+(+x.split(':')[1]),0);if(tot!==16*q.ch.length)throw new Error(k+' '+p+': battute sbagliate '+tot)}music(k)}
     if(Z.vvriva.mus!=='vv_riva')throw new Error('la Riva non usa il suo brano');for(const r of VVR)if(Z['vv_'+r].mus!=='vv_'+r)throw new Error(r+' non usa il suo brano');if(FILMS.vv_prologo.mus!=='vv_guerra')throw new Error('il prologo non usa la guerra')`],
+  ['pannello sviluppatore: il Voxeliaverse si sblocca subito',`${NUOVA}${H}const o=cr80();if(o.cu9)delete o.cu9.f7;LS.set(CRK80,o);DEV.on=true;DEV.tab='eroe';
+    if(!/Voxeliaverse/.test(devBody()))throw new Error('niente riga nel pannello');if(vvLibro()||cr7Has())throw new Error('già sbloccato prima');dv_vvSblocca();
+    if(!vvLibro())throw new Error('niente libro A502');if(!cr7Has())throw new Error('niente settima gemma');dv_vvVai();await new Promise(r=>setTimeout(r,1500));if(Zk!=='vvriva')throw new Error('zona '+Zk);
+    const d=ents.find(e=>e.k==='vvp'&&e.r==='ciamb');if(!d)throw new Error('niente porta');act(d);await new Promise(r=>setTimeout(r,1500));if(Zk!=='vv_ciamb')throw new Error('la porta non si apre: '+Zk)`],
   //__ALTRE__
 ];
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));

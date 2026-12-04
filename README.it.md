@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 10.0.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 10.0.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -1020,6 +1020,7 @@ nome che viene dopo gli altri (`8zzzzk_…`, `8zzzzl_…`), nella cartella della
 | `atto3/8zzzzzzz_a3f_filmati.js` | Gli undici filmati dell'Atto III, i titoli di coda e «Continua...» |
 | `atto3/8zzzzzzz_a3g_phobes.js` | Il cristallo Phobes: le gemme fuse, l'abilità, il bonus e il titolo |
 | `voxeliaverse/8zzzzx_realta.js` | Le quattro Aldorie del «e se...»: le mappe vecchie ricostruite, le porte murate, i capitoli (persone, indizi, boss, pagine) |
+| `voxeliaverse/8zzzzz_dev_vv.js` | Pannello sviluppatore (10.0.1): sblocca subito il Voxeliaverse (settima gemma e libro A502) e porta alla Riva secca |
 | `sistemi/8zzzzh_menu.js` | Il menu si adatta alla finestra: la Corona riempie lo schermo, le altre schermate si rimpiccioliscono invece di scorrere |
 | `sistemi/8zzzzi_avvisi.js` | Le scritte del gioco (eventi, cibo attivo, guerre…) non coprono il riquadro dell'eroe, le finestre e la fine della battaglia |
 | `sistemi/8zzzzj_intralcio.js` | Gli animali da compagnia camminano dietro all'eroe; R, il pulsante verde e il clic scelgono prima porte, oggetti e personaggi |

@@ -6,6 +6,14 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.0.1 — The Voxeliaverse right away, from the developer panel (December 5, 2026)
+
+- In the developer panel, "⚔ Hero and story" tab, there is a **🌌 The Voxeliaverse** row: "Unlock now" gives the seventh
+  gem on the Crown and book A502 (the doors on the Dry Bank open), "Go to the Dry Bank" takes the hero there.
+- For developers: a new test in `tools/prova_voxeliaverse.js` (32 tests).
+
+---
+
 ## 10.0.0 — Act III · The War of Realities (December 4, 2026)
 
 The story of Voxelia reaches its ending.

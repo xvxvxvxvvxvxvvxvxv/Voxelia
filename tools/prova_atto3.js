@@ -101,6 +101,16 @@ PROVE.push(
     if(!$('a3tit')||$('a3tit').style.display==='none')throw new Error('niente titoli');if(!$('a3tit').textContent.includes('Tommaso'))throw new Error('i titoli non ricordano i caduti');a3TitoliSalta();await dorme(200);
     if(!window.__film.includes('a3_dopo')||!window.__film.includes('a3_trono'))throw new Error('filmati: '+window.__film);if(!$('a3cont')||$('a3cont').style.display==='none')throw new Error('niente «Continua»');a3ContinuaFine();await dorme(1500);if(Zk!=='town')throw new Error('zona '+Zk)`],
   ['filmati: si rivedono dal menu',`${NUOVA}${H}for(const id of A3FILM)fMark(id);filmMenu();const t=$('fmenu').textContent;if(!/Atto III/.test(t))throw new Error('niente sezione');filmMenuClose()`]);
+// 10.0 · il cristallo Phobes (Task 8)
+const GEMME=n=>'{const o=LS.get(CRK80,{})||{};o.g={};const K=GEM80.map(q=>q.k);for(let i=0;i<Math.min(6,'+n+');i++)o.g[K[i]]=1;o.cu9=Object.assign(o.cu9||{},{f7:'+n+'>=7?1:0});LS.set(CRK80,o)}';
+PROVE.push(
+  ['phobes: il finale si chiude con 0, 3 o 7 gemme',`${NUOVA}${H}for(const n of[0,3,7]){atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});delete P.a3.ph;if(P.skl)delete P.skl.phobes;${GEMME('n')};a3Phobes();
+    const ph=P.a3.ph;if(!ph)throw new Error('niente cristallo con '+n+' gemme');if(ph.g!==n||ph.v!==7-n)throw new Error('gemme '+JSON.stringify(ph)+' con '+n);if(!P.skl||!P.skl.phobes)throw new Error('niente abilità con '+n+' gemme')}`],
+  ['phobes: l\'abilità colpisce i vicini e poi si ricarica',`${NUOVA}${H}atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});await va('campi');a3Phobes();P.hp=P.mx=1e9;const near=[],far=[];for(let i=0;i<3;i++){const p=a3Spot(P.px+1+i,P.py);const e=mk('a3_cav',p[0]-.5,p[1]-.5);ents.push(e);near.push(e)}
+    {const p=a3Spot(P.px+12,P.py+12)||a3Spot(P.px-12,P.py-12);const e=mk('a3_cav',p[0]-.5,p[1]-.5);ents.push(e);far.push(e)}if(!$('a3ph'))skBar();if(!$('a3ph'))throw new Error('niente pulsante Phobes');a3PhobesUsa();await dorme(100);
+    if(near.some(e=>ents.includes(e)&&e.hp>0))throw new Error('i vicini restano in piedi');if(far.some(e=>e.hp<e.mx))throw new Error('colpito anche il lontano');const p2=a3Spot(P.px+1,P.py);const e2=mk('a3_cav',p2[0]-.5,p2[1]-.5);ents.push(e2);a3PhobesUsa();await dorme(100);if(e2.hp<e2.mx)throw new Error('nessuna ricarica')`],
+  ['phobes: titolo e bonus restano',`${NUOVA}${H}atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});delete P.a3.ph;recalc();const m0=P.mx;a3Phobes();recalc();if(!(P.mx>=Math.round(m0*1.19)))throw new Error('vita '+m0+' → '+P.mx);
+    if(!titFix().own.phobes)throw new Error('niente titolo');if(!XSV.has('a3'))throw new Error('P.a3 non si salva')`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

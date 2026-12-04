@@ -76,3 +76,24 @@ const CR7A=11/12*Math.PI*2;
 {const h0=crHit;crHit=function(x,y){let b=h0(x,y);if(CRGEM.length<7)return b;const p=crGemW(6,CRW.th);if(p[2]>=4){const s=crProj(p);if(s){const R=Math.max(26,40*150/Math.max(30,CRW.cam.d));if(Math.hypot(s[0]-x,s[1]-y)<R)b=6}}return b}}
 crStep=function(d){const n=CRGEM.length;crPick(CRW.sel<0?(d>0?0:n-1):(CRW.sel+d+n)%n)};
 setTimeout(()=>{try{cr7Sync()}catch(_){}},700);
+
+/* ---------- il finale: «L'ultima pagina» (con le quattro pagine, alla Riva secca) ---------- */
+const VVFIN=[
+  T88('«Le quattro pagine. In ognuna c\'era un\'Aldoria, e in ognuna il fiume scorreva. L\'hai notato? In tutte.»','"The four pages. In each one there was an Aldoria, and in each one the river was flowing. Did you notice? In all of them."'),
+  T88('«Il fiume non è un fiume. È il confine. Le Aldorie stanno una accanto all\'altra come le pagine di un libro, e l\'acqua le tiene separate: una pagina non tocca mai l\'altra.»','"The river is not a river. It is the border. The Aldorias lie side by side like the pages of a book, and the water keeps them apart: one page never touches another."'),
+  T88('«In mille Aldorie il sigillo di Eldora non si è mai slegato. Nella tua sì. La terra ha tremato, il fiume si è seccato, e il confine si è aperto. Il libro è uscito dal fango perché il fango non era più acqua.»','"In a thousand Aldorias the seal of Eldora never came undone. In yours it did. The earth shook, the river dried up, and the border opened. The book came out of the mud because the mud was no longer water."'),
+  T88('«Io cammino lungo i confini da prima dei Fondatori. Non ho una forma perché ne ho avute troppe. Non ho una città perché le ho viste tutte. E adesso, per la prima volta, ho una strada: il letto del tuo fiume.»','"I have walked along the borders since before the Founders. I have no shape because I have had too many. I have no city because I have seen them all. And now, for the first time, I have a road: the bed of your river."'),
+  T88('«Ora sai dove aspettarmi.» L\'uomo senza forma si scioglie in mille colori. Sulla Riva secca restano le impronte di qualcuno che non ha piedi, e vanno tutte verso Aldoria.','"Now you know where to wait for me." The formless man melts into a thousand colours. On the Dry Bank remain the footprints of someone who has no feet, and they all lead towards Aldoria.')];
+function vvFinale(){const o=vvO();if(!VVR.every(r=>o.p[r]))return;if(!o.fin){o.fin=1;P.g+=5000;try{gainXP(3000)}catch(_){}save();
+    setTimeout(()=>{try{banner(T88('L\'ultima pagina','The last page'),T88('Il Voxeliaverse · continua nell\'Atto III','The Voxeliaverse · continues in Act III'),'corona')}catch(_){}},300)}
+  vvFinShow(0)}
+function vvFinShow(i){i=Math.max(0,Math.min(VVFIN.length-1,i|0));let el=$('vvfin');if(!el){el=document.createElement('div');el.id='vvfin';document.body.appendChild(el)}
+  el.style.cssText='position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,4,14,.8)';
+  el.innerHTML=`<div style="width:min(760px,94vw);background:#120c1e;border:2px solid #c8a8ff;border-radius:10px;padding:26px 30px;color:#efe8ff;font-family:Georgia,serif;box-shadow:0 10px 40px #000">
+    <div style="font-size:13px;letter-spacing:3px;color:#c8a8ff">${esc(T88('L\'ULTIMA PAGINA','THE LAST PAGE'))} · ${i+1} / ${VVFIN.length}</div>
+    <p style="font-size:18px;line-height:1.6;margin:16px 0 20px">${esc(VVFIN[i])}</p>
+    <div style="display:flex;justify-content:space-between"><button onclick="vvFinShow(${i-1})" ${i?'':'disabled'}>‹</button><button onclick="vvFinClose()">${esc(T88('Chiudi','Close'))}</button><button onclick="vvFinShow(${i+1})" ${i<VVFIN.length-1?'':'disabled'}>›</button></div></div>`}
+function vvFinClose(){const el=$('vvfin');if(el)el.style.display='none'}
+{const h0=npcHTML;npcHTML=function(e){let h=h0(e);try{if(e&&e.nid==='senzaforma'&&Zk==='vvriva'&&VVR.every(r=>vvO().p[r]))h=a2Ins(h,`<div class="qb"><b>📜 ${esc(T88('L\'ultima pagina','The last page'))}</b><br><button onclick="cl();vvFinale()">${esc(vvO().fin?T88('Riascolta','Listen again'):T88('Ascolta','Listen'))}</button></div>`)}catch(_){}return h}}
+{const s0=secretsHTML;secretsHTML=function(){let h=s0();try{if(P&&P.vv&&P.vv.fin)h+=`<h4>🌌 ${esc(T88('Il Voxeliaverse: l\'ultima pagina','The Voxeliaverse: the last page'))}</h4><p class="mu">${esc(T88('Il fiume è il confine fra le Aldorie. Il letto asciutto è la strada dell\'uomo senza forma.','The river is the border between the Aldorias. The dry bed is the formless man\'s road.'))}</p><button onclick="vvFinale()">${esc(T88('Rileggi','Read again'))}</button>`}catch(_){}return h}}
+[['L\'ULTIMA PAGINA','THE LAST PAGE'],['Riascolta','Listen again'],['Ascolta','Listen'],['Rileggi','Read again']].forEach(([a,b])=>T88(a,b));

@@ -5,6 +5,13 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 9.0.5 — Le braccia che si muovono camminando (4 dicembre 2026)
+
+- **Quando l'eroe cammina, ora muove anche le braccia.** Ogni braccio va avanti insieme alla gamba opposta, e si alza un po' quando è davanti. Arma e scudo seguono la mano. Vale anche per gli altri giocatori in multigiocatore.
+- Per chi sviluppa: una prova nuova in `node tools/prova_armeria.js` controlla che le braccia oscillino in versi opposti e che busto e gambe restino come prima (16 prove).
+
+---
+
 ## 9.0.4 — Le missioni secondarie seguono la Storia nuova (4 dicembre 2026)
 
 - **«Il cancello sbarrato» del Moreau non c'è più nella Storia:** il cancello del Borgo delle Ceneri lo apre il Moreau stesso, nel capitolo «Le campane della notte» dell'Atto I. Se l'avevi già presa, sparisce dal diario. Se il cancello era già aperto, il Moreau nel capitolo non dice più «ti apro il cancello», ma ti manda subito dalla Vecchia Ada.

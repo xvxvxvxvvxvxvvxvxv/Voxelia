@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-163 versions, newest first.
+164 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [9.0.5](voxelia_v9.0.5.html) | December 4, 2026 | The hero swings their arms while walking | 4,662 KB |
 | [9.0.4](voxelia_v9.0.4.html) | December 4, 2026 | Side quests follow the new Story: no more "The barred gate", quests in closed dungeons wait | 4,660 KB |
 | [9.0.3](voxelia_v9.0.3.html) | December 3, 2026 | Clean models without overlaps or flicker, also in dialogues and cutscenes; loading screens that do real work and show where you left off; prologue for every new character; oath and Act I merged into one cutscene (no more black screen); models checked against an exact ray-traced reference | 4,651 KB |
 | [9.0.2](voxelia_v9.0.2.html) | December 3, 2026 | The new Story (Act I) works online too; cutscenes typed in your language; dead cutscenes removed | 4,623 KB |

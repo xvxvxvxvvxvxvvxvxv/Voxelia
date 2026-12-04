@@ -6,6 +6,13 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 9.0.5 — Arms that swing while walking (December 4, 2026)
+
+- **When the hero walks, the arms now move too.** Each arm swings forward together with the opposite leg, and lifts a little when it's in front. The weapon and shield follow the hand. This also applies to the other players in multiplayer.
+- For developers: a new test in `node tools/prova_armeria.js` checks that the arms swing in opposite directions and that the torso and legs stay as before (16 tests).
+
+---
+
 ## 9.0.4 — Side quests follow the new Story (December 4, 2026)
 
 - **The Moreau's "The barred gate" is gone from the Story:** the Moreau himself opens the Ash Borough gate, in the Act I chapter "The Bells of the Night". If you had already taken it, it disappears from your journal. If the gate was already open, the Moreau no longer says "I'll open the gate for you" in that chapter, and sends you straight to Old Ada.

@@ -31,7 +31,15 @@ const a3Crepa=()=>[['bd',-.03,.13,13,.04,.01,5,A3CR,1.5],['bd',.01,.13,16,.04,.0
   set('a3_corr',()=>{const m=npcModel('ciambellano',{},{px:1,py:1});return m&&m.length?m.concat([[-.03,.13,13,.04,.01,6,A3CR,1.5]]):null});
   set('a3_corr_a',()=>kraken('#3a1a4a',1.2));
   set('a3_corr_r',()=>{const m=npcModel('re',{},{px:1,py:1});return m&&m.length?m.concat([[-.05,.12,40,.1,.04,3,'#ff2a2a',1.8],[-.03,.13,13,.04,.01,6,A3CR,1.5]]):null});
-  set('a3_ombra',()=>kraken('#0a0610',2.4))}
+  // l'ombra: una figura altissima di nebbia scura, spalle larghe, tentacoli alla base, la crepa viola sul petto (l'occhio lo
+  // disegna il gioco sopra, a parte, perché cambia con le fasi)
+  set('a3_ombra',()=>{const D='#0a0610',D2='#100a1a',D3='#160e22',L=[[-1.1,-1.1,0,2.2,2.2,3,D,.8]];
+    for(let i=0;i<8;i++){const a=i/8*6.283,x=Math.cos(a)*.95,y=Math.sin(a)*.95;L.push([x-.12,y-.12,0,.24,.24,10+(i%3)*5,i%2?D:D2]);L.push([x*.8-.09,y*.8-.09,10+(i%3)*5,.18,.18,6,D3])}
+    L.push([-.75,-.6,3,1.5,1.2,20,D2],[-.65,-.52,23,1.3,1.04,14,D],[-1.05,-.5,35,2.1,1,6,D2],[-1.15,-.42,30,.35,.84,10,D],[.8,-.42,30,.35,.84,10,D],
+      [-.5,-.42,41,1,.84,13,'#08050e'],[-.42,-.35,54,.2,.2,6,D3],[-.08,-.3,54,.16,.16,9,D3],[.24,-.35,54,.2,.2,5,D3],
+      [-.06,.61,8,.12,.02,26,A3CR,1.5],[.04,.61,20,.1,.02,10,A3CR,1.6],[-1.06,.49,35.2,2.12,.02,.5,'#3a2a5a',1.3],[-.52,.43,53.6,1.04,.02,.5,'#3a2a5a',1.3]);
+    // grande: quasi tre volte l'eroe
+    const k=1.45,kz=1.9;return L.map(q=>{const r=[q[0]*k,q[1]*k,q[2]*kz,q[3]*k,q[4]*k,q[5]*kz,q[6]];if(q[7])r.push(q[7]);return r})})}
 // le ondate usano anche i re corrotti
 A3W3.push('a3_corr','a3_corr_a');A3W4.push('a3_corr_r','a3_corr_a');
 /* ---- l'ombra: le tre fasi ---- */
@@ -45,7 +53,7 @@ const A3FASI={2:[T88('L\'occhio si apre','The eye opens'),T88('Dall\'ombra, uno 
   e.sumT=(e.sumT==null?2:e.sumT)-dt;if(e.sumT<=0&&f<3){e.sumT=f===1?6:8;const n=ents.filter(q=>q.k==='en'&&q!==e&&q.hp>0).length;
     if(n<8)for(let i=0;i<(f===1?2:1);i++){const p=a3Spot(e.px+(i?2:-2),e.py+1.5);if(p){const q=a3Mk(f===1?'a3_spet':'a3_mago',p[0]-.5,p[1]-.5);q.a3x=1;q.al=1;ents.push(q)}}}}}catch(x){console.warn('Atto III',x)}}}
 // l'occhio rosso sopra l'ombra (chiuso, poi aperto, poi a pezzi), e la crepa viola che pulsa
-{const e0=ent;ent=function(e){e0(e);try{if(!e||e.k!=='en'||e.t!=='a3_ombra')return;const f=e.ph||1,p=Math.sin(t*4)*.5+.5,z=58+Math.sin(t*1.3)*2;
-  const L=f===1?[[-.6,.3,z,1.2,.1,.5,'#ff2a2a',1.6+p*.4]]:[[-.7,.3,z-1.4,1.4,.1,3,'#ff2a2a',2.2],[-.25,.36,z-.6,.5,.08,1.4,'#ffd0d0',2.5+p*.3],[-.1,.38,z-.2,.2,.06,.6,'#1a0000']];
-  if(f===3)for(let i=0;i<5;i++){const k=(t*.8+i*.2)%1;L.push([-1.2+i*.5,.2,40-k*40,.3,.3,.3,'#1a0a2a'])}
-  L.push([-.05,.32,24,.1,.04,16,A3CR,1.4+p*.6]);drawL(L,e.px,e.py,0)}catch(_){}}}
+{const e0=ent;ent=function(e){e0(e);try{if(!e||e.k!=='en'||e.t!=='a3_ombra')return;const f=e.ph||1,p=Math.sin(t*4)*.5+.5,z=89+Math.sin(t*1.3)*1;
+  const L=f===1?[[-.45,.63,z,.9,.04,.8,'#ff2a2a',1.6+p*.4]]:[[-.55,.63,z-2.6,1.1,.05,5.5,'#ff2a2a',2.2],[-.22,.68,z-1.2,.44,.04,2.6,'#ffd0d0',2.5+p*.3],[-.08,.71,z-.4,.16,.03,1,'#1a0000']];
+  if(f===3)for(let i=0;i<5;i++){const k=(t*.8+i*.2)%1;L.push([-1.6+i*.7,.3,80-k*80,.4,.4,.4,'#1a0a2a'])}
+  drawL(L,e.px,e.py,0)}catch(_){}}}

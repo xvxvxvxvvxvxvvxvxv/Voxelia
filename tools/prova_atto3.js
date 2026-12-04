@@ -54,7 +54,20 @@ PROVE.push(
   ['ombra: tre fasi',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');const o=ents.find(e=>e.a3b);if(!o)throw new Error('niente ombra');if(o.t!=='a3_ombra')throw new Error(o.t);
     if(a3Fase(o)!==1)throw new Error('fase iniziale '+a3Fase(o));o.hp=o.mx*.6;await dorme(300);if(a3Fase(o)!==2)throw new Error('fase a 60%: '+a3Fase(o));o.hp=o.mx*.3;await dorme(300);if(a3Fase(o)!==3)throw new Error('fase a 30%: '+a3Fase(o));
     if(/Viandante|Wanderer/.test(o.n))throw new Error('il nome svela il Viandante')`],
-  ['ombra: in fase 1 chiama altre realtà',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');const n0=ents.filter(e=>e.k==='en').length;await dorme(7500);if(!(ents.filter(e=>e.k==='en').length>n0))throw new Error('nessuna evocazione')`]);
+  ['ombra: in fase 1 chiama altre realtà',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');P.hp=P.mx=1e9;const n0=ents.filter(e=>e.k==='en').length;await dorme(7500);if(!(ents.filter(e=>e.k==='en').length>n0))throw new Error('nessuna evocazione')`]);
+// 10.0 · le zone della guerra (Task 4)
+PROVE.push(
+  ['zone: la piazza si spacca solo con la guerra',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');if(a3Rotta())throw new Error('fontana rotta senza guerra');if(ents.some(e=>e.k==='a3po'||e.k==='a3d'))throw new Error('crepa senza guerra');
+    atto(3);await va('town');if(!a3Rotta())throw new Error('la fontana è intera in guerra');if(!ents.some(e=>e.k==='a3po'))throw new Error('niente crepa');if(!ents.some(e=>e.k==='a3d'&&e.kind==='fuoco'))throw new Error('niente fuochi');await dorme(300)`],
+  ['zone: le ondate escono dalla crepa e dallo scarico',`${NUOVA}${H}atto(2);await va('town');const L=nemici();if(!L.length)throw new Error('nessuno');for(const e of L){const d=Math.min(Math.hypot(e.px-36.5,e.py-36.5),Math.hypot(e.px-3.5,e.py-66.5));if(d>5)throw new Error('nemico lontano dalle uscite: '+e.px.toFixed(1)+','+e.py.toFixed(1))}`],
+  ['zone: i ponti fra le realtà si caricano e si giocano',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3ponti');atto(i,{dead:{tommaso:1,aldric:1}});await va('a3ponti');if(Zk!=='a3ponti')throw new Error(Zk);
+    if(!WK(M[P.py|0][P.px|0]))throw new Error('eroe nel vuoto');if(!nemici().length)throw new Error('nessun nemico');if(!ents.some(e=>e.k==='a3po'&&e.to==='town'))throw new Error('niente ritorno');
+    const ok=nemici().every(e=>{const d=bfs(P.px|0,P.py|0);return d[(e.py|0)*N+(e.px|0)]>=0});if(!ok)throw new Error('un nemico non è raggiungibile');await dorme(300)`],
+  ['zone: il vuoto si carica, con l\'ombra',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');if(Zk!=='a3vuoto')throw new Error(Zk);if(!ents.some(e=>e.a3b))throw new Error('niente ombra');
+    const o=ents.find(e=>e.a3b),d=bfs(P.px|0,P.py|0);if(d[(o.py|0)*N+(o.px|0)]<0)throw new Error('ombra irraggiungibile');await dorme(300)`],
+  ['zone: le crepe portano avanti solo al momento giusto',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='vvriva');atto(i,{dead:{tommaso:1}});await va('vvriva');if(ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('crepa per i ponti troppo presto');
+    const j=A3S.findIndex(q=>q.z==='a3ponti');atto(j,{dead:{tommaso:1,aldric:1}});await va('vvriva');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('manca la crepa per i ponti');
+    const k=A3S.findIndex(q=>q.z==='a3vuoto');atto(k,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3ponti');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3vuoto'))throw new Error('manca la crepa per il vuoto')`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

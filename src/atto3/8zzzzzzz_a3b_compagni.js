@@ -36,3 +36,5 @@ function a3Colpo(e,q){const d=Math.round((26+(P.lv|0)*4)*(e.nid==='malakar_re'?1
 // in battaglia non si apre il dialogo dei compagni: dicono una frase
 const A3GRIDO={malakar_re:T88('«Resta vicino, Campione!»','"Stay close, Champion!"'),aldric_p:T88('«Per Aldoria! Per mio fratello!»','"For Aldoria! For my brother!"'),lia:T88('«Sono qui dietro di te!»','"I\'m right behind you!"'),ugo:T88('«Questi non pagano mai, eh?»','"This lot never pay, eh?"')};
 {const a0=act;act=function(e){if(e&&e.a3c){msg(A3GRIDO[e.nid]||T88('«Avanti!»','"Forward!"'));return}return a0(e)}}
+// i compagni in battaglia non mostrano il «!» delle domande
+{const m0=npcMarks;npcMarks=function(){m0();try{for(const e of ents)if(e.a3c)e.qm=''}catch(_){}}}

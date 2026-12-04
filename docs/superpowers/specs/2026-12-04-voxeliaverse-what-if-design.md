@@ -108,3 +108,58 @@ Ricompensa (monete, esperienza, un oggetto ricordo), e l'aggancio all'Atto III n
 
 - Esce come **9.1.0**: è una modalità rifatta.
 - L'ordine delle realtà è libero; il finale si apre con quattro pagine.
+
+---
+
+# Seconda versione (dopo la prova della 9.1.0)
+
+Il giocatore ha provato la 9.1.0: «non c'è nulla da fare, mancano obiettivi, la storia è grezza». Ogni realtà era solo
+«parla con 2–3 persone, guarda 3 leggii, batti il boss». Questa seconda versione rifà i capitoli e aggiunge filmati,
+musiche e la guerra fra le realtà.
+
+## Per tutte le realtà
+
+- **Obiettivo sempre scritto** in alto (come nell'Atto I) e voce nel pannello Missioni; un «!» sopra la persona o il
+  posto da raggiungere.
+- **Dialoghi a pagine con i ritratti**, come nell'Atto I.
+- **Un filmato all'inizio e uno alla fine** di ogni realtà, sulla mappa vecchia, con i personaggi.
+- **Una musica nuova per ogni realtà**, più una per la Riva secca e una per il prologo (brani nuovi scritti con il
+  sistema di musiche del gioco).
+
+## Il prologo del Voxeliaverse (filmato)
+
+La prima volta che si arriva alla Riva secca: un filmato che fa capire che oltre la nostra realtà ce ne sono centinaia,
+forse di più, sospese nel vuoto come isole, e che **stanno combattendo una guerra contro un nemico comune**: eserciti
+sui ponti fra le isole, lampi, isole che si spengono. Il nemico non si vede mai bene: è un'ombra enorme ai margini. Alla
+fine l'uomo senza forma si volta verso l'eroe.
+
+## L'uomo senza forma: la guerra
+
+Alla Riva secca, oltre alle battute di prima, un dialogo sulla guerra nelle altre realtà:
+- racconta delle Aldorie che combattono, di quelle già cadute;
+- «Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri per sconfiggerlo.»
+- una domanda che il giocatore può fare: **«Sconfiggere chi?»**, e la risposta: **«Non ancora. Scoprire chi è sarà una
+  rivelazione pesante, e non so se tu sarai pronto a riceverla.»**
+- dopo ogni pagina svela un pezzo in più (di sé e della guerra); il finale «L'ultima pagina» resta, con l'aggancio alla
+  guerra.
+
+## I quattro capitoli rifatti (6–7 passi ciascuno)
+
+| Realtà | Passi |
+|---|---|
+| Il trono del Ciambellano (2.0) | Ugo ti prende per un pellegrino → Lia ti chiede le 3 candele bianche della Luce, nascoste nel villaggio → 8 guardiani del culto davanti al tempio → nel tempio, il registro del culto: il vecchio Re è stato avvelenato → di notte, alla fontana, il Ciambellano parla all'Occhio → boss → il villaggio vede un eroe per la prima volta (filmato) |
+| La Regina di Pietra (4.0) | Marcus ti arresta (filmato) → Tommaso ti fa uscire dalla cella → le voci nei 3 pozzi murati → udienza da Elara, che ti vieta di aprirli → col piccone di Nino apri il pozzo grande e combatti ciò che esce → boss l'Abominio → gli spiriti dei bambini escono e la statua di Elara apre gli occhi (filmato) |
+| Thalassa sommersa (5.1) | L'Araldo ti porta al balcone dei due Re, Aldric e Malakar insieme (filmato) → 5 relitti sulla riva → il Moreau e la lettera mai spedita → difendi il molo dagli uomini-pesce → Malakar ti dà la campana di giada, da suonare al molo → boss la bocca dell'Occhio → i due Re partono insieme per Thalassa (filmato) |
+| La città degli occhi chiusi (6.0) | Marcus ti prende per un fantasma (filmato) → il Moreau: un uomo in cella ci vede ancora → la chiave dalle guardie cieche → liberi Malakar → spegni i 4 lumi dell'Occhio → boss Aldric → Malakar spezza la Corona, la gente apre gli occhi (filmato) |
+
+## Lasciato a chi costruisce
+
+- I testi dei dialoghi e dei filmati, nel tono della storia; le melodie dei brani nuovi.
+- Dove stanno candele, relitti, pozzi, lumi e i posti dei combattimenti sulle mappe vecchie.
+- I nemici delle ondate (dai nemici che esistono, con nomi e colori nuovi).
+
+## Mie scelte (da confermare)
+
+- Esce come **9.2.0** sopra la 9.1.0.
+- Lo stato dei capitoli della 9.1.0 (`P.vv.c`) si rimette a zero: chi aveva già fatto una realtà la rifà con i passi
+  nuovi, ma tiene la pagina già presa.

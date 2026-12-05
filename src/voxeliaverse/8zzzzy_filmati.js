@@ -29,15 +29,14 @@ function vvWarFx(lt,o){o=o||{};const D=(x,y,z,w,d,h,c,l)=>box(x,y,z,w,d,h,c,l);c
     if(spenta&&k>0)D(I.x-s,I.y-s,I.z+1.2,s*2,s*2,.4,'#6a2a8a',1+k)}
   // l'ombra: enorme, ai margini, non si vede mai bene; solo un occhio che si apre
   if(o.ombra){const a=Math.min(1,lt/3),x=46,y=-4;for(let i=0;i<14;i++){const h=(50+((i*37)%30))*a;D(x-i*.5,y+i*1.3,-30+Math.sin(lt*.7+i)*3,4,4,h,'#060309',.5);D(x-i*.5-.05,y+i*1.3-.05,-30+h,4.1,4.1,.3,'#1a0a2a',1)}if(lt>2.5){D(x-4,y+7,30,2.4,.3,1.4,'#ff2a2a',2.4);D(x-3.4,y+7.2,30.3,1,.25,.8,'#ffd0d0',2.6)}}}
-const vvSF=(o)=>fA('c_senzaforma',Object.assign({n:'senzaforma'},o));
 FILMS.vv_prologo={n:T88('Il Voxeliaverse · La guerra fra le realtà','The Voxeliaverse · The war between realities'),mus:'vv_guerra',L:[
   {d:6,st:'vvriva',cam:[[8,9,1.1],[8,8.4,1.35]],who:T88('L\'uomo senza forma','The formless man'),tx:T88('«Hai sempre creduto che la tua Aldoria fosse l\'unica. Tutti lo credono, all\'inizio.»','"You always believed your Aldoria was the only one. Everyone believes that, at first."'),
-   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),vvSF({p:[8,8],f:[0,1]})],drop:['senzaforma']},
+   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),fSenzaforma({p:[8,8],f:[0,1]})],drop:['senzaforma']},
   {d:7,st:'vvguerra',cam:[[10,10,.55],[26,26,.6]],tx:T88('Oltre il confine ce ne sono centinaia. Forse di più. Ognuna con la sua Aldoria, il suo fiume, i suoi re, le sue scelte.','Beyond the border there are hundreds of them. Perhaps more. Each with its own Aldoria, its own river, its own kings, its own choices.'),fx:lt=>vvWarFx(lt,{})},
   {d:7,st:'vvguerra',cam:[[18,14,.85],[22,24,.95]],tx:T88('E tutte, adesso, combattono. Sui ponti fra una realtà e l\'altra marciano eserciti che non si sono mai visti, sotto bandiere che non si somigliano.','And all of them, now, are fighting. On the bridges between one reality and another march armies that have never met, under banners that look nothing alike.'),fx:lt=>vvWarFx(lt,{armi:1})},
   {d:8,st:'vvguerra',cam:[[24,20,.6],[30,14,.5]],tx:T88('Combattono lo stesso nemico. Le realtà si spengono una dopo l\'altra, e ogni volta la sua ombra si allunga un poco di più.','They fight the same enemy. The realities go out one after another, and each time its shadow stretches a little further.'),fx:lt=>vvWarFx(lt,{armi:1,spegni:1,ombra:1})},
   {d:7,st:'vvriva',cam:[[8,9.2,1.5],[8,9.4,1.7]],who:T88('L\'uomo senza forma','The formless man'),tx:T88('«Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri.»','"It\'s still too early for you. First I must show you some things. Then we will join the others."'),
-   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),vvSF({p:[8,8.6],f:[0,1]})],drop:['senzaforma']}]};
+   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),fSenzaforma({p:[8,8.6],f:[0,1]})],drop:['senzaforma']}]};
 // i filmati delle realtà: l'arrivo, il momento a metà, la fine
 const vvC_=(id,p,f,o)=>fA('c_'+id,Object.assign({n:id,p,f:f||[0,1]},o||{}));
 Object.assign(FILMS,{

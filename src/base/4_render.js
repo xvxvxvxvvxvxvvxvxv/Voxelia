@@ -1606,6 +1606,21 @@ function shSpr(){if(SHS)return SHS;SHS=document.createElement('canvas');SHS.widt
 // px e py crescono e le gambe correvano, andando in su (o in diagonale verso l'alto) calano e le gambe quasi si fermavano
 const WPH=new WeakMap();
 function walkPh(e,k){let o=WPH.get(e);if(o==null){o=e===P?0:Math.random()*6.283;WPH.set(e,o)}return t*k+o}
+// Le etichette delle porte e degli edifici si disegnano sopra il mondo, non fra le caselle.
+let BLD_LABS=null;
+function bldLabDraw(L,m,insegne){if(!L.length)return;g.save();try{
+  g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.textAlign='center';g.textBaseline='alphabetic';
+  const sc=m.a/DPR,size=Math.max(11,11*sc),font=n=>'bold '+n+'px Georgia,serif',sy=y=>(m.d*y+m.f)/DPR;
+  for(const [s,x0,y0,e] of L){const x=(m.a*x0+m.e)/DPR;let y=sy(y0);g.font=font(size);
+    let w=g.measureText(s).width;if(x+w/2<0||x-w/2>W||y+4<0||y-size>H)continue;
+    // Lascia scoperta anche l'insegna vera: il nome fluttuante va sopra, o sotto se il bordo è vicino.
+    const insegna=insegne.find(q=>q.b.dx+.5===e.px&&q.b.y+q.b.h+.5===e.py);
+    if(insegna){const b=insegna.b,cy=b.y+b.h,top=sy(PY(e.px-2,cy-.5,b.ht+(insegna.k==='a1sign'?16:38)))-6;
+      if(top>=size+4)y=Math.min(y,top);else y=Math.max(y,sy(PY(e.px+2,cy,b.ht))+size+6)}
+    if(w>W-12){g.font=font(size*Math.max(1,W-12)/w);w=g.measureText(s).width}
+    label(s,clamp(x,w/2+6,W-w/2-6),clamp(y,size+4,H-5),'#fff')
+  }
+}finally{g.restore()}}
 function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk==='mare'))return;if(e.k==='dead'){const k=(t-e.t0)/.7;g.globalAlpha=Math.max(0,1-k);if(e.fc!=null)drawHero(e.m,e.px,e.py,-k*16,k<.15,e.fc);else drawL(e.m,e.px,e.py,-k*16,k<.15);g.globalAlpha=1;return}const sx=PX(e.px,e.py),sy=PY(e.px,e.py,0);
   if(SET.ultra){if(e.k==='tc')GLOW.push([e.px,e.py,28,66,rgbOf(ZZ.tc||'#ffb04a'),.26]);else if(e.k==='po'&&e.st!=='door'&&e.st!=='exit')GLOW.push([e.px,e.py,20,56,rgbOf(e.col),.22]);else if(e.k==='shard')GLOW.push([e.px,e.py,30,72,'255,220,90',.34]);else if(e.k==='dr'&&e.it.r>=2)GLOW.push([e.px,e.py,10,26,rgbOf(RC[e.it.r]),.22])}
   if(e.k==='tc'){box(e.px-.05,e.py-.05,10,.1,.1,14,'#4a3a2a');const fl=1+Math.sin(t*12+e.px*5)*.15;box(e.px-.09,e.py-.09,24,.18,.18,6*fl,ZZ.tc||'#ffb04a',1.2);return}
@@ -1641,7 +1656,8 @@ function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk===
   else if(e.k==='ch'||e.k==='tc'||e.k==='cho')lab='';else lab=SET.names||e.k==='shard'?e.n||'':'';
   if(OCC&&OCC.intro)return;g.textAlign='center';g.font='bold 11px Georgia,serif';
   if(e.bt>0&&e.bub)label(e.bub,sx,sy-top-22,'#ffe38a');
-  if(lab)label(lab,sx,sy-top-8,e.k==='dr'?RC[e.it.r]:e.k==='shard'?'#ffd84a':e.k==='pl'&&inPit(e.px,e.py)?'#ff9a9a':'#fff');
+  if(lab){if(BLD_LABS&&((e.k==='po'&&e.st==='door'&&!ZZ.int)||(e.k==='tr'&&e.bld)))BLD_LABS.push([lab,sx,sy-top-8,e]);
+    else label(lab,sx,sy-top-8,e.k==='dr'?RC[e.it.r]:e.k==='shard'?'#ffd84a':e.k==='pl'&&inPit(e.px,e.py)?'#ff9a9a':'#fff')}
   if(e.k==='npc'&&e.qm){g.font='bold 18px Georgia,serif';label(e.qm,sx,sy-top-(lab?24:8)-Math.abs(Math.sin(t*4))*3,e.qm==='?'?'#7aff7a':'#ffd84a')}
   if(e.k==='en'||e.k==='tr'||e===P||e.k==='pl'){const w=e.boss||(e.b&&e.b.pt)?60:30;g.fillStyle='#000a';g.fillRect(sx-w/2,sy-top,w,5);g.fillStyle=e===P?'#44cc44':e.k==='pl'?'#44aaff':e.k==='tr'?'#4a8aff':e.enr?'#ff7a2a':'#ee3333';g.fillRect(sx-w/2,sy-top,w*Math.max(0,e.hp/e.mx),5)}}
 function portalL(e){const c=e.col,u=Math.sin(t*3)*3;switch(e.st){
@@ -1683,9 +1699,15 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   const[tx,ty]=camTarget();camX+=(PX(tx,ty)-camX)*.12;camY+=(PY(tx,ty,10)-camY)*.12;shakeTick(1/60);
   const fast=SET.fast!==0&&FAST.ok;if(fast)fastCam();else g.setTransform(S*DPR,0,0,S*DPR,(W/2-camX*S)*DPR,(H/2-camY*S)*DPR);
   fcPaint();if(fast)fastWater();
-  const by={},cvx=W/2/S+170,cvy=H/2/S+230;for(const e of ents.concat(P,NET.list)){if(e.k!=='ship'){const ex=PX(e.px,e.py)-camX,ey=PY(e.px,e.py,0)-camY;if(ex>cvx||ex<-cvx||ey>cvy||ey<-cvy)continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
+  const by={},insegne=[],etichette=[],world=g.getTransform(),cvx=W/2/S+170,cvy=H/2/S+230;
+  for(const e of ents.concat(P,NET.list)){if(e.k!=='ship'){const ex=PX(e.px,e.py)-camX,ey=PY(e.px,e.py,0)-camY;if(ex>cvx||ex<-cvx||ey>cvy||ey<-cvy)continue}
+    if(e.k==='ins50'||e.k==='a1sign'){insegne.push(e);continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
   const vx=W/2/S+100,vy0=H/2/S+60,vy1=H/2/S+160;
-  if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
+  BLD_LABS=etichette;try{
+    if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
+  }finally{BLD_LABS=null}
+  // Le insegne sul tetto restano illuminate normalmente, ma nessun muro le ridisegna sopra.
+  insegne.sort(entCmp).forEach(ent);
   for(const p of PJ){box(p.x-.08,p.y-.08,18,.16,.16,8,p.c,1.2)}if(NAV)navDraw();warDraw();seaOverlay();if(FSH)fishDraw();if(Zk==='sogno')dreamOverlay();if(Zk==='vecchia'||Zk==='culto')vecOverlay();if(DARKZ.has(Zk))darkOverlay();if(Zk==='occhio')occOverlay();if(PPJ.length)ppjDraw();if(Zk==='dim_vit')fogDraw();
   if(SET.ultra&&!z.dg)glows();
   if(SET.ultra&&SET.sky&&out)cloudShadows();
@@ -1697,7 +1719,7 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   lights();if(SET.ultra&&z.dg)glows();
   if(out)nightDraw();
   if(SET.ultra&&!z.dg)grade(out&&NK<.5);
-  sfxDraw();vfDraw();tourDraw();partDraw();ffDraw();
+  sfxDraw();vfDraw();tourDraw();partDraw();ffDraw();bldLabDraw(etichette,world,insegne);
   if(SET.wasd&&IT&&!PM&&!(typeof TCH!=='undefined'&&TCH.on)){g.setTransform(DPR,0,0,DPR,0,0);const[X,Y]=scr(IT.px,IT.py,IT.k==='npc'?26:IT.k==='po'?22:12);keycap(X+26*S,Y,'R')}}
 let MINIF=0;
 function mini(){if(!SET.mini||!MC)return;if(SET.fast!==0&&(++MINIF&1))return;const s=130/N;mm.clearRect(0,0,130,130);mm.drawImage(MC,0,0);

@@ -7,12 +7,12 @@
    - Nei menu e nelle finestre (menu iniziale, pannelli, dialoghi, impostazioni, mappa, pausa…): levetta o croce spostano
      un riquadro dorato tra i pulsanti visibili, «Conferma» li preme, «Indietro» fa Esc, la levetta destra scorre.
      Il riquadro considera solo quello che si vede davvero (la finestra sopra copre quelle sotto).
-   - «Menu rapido» porta il riquadro sulla ruota delle azioni (o sulla barra), per aprire zaino, missioni e il resto.
+   - «Menu rapido» porta il riquadro sulla ruota, sulla barra o sul menu touch, per aprire zaino, missioni e il resto.
    - Ogni azione si riassegna: Impostazioni → Comandi → «Cambia» e poi il pulsante. Se il pulsante era già di un'altra azione,
      le due si scambiano. I pulsanti hanno i simboli del controller collegato (A/B/X/Y, ✕/○/□/△, B/A/Y/X).
    Profili: 'std' per tutti i controller con la mappatura standard, uno per ogni modello degli altri (i loro pulsanti
    cambiano da modello a modello). */
-const PAD={i:null,id:'',ty:'gen',std:true,prof:'std',st:{},prev:{},rest:{},sent:new Set(),ui:null,hud:0,hudOpened:0,f:null,
+const PAD={i:null,id:'',ty:'gen',std:true,prof:'std',st:{},prev:{},rest:{},sent:new Set(),ui:null,hud:null,f:null,
   nav:null,navT:0,navN:0,cap:null,last:0,seen:0,tsMap:{}};
 const PAD_MINI=['fish','dig','duel'];   // in questi minigiochi il pannello è aperto ma si gioca coi tasti
 const PAD_STD={atk:'b0',dodge:'b1',use:'b2',lunge:'b3',sk1:'b4',sk2:'b5',sk3:'b6',sk4:'b7',map:'b8',pause:'b9',horse:'b10',view:'b11',
@@ -79,7 +79,7 @@ function padDpad(st,menus){let x=0,y=0;
 
 /* ---- in partita o nei menu? ---- */
 // visibile davvero (anche se è position:fixed, che non ha offsetParent)
-const padVis=id=>{const el=$(id);return!!(el&&!el.hidden&&el.style.display!=='none'&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')};
+const padVis=id=>{const el=$(id);return!!(el&&!el.hidden&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')};
 function padMenus(){if(PAD.hud)return true;if(typeof started==='undefined'||!started)return true;
   const b=document.body.classList;if(b.contains('dlgo')||b.contains('batt'))return true;
   if(PM&&!PAD_MINI.includes(PM))return true;if(typeof overOpen==='function'&&overOpen())return true;
@@ -102,8 +102,8 @@ function padReleaseAll(){for(const k of[...PAD.sent])padKey(k,false)}
 /* ---- il riquadro nei menu ---- */
 const PAD_SEL='button,a[href],input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[onclick],label[for]';
 // dove cercare i pulsanti: la ruota col menu rapido, altrimenti la finestra aperta più in alto (le altre restano fuori)
-function padRoot(){if(PAD.hud)return $(SET.oldbar?'bar':'ruota')||document;
-  for(const id of['ovrm','vmenu','al80','mmod','set','look','chg','mappa'])if(padVis(id))return $(id);
+function padRoot(){if(PAD.hud)return $(PAD.hud)||document;
+  for(const id of['ovrm','vmenu','al80','mmod','set','look','chg','mappa','tmn'])if(padVis(id))return $(id);
   if(started&&PM&&padVis('pn'))return $('pn');return document}
 function padCands(){const W=innerWidth,H=innerHeight,out=[];
   for(const el of padRoot().querySelectorAll(PAD_SEL)){if(el.disabled||el.closest('[hidden],#cv'))continue;if(el.id==='cv')continue;
@@ -147,14 +147,48 @@ function padPress(){const f=PAD.f;
   // alcuni comandi rispondono al tocco (pointerdown) e non al clic
   try{const o={bubbles:true,cancelable:true,pointerId:99,isPrimary:true,pointerType:'mouse'};f.dispatchEvent(new PointerEvent('pointerdown',o));f.dispatchEvent(new PointerEvent('pointerup',o))}catch(e){}
   f.click();if(PAD.hud)padHud(0)}
-function padHud(on){if(on){if(!started||PAD.hud)return;if(!SET.oldbar&&!SET.rw){wheelToggle();PAD.hudOpened=1}PAD.hud=1;setTimeout(padDefault,30)}
-  else{PAD.hud=0;if(PAD.hudOpened&&SET.rw)wheelToggle();PAD.hudOpened=0;padFocus(null)}}
+function padHud(on){
+  const b=document.body.classList;
+  if(on){
+    if(!started||PAD.hud)return;
+    const id=TCH.on?'tmn':SET.oldbar?'bar':'ruota';
+    if(id==='tmn'){touchTick();if(!padVis('tc'))return}
+    if(id==='ruota')wheelBuild();
+    PAD.hud=id;b.add('pad-quick-'+id);
+    if(id==='tmn')touchMenu(1,true);
+    if(!padVis(id)){padHud(0);return}
+    setTimeout(()=>{if(PAD.hud===id&&!padFocusOk())padDefault()},30);
+  }else if(PAD.hud){
+    const id=PAD.hud;PAD.hud=null;b.remove('pad-quick-'+id);
+    if(id==='tmn'&&TCH.menu)touchMenu(0);
+    padFocus(null);
+  }
+}
+
+// Nascondi solo i controlli sostituiti da ingressi realmente disponibili sul controller.
+const PAD_TOUCH=['atk','lunge','dodge','pot','sk1','sk2','sk3','sk4'];
+function padHas(g,id){const k=padOf(id);if(!k)return false;
+  const i=+k.slice(1).replace(/[+udlr-]$/,'');return k[0]==='b'?!!g.buttons?.[i]:Number.isFinite(g.axes?.[i])}
+function padScreen(g){
+  const enabled=!!(g&&INP.o.on),quick=enabled&&padHas(g,'menu')&&padHas(g,'ok');
+  document.body.classList.toggle('pad-quick',quick);
+  const a=enabled&&TCH.on?PAD_TOUCH.filter(id=>padHas(g,id)):[];
+  if(enabled&&TCH.on){
+    if(g.axes?.length>=2)a.push('move');
+    if(quick)a.push('menu');
+  }
+  const v=a.join(' '),b=document.body;
+  if((b.dataset.padControls||'')!==v){
+    if(v)b.dataset.padControls=v;else delete b.dataset.padControls;
+    if(a.includes('move')&&!b.classList.contains('hudedit'))touchStopStick();
+  }
+}
 
 /* ---- il ciclo: ogni fotogramma ---- */
 let padT0=0;
 function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(n-padT0)/1000:0);padT0=n;
   if(typeof XR!=='undefined'&&XR.s)return;
-  const L=padList();if(!L.length){if(PAD.g){PAD.g=null;padReleaseAll();padHud(0);document.body.classList.remove('pad')}return}
+  const L=padList();if(!L.length){if(PAD.g){PAD.g=null;padReleaseAll();padHud(0);padScreen(null);PAD.prev={};document.body.classList.remove('pad')}return}
   // il controller usato per ultimo: si passa a un altro quando comincia a essere usato e quello di adesso è fermo
   // (conta anche la levetta: prima solo i pulsanti e gli assi spinti a metà)
   // un pulsante appena premuto fa sempre passare a quel controller (anche se l'altro ha una levetta che «deriva»)
@@ -169,9 +203,10 @@ function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(
   PAD.g=g;const st=PAD.tsMap[g.index]||{},prev=PAD.prev;PAD.st=st;
   const any=Object.keys(st).length>0||Math.hypot(...padStick(g,false))>0||Math.hypot(...padStick(g,true))>0;
   if(any){PAD.last=performance.now();if(!document.body.classList.contains('pad'))document.body.classList.add('pad')}
-  padLive(st);
+  padLive(st);padScreen(g);
   if(PAD.cap){padCapture(st,prev);PAD.prev=st;return}
-  if(!INP.o.on){PAD.prev=st;return}
+  if(!INP.o.on){padReleaseAll();padHud(0);PAD.prev=st;return}
+  if(PAD.hud&&(!padVis(PAD.hud)||!!TCH.on!==(PAD.hud==='tmn')))padHud(0);
   const ui=padMenus();
   if(ui!==PAD.ui){PAD.ui=ui;padReleaseAll();if(ui){if(document.body.classList.contains('pad'))setTimeout(()=>{if(PAD.ui&&!padFocusOk())padDefault()},60)}else padFocus(null)}
   const ed=(id)=>{const k=padOf(id);return k&&st[k]&&!prev[k]},er=(id)=>{const k=padOf(id);return k&&!st[k]&&prev[k]};
@@ -184,7 +219,7 @@ function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(
     // levetta destra: scorre la finestra
     const[,ry]=padStick(g,true);if(ry){const sp=(PAD.f&&padScroller(PAD.f))||padScroller(document.elementFromPoint(innerWidth/2,innerHeight/2));if(sp)sp.scrollTop+=ry*900*dt}
     if(ed('ok'))padPress();
-    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else{vKey('Escape',true);vKey('Escape',false)}}
+    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else if(padVis('tmn'))touchMenu(0);else{vKey('Escape',true);vKey('Escape',false)}}
     // nei minigiochi di testo (scavo, pesca…) non serve altro; nei dialoghi i numeri delle risposte restano coi tasti
   }else{
     for(const a of PADA){if(padUI(a.id))continue;
@@ -269,7 +304,13 @@ function inpSetHTML(sGrp){
 /* ---- aspetto ---- */
 {const css=document.createElement('style');css.id='padcss';css.textContent=`
 body.pad .gpf{outline:3px solid #ffd84a!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,216,74,.28),0 0 18px rgba(255,216,74,.5)!important;position:relative;z-index:1}
-body.pad #ruota .gpf{transform:scale(1.15)}
+body.pad #ruota .gpf{transform:rotate(calc(-1 * var(--a,0deg))) scale(1.15)}
+body.pad-quick:not(.hudedit):not(.pad-quick-ruota) #ruota,
+body.pad-quick:not(.hudedit):not(.pad-quick-bar) #bar{display:none!important}
+body.ig.pad-quick-ruota:not(.touch):not(.batt):not(.edm) #ruota{display:block!important}
+body.ig.pad-quick-bar:not(.touch) #bar{display:flex!important}
+body.pad-quick-tmn #tmn{align-items:center;padding:0;box-sizing:border-box}
+body.pad-quick-tmn .tmb{max-height:calc(100% - 32px);max-width:calc(100% - 32px);box-sizing:border-box;overflow:auto}
 .pgst{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);margin:4px 0 10px}
 .pgst.on{border-color:rgba(120,220,140,.55);background:rgba(90,190,110,.12)}.pgst b{display:block}.pgst small{opacity:.75;display:block;margin-top:2px;word-break:break-word}
 .pgt{width:100%;border-collapse:collapse;margin:6px 0}.pgt td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}

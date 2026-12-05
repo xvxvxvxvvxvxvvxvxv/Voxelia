@@ -499,7 +499,7 @@ const INA=[
   {id:'chat',kb:1,n:'Chat',k:'Enter',g:'menu',e:'💬'},
   // solo per il controller (non sono tasti del gioco)
   {id:'pause',n:'Pausa',k:'Escape',g:'pad',e:'⏸️',pad:1},
-  {id:'menu',n:'Menu rapido (la ruota)',k:null,g:'pad',e:'🎡',pad:1},
+  {id:'menu',n:'Menu rapido',k:null,g:'pad',e:'🎡',pad:1},
   {id:'ok',n:'Conferma nei menu',k:null,g:'pad',e:'✅',pad:1},
   {id:'back',n:'Indietro nei menu',k:null,g:'pad',e:'↩️',pad:1},
 ];
@@ -2549,6 +2549,21 @@ function shSpr(){if(SHS)return SHS;SHS=document.createElement('canvas');SHS.widt
 // px e py crescono e le gambe correvano, andando in su (o in diagonale verso l'alto) calano e le gambe quasi si fermavano
 const WPH=new WeakMap();
 function walkPh(e,k){let o=WPH.get(e);if(o==null){o=e===P?0:Math.random()*6.283;WPH.set(e,o)}return t*k+o}
+// Le etichette delle porte e degli edifici si disegnano sopra il mondo, non fra le caselle.
+let BLD_LABS=null;
+function bldLabDraw(L,m,insegne){if(!L.length)return;g.save();try{
+  g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.textAlign='center';g.textBaseline='alphabetic';
+  const sc=m.a/DPR,size=Math.max(11,11*sc),font=n=>'bold '+n+'px Georgia,serif',sy=y=>(m.d*y+m.f)/DPR;
+  for(const [s,x0,y0,e] of L){const x=(m.a*x0+m.e)/DPR;let y=sy(y0);g.font=font(size);
+    let w=g.measureText(s).width;if(x+w/2<0||x-w/2>W||y+4<0||y-size>H)continue;
+    // Lascia scoperta anche l'insegna vera: il nome fluttuante va sopra, o sotto se il bordo è vicino.
+    const insegna=insegne.find(q=>q.b.dx+.5===e.px&&q.b.y+q.b.h+.5===e.py);
+    if(insegna){const b=insegna.b,cy=b.y+b.h,top=sy(PY(e.px-2,cy-.5,b.ht+(insegna.k==='a1sign'?16:38)))-6;
+      if(top>=size+4)y=Math.min(y,top);else y=Math.max(y,sy(PY(e.px+2,cy,b.ht))+size+6)}
+    if(w>W-12){g.font=font(size*Math.max(1,W-12)/w);w=g.measureText(s).width}
+    label(s,clamp(x,w/2+6,W-w/2-6),clamp(y,size+4,H-5),'#fff')
+  }
+}finally{g.restore()}}
 function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk==='mare'))return;if(e.k==='dead'){const k=(t-e.t0)/.7;g.globalAlpha=Math.max(0,1-k);if(e.fc!=null)drawHero(e.m,e.px,e.py,-k*16,k<.15,e.fc);else drawL(e.m,e.px,e.py,-k*16,k<.15);g.globalAlpha=1;return}const sx=PX(e.px,e.py),sy=PY(e.px,e.py,0);
   if(SET.ultra){if(e.k==='tc')GLOW.push([e.px,e.py,28,66,rgbOf(ZZ.tc||'#ffb04a'),.26]);else if(e.k==='po'&&e.st!=='door'&&e.st!=='exit')GLOW.push([e.px,e.py,20,56,rgbOf(e.col),.22]);else if(e.k==='shard')GLOW.push([e.px,e.py,30,72,'255,220,90',.34]);else if(e.k==='dr'&&e.it.r>=2)GLOW.push([e.px,e.py,10,26,rgbOf(RC[e.it.r]),.22])}
   if(e.k==='tc'){box(e.px-.05,e.py-.05,10,.1,.1,14,'#4a3a2a');const fl=1+Math.sin(t*12+e.px*5)*.15;box(e.px-.09,e.py-.09,24,.18,.18,6*fl,ZZ.tc||'#ffb04a',1.2);return}
@@ -2584,7 +2599,8 @@ function ent(e){if(e.k==='abo'){aboDraw(e);return}if(e.k==='resx'||(e===P&&Zk===
   else if(e.k==='ch'||e.k==='tc'||e.k==='cho')lab='';else lab=SET.names||e.k==='shard'?e.n||'':'';
   if(OCC&&OCC.intro)return;g.textAlign='center';g.font='bold 11px Georgia,serif';
   if(e.bt>0&&e.bub)label(e.bub,sx,sy-top-22,'#ffe38a');
-  if(lab)label(lab,sx,sy-top-8,e.k==='dr'?RC[e.it.r]:e.k==='shard'?'#ffd84a':e.k==='pl'&&inPit(e.px,e.py)?'#ff9a9a':'#fff');
+  if(lab){if(BLD_LABS&&((e.k==='po'&&e.st==='door'&&!ZZ.int)||(e.k==='tr'&&e.bld)))BLD_LABS.push([lab,sx,sy-top-8,e]);
+    else label(lab,sx,sy-top-8,e.k==='dr'?RC[e.it.r]:e.k==='shard'?'#ffd84a':e.k==='pl'&&inPit(e.px,e.py)?'#ff9a9a':'#fff')}
   if(e.k==='npc'&&e.qm){g.font='bold 18px Georgia,serif';label(e.qm,sx,sy-top-(lab?24:8)-Math.abs(Math.sin(t*4))*3,e.qm==='?'?'#7aff7a':'#ffd84a')}
   if(e.k==='en'||e.k==='tr'||e===P||e.k==='pl'){const w=e.boss||(e.b&&e.b.pt)?60:30;g.fillStyle='#000a';g.fillRect(sx-w/2,sy-top,w,5);g.fillStyle=e===P?'#44cc44':e.k==='pl'?'#44aaff':e.k==='tr'?'#4a8aff':e.enr?'#ff7a2a':'#ee3333';g.fillRect(sx-w/2,sy-top,w*Math.max(0,e.hp/e.mx),5)}}
 function portalL(e){const c=e.col,u=Math.sin(t*3)*3;switch(e.st){
@@ -2626,9 +2642,15 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   const[tx,ty]=camTarget();camX+=(PX(tx,ty)-camX)*.12;camY+=(PY(tx,ty,10)-camY)*.12;shakeTick(1/60);
   const fast=SET.fast!==0&&FAST.ok;if(fast)fastCam();else g.setTransform(S*DPR,0,0,S*DPR,(W/2-camX*S)*DPR,(H/2-camY*S)*DPR);
   fcPaint();if(fast)fastWater();
-  const by={},cvx=W/2/S+170,cvy=H/2/S+230;for(const e of ents.concat(P,NET.list)){if(e.k!=='ship'){const ex=PX(e.px,e.py)-camX,ey=PY(e.px,e.py,0)-camY;if(ex>cvx||ex<-cvx||ey>cvy||ey<-cvy)continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
+  const by={},insegne=[],etichette=[],world=g.getTransform(),cvx=W/2/S+170,cvy=H/2/S+230;
+  for(const e of ents.concat(P,NET.list)){if(e.k!=='ship'){const ex=PX(e.px,e.py)-camX,ey=PY(e.px,e.py,0)-camY;if(ex>cvx||ex<-cvx||ey>cvy||ey<-cvy)continue}
+    if(e.k==='ins50'||e.k==='a1sign'){insegne.push(e);continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
   const vx=W/2/S+100,vy0=H/2/S+60,vy1=H/2/S+160;
-  if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
+  BLD_LABS=etichette;try{
+    if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
+  }finally{BLD_LABS=null}
+  // Le insegne sul tetto restano illuminate normalmente, ma nessun muro le ridisegna sopra.
+  insegne.sort(entCmp).forEach(ent);
   for(const p of PJ){box(p.x-.08,p.y-.08,18,.16,.16,8,p.c,1.2)}if(NAV)navDraw();warDraw();seaOverlay();if(FSH)fishDraw();if(Zk==='sogno')dreamOverlay();if(Zk==='vecchia'||Zk==='culto')vecOverlay();if(DARKZ.has(Zk))darkOverlay();if(Zk==='occhio')occOverlay();if(PPJ.length)ppjDraw();if(Zk==='dim_vit')fogDraw();
   if(SET.ultra&&!z.dg)glows();
   if(SET.ultra&&SET.sky&&out)cloudShadows();
@@ -2640,7 +2662,7 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   lights();if(SET.ultra&&z.dg)glows();
   if(out)nightDraw();
   if(SET.ultra&&!z.dg)grade(out&&NK<.5);
-  sfxDraw();vfDraw();tourDraw();partDraw();ffDraw();
+  sfxDraw();vfDraw();tourDraw();partDraw();ffDraw();bldLabDraw(etichette,world,insegne);
   if(SET.wasd&&IT&&!PM&&!(typeof TCH!=='undefined'&&TCH.on)){g.setTransform(DPR,0,0,DPR,0,0);const[X,Y]=scr(IT.px,IT.py,IT.k==='npc'?26:IT.k==='po'?22:12);keycap(X+26*S,Y,'R')}}
 let MINIF=0;
 function mini(){if(!SET.mini||!MC)return;if(SET.fast!==0&&(++MINIF&1))return;const s=130/N;mm.clearRect(0,0,130,130);mm.drawImage(MC,0,0);
@@ -8622,7 +8644,7 @@ function touchBuild(){if($('tc'))return;const el=document.createElement('div');e
   const z=$('tjz');z.addEventListener('pointerdown',e=>{if(TCH.jid!=null)return;e.preventDefault();e.stopPropagation();auInit();z.setPointerCapture(e.pointerId);TCH.jid=e.pointerId;
     const{r,Rv}=touchGeo(),cl2=(v,a,b)=>a>b?(a+b)/2:clamp(v,a,b);TCH.ox=cl2(e.clientX,r.left+Rv,r.right-Rv);TCH.oy=cl2(e.clientY,r.top+Rv,r.bottom-Rv);TCH.jx=TCH.jy=TCH.mag=0;P.path=[];P.tg=null;touchStick(e);z.classList.add('on')});
   z.addEventListener('pointermove',e=>{if(e.pointerId===TCH.jid)touchStick(e)});
-  const end=e=>{if(e.pointerId!==TCH.jid)return;TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;z.classList.remove('on');touchStick(null)};
+  const end=e=>{if(e.pointerId===TCH.jid)touchStopStick()};
   z.addEventListener('pointerup',end);z.addEventListener('pointercancel',end);
   // chat: si apre dal menu e si richiude dopo l'invio
   $('ch').addEventListener('blur',()=>{if(TCH.on)setTimeout(()=>{if(document.activeElement!==$('ch'))touchChat(0)},150)})}
@@ -8645,6 +8667,7 @@ addEventListener('orientationchange',()=>setTimeout(()=>{if(TCH.on){touchSize();
 // il joystick può essere ingrandito o rimpicciolito dall'editor dell'HUD (scale sulla zona): le misure sullo schermo
 // vanno riportate alla scala della zona, altrimenti la levetta non sta sotto il dito
 function touchGeo(){const z=$('tjz'),b=$('tjb'),r=z.getBoundingClientRect(),sc=(z.offsetWidth?r.width/z.offsetWidth:1)||1,R=(b.offsetWidth||104)/2;return{r,sc,R,Rv:R*sc}}
+function touchStopStick(){TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;$('tjz')?.classList.remove('on');touchStick(null)}
 function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
   if(!e){b.style.transform=b.style.left=b.style.top='';k.style.transform='';return}
   const{r,sc,R,Rv}=touchGeo();let dx=e.clientX-TCH.ox,dy=e.clientY-TCH.oy;const d=Math.hypot(dx,dy);if(d>Rv){dx*=Rv/d;dy*=Rv/d}
@@ -8654,24 +8677,26 @@ function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
 // menu a griglia (le stesse voci della ruota, più la chat e l'aspetto dell'eroe)
 const TMENU=[['zaino','Zaino',()=>tog('inv')],['pergamena','Missioni',()=>tog('q')],['libro','Diario',()=>tog('dia')],['mappa','Mappa',()=>openMap()],
   ['pennello','Aspetto',()=>openLook()],['trofeo','Classifica',()=>tog('lb')],['gente','Giocatori',()=>tog('who')],['speech','Chat',()=>touchChat(1)],['ingranaggio','Opzioni',()=>openSet()]];
-function touchMenu(on){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
-    b.innerHTML=TMENU.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
-    b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);TMENU[+x.dataset.i][2]()})}
+function touchMenu(on,pad=false){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
+    const L=pad&&typeof a3Ph==='function'&&a3Ph()?[...TMENU,['frammento','Phobes',()=>a3PhobesUsa()]]:TMENU;
+    b.innerHTML=L.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
+    b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);L[+x.dataset.i][2]()})}
   m.hidden=!on;document.body.classList.toggle('tmenu-on',!!on)}
 function touchChat(on){TCH.chat=on?1:0;document.body.classList.toggle('tchat',!!on);if(on){const c=$('ch');c.focus();$('cl').classList.add('on')}}
 
-// abilità imparate: un pulsante ciascuna, con la ricarica
+// abilità sbloccate: un pulsante ciascuna, con la ricarica
 function touchSkills(){const el=$('tsk');if(!el||!P||!P.skl)return;const L=SKL.filter(s=>P.skl[s.id]);P.skc=P.skc||{};
-  const sig=L.map(s=>s.id).join();if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML=L.map(s=>`<button class="tb sm" data-s="${SKL.indexOf(s)}" aria-label="${esc(s.n)}"><img src="${ICON('stella',3).u}" alt=""><b>${esc(s.n.split(' ')[0])}</b><i class="tcd"></i></button>`).join('');
-    el.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tvib(12);useSkill(+b.dataset.s)}))}
-  el.querySelectorAll('button').forEach(b=>{const s=SKL[+b.dataset.s],v=Math.max(0,(P.skc[s.id]||0)-t);touchCd(b,v,s.cd)})}
+  if(typeof a3Ph==='function'&&a3Ph())L.push({id:'phobes',n:'Phobes',cd:A3PHCD});
+  const sig=L.map(s=>s.id).join();if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML=L.map((s,i)=>`<button class="tb sm" data-s="${i}" data-pad-skill="${s.id==='phobes'?'menu':'sk'+(SKL.indexOf(s)+1)}" aria-label="${esc(s.n)}">${s.id==='phobes'?'<span class="tphi" aria-hidden="true">💠</span>':`<img src="${ICON('stella',3).u}" alt="">`}<b>${esc(s.n.split(' ')[0])}</b><i class="tcd"></i></button>`).join('');
+    el.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tvib(12);const s=L[+b.dataset.s];if(s.id==='phobes')a3PhobesUsa();else useSkill(SKL.indexOf(s))}))}
+  el.querySelectorAll('button').forEach(b=>{const s=L[+b.dataset.s],v=Math.max(0,(P.skc[s.id]||0)-t);touchCd(b,v,s.cd)})}
 function touchCd(b,v,m){const p=v>0?Math.min(100,v/m*100):0,lab=v>0?(v>=1?Math.ceil(v)+'':v.toFixed(1)):'';const key=Math.round(p)+lab;if(b._k===key)return;b._k=key;b.style.setProperty('--cd',p+'%');b.querySelector('.tcd').textContent=lab;b.classList.toggle('cool',v>0)}
 
 // cosa dice il pulsante «usa» in base a quello che hai vicino
 const TUSE={npc:['Parla','gente'],po:['Entra','vortice'],ch:['Apri','forziere'],dr:['Raccogli','mano'],shard:['Prendi','frammento'],lore:['Leggi','pagina'],board:['Leggi','pergamena'],res:['Raccogli','mano'],fs:['Pesca','fish'],stash:['Baule','forziere'],letto:['Dormi','luna'],c100:['Prendi','oro'],reliq:['Prendi','frammento'],shard7:['Prendi','frammento']};
 function touchTick(){if(!TCH.on)return;const hide=!started||PM||document.body.classList.contains('dlgo')||document.body.classList.contains('tour')||document.body.classList.contains('abin')||document.body.classList.contains('batt')||document.body.classList.contains('edcine')||document.body.classList.contains('edm')
     ||(typeof CN!=='undefined'&&CN)||(typeof INTRO!=='undefined'&&INTRO)||(typeof DREAM!=='undefined'&&DREAM)||($('mappa')&&$('mappa').style.display==='flex')||$('set').style.display==='block'||$('look').style.display==='block';
-  const vis=hide?0:1;if(vis!==TCH.vis){TCH.vis=vis;document.body.classList.toggle('tcoff',!vis);if(!vis){TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;touchStick(null);if(TCH.menu)touchMenu(0)}}
+  const vis=hide?0:1;if(vis!==TCH.vis){TCH.vis=vis;document.body.classList.toggle('tcoff',!vis);if(!vis){touchStopStick();if(TCH.menu)touchMenu(0)}}
   if(!vis)return;
   for(const[id,f,m]of CDB){const b=$('t'+id.slice(1));if(b)touchCd(b,Math.max(0,f()||0),m())}
   const pn2=$('t-potn');if(pn2&&pn2.textContent!==String(P.pot))pn2.textContent=P.pot;$('t-pot').classList.toggle('dis',P.pot<=0);
@@ -8704,6 +8729,9 @@ hudApply();touchApply();
 (function(){const st=document.createElement('style');st.textContent=`
 #tc{display:none}body.touch.ig #tc{display:block}body.touch.tcoff #tc{display:none}
 body.touch #ruota,body.touch #bar{display:none!important}
+${[['move','#tjz'],['atk','#t-area'],['lunge','#t-lunge'],['dodge','#t-dodge'],['pot','#t-pot'],['menu','#t-menu']]
+  .concat(['sk1','sk2','sk3','sk4','menu'].map(k=>[k,'#tsk [data-pad-skill="'+k+'"]']))
+  .map(([k,sel])=>'body[data-pad-controls~="'+k+'"]:not(.hudedit) '+sel).join(',')}{display:none!important}
 #tc{--s:var(--tsz,1);position:fixed;inset:0;pointer-events:none;z-index:6;font:12px Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tc button{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;margin:0}
 #tjz{position:absolute;left:0;bottom:0;width:calc(48vw);max-width:calc(330px * var(--s));height:calc(170px * var(--s) + env(safe-area-inset-bottom,0px));pointer-events:auto;touch-action:none}
@@ -8726,6 +8754,7 @@ body.touch #ruota,body.touch #bar{display:none!important}
 #t-potn{position:absolute;right:-6px;top:-6px;min-width:18px;padding:0 5px;border-radius:9px;background:#e8484f;color:#fff;font:bold 11px Georgia,serif;font-style:normal;text-align:center;line-height:18px;box-shadow:0 2px 0 #0008;z-index:4}
 #tsk{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(200px * var(--s) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 #tsk .tb{position:relative;width:calc(48px * var(--s));height:calc(48px * var(--s));background:radial-gradient(circle at 50% 35%,#5a3a8a,#24163c);border-color:#c8a8ff}
+#tsk .tphi{font-size:calc(21px * var(--s));line-height:1;position:relative;z-index:1}
 .tuse{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(196px * var(--s) + env(safe-area-inset-bottom,0px));max-width:min(62vw,300px);display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:24px;
   background:linear-gradient(180deg,#4cd07a,#2a8a4a);border:2px solid #c8ffd8;color:#fff;font:bold calc(14px * var(--s)) Georgia,serif;box-shadow:0 4px 0 #0f4a24,0 8px 16px #0007;animation:tuse .25s ease-out}
 .tuse img{width:calc(24px * var(--s));height:calc(24px * var(--s));image-rendering:pixelated;flex-shrink:0}.tuse b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008}
@@ -8774,12 +8803,12 @@ body.touch #devfab{bottom:auto;right:auto;top:calc(108px + env(safe-area-inset-t
    - Nei menu e nelle finestre (menu iniziale, pannelli, dialoghi, impostazioni, mappa, pausa…): levetta o croce spostano
      un riquadro dorato tra i pulsanti visibili, «Conferma» li preme, «Indietro» fa Esc, la levetta destra scorre.
      Il riquadro considera solo quello che si vede davvero (la finestra sopra copre quelle sotto).
-   - «Menu rapido» porta il riquadro sulla ruota delle azioni (o sulla barra), per aprire zaino, missioni e il resto.
+   - «Menu rapido» porta il riquadro sulla ruota, sulla barra o sul menu touch, per aprire zaino, missioni e il resto.
    - Ogni azione si riassegna: Impostazioni → Comandi → «Cambia» e poi il pulsante. Se il pulsante era già di un'altra azione,
      le due si scambiano. I pulsanti hanno i simboli del controller collegato (A/B/X/Y, ✕/○/□/△, B/A/Y/X).
    Profili: 'std' per tutti i controller con la mappatura standard, uno per ogni modello degli altri (i loro pulsanti
    cambiano da modello a modello). */
-const PAD={i:null,id:'',ty:'gen',std:true,prof:'std',st:{},prev:{},rest:{},sent:new Set(),ui:null,hud:0,hudOpened:0,f:null,
+const PAD={i:null,id:'',ty:'gen',std:true,prof:'std',st:{},prev:{},rest:{},sent:new Set(),ui:null,hud:null,f:null,
   nav:null,navT:0,navN:0,cap:null,last:0,seen:0,tsMap:{}};
 const PAD_MINI=['fish','dig','duel'];   // in questi minigiochi il pannello è aperto ma si gioca coi tasti
 const PAD_STD={atk:'b0',dodge:'b1',use:'b2',lunge:'b3',sk1:'b4',sk2:'b5',sk3:'b6',sk4:'b7',map:'b8',pause:'b9',horse:'b10',view:'b11',
@@ -8846,7 +8875,7 @@ function padDpad(st,menus){let x=0,y=0;
 
 /* ---- in partita o nei menu? ---- */
 // visibile davvero (anche se è position:fixed, che non ha offsetParent)
-const padVis=id=>{const el=$(id);return!!(el&&!el.hidden&&el.style.display!=='none'&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')};
+const padVis=id=>{const el=$(id);return!!(el&&!el.hidden&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')};
 function padMenus(){if(PAD.hud)return true;if(typeof started==='undefined'||!started)return true;
   const b=document.body.classList;if(b.contains('dlgo')||b.contains('batt'))return true;
   if(PM&&!PAD_MINI.includes(PM))return true;if(typeof overOpen==='function'&&overOpen())return true;
@@ -8869,8 +8898,8 @@ function padReleaseAll(){for(const k of[...PAD.sent])padKey(k,false)}
 /* ---- il riquadro nei menu ---- */
 const PAD_SEL='button,a[href],input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[onclick],label[for]';
 // dove cercare i pulsanti: la ruota col menu rapido, altrimenti la finestra aperta più in alto (le altre restano fuori)
-function padRoot(){if(PAD.hud)return $(SET.oldbar?'bar':'ruota')||document;
-  for(const id of['ovrm','vmenu','al80','mmod','set','look','chg','mappa'])if(padVis(id))return $(id);
+function padRoot(){if(PAD.hud)return $(PAD.hud)||document;
+  for(const id of['ovrm','vmenu','al80','mmod','set','look','chg','mappa','tmn'])if(padVis(id))return $(id);
   if(started&&PM&&padVis('pn'))return $('pn');return document}
 function padCands(){const W=innerWidth,H=innerHeight,out=[];
   for(const el of padRoot().querySelectorAll(PAD_SEL)){if(el.disabled||el.closest('[hidden],#cv'))continue;if(el.id==='cv')continue;
@@ -8914,14 +8943,48 @@ function padPress(){const f=PAD.f;
   // alcuni comandi rispondono al tocco (pointerdown) e non al clic
   try{const o={bubbles:true,cancelable:true,pointerId:99,isPrimary:true,pointerType:'mouse'};f.dispatchEvent(new PointerEvent('pointerdown',o));f.dispatchEvent(new PointerEvent('pointerup',o))}catch(e){}
   f.click();if(PAD.hud)padHud(0)}
-function padHud(on){if(on){if(!started||PAD.hud)return;if(!SET.oldbar&&!SET.rw){wheelToggle();PAD.hudOpened=1}PAD.hud=1;setTimeout(padDefault,30)}
-  else{PAD.hud=0;if(PAD.hudOpened&&SET.rw)wheelToggle();PAD.hudOpened=0;padFocus(null)}}
+function padHud(on){
+  const b=document.body.classList;
+  if(on){
+    if(!started||PAD.hud)return;
+    const id=TCH.on?'tmn':SET.oldbar?'bar':'ruota';
+    if(id==='tmn'){touchTick();if(!padVis('tc'))return}
+    if(id==='ruota')wheelBuild();
+    PAD.hud=id;b.add('pad-quick-'+id);
+    if(id==='tmn')touchMenu(1,true);
+    if(!padVis(id)){padHud(0);return}
+    setTimeout(()=>{if(PAD.hud===id&&!padFocusOk())padDefault()},30);
+  }else if(PAD.hud){
+    const id=PAD.hud;PAD.hud=null;b.remove('pad-quick-'+id);
+    if(id==='tmn'&&TCH.menu)touchMenu(0);
+    padFocus(null);
+  }
+}
+
+// Nascondi solo i controlli sostituiti da ingressi realmente disponibili sul controller.
+const PAD_TOUCH=['atk','lunge','dodge','pot','sk1','sk2','sk3','sk4'];
+function padHas(g,id){const k=padOf(id);if(!k)return false;
+  const i=+k.slice(1).replace(/[+udlr-]$/,'');return k[0]==='b'?!!g.buttons?.[i]:Number.isFinite(g.axes?.[i])}
+function padScreen(g){
+  const enabled=!!(g&&INP.o.on),quick=enabled&&padHas(g,'menu')&&padHas(g,'ok');
+  document.body.classList.toggle('pad-quick',quick);
+  const a=enabled&&TCH.on?PAD_TOUCH.filter(id=>padHas(g,id)):[];
+  if(enabled&&TCH.on){
+    if(g.axes?.length>=2)a.push('move');
+    if(quick)a.push('menu');
+  }
+  const v=a.join(' '),b=document.body;
+  if((b.dataset.padControls||'')!==v){
+    if(v)b.dataset.padControls=v;else delete b.dataset.padControls;
+    if(a.includes('move')&&!b.classList.contains('hudedit'))touchStopStick();
+  }
+}
 
 /* ---- il ciclo: ogni fotogramma ---- */
 let padT0=0;
 function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(n-padT0)/1000:0);padT0=n;
   if(typeof XR!=='undefined'&&XR.s)return;
-  const L=padList();if(!L.length){if(PAD.g){PAD.g=null;padReleaseAll();padHud(0);document.body.classList.remove('pad')}return}
+  const L=padList();if(!L.length){if(PAD.g){PAD.g=null;padReleaseAll();padHud(0);padScreen(null);PAD.prev={};document.body.classList.remove('pad')}return}
   // il controller usato per ultimo: si passa a un altro quando comincia a essere usato e quello di adesso è fermo
   // (conta anche la levetta: prima solo i pulsanti e gli assi spinti a metà)
   // un pulsante appena premuto fa sempre passare a quel controller (anche se l'altro ha una levetta che «deriva»)
@@ -8936,9 +8999,10 @@ function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(
   PAD.g=g;const st=PAD.tsMap[g.index]||{},prev=PAD.prev;PAD.st=st;
   const any=Object.keys(st).length>0||Math.hypot(...padStick(g,false))>0||Math.hypot(...padStick(g,true))>0;
   if(any){PAD.last=performance.now();if(!document.body.classList.contains('pad'))document.body.classList.add('pad')}
-  padLive(st);
+  padLive(st);padScreen(g);
   if(PAD.cap){padCapture(st,prev);PAD.prev=st;return}
-  if(!INP.o.on){PAD.prev=st;return}
+  if(!INP.o.on){padReleaseAll();padHud(0);PAD.prev=st;return}
+  if(PAD.hud&&(!padVis(PAD.hud)||!!TCH.on!==(PAD.hud==='tmn')))padHud(0);
   const ui=padMenus();
   if(ui!==PAD.ui){PAD.ui=ui;padReleaseAll();if(ui){if(document.body.classList.contains('pad'))setTimeout(()=>{if(PAD.ui&&!padFocusOk())padDefault()},60)}else padFocus(null)}
   const ed=(id)=>{const k=padOf(id);return k&&st[k]&&!prev[k]},er=(id)=>{const k=padOf(id);return k&&!st[k]&&prev[k]};
@@ -8951,7 +9015,7 @@ function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(
     // levetta destra: scorre la finestra
     const[,ry]=padStick(g,true);if(ry){const sp=(PAD.f&&padScroller(PAD.f))||padScroller(document.elementFromPoint(innerWidth/2,innerHeight/2));if(sp)sp.scrollTop+=ry*900*dt}
     if(ed('ok'))padPress();
-    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else{vKey('Escape',true);vKey('Escape',false)}}
+    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else if(padVis('tmn'))touchMenu(0);else{vKey('Escape',true);vKey('Escape',false)}}
     // nei minigiochi di testo (scavo, pesca…) non serve altro; nei dialoghi i numeri delle risposte restano coi tasti
   }else{
     for(const a of PADA){if(padUI(a.id))continue;
@@ -9036,7 +9100,13 @@ function inpSetHTML(sGrp){
 /* ---- aspetto ---- */
 {const css=document.createElement('style');css.id='padcss';css.textContent=`
 body.pad .gpf{outline:3px solid #ffd84a!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,216,74,.28),0 0 18px rgba(255,216,74,.5)!important;position:relative;z-index:1}
-body.pad #ruota .gpf{transform:scale(1.15)}
+body.pad #ruota .gpf{transform:rotate(calc(-1 * var(--a,0deg))) scale(1.15)}
+body.pad-quick:not(.hudedit):not(.pad-quick-ruota) #ruota,
+body.pad-quick:not(.hudedit):not(.pad-quick-bar) #bar{display:none!important}
+body.ig.pad-quick-ruota:not(.touch):not(.batt):not(.edm) #ruota{display:block!important}
+body.ig.pad-quick-bar:not(.touch) #bar{display:flex!important}
+body.pad-quick-tmn #tmn{align-items:center;padding:0;box-sizing:border-box}
+body.pad-quick-tmn .tmb{max-height:calc(100% - 32px);max-width:calc(100% - 32px);box-sizing:border-box;overflow:auto}
 .pgst{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);margin:4px 0 10px}
 .pgst.on{border-color:rgba(120,220,140,.55);background:rgba(90,190,110,.12)}.pgst b{display:block}.pgst small{opacity:.75;display:block;margin-top:2px;word-break:break-word}
 .pgt{width:100%;border-collapse:collapse;margin:6px 0}.pgt td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:middle}
@@ -9688,7 +9758,7 @@ function stgBuild(k){if(STG[k])return STG[k];const dg=k.startsWith('dg:')?k.slic
 const FSET={};
 
 /* ---- gli attori ----
-   n: personaggio (NPCS), hero:1 l'eroe con il suo equipaggiamento, boss:'chiave' un nemico, L:()=>modello per gli oggetti.
+   n: personaggio (NPCS), hero:1 l'eroe con il suo equipaggiamento, boss:'chiave' un nemico, L:()=>modello esplicito (prevale sul modello NPC di n).
    p:[x,y] dove sta · go:[[x,y],...] dove cammina (con t0 inizio e v velocità; nei luoghi veri la strada si cerca da sola)
    f: verso cui guarda (numero 0-7, [dx,dy], 'id' di un altro attore, o 'cam' verso lo spettatore)
    in:[t,durata] / out:[t,durata] dissolvenze · talk:[t0,t1] gesti mentre parla · z altezza · s scala · ghost:1 trasparente
@@ -9723,7 +9793,7 @@ function fActDraw(a,r,lt){if(r.al<=.01)return;const pe=FPE[a.id]||(FPE[a.id]={id
   pe.path=r.mov?[1]:[];pe.nmv=r.mov?t:-9;pe.mvT=r.mov?t:-9;let L=null,rig=false,fc=r.mov?r.fc:fStraight(r.fc);
   const kn=typeof a.kneel==='function'?a.kneel(lt):a.kneel;
   if(a.hero){L=a._L||(a._L=fHeroModel());if(r.mov)L=walkLegs(L,t*10);else if(kn)L=L.map(q=>q[2]<6?q:[q[0],q[1],q[2]-4,q[3],q[4],q[5],q[6]]);rig=true}
-  else if(a.n){let M0=fNpcModel(a.n);if(a.an&&M0.an!==a.an){const k=a.n+'|'+a.an;M0=FMC[k]||(FMC[k]=Object.assign(M0.slice(),{an:a.an,g:M0.g,rg:M0.rg,kind:M0.kind,top:M0.top,fem:M0.fem}))}
+  else if(a.n&&!a.L){let M0=fNpcModel(a.n);if(a.an&&M0.an!==a.an){const k=a.n+'|'+a.an;M0=FMC[k]||(FMC[k]=Object.assign(M0.slice(),{an:a.an,g:M0.g,rg:M0.rg,kind:M0.kind,top:M0.top,fem:M0.fem}))}
     if(a.ghostC){const k=a.n+'|g|'+a.ghostC;M0=FMC[k]||(FMC[k]=ghostL(M0,.55,a.ghostC))}
     const pa=PA,pm=PM,tk=a.talk&&lt>=a.talk[0]&&lt<=a.talk[1];if(tk){PA=pe;PM='npc'}try{L=M0.rg&&M0.g?npcPose(M0,pe):M0}finally{PA=pa;PM=pm}if(kn)L=L.map(q=>q[2]<6?q:[q[0],q[1],q[2]-4,q[3],q[4],q[5],q[6],q[7]]);rig=true}
   else if(a.boss){const b=E[a.boss];if(!b)return;L=b.m;if(L&&L.rg){L=rigPose(L,pe);rig=true}else rig=false}
@@ -22609,15 +22679,14 @@ function vvWarFx(lt,o){o=o||{};const D=(x,y,z,w,d,h,c,l)=>box(x,y,z,w,d,h,c,l);c
     if(spenta&&k>0)D(I.x-s,I.y-s,I.z+1.2,s*2,s*2,.4,'#6a2a8a',1+k)}
   // l'ombra: enorme, ai margini, non si vede mai bene; solo un occhio che si apre
   if(o.ombra){const a=Math.min(1,lt/3),x=46,y=-4;for(let i=0;i<14;i++){const h=(50+((i*37)%30))*a;D(x-i*.5,y+i*1.3,-30+Math.sin(lt*.7+i)*3,4,4,h,'#060309',.5);D(x-i*.5-.05,y+i*1.3-.05,-30+h,4.1,4.1,.3,'#1a0a2a',1)}if(lt>2.5){D(x-4,y+7,30,2.4,.3,1.4,'#ff2a2a',2.4);D(x-3.4,y+7.2,30.3,1,.25,.8,'#ffd0d0',2.6)}}}
-const vvSF=(o)=>fA('c_senzaforma',Object.assign({n:'senzaforma'},o));
 FILMS.vv_prologo={n:T88('Il Voxeliaverse · La guerra fra le realtà','The Voxeliaverse · The war between realities'),mus:'vv_guerra',L:[
   {d:6,st:'vvriva',cam:[[8,9,1.1],[8,8.4,1.35]],who:T88('L\'uomo senza forma','The formless man'),tx:T88('«Hai sempre creduto che la tua Aldoria fosse l\'unica. Tutti lo credono, all\'inizio.»','"You always believed your Aldoria was the only one. Everyone believes that, at first."'),
-   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),vvSF({p:[8,8],f:[0,1]})],drop:['senzaforma']},
+   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),fSenzaforma({p:[8,8],f:[0,1]})],drop:['senzaforma']},
   {d:7,st:'vvguerra',cam:[[10,10,.55],[26,26,.6]],tx:T88('Oltre il confine ce ne sono centinaia. Forse di più. Ognuna con la sua Aldoria, il suo fiume, i suoi re, le sue scelte.','Beyond the border there are hundreds of them. Perhaps more. Each with its own Aldoria, its own river, its own kings, its own choices.'),fx:lt=>vvWarFx(lt,{})},
   {d:7,st:'vvguerra',cam:[[18,14,.85],[22,24,.95]],tx:T88('E tutte, adesso, combattono. Sui ponti fra una realtà e l\'altra marciano eserciti che non si sono mai visti, sotto bandiere che non si somigliano.','And all of them, now, are fighting. On the bridges between one reality and another march armies that have never met, under banners that look nothing alike.'),fx:lt=>vvWarFx(lt,{armi:1})},
   {d:8,st:'vvguerra',cam:[[24,20,.6],[30,14,.5]],tx:T88('Combattono lo stesso nemico. Le realtà si spengono una dopo l\'altra, e ogni volta la sua ombra si allunga un poco di più.','They fight the same enemy. The realities go out one after another, and each time its shadow stretches a little further.'),fx:lt=>vvWarFx(lt,{armi:1,spegni:1,ombra:1})},
   {d:7,st:'vvriva',cam:[[8,9.2,1.5],[8,9.4,1.7]],who:T88('L\'uomo senza forma','The formless man'),tx:T88('«Per te è ancora presto. Prima devo mostrarti alcune cose. Poi ci uniremo agli altri.»','"It\'s still too early for you. First I must show you some things. Then we will join the others."'),
-   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),vvSF({p:[8,8.6],f:[0,1]})],drop:['senzaforma']}]};
+   act:[fA('hero',{hero:1,p:[8,10.5],f:[0,-1]}),fSenzaforma({p:[8,8.6],f:[0,1]})],drop:['senzaforma']}]};
 // i filmati delle realtà: l'arrivo, il momento a metà, la fine
 const vvC_=(id,p,f,o)=>fA('c_'+id,Object.assign({n:id,p,f:f||[0,1]},o||{}));
 Object.assign(FILMS,{
@@ -24230,6 +24299,8 @@ function senzaformaL(ph){return SFORMA[((ph|0)%12+12)%12]}
 {const m0=mkNpc;mkNpc=function(id,x,y,o){const e=m0(id,x,y,o);if(id==='senzaforma'){e.m=senzaformaL(0);e.sfo=1}return e}}
 // mentre lo si disegna cambia fase: cinque fasi al secondo, il giro intero in 2,4 secondi
 {const e0=ent;ent=function(e){if(e&&e.sfo)e.m=senzaformaL(Math.floor(performance.now()/200));return e0.apply(this,arguments)}}
+// Nei filmati si usa lo stesso ciclo, ma scandito dal tempo dell’inquadratura.
+function fSenzaforma(o){return fA('c_senzaforma',Object.assign({n:'senzaforma',L:lt=>senzaformaL(Math.floor(lt*5)),rig:true},o))}
 
 /* ================= 8.19: LE MOSSE DELLE ARMI NUOVE =================
    Ogni arma dell'armeria (78b_armeria.js) ha la sua catena di tre colpi e il suo colpo caricato, fatti con le stesse
@@ -24689,8 +24760,12 @@ const A3FASI={2:[T88('L\'occhio si apre','The eye opens'),T88('Dall\'ombra, uno 
 // la piazza in pezzi: le caselle della vasca diventano macerie camminabili
 const A3RUB=new Set();
 const a3Rotta=()=>Zk==='town'&&A3RUB.size>0;
-let A3RUBL=null;  // le macerie della città vera (i filmati, nel palco, possono cambiarle: finito il filmato tornano queste)
-function a3Rompi(){A3RUB.clear();A3RUBL=null;if(!(Zk==='a3rovine'||(Zk==='town'&&(a3War()||a3Fin()))))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'||DEC[y][x]==='ɸ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}A3RUBL=new Set(A3RUB)}  // la vasca e il bordo
+// I segni della fontana spariscono al primo passaggio: conserva le caselle per ogni mappa, non per zona.
+const A3RUBMAP=new WeakMap();
+function a3RipristinaMacerie(){A3RUB.clear();const celle=A3RUBMAP.get(DEC);if(celle)for(const k of celle)A3RUB.add(k)}
+function a3Rompi(){if(!A3RUBMAP.has(DEC)){const celle=new Set();
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'||DEC[y][x]==='ɸ'){M[y][x]=0;DEC[y][x]='';celle.add(y*N+x)}
+  A3RUBMAP.set(DEC,celle)}a3RipristinaMacerie()}
 const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;return v-Math.floor(v)};
 {const f0=floor;floor=function(x,y,c,h){if((Zk==='town'||Zk==='a3rovine')&&A3RUB.size&&A3RUB.has(y*N+x)){
   box(x,y,-.2,1,1,.2,(x+y)&1?'#3a3430':'#33302c');const r=a3H(x,y,1),q=a3H(x,y,2);
@@ -24703,7 +24778,7 @@ const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;ret
 // fuochi e macerie intorno alla piazza (il dopo, nel file del dopo, ne mette in tutta la città)
 function a3Fuochi(cx,cy,R,n,seed){const L=[];for(let i=0;i<n*4&&L.length<n;i++){const a=a3H(i,seed,3)*6.283,r=3+a3H(i,seed,4)*R,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);
   if(x<1||y<1||x>=N-1||y>=N-1||!WK(M[y][x])||A3RUB.has(y*N+x))continue;if(L.some(q=>Math.abs(q[0]-x)+Math.abs(q[1]-y)<2))continue;L.push([x,y,a3H(i,seed,5)])}return L}
-{const s0=a3Setup;a3Setup=function(){try{if(Zk==='a3rovine')a3Rompi();else if(Zk==='town'){if(a3War()||a3Fin())a3Rompi();else A3RUB.clear()}}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
+{const s0=a3Setup;a3Setup=function(){try{if(Zk==='a3rovine'||(Zk==='town'&&(a3War()||a3Fin())))a3Rompi();else A3RUB.clear()}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
   try{if(Zk==='town'&&a3War()){for(const[x,y,k]of a3Fuochi(36,36,9,14,1))ents.push({k:'a3d',a3x:1,kind:k<.55?'fuoco':k<.8?'maceria':'carro',px:x+.5,py:y+.5})}
     if(Zk==='a3ponti')a3Eserciti()}catch(x){console.warn('Atto III',x)}}}
 // le cose della guerra: fuoco, macerie, carro rovesciato, gli eserciti sui ponti, le case delle isole, i cubi del vuoto
@@ -24842,6 +24917,8 @@ const A3VOCI=[T88('Abbiamo vinto. Allora perché nessuno festeggia?','We won. So
    Il nome del Viandante non compare prima di a3_rivela: fino ad allora è «l'ombra».
    Le parole del Viandante sono quelle scritte dall'autore, parola per parola. */
 const a3Ac=(id,p,f,o)=>fA('c_'+id+(o&&o.k?o.k:''),Object.assign({n:id,p,f:f||[0,1]},o||{}));
+const a3SFPrima=(p,f,o)=>fSenzaforma(Object.assign({p,f},o));
+// La rivelazione conserva i modelli e le dissolvenze originali.
 const a3SFa=(p,f,o)=>fA('c_senzaforma',Object.assign({n:'senzaforma',p,f:f||[0,1]},o||{}));
 const A3WHO={sf:T88('L\'uomo senza forma','The formless man'),mal:T88('Re Malakar','King Malakar'),ald:T88('Aldric','Aldric'),ugo:T88('Il mercante Ugo','Ugo the merchant'),rosa:T88('Mamma Rosa','Mama Rosa'),via:T88('Il Viandante','The Wanderer'),nina:T88('Nina','Nina')};
 // il lampo e il nero: sopra tutto lo schermo (un riquadro colorato trasparente), non un cubo nella scena
@@ -24874,7 +24951,7 @@ Object.assign(FILMS,{
   {d:7,st:'town',night:.45,cam:[[36,39.5,1.3],[36,38.5,1.6]],tx:T88('Dove c\'era l\'acqua si apre una crepa. Dentro non c\'è il buio: c\'è un viola che si muove, come un cielo visto da sotto.','Where the water was, a crack opens. Inside there is no darkness: there is a purple that moves, like a sky seen from below.'),
    act:[fA('hero',{hero:1,p:[36.5,41.5],f:[0,-1]})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt)}},
   {d:7,st:'town',night:.45,cam:[[36.5,40,1.55],[36.5,40.3,1.8]],who:A3WHO.sf,tx:T88('«Non avere paura del portale. Abbi paura di quello che ci passerà.»','"Don\'t be afraid of the portal. Be afraid of what will come through it."'),
-   act:[fA('hero',{hero:1,p:[36.5,41.6],f:[0,-1]}),a3SFa([36.5,39.9],[0,1],{in:[.3,1.4],glow:'200,170,255'})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt+3,.45)}}]},
+   act:[fA('hero',{hero:1,p:[36.5,41.6],f:[0,-1]}),a3SFPrima([36.5,39.9],[0,1],{in:[.3,1.4],glow:'200,170,255'})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt+3,.45)}}]},
  a3_raduno:{n:T88('Atto III · Il raduno','Act III · The gathering'),mus:'a3_guerra',L:[
   {d:8,st:'town',night:.25,cam:[[36.5,42,.85],[36.5,40.5,1.05]],tx:T88('Uno dopo l\'altro, arrivano tutti. Il Re e suo fratello, fianco a fianco per la prima volta da vent\'anni. La Regina. La guaritrice. Il mercante, con il grembiule sotto l\'armatura.','One after another, they all come. The King and his brother, side by side for the first time in twenty years. The Queen. The healer. The merchant, with his apron under his armour.'),
    act:[fA('hero',{hero:1,p:[36.5,40.2],f:[0,-1]}),a3Ac('malakar_re',[34.5,41.5],[0,-1]),a3Ac('aldric_p',[35.5,41.5],[0,-1]),a3Ac('elara',[37.5,41.5],[0,-1]),a3Ac('lia',[38.5,41.5],[0,-1]),a3Ac('ugo',[39.5,41.5],[0,-1]),
@@ -24903,9 +24980,9 @@ Object.assign(FILMS,{
  a3_ponti:{n:T88('Atto III · I ponti fra le realtà','Act III · The bridges between realities'),mus:'a3_guerra',L:[
   {d:8,st:'vvguerra',cam:[[12,12,.6],[24,24,.7]],tx:T88('Oltre la crepa dell\'Aldoria perduta ci sono i ponti. Le realtà che resistono hanno mandato i loro eserciti: bandiere che non hai mai visto, sulla stessa strada.','Beyond the crack in the lost Aldoria are the bridges. The realities still standing have sent their armies: banners you have never seen, on the same road.'),fx:lt=>vvWarFx(lt,{armi:1})},
   {d:7,st:'a3ponti',cam:[[6.5,8,1.4],[6.5,8.3,1.6]],who:A3WHO.sf,tx:T88('«Vado avanti, ad aprire la strada. Ci rivedremo in fondo. Te lo prometto.»','"I\'ll go on ahead, to open the way. We will meet again at the end. I promise you."'),
-   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFa([6.5,7.3],[0,1]),a3Ac('malakar_re',[5.4,9.2],[1,-1]),a3Ac('ugo',[7.6,9.3],[-1,-1]),a3Ac('lia',[5.6,10.2],[1,-1])]},
+   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFPrima([6.5,7.3],[0,1]),a3Ac('malakar_re',[5.4,9.2],[1,-1]),a3Ac('ugo',[7.6,9.3],[-1,-1]),a3Ac('lia',[5.6,10.2],[1,-1])]},
   {d:5,st:'a3ponti',cam:[[6.5,7.5,1.6],[6.5,7.2,1.7]],tx:T88('E l\'uomo senza forma si sfalda in cubi di luce, e sparisce oltre il ponte.','And the formless man crumbles into cubes of light, and vanishes beyond the bridge.'),
-   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFa([6.5,7.3],[0,1],{out:[1,2]})],fx:lt=>{for(let i=0;i<8;i++){const k=Math.max(0,(lt-1)/3),a=i/8*6.283;box(6.5+Math.cos(a+lt)*k*2,7.3+Math.sin(a+lt)*k*2,12+k*20,.2,.2,.2,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.6)}}}]},
+   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFPrima([6.5,7.3],[0,1],{out:[1,2]})],fx:lt=>{for(let i=0;i<8;i++){const k=Math.max(0,(lt-1)/3),a=i/8*6.283;box(6.5+Math.cos(a+lt)*k*2,7.3+Math.sin(a+lt)*k*2,12+k*20,.2,.2,.2,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.6)}}}]},
  a3_ugo:{n:T88('Atto III · Ugo','Act III · Ugo'),mus:'a3_ugo',L:[
   {d:6,st:'a3ponti',cam:[[20,17,1.2],[20,16.5,1.4]],tx:T88('Sul ponte più lungo, un mago spezzato alza la mano verso di te. Ugo lo vede prima di tutti.','On the longest bridge, a broken mage raises his hand towards you. Ugo sees him before anyone else.'),
    act:[fA('hero',{hero:1,p:[20.5,18],f:[0,-1]}),a3Ac('ugo',[21.6,18.2],[-1,-1]),fA('mg',{boss:'a3_mago',p:[20.5,14.6],f:[0,1]})]},
@@ -25017,7 +25094,7 @@ a3Fine=function(){const o=a3O();if(o.fin)return;o.fin=1;o.s=A3S.length;save();tr
 // i funerali sono grigi anche rivisti dal menu: finito il filmato, il colore torna com'era
 {const p0=filmPlay;filmPlay=function(id,cb){if(id==='a3_dopo'){const c0=cb;cb=function(){try{uFx()}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}
 // finito un filmato dell'atto, le macerie della piazza tornano quelle della città in cui si sta giocando
-{const p0=filmPlay;filmPlay=function(id,cb){if(typeof id==='string'&&id.startsWith('a3_')){const c0=cb;cb=function(){try{A3RUB.clear();if(Zk==='town'&&A3RUBL)for(const k of A3RUBL)A3RUB.add(k)}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}
+{const p0=filmPlay;filmPlay=function(id,cb){if(typeof id==='string'&&id.startsWith('a3_')){const c0=cb;cb=function(){try{a3RipristinaMacerie()}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}
 
 /* ================= 10.0: ATTO III · IL CRISTALLO PHOBES =================
    Alla fine dell'atto il potere del Viandante cerca l'eroe, e le sette gemme (le sei della Corona e la settima del

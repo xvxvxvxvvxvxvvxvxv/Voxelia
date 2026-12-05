@@ -31,7 +31,7 @@ function touchBuild(){if($('tc'))return;const el=document.createElement('div');e
   const z=$('tjz');z.addEventListener('pointerdown',e=>{if(TCH.jid!=null)return;e.preventDefault();e.stopPropagation();auInit();z.setPointerCapture(e.pointerId);TCH.jid=e.pointerId;
     const{r,Rv}=touchGeo(),cl2=(v,a,b)=>a>b?(a+b)/2:clamp(v,a,b);TCH.ox=cl2(e.clientX,r.left+Rv,r.right-Rv);TCH.oy=cl2(e.clientY,r.top+Rv,r.bottom-Rv);TCH.jx=TCH.jy=TCH.mag=0;P.path=[];P.tg=null;touchStick(e);z.classList.add('on')});
   z.addEventListener('pointermove',e=>{if(e.pointerId===TCH.jid)touchStick(e)});
-  const end=e=>{if(e.pointerId!==TCH.jid)return;TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;z.classList.remove('on');touchStick(null)};
+  const end=e=>{if(e.pointerId===TCH.jid)touchStopStick()};
   z.addEventListener('pointerup',end);z.addEventListener('pointercancel',end);
   // chat: si apre dal menu e si richiude dopo l'invio
   $('ch').addEventListener('blur',()=>{if(TCH.on)setTimeout(()=>{if(document.activeElement!==$('ch'))touchChat(0)},150)})}
@@ -54,6 +54,7 @@ addEventListener('orientationchange',()=>setTimeout(()=>{if(TCH.on){touchSize();
 // il joystick può essere ingrandito o rimpicciolito dall'editor dell'HUD (scale sulla zona): le misure sullo schermo
 // vanno riportate alla scala della zona, altrimenti la levetta non sta sotto il dito
 function touchGeo(){const z=$('tjz'),b=$('tjb'),r=z.getBoundingClientRect(),sc=(z.offsetWidth?r.width/z.offsetWidth:1)||1,R=(b.offsetWidth||104)/2;return{r,sc,R,Rv:R*sc}}
+function touchStopStick(){TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;$('tjz')?.classList.remove('on');touchStick(null)}
 function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
   if(!e){b.style.transform=b.style.left=b.style.top='';k.style.transform='';return}
   const{r,sc,R,Rv}=touchGeo();let dx=e.clientX-TCH.ox,dy=e.clientY-TCH.oy;const d=Math.hypot(dx,dy);if(d>Rv){dx*=Rv/d;dy*=Rv/d}
@@ -63,24 +64,26 @@ function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
 // menu a griglia (le stesse voci della ruota, più la chat e l'aspetto dell'eroe)
 const TMENU=[['zaino','Zaino',()=>tog('inv')],['pergamena','Missioni',()=>tog('q')],['libro','Diario',()=>tog('dia')],['mappa','Mappa',()=>openMap()],
   ['pennello','Aspetto',()=>openLook()],['trofeo','Classifica',()=>tog('lb')],['gente','Giocatori',()=>tog('who')],['speech','Chat',()=>touchChat(1)],['ingranaggio','Opzioni',()=>openSet()]];
-function touchMenu(on){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
-    b.innerHTML=TMENU.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
-    b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);TMENU[+x.dataset.i][2]()})}
+function touchMenu(on,pad=false){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
+    const L=pad&&typeof a3Ph==='function'&&a3Ph()?[...TMENU,['frammento','Phobes',()=>a3PhobesUsa()]]:TMENU;
+    b.innerHTML=L.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
+    b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);L[+x.dataset.i][2]()})}
   m.hidden=!on;document.body.classList.toggle('tmenu-on',!!on)}
 function touchChat(on){TCH.chat=on?1:0;document.body.classList.toggle('tchat',!!on);if(on){const c=$('ch');c.focus();$('cl').classList.add('on')}}
 
-// abilità imparate: un pulsante ciascuna, con la ricarica
+// abilità sbloccate: un pulsante ciascuna, con la ricarica
 function touchSkills(){const el=$('tsk');if(!el||!P||!P.skl)return;const L=SKL.filter(s=>P.skl[s.id]);P.skc=P.skc||{};
-  const sig=L.map(s=>s.id).join();if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML=L.map(s=>`<button class="tb sm" data-s="${SKL.indexOf(s)}" aria-label="${esc(s.n)}"><img src="${ICON('stella',3).u}" alt=""><b>${esc(s.n.split(' ')[0])}</b><i class="tcd"></i></button>`).join('');
-    el.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tvib(12);useSkill(+b.dataset.s)}))}
-  el.querySelectorAll('button').forEach(b=>{const s=SKL[+b.dataset.s],v=Math.max(0,(P.skc[s.id]||0)-t);touchCd(b,v,s.cd)})}
+  if(typeof a3Ph==='function'&&a3Ph())L.push({id:'phobes',n:'Phobes',cd:A3PHCD});
+  const sig=L.map(s=>s.id).join();if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML=L.map((s,i)=>`<button class="tb sm" data-s="${i}" data-pad-skill="${s.id==='phobes'?'menu':'sk'+(SKL.indexOf(s)+1)}" aria-label="${esc(s.n)}">${s.id==='phobes'?'<span class="tphi" aria-hidden="true">💠</span>':`<img src="${ICON('stella',3).u}" alt="">`}<b>${esc(s.n.split(' ')[0])}</b><i class="tcd"></i></button>`).join('');
+    el.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();tvib(12);const s=L[+b.dataset.s];if(s.id==='phobes')a3PhobesUsa();else useSkill(SKL.indexOf(s))}))}
+  el.querySelectorAll('button').forEach(b=>{const s=L[+b.dataset.s],v=Math.max(0,(P.skc[s.id]||0)-t);touchCd(b,v,s.cd)})}
 function touchCd(b,v,m){const p=v>0?Math.min(100,v/m*100):0,lab=v>0?(v>=1?Math.ceil(v)+'':v.toFixed(1)):'';const key=Math.round(p)+lab;if(b._k===key)return;b._k=key;b.style.setProperty('--cd',p+'%');b.querySelector('.tcd').textContent=lab;b.classList.toggle('cool',v>0)}
 
 // cosa dice il pulsante «usa» in base a quello che hai vicino
 const TUSE={npc:['Parla','gente'],po:['Entra','vortice'],ch:['Apri','forziere'],dr:['Raccogli','mano'],shard:['Prendi','frammento'],lore:['Leggi','pagina'],board:['Leggi','pergamena'],res:['Raccogli','mano'],fs:['Pesca','fish'],stash:['Baule','forziere'],letto:['Dormi','luna'],c100:['Prendi','oro'],reliq:['Prendi','frammento'],shard7:['Prendi','frammento']};
 function touchTick(){if(!TCH.on)return;const hide=!started||PM||document.body.classList.contains('dlgo')||document.body.classList.contains('tour')||document.body.classList.contains('abin')||document.body.classList.contains('batt')||document.body.classList.contains('edcine')||document.body.classList.contains('edm')
     ||(typeof CN!=='undefined'&&CN)||(typeof INTRO!=='undefined'&&INTRO)||(typeof DREAM!=='undefined'&&DREAM)||($('mappa')&&$('mappa').style.display==='flex')||$('set').style.display==='block'||$('look').style.display==='block';
-  const vis=hide?0:1;if(vis!==TCH.vis){TCH.vis=vis;document.body.classList.toggle('tcoff',!vis);if(!vis){TCH.jid=null;TCH.jx=TCH.jy=TCH.mag=0;touchStick(null);if(TCH.menu)touchMenu(0)}}
+  const vis=hide?0:1;if(vis!==TCH.vis){TCH.vis=vis;document.body.classList.toggle('tcoff',!vis);if(!vis){touchStopStick();if(TCH.menu)touchMenu(0)}}
   if(!vis)return;
   for(const[id,f,m]of CDB){const b=$('t'+id.slice(1));if(b)touchCd(b,Math.max(0,f()||0),m())}
   const pn2=$('t-potn');if(pn2&&pn2.textContent!==String(P.pot))pn2.textContent=P.pot;$('t-pot').classList.toggle('dis',P.pot<=0);
@@ -113,6 +116,9 @@ hudApply();touchApply();
 (function(){const st=document.createElement('style');st.textContent=`
 #tc{display:none}body.touch.ig #tc{display:block}body.touch.tcoff #tc{display:none}
 body.touch #ruota,body.touch #bar{display:none!important}
+${[['move','#tjz'],['atk','#t-area'],['lunge','#t-lunge'],['dodge','#t-dodge'],['pot','#t-pot'],['menu','#t-menu']]
+  .concat(['sk1','sk2','sk3','sk4','menu'].map(k=>[k,'#tsk [data-pad-skill="'+k+'"]']))
+  .map(([k,sel])=>'body[data-pad-controls~="'+k+'"]:not(.hudedit) '+sel).join(',')}{display:none!important}
 #tc{--s:var(--tsz,1);position:fixed;inset:0;pointer-events:none;z-index:6;font:12px Georgia,serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tc button{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;margin:0}
 #tjz{position:absolute;left:0;bottom:0;width:calc(48vw);max-width:calc(330px * var(--s));height:calc(170px * var(--s) + env(safe-area-inset-bottom,0px));pointer-events:auto;touch-action:none}
@@ -135,6 +141,7 @@ body.touch #ruota,body.touch #bar{display:none!important}
 #t-potn{position:absolute;right:-6px;top:-6px;min-width:18px;padding:0 5px;border-radius:9px;background:#e8484f;color:#fff;font:bold 11px Georgia,serif;font-style:normal;text-align:center;line-height:18px;box-shadow:0 2px 0 #0008;z-index:4}
 #tsk{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(200px * var(--s) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 #tsk .tb{position:relative;width:calc(48px * var(--s));height:calc(48px * var(--s));background:radial-gradient(circle at 50% 35%,#5a3a8a,#24163c);border-color:#c8a8ff}
+#tsk .tphi{font-size:calc(21px * var(--s));line-height:1;position:relative;z-index:1}
 .tuse{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(196px * var(--s) + env(safe-area-inset-bottom,0px));max-width:min(62vw,300px);display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:24px;
   background:linear-gradient(180deg,#4cd07a,#2a8a4a);border:2px solid #c8ffd8;color:#fff;font:bold calc(14px * var(--s)) Georgia,serif;box-shadow:0 4px 0 #0f4a24,0 8px 16px #0007;animation:tuse .25s ease-out}
 .tuse img{width:calc(24px * var(--s));height:calc(24px * var(--s));image-rendering:pixelated;flex-shrink:0}.tuse b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008}

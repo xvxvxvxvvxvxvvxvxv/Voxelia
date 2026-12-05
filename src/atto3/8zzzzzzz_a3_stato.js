@@ -1,7 +1,8 @@
 /* ================= 10.0: ATTO III · LA GUERRA DELLE REALTÀ — lo stato e il motore dei passi =================
    Dopo il finale del Voxeliaverse (P.vv.fin), la prima volta in città la piazza della fontana si spacca: si apre una crepa
    con un portale, e dal portale entrano le realtà assimilate dall'ombra. L'uomo senza forma chiede di radunare tutti.
-   La guerra si combatte in città, sulla Riva secca, sui ponti fra le realtà e nel vuoto. Cadono il piccolo Tommaso, Aldric
+   La guerra si combatte in città, nell'Aldoria perduta (un'Aldoria già presa dall'ombra: solo macerie), sui ponti fra
+   le realtà e nel vuoto. In città e nell'Aldoria perduta i nemici escono tutti dalla fontana. Cadono il piccolo Tommaso, Aldric
    e Ugo. L'ombra, vinta, è il Viandante (l'uomo senza forma): lo infilza Malakar. Le sette gemme diventano il cristallo
    Phobes; poi i titoli di coda, i funerali e il trono nel vuoto. «Continua».
    Il motore è quello del Voxeliaverse (9.2), ma ogni passo dice in che zona si fa (z):
@@ -16,22 +17,20 @@ const a3On=()=>!!(P&&started&&th86Mode()&&!(typeof OW!=='undefined'&&OW.on)&&P.v
 const a3Fin=()=>!!(P&&P.a3&&P.a3.fin);
 const a3Dead=id=>!!(P&&P.a3&&P.a3.dead&&P.a3.dead[id]);
 // le zone della guerra (oltre alla città, al castello e al tempio, dove si parla)
-const A3Z=['vvriva','a3ponti','a3vuoto'];
+const A3Z=['a3rovine','a3ponti','a3vuoto'];
 const a3In=()=>a3On()&&!a3Fin()&&typeof Zk==='string'&&A3Z.includes(Zk);
 // in guerra: dopo la crepa e prima della fine
 const a3War=()=>a3On()&&!a3Fin()&&a3O().s>=1;
 // i nemici delle ondate: realtà diverse a ogni battaglia (i modelli e l'ombra stanno in 8zzzzzzz_a3c_nemici.js)
 const A3W1=['a3_cav','a3_sold','a3_spet'],A3W2=['a3_cav','a3_sold','a3_mago','a3_spet'],A3W3=['a3_mago','a3_spet','a3_corr','a3_cav'],A3W4=['a3_corr','a3_mago','a3_spet','a3_sold','a3_cav'];
 const A3PORTA=[36,36];       // la crepa, al posto della fontana
-const A3SCARICO=[3,66];      // lo scarico fognario, nel muro ovest (il «terzo piano delle prigioni»)
-const A3GATES=[[35,3],[68,36],[36,68],[3,36]];
 /* ---- i passi ---- */
 const A3S=[
  {t:'film',z:'town',film:'a3_crepa',ob:T88('Torna in piazza, ad Aldoria','Go back to the square, in Aldoria')},
  {t:'talk',z:'town',who:'senzaforma',at:[36,40],ob:T88('Parla con l\'uomo senza forma, alla crepa','Talk to the formless man, at the crack'),ti:T88('Raduna tutti','Gather everyone'),
-  tx:T88('«L\'hai visto anche tu, nel prologo. Le isole che si spengono. L\'ombra che si allunga. Adesso è qui.\n\nQuesta crepa è una porta. Di là ci sono le realtà che l\'ombra ha già preso: non hanno più un nome, solo fame. Entreranno tutte da qui, e dallo scarico sotto le prigioni.\n\nTi avevo detto che per te era presto. Non lo è più. Raduna tutti: il Re, suo fratello, la Regina, la guaritrice, il mercante. Chiunque sappia tenere un\'arma.\n\nPrima, però, tieni la piazza. Stanno già arrivando.»',
-   '"You saw it too, in the prologue. The islands going out. The shadow stretching. Now it is here.\n\nThis crack is a door. On the other side are the realities the shadow has already taken: they no longer have a name, only hunger. They will all come in through here, and through the outlet under the prisons.\n\nI told you it was too early for you. It isn\'t any more. Gather everyone: the King, his brother, the Queen, the healer, the merchant. Anyone who can hold a weapon.\n\nFirst, though, hold the square. They are already coming."')},
- {t:'kill',z:'town',e:A3W1,n:12,w:5,sp:[A3PORTA,A3SCARICO],ob:T88('Tieni la piazza: le prime realtà escono dalla crepa','Hold the square: the first realities come out of the crack')},
+  tx:T88('«L\'hai visto anche tu, nel prologo. Le isole che si spengono. L\'ombra che si allunga. Adesso è qui.\n\nQuesta crepa è una porta. Di là ci sono le realtà che l\'ombra ha già preso: non hanno più un nome, solo fame. Entreranno tutte da qui, dalla fontana.\n\nTi avevo detto che per te era presto. Non lo è più. Raduna tutti: il Re, suo fratello, la Regina, la guaritrice, il mercante. Chiunque sappia tenere un\'arma.\n\nPrima, però, tieni la piazza. Stanno già arrivando.»',
+   '"You saw it too, in the prologue. The islands going out. The shadow stretching. Now it is here.\n\nThis crack is a door. On the other side are the realities the shadow has already taken: they no longer have a name, only hunger. They will all come in through here, through the fountain.\n\nI told you it was too early for you. It isn\'t any more. Gather everyone: the King, his brother, the Queen, the healer, the merchant. Anyone who can hold a weapon.\n\nFirst, though, hold the square. They are already coming."')},
+ {t:'kill',z:'town',e:A3W1,n:12,w:5,sp:[A3PORTA],ob:T88('Tieni la piazza: le prime realtà escono dalla crepa','Hold the square: the first realities come out of the crack')},
  {t:'talk',z:'in_castle',who:'malakar_re',ob:T88('Parla con Re Malakar, al castello','Talk to King Malakar, at the castle'),ti:T88('Il Re','The King'),
   tx:T88('«Ho sentito la fontana cadere dalla sala del trono. Mille anni di pietra, giù in un respiro.\n\nHo passato vent\'anni a chiudere una bocca sola. Adesso me ne parli di centinaia.\n\nVa bene. Aldoria combatterà. Ma non con un re soltanto: scendi alle prigioni e porta su mio fratello. Gli darò io la sua spada.»',
    '"I heard the fountain fall from the throne room. A thousand years of stone, down in a single breath.\n\nI spent twenty years closing a single mouth. Now you tell me of hundreds.\n\nVery well. Aldoria will fight. But not with one king alone: go down to the prisons and bring my brother up. I will give him his sword myself."')},
@@ -51,11 +50,11 @@ const A3S=[
   tx:T88('«Vengo anch\'io! Ho la spada di legno, guarda. Ho fatto pratica tutti i giorni contro il pagliaio!\n\nL\'eroe si inginocchia e gli mette una mano sulla spalla: «No, Tommaso. Tu resti con la tua mamma, al castello. È un ordine del Campione di Aldoria.»\n\n«Ma gli eroi non restano mai a casa...»\n\nTommaso abbassa la spada. Annuisce. Non ti guarda negli occhi.',
    '"I\'m coming too! I\'ve got my wooden sword, look. I practised every day against the haystack!\n\nThe hero kneels and puts a hand on his shoulder: "No, Tommaso. You stay with your mum, at the castle. That\'s an order from the Champion of Aldoria."\n\n"But heroes never stay at home..."\n\nTommaso lowers the sword. He nods. He doesn\'t look you in the eye.')},
  {t:'film',z:'town',film:'a3_raduno',ob:T88('Il raduno: torna in piazza, davanti alla crepa','The gathering: go back to the square, in front of the crack')},
- {t:'kill',z:'town',e:A3W2,n:20,w:6,sp:[A3PORTA,A3SCARICO,...A3GATES],ob:T88('Le mura di Aldoria: difendi la città','The walls of Aldoria: defend the city')},
+ {t:'kill',z:'town',e:A3W2,n:20,w:6,sp:[A3PORTA],ob:T88('Le mura di Aldoria: difendi la città','The walls of Aldoria: defend the city')},
  {t:'film',z:'town',film:'a3_tommaso',dead:'tommaso',ob:T88('Torna in piazza','Go back to the square')},
- {t:'kill',z:'vvriva',e:A3W3,n:18,w:6,sp:[[8,4],[4,8],[12,8],[8,12]],ob:T88('La Riva secca: entra nella crepa e respingi le realtà','The Dry Bank: go into the crack and push back the realities')},
- {t:'film',z:'vvriva',film:'a3_aldric',dead:'aldric',ob:T88('Torna sulla Riva secca','Go back to the Dry Bank')},
- {t:'film',z:'a3ponti',film:'a3_ponti',ob:T88('I ponti fra le realtà: passa dalla crepa della Riva','The bridges between realities: go through the crack on the Bank')},
+ {t:'kill',z:'a3rovine',e:A3W3,n:18,w:6,sp:[A3PORTA],ob:T88('L\'Aldoria perduta: entra nella crepa e respingi le realtà','The lost Aldoria: go into the crack and push back the realities')},
+ {t:'film',z:'a3rovine',film:'a3_aldric',dead:'aldric',ob:T88('Torna nell\'Aldoria perduta','Go back to the lost Aldoria')},
+ {t:'film',z:'a3ponti',film:'a3_ponti',ob:T88('I ponti fra le realtà: passa dalla crepa dell\'Aldoria perduta','The bridges between realities: go through the crack in the lost Aldoria')},
  {t:'kill',z:'a3ponti',e:A3W4,n:24,w:7,sp:[[6,6],[38,8],[8,36],[36,36]],ob:T88('Attraversa i ponti fra le realtà','Cross the bridges between realities')},
  {t:'film',z:'a3ponti',film:'a3_ugo',dead:'ugo',ob:T88('Torna sui ponti','Go back to the bridges'),
   tx:T88('«Ehi... non fare quella faccia. Avevi detto che ero troppo vecchio per le avventure, ricordi?\n\nIl primo giorno sei entrato nella mia bottega senza una moneta. Ti ho fatto credito. È stato il miglior affare della mia vita.\n\nNon ti ho mai detto che ero orgoglioso di te. Lo sono. Lo sono stato ogni giorno.\n\nAdesso vai. Chiudi la bottega per me... no, lasciala aperta. Che qualcuno abbia sempre un posto dove comprare la prima spada.»\n\nUgo sorride. Poi non sorride più.',
@@ -65,7 +64,7 @@ const A3S=[
  {t:'film',z:'a3vuoto',film:'a3_rivela',ob:T88('La rivelazione','The revelation')},
  {t:'film',z:'a3vuoto',film:'a3_phobes',end:1,ob:T88('Le sette gemme','The seven gems')}];
 const a3T=()=>a3On()&&!a3Fin()?A3S[a3O().s]||null:null;
-const A3ZN={town:T88('Aldoria','Aldoria'),in_castle:T88('il castello','the castle'),cas_prigioni:T88('le prigioni','the prisons'),in_temple:T88('il Tempio della Luce','the Temple of Light'),vvriva:T88('la Riva secca','the Dry Bank'),a3ponti:T88('i ponti fra le realtà','the bridges between realities'),a3vuoto:T88('il vuoto','the void')};
+const A3ZN={town:T88('Aldoria','Aldoria'),in_castle:T88('il castello','the castle'),cas_prigioni:T88('le prigioni','the prisons'),in_temple:T88('il Tempio della Luce','the Temple of Light'),a3rovine:T88('l\'Aldoria perduta','the lost Aldoria'),a3ponti:T88('i ponti fra le realtà','the bridges between realities'),a3vuoto:T88('il vuoto','the void')};
 /* ---- le persone ---- */
 // le persone dei dialoghi che non stanno già nella zona (l'uomo senza forma alla crepa, Elara al castello)
 function a3Spot(x,y){x=Math.round(x);y=Math.round(y);for(let r=0;r<10;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const u=x+a,v=y+b;
@@ -86,8 +85,14 @@ function a3Setup(){if(!a3On())return;ents=ents.filter(e=>!e.a3x);a3Tidy();const 
 // un nemico con la forza che segue il livello dell'eroe
 function a3Mk(t,x,y){const lv=ZZ.lv;ZZ.lv=Math.max(ZZ.lv|0,Math.min(60,(P.lv|0)));try{return mk(t,x,y)}finally{ZZ.lv=lv}}
 // le ondate: al massimo w insieme, finché non sono usciti tutti gli n
-function a3Ondata(){const T=a3T(),o=a3O();if(!T||T.t!=='kill'||Zk!==T.z)return;const vivi=ents.filter(e=>e.k==='en'&&e.a3k&&e.hp>0).length;
-  let fuori=o.kc+vivi,k=0;while(vivi+k<T.w&&fuori<T.n){const s=T.sp[(fuori+k)%T.sp.length],p=a3Spot(s[0]+(k%3)-1,s[1]+((k>>1)%3)-1);if(!p)break;
+// le caselle appena fuori dalla vasca della fontana (in città e nell'Aldoria perduta i nemici escono tutti da lì)
+function a3Bordo(){if(typeof A3RUB==='undefined'||!A3RUB.size)return[];const L=[];for(const k of A3RUB){const x=k%N,y=(k/N)|0;for(const[a,b]of[[0,-1],[1,0],[0,1],[-1,0],[1,1],[-1,-1],[1,-1],[-1,1]]){const u=x+a,v=y+b,j=v*N+u;
+  if(A3RUB.has(j)||L.includes(j)||u<1||v<1||u>=N-1||v>=N-1||!WK(M[v][u])||(DEC[v]&&DEC[v][u]))continue;L.push(j)}}return L}
+function a3SpotFonte(i){const B=a3Bordo();for(let t2=0;t2<B.length;t2++){const j=B[(i*7+t2*3)%B.length],u=j%N,v=(j/N)|0;
+  if(ents.some(q=>Math.hypot(q.px-(u+.5),q.py-(v+.5))<.8&&(q.k==='en'||q.k==='npc'||q.k==='a3po')))continue;return[u+.5,v+.5]}return null}
+function a3Ondata(){const T=a3T(),o=a3O();if(!T||T.t!=='kill'||Zk!==T.z)return;const vivi=ents.filter(e=>e.k==='en'&&e.a3k&&e.hp>0).length;const fonte=(Zk==='town'||Zk==='a3rovine')&&a3Bordo().length;
+  let fuori=o.kc+vivi,k=0;while(vivi+k<T.w&&fuori<T.n){const s=T.sp[(fuori+k)%T.sp.length],p=fonte?a3SpotFonte(fuori+k):a3Spot(s[0]+(k%3)-1,s[1]+((k>>1)%3)-1);if(!p)break;
+    try{if(fonte)fx.push({k:'ring',x:p[0],y:p[1],r:.8,t:.5})}catch(_){}
     const e=a3Mk(T.e[(fuori+k)%T.e.length],p[0]-.5,p[1]-.5);e.a3k=1;e.a3x=1;e.al=1;ents.push(e);k++;if(fuori+k>=T.n)break}}
 /* ---- avanzare ---- */
 function a3Adv(){const o=a3O();o.s++;o.kc=0;o.got=[];save();tone(660,.1,'triangle');a3Setup();try{npcMarks();hud()}catch(_){}}
@@ -106,7 +111,7 @@ function a3Fine(){const o=a3O();if(o.fin)return;o.fin=1;o.s=A3S.length;save();tr
 function a3Portali(){if(!a3War())return;const T=a3T(),dove=T?T.z:'town',i=A3Z.indexOf(dove);
   const put=(x,y,to,n)=>{const p=a3Spot(x,y)||[x+.5,y+.5];ents.push({k:'a3po',a3x:1,to,n,px:p[0],py:p[1]})};
   if(Zk==='town')put(A3PORTA[0],A3PORTA[1]+2.5,i>=0?dove:'',T88('La crepa','The crack'));
-  else if(A3Z.includes(Zk)){const j=A3Z.indexOf(Zk);put(Zk==='vvriva'?8:3,Zk==='vvriva'?14:3,'town',T88('La crepa per Aldoria','The crack to Aldoria'));if(i>j)put(Zk==='vvriva'?8:N-4,Zk==='vvriva'?2:N-4,A3Z[j+1],T88('La crepa più avanti','The crack further on'))}}
+  else if(A3Z.includes(Zk)){const j=A3Z.indexOf(Zk),rv=Zk==='a3rovine';put(rv?36:3,rv?41:3,'town',T88('La crepa per Aldoria','The crack to Aldoria'));if(i>j)put(rv?36:N-4,rv?30:N-4,A3Z[j+1],T88('La crepa più avanti','The crack further on'))}}
 function a3Varca(e){if(!e.to){msg(T88('Dalla crepa arriva un vento freddo. Non è ancora il momento di entrare.','A cold wind comes from the crack. It isn\'t time to go in yet.'));return}
   const to=e.to;try{irisGo(()=>load(to))}catch(_){load(to)}}
 ITK.add('a3po');

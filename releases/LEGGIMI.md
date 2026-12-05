@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-169 versions, newest first.
+170 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [10.0.2](voxelia_v10.0.2.html) | December 5, 2026 | Act III fixes: enemies come out of the fountain, the lost Aldoria in ruins, Malakar's strike | 4,841 KB |
 | [10.0.1](voxelia_v10.0.1.html) | December 5, 2026 | The developer panel can unlock the Voxeliaverse right away | 4,835 KB |
 | [10.0.0](voxelia_v10.0.0.html) | December 4, 2026 | Act III · The War of Realities: the ending of the story, companions in battle, eleven films, seven tracks, the Phobes crystal, Aldoria after the war | 4,832 KB |
 | [9.2.1](voxelia_v9.2.1.html) | December 4, 2026 | The right buttons for the controller and the keyboard, switching instantly | 4,740 KB |

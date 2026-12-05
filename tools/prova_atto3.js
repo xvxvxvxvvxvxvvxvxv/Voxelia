@@ -31,8 +31,8 @@ const PROVE=[
   ['Elara è al castello quando serve',`${NUOVA}${H}atto(5);await va('in_castle');if(!npc('elara'))throw new Error('manca Elara');await dici();if(a3O().s!==6)throw new Error('passo '+a3O().s)`],
   ['i filmati dei caduti segnano chi muore',`${NUOVA}${H}const i=A3S.findIndex(q=>q.dead==='tommaso');atto(i);await va('town');await dorme(400);if(!a3O().dead.tommaso)throw new Error('Tommaso non risulta caduto');if(a3O().s!==i+1)throw new Error('passo '+a3O().s)`],
   ['chi è caduto non torna',`${NUOVA}${H}atto(A3S.length-3,{dead:{ugo:1,tommaso:1,aldric:1}});await va('town');if(npc('ugo')||npc('tommaso'))throw new Error('ancora in città');await va('cas_prigioni');if(npc('aldric_p'))throw new Error('Aldric ancora in cella')`],
-  ['la crepa porta alla battaglia della Riva',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='vvriva');atto(i,{dead:{tommaso:1}});await va('town');const po=ents.find(e=>e.k==='a3po');if(!po)throw new Error('nessun portale nella piazza');
-    act(po);await dorme(900);if(Zk!=='vvriva')throw new Error('zona '+Zk);if(!nemici().length)throw new Error('nessun nemico sulla Riva');if(npc('senzaforma'))throw new Error('l\\'uomo senza forma è sulla Riva')`]];
+  ['la crepa porta alla battaglia nell\'Aldoria perduta',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3rovine');atto(i,{dead:{tommaso:1}});await va('town');const po=ents.find(e=>e.k==='a3po');if(!po)throw new Error('nessun portale nella piazza');
+    act(po);await dorme(900);if(Zk!=='a3rovine')throw new Error('zona '+Zk);if(!nemici().length)throw new Error('nessun nemico')`]];
 // 10.0 · i compagni (Task 2)
 PROVE.push(
   ['compagni: nella prima battaglia due soldati',`${NUOVA}${H}stFix().b={};atto(2);await va('town');const C=ents.filter(e=>e.a3c);if(C.length!==2||!C.every(e=>/^guardia/.test(e.nid)))throw new Error('compagni: '+C.map(e=>e.nid))`],
@@ -59,14 +59,16 @@ PROVE.push(
 PROVE.push(
   ['zone: la piazza si spacca solo con la guerra',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');if(a3Rotta())throw new Error('fontana rotta senza guerra');if(ents.some(e=>e.k==='a3po'||e.k==='a3d'))throw new Error('crepa senza guerra');
     atto(3);await va('town');if(!a3Rotta())throw new Error('la fontana è intera in guerra');if(!ents.some(e=>e.k==='a3po'))throw new Error('niente crepa');if(!ents.some(e=>e.k==='a3d'&&e.kind==='fuoco'))throw new Error('niente fuochi');await dorme(300)`],
-  ['zone: le ondate escono dalla crepa e dallo scarico',`${NUOVA}${H}atto(2);await va('town');const L=nemici();if(!L.length)throw new Error('nessuno');for(const e of L){const d=Math.min(Math.hypot(e.px-36.5,e.py-36.5),Math.hypot(e.px-3.5,e.py-66.5));if(d>5)throw new Error('nemico lontano dalle uscite: '+e.px.toFixed(1)+','+e.py.toFixed(1))}`],
+  ['zone: le ondate escono tutte dalla fontana, fuori dalla vasca',`${NUOVA}${H}const chk=()=>{const L=nemici();if(!L.length)throw new Error('nessuno');for(const e of L){if(e.__ok)continue;const d=Math.hypot(e.px-36,e.py-36);
+      if(d>5.2)throw new Error('nemico lontano dalla fontana: '+e.px.toFixed(1)+','+e.py.toFixed(1));if(A3RUB.has((e.py|0)*N+(e.px|0)))throw new Error('nemico dentro la vasca: '+e.px.toFixed(1)+','+e.py.toFixed(1));e.__ok=1}};
+    for(const s of[2,A3S.findIndex((q,j)=>q.t==='kill'&&j>5)]){atto(s);await va('town');chk();for(let k=0;k<3;k++){const e=nemici()[0];e.hp=0;kill(e);await dorme(30);chk()}}`],
   ['zone: i ponti fra le realtà si caricano e si giocano',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3ponti');atto(i,{dead:{tommaso:1,aldric:1}});await va('a3ponti');if(Zk!=='a3ponti')throw new Error(Zk);
     if(!WK(M[P.py|0][P.px|0]))throw new Error('eroe nel vuoto');if(!nemici().length)throw new Error('nessun nemico');if(!ents.some(e=>e.k==='a3po'&&e.to==='town'))throw new Error('niente ritorno');
     const ok=nemici().every(e=>{const d=bfs(P.px|0,P.py|0);return d[(e.py|0)*N+(e.px|0)]>=0});if(!ok)throw new Error('un nemico non è raggiungibile');await dorme(300)`],
   ['zone: il vuoto si carica, con l\'ombra',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='boss');atto(i,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3vuoto');if(Zk!=='a3vuoto')throw new Error(Zk);if(!ents.some(e=>e.a3b))throw new Error('niente ombra');
     const o=ents.find(e=>e.a3b),d=bfs(P.px|0,P.py|0);if(d[(o.py|0)*N+(o.px|0)]<0)throw new Error('ombra irraggiungibile');await dorme(300)`],
-  ['zone: le crepe portano avanti solo al momento giusto',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='vvriva');atto(i,{dead:{tommaso:1}});await va('vvriva');if(ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('crepa per i ponti troppo presto');
-    const j=A3S.findIndex(q=>q.z==='a3ponti');atto(j,{dead:{tommaso:1,aldric:1}});await va('vvriva');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('manca la crepa per i ponti');
+  ['zone: le crepe portano avanti solo al momento giusto',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3rovine');atto(i,{dead:{tommaso:1}});await va('a3rovine');if(ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('crepa per i ponti troppo presto');
+    const j=A3S.findIndex(q=>q.z==='a3ponti');atto(j,{dead:{tommaso:1,aldric:1}});await va('a3rovine');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('manca la crepa per i ponti');
     const k=A3S.findIndex(q=>q.z==='a3vuoto');atto(k,{dead:{tommaso:1,aldric:1,ugo:1}});await va('a3ponti');if(!ents.some(e=>e.k==='a3po'&&e.to==='a3vuoto'))throw new Error('manca la crepa per il vuoto')`]);
 // 10.0 · Aldoria dopo la guerra (Task 5)
 const FINE=`atto(A3S.length,{fin:1,dead:{tommaso:1,aldric:1,ugo:1}});`;
@@ -123,6 +125,19 @@ PROVE.push(
     if(!a3O().fin)throw new Error('fermo al passo '+a3O().s+' ('+(a3T()&&a3T().ob)+') in '+Zk);a3TitoliSalta();await dorme(300);a3ContinuaFine();await dorme(1600);
     const o=a3O();if(!(o.dead.ugo&&o.dead.aldric&&o.dead.tommaso))throw new Error('caduti '+JSON.stringify(o.dead));if(!o.ph)throw new Error('niente Phobes');if(Zk!=='town')throw new Error('zona '+Zk);
     if(!ents.some(e=>e.k==='a3mem'))throw new Error('niente memoriale');visti.push(A3S.length-1);const vs=new Set(visti);if(vs.size!==A3S.length)throw new Error('passi fatti '+[...vs].sort((a,b)=>a-b))`]);
+// 10.0.2 · le correzioni dopo la prima partita
+PROVE.push(
+  ['rovine: l\'Aldoria perduta è distrutta, senza nessuno',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3rovine');atto(i,{dead:{tommaso:1}});P.hp=P.mx=1e9;await va('a3rovine');await dorme(800);
+    if(ents.some(e=>e.k==='npc'&&!e.a3c))throw new Error('ci sono abitanti: '+ents.filter(e=>e.k==='npc'&&!e.a3c).map(e=>e.nid).slice(0,5));if(ents.some(e=>e.k==='po'))throw new Error('ci sono porte');
+    if(!a3Rovina())throw new Error('le case non sono in rovina');if(ents.filter(e=>e.k==='a3d'&&e.kind==='fuoco').length<30)throw new Error('pochi fuochi');if(!/saturate/.test($('c').style.filter))throw new Error('non è grigia');
+    if(!ents.some(e=>e.k==='a3po'&&e.to==='town'))throw new Error('niente crepa per tornare');if(Z.a3rovine.mus!=='a3_guerra')throw new Error('musica')`],
+  ['rovine: niente più Riva secca nell\'atto',`${NUOVA}${H}if(A3S.some(q=>q.z==='vvriva'))throw new Error('un passo è ancora sulla Riva');if(A3Z.includes('vvriva'))throw new Error('la Riva è ancora una zona della guerra');
+    for(const id of A3FILM)for(const s of FILMS[id].L){if(s.st==='vvriva')throw new Error(id+' girato sulla Riva');if(/Riva secca|Dry Bank/.test(s.tx||''))throw new Error(id+': '+s.tx)}for(const q of A3S)if(/Riva|Bank/.test(q.ob||''))throw new Error('passo: '+q.ob)`],
+  ['filmati: nessun lampo disegnato come un cubo',`${NUOVA}${H}for(const id of A3FILM)FILMS[id].L.forEach((s,i)=>{if(s.fx&&/#ffffff'?,2\.|'#ffffff',2/.test(String(s.fx)))throw new Error(id+'#'+i+' ha un lampo-cubo')})`],
+  ['filmati: gli attori non si sovrappongono',`${NUOVA}${H}const fin=a=>a.go&&a.go.length?a.go[a.go.length-1]:a.p;for(const id of A3FILM)FILMS[id].L.forEach((s,i)=>{const A=(s.act||[]).filter(a=>fin(a)&&!a.L);
+    for(let x=0;x<A.length;x++)for(let y=x+1;y<A.length;y++){const p=fin(A[x]),q=fin(A[y]);if(Math.hypot(p[0]-q[0],p[1]-q[1])<.55&&!(A[x].out||A[y].out||A[x].in||A[y].in))throw new Error(id+'#'+i+': '+A[x].id+' e '+A[y].id+' sovrapposti')}})`],
+  ['filmati: il colpo di Malakar, il Viandante resta visibile',`${NUOVA}${H}const L=FILMS.a3_rivela.L;const k=L.findIndex(s=>/trapassa|runs him through/.test(s.tx));if(k<0)throw new Error('niente colpo');
+    for(const s of L.slice(k,k+2)){const m=(s.act||[]).find(a=>a.n==='malakar_re'),v=(s.act||[]).find(a=>a.n==='senzaforma');if(!m||!v)throw new Error('manca un attore');const mp=m.go?m.go[m.go.length-1]:m.p;if(Math.hypot(mp[0]-v.p[0],mp[1]-v.p[1])<1.1)throw new Error('Malakar copre il Viandante');/* sullo schermo isometrico la colonna è x-y: devono stare fianco a fianco, non uno sopra l\u2019altro */if(Math.abs((mp[0]-mp[1])-(v.p[0]-v.p[1]))<1.2)throw new Error('sullo schermo Malakar sta dietro al Viandante')}`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

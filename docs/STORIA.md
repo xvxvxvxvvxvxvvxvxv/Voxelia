@@ -130,10 +130,10 @@ Qui la cronologia del mondo e l'ordine di gioco coincidono: i dettagli sono nell
 
 | Codice | Evento |
 |---|---|
-| M-930 | La fontana di Aldric il Primo crolla: al suo posto una crepa con un portale. Dalla crepa (e dallo scarico fognario, il «terzo piano delle prigioni») entrano le realtà assimilate dall'ombra. |
+| M-930 | La fontana di Aldric il Primo crolla: al suo posto una crepa con un portale. Dalla fontana spaccata entrano le realtà assimilate dall'ombra. |
 | M-940 | Il raduno: Re Malakar libera Aldric e gli rende la spada; Elara porta le famiglie al castello; Lia, Ugo e gli alleati (i boss risparmiati) combattono con l'eroe. |
 | M-950 | Le mura di Aldoria: cade **il piccolo Tommaso**, venuto di nascosto con la spada di legno. |
-| M-960 | La Riva secca: cade **Aldric**, davanti al fratello. |
+| M-960 | Oltre la crepa, l'Aldoria perduta (un'Aldoria di un'altra realtà, già presa dall'ombra: solo macerie): cade **Aldric**, davanti al fratello. |
 | M-970 | I ponti fra le realtà: l'uomo senza forma «va avanti ad aprire la strada»; cade **Ugo**, tra le braccia dell'eroe. |
 | M-980 | Il vuoto: l'ombra con l'occhio rosso cade. È **il Viandante** (quello dei dilemmi in piazza), cioè **l'uomo senza forma**. Il suo discorso (1 futuro su 1.934.328 realtà, l'estinzione, il reset); Malakar lo infilza con il bastone. |
 | M-990 | Le sette gemme diventano il **cristallo Phobes**. I funerali in piazza; Aldoria grigia e in rovina, ma viva. L'eroe sul trono nel vuoto, il cristallo che gira come una moneta. «Continua...» |
@@ -264,7 +264,7 @@ Parte dopo `P.vv.fin`, la prima volta in città. Salvataggio: **`P.a3`** (`s` pa
 | A3-10 | Filmato *La crepa*; l'uomo senza forma: «Raduna tutti»; tieni la piazza (12) | piazza | |
 | A3-20 | Il raduno: Malakar, Aldric (in cella), Elara, Lia, Ugo, Tommaso (resta a casa); filmato | castello, prigioni, tempio, città | |
 | A3-30 | Le mura di Aldoria (20), con i compagni; filmato *Tommaso* | città | Tommaso |
-| A3-40 | La Riva secca (18); filmato *Aldric* | Riva secca | Aldric |
+| A3-40 | L'Aldoria perduta (18); filmato *Aldric* | Aldoria perduta (`a3rovine`) | Aldric |
 | A3-50 | I ponti fra le realtà (24); filmato *Ugo* e il suo addio a pagine | ponti | Ugo |
 | A3-60 | Il vuoto: l'ombra (tre fasi); *La rivelazione*; *Phobes* | vuoto | il Viandante |
 | A3-70 | Titoli di coda, *I funerali*, *Il trono nel vuoto*, «Continua...»; Aldoria dopo (grigia, danni dal centro ai bordi, memoriale, la bottega di Ugo tenuta da Nina) | | |
@@ -338,7 +338,7 @@ nuovo evento.
 | Filo | Dove si trova | Dove potrebbe andare |
 |---|---|---|
 | La costellazione dell'Occhio sorge ogni cento anni. "La prossima..." e il resto è cancellato. | Segreto e7 | dopo A2-80, o come evento del cielo |
-| "Ogni notte un vassoio giù nelle prigioni, al terzo piano sotterraneo. Ma le prigioni hanno un piano solo." | Segreto c12 (Pippo) | in parte chiuso nell'Atto III (le realtà escono dallo scarico sotto le prigioni); il vassoio resta aperto |
+| "Ogni notte un vassoio giù nelle prigioni, al terzo piano sotterraneo. Ma le prigioni hanno un piano solo." | Segreto c12 (Pippo) | ancora aperto |
 | Il Moreau non ricorda più il suo vero nome. A Eldora i nomi sono tutto. | Il Moreau, Atto II | dopo A2-80 (il Registro potrebbe avere il suo nome) |
 | Il culto dell'Occhio: chi erano, dove sono finiti? | Malakar, stanza del culto | dopo V-110 |
 | Lord Vexmoor: colpevole o capro espiatorio? | mo4 | V-10 |

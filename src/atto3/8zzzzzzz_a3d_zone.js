@@ -1,7 +1,8 @@
 /* ================= 10.0: ATTO III · LE ZONE DELLA GUERRA =================
    - Aldoria: dalla crepa in poi la fontana non c'è più. La vasca diventa macerie su cui si cammina (a3Rotta), al centro
      la crepa viola (il portale è l'entità a3po, nel file dello stato); intorno alla piazza fuochi, macerie e carri rovesciati.
-   - La Riva secca: la stessa di sempre, con le crepe della guerra.
+   - L'Aldoria perduta (a3rovine): dalla crepa si arriva in un'Aldoria di un'altra realtà, già presa dall'ombra. È la
+     stessa città, ma non è rimasto nulla: case crollate, fuochi, cenere, nessuno. I nemici escono dalla sua fontana.
    - I ponti fra le realtà (a3ponti): le isole del prologo, giocabili. Ogni isola è un'Aldoria (case, torre, fiume);
      i ponti di luce le uniscono, e sui ponti ci sono gli eserciti delle altre realtà che combattono con noi.
    - Il vuoto (a3vuoto): una piattaforma tonda nel nero, con i cubi che galleggiano. Qui c'è l'ombra. */
@@ -9,9 +10,9 @@
 const A3RUB=new Set();
 const a3Rotta=()=>Zk==='town'&&A3RUB.size>0;
 let A3RUBL=null;  // le macerie della città vera (i filmati, nel palco, possono cambiarle: finito il filmato tornano queste)
-function a3Rompi(){A3RUB.clear();A3RUBL=null;if(Zk!=='town'||!(a3War()||a3Fin()))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}A3RUBL=new Set(A3RUB)}
+function a3Rompi(){A3RUB.clear();A3RUBL=null;if(!(Zk==='a3rovine'||(Zk==='town'&&(a3War()||a3Fin()))))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'||DEC[y][x]==='ɸ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}A3RUBL=new Set(A3RUB)}  // la vasca e il bordo
 const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;return v-Math.floor(v)};
-{const f0=floor;floor=function(x,y,c,h){if(Zk==='town'&&A3RUB.size&&A3RUB.has(y*N+x)){
+{const f0=floor;floor=function(x,y,c,h){if((Zk==='town'||Zk==='a3rovine')&&A3RUB.size&&A3RUB.has(y*N+x)){
   box(x,y,-.2,1,1,.2,(x+y)&1?'#3a3430':'#33302c');const r=a3H(x,y,1),q=a3H(x,y,2);
   // pezzi della vasca e della statua, sparsi
   if(r<.55)box(x+.1+q*.4,y+.15+r*.4,0,.35+q*.2,.3,1.2+r*2,r<.2?'#cfc8b8':'#a8a090');if(q>.6)box(x+.5,y+.2,0,.25,.4,.8,'#ddd6c6');
@@ -22,7 +23,7 @@ const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;ret
 // fuochi e macerie intorno alla piazza (il dopo, nel file del dopo, ne mette in tutta la città)
 function a3Fuochi(cx,cy,R,n,seed){const L=[];for(let i=0;i<n*4&&L.length<n;i++){const a=a3H(i,seed,3)*6.283,r=3+a3H(i,seed,4)*R,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);
   if(x<1||y<1||x>=N-1||y>=N-1||!WK(M[y][x])||A3RUB.has(y*N+x))continue;if(L.some(q=>Math.abs(q[0]-x)+Math.abs(q[1]-y)<2))continue;L.push([x,y,a3H(i,seed,5)])}return L}
-{const s0=a3Setup;a3Setup=function(){try{if(Zk==='town'){if(a3War()||a3Fin())a3Rompi();else A3RUB.clear()}}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
+{const s0=a3Setup;a3Setup=function(){try{if(Zk==='a3rovine')a3Rompi();else if(Zk==='town'){if(a3War()||a3Fin())a3Rompi();else A3RUB.clear()}}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
   try{if(Zk==='town'&&a3War()){for(const[x,y,k]of a3Fuochi(36,36,9,14,1))ents.push({k:'a3d',a3x:1,kind:k<.55?'fuoco':k<.8?'maceria':'carro',px:x+.5,py:y+.5})}
     if(Zk==='a3ponti')a3Eserciti()}catch(x){console.warn('Atto III',x)}}}
 // le cose della guerra: fuoco, macerie, carro rovesciato, gli eserciti sui ponti, le case delle isole, i cubi del vuoto
@@ -35,6 +36,7 @@ function a3Fuochi(cx,cy,R,n,seed){const L=[];for(let i=0;i<n*4&&L.length<n;i++){
   else if(e.kind==='soldato'){const c=e.c||'#3a6ad8',sw=Math.sin(t*8+e.px)*.12;L=[[-.12,-.08,0,.1,.12,8,'#2a2a30'],[.02,-.08,0,.1,.12,8,'#2a2a30'],[-.16,-.12,8,.32,.24,9,c],[-.12,-.1,17,.24,.2,6,'#e0c0a0'],[-.14,-.12,22,.28,.24,2,shx(c,.6)],[.16,-.04+sw,9,.05,.05,14,'#c8ccd8'],[-.26,-.14,9,.06,.3,6,shx(c,.7)]]}
   else if(e.kind==='casa'){const c=e.c||'#8a3a2a';L=[[-.45,-.4,0,.9,.8,10,'#d8c8a0'],[-.5,-.45,10,1,.9,3,c],[-.4,-.35,13,.8,.7,2,shx(c,.85)],[-.1,.4,0,.25,.02,5,'#5a3a20'],[.2,.4,5,.15,.02,2,'#ffd060',1.3]]}
   else if(e.kind==='torre'){const c=e.c||'#8a3a2a';L=[[-.35,-.35,0,.7,.7,26,'#c8b89a'],[-.4,-.4,26,.8,.8,5,c],[-.06,-.06,31,.12,.12,6,'#5a4a3a'],[-.04,.0,34,.06,.5,3,'#c0282a']]}
+  else if(e.kind==='tronco'){const a=a3H(e.px,e.py,3);L=[[-.12,-.12,0,.24,.24,10+a*6,'#2a2018'],[-.05,-.4,8+a*4,.1,.4,.1,'#2a2018'],[-.3,-.05,11+a*3,.35,.1,.1,'#241a14'],[-.3,-.3,0,.6,.6,.2,'#1a1410']]}
   else if(e.kind==='cubo'){const z=10+Math.sin(t*.8+e.px)*6;L=[[-.2,-.2,z,.4,.4,2,e.c||'#2a1e44',1.2],[-.1,-.1,z+.5,.2,.2,1,'#c8a8ff',1.5]]}
   else L=[[-.2,-.2,0,.4,.4,1,'#555']];
   drawL(L.length>4?isoOrder(L,0):L,e.px,e.py,0)}}
@@ -61,3 +63,17 @@ T88('Il vuoto','The void');T88('I ponti fra le realtà','The bridges between rea
 // in guerra la gente che passeggia per la città è al castello con Elara: restano chi ha da fare (negozi, missioni, la storia)
 {const s0=a3Setup;a3Setup=function(){s0.apply(this,arguments);try{if(Zk!=='town'||!a3War())return;const tieni=new Set(A3S.map(q=>q.who).filter(Boolean));
   ents=ents.filter(e=>!(e.k==='npc'&&e.wd&&!e.a3c&&!e.a3x&&!tieni.has(e.nid)&&!(NPCS[e.nid]&&(NPCS[e.nid].qs||NPCS[e.nid].role))))}catch(_){}}}
+/* ---- l'Aldoria perduta: la città di un'altra realtà, già presa dall'ombra ---- */
+Z.a3rovine={n:T88('L\'Aldoria perduta','The lost Aldoria'),lv:24,N:72,bg:'#2a2226',a:'#4a463a',b:'#433f35',o:'#2a2620',wl:'#3a3430',wh:1,rd:['#5a5248','#544c42'],dist:1,nolamp:1,mus:'a3_guerra',a3z:1,
+  // la stessa pianta di Aldoria, ma senza nessuno: via abitanti, porte, bancarelle, fiume (anche nel palco dei filmati)
+  gen:()=>{const sp=genTown();ents=ents.filter(e=>e.k==='en');
+    // non è rimasto nulla: lampioni, bancarelle, panchine, alberi diventano terra bruciata (la fontana resta: diventa macerie)
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(M[y][x]===6&&DEC[y][x]!=='ɸ'){M[y][x]=0;DEC[y][x]=''}
+    return[36,43]}};
+const a3Rovina=()=>Zk==='a3rovine';
+// nessuno è rimasto: niente abitanti, niente porte, niente bancarelle; restano macerie e fuochi
+{const s0=a3Setup;a3Setup=function(){s0.apply(this,arguments);try{if(Zk!=='a3rovine')return;
+  ents=ents.filter(e=>e.k==='en'||e.a3x||e.a3c||e.k==='a3po'||e.k==='a3d');
+  for(const[x,y]of a3Fuochi(36,36,30,44,4))ents.push({k:'a3d',a3x:1,kind:'fuoco',px:x+.5,py:y+.5});
+  for(const[x,y]of a3Fuochi(36,36,30,24,8))if(!ents.some(q=>q.k==='a3d'&&Math.abs(q.px-x-.5)+Math.abs(q.py-y-.5)<1.5))ents.push({k:'a3d',a3x:1,kind:'tronco',px:x+.5,py:y+.5});
+  for(const[x,y,k]of a3Fuochi(36,36,30,60,6))if(!ents.some(q=>q.k==='a3d'&&Math.abs(q.px-x-.5)+Math.abs(q.py-y-.5)<1.5))ents.push({k:'a3d',a3x:1,kind:k<.8?'maceria':'carro',px:x+.5,py:y+.5})}catch(x){console.warn('Atto III',x)}}}

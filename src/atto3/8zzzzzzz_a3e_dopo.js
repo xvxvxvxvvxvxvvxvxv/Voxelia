@@ -10,7 +10,7 @@
    La città continua a funzionare: porte, negozi e missioni restano dove sono. */
 const A3NOALD=new Set(['in_pal48','in_tem48','in_sir48','in_mar48','in_capanna','in_tenda','in_rifugio']);
 const a3Ald=k=>typeof k==='string'&&(k==='town'||k==='nord'||k==='campi'||k==='porto'||((k.startsWith('in_')||k.startsWith('cas_'))&&!A3NOALD.has(k)));
-const a3Grigio=()=>!!(started&&P&&a3Fin()&&a3Ald(Zk));
+const a3Grigio=()=>!!(started&&P&&((a3Fin()&&a3Ald(Zk))||Zk==='a3rovine'));
 // quanto è grave il danno a una certa distanza dalla fontana (1 al centro, poco ma mai zero ai bordi)
 const a3Danno=d=>Math.max(.1,Math.min(1,1-(d-8)/30));
 // la distanza «da guerra» di una casella: in città dalla fontana, nei quartieri fuori città è sempre lontana
@@ -19,7 +19,7 @@ const a3Fuori=()=>a3Fin()&&(Zk==='town'||Zk==='nord'||Zk==='campi'||Zk==='porto'
 /* ---- il cielo triste e i colori spenti ---- */
 {const u0=uFx;uFx=function(){u0();try{if(a3Grigio()){const f=(cv.style.filter||'')+' saturate(.38) brightness(.9) sepia(.12) contrast(1.05)';cv.style.filter=f.trim();if(typeof D3!=='undefined'&&D3.cv)D3.cv.style.filter=f.trim()}}catch(_){}}}
 /* ---- il terreno bruciato ---- */
-{const f0=floor;floor=function(x,y,c,h){f0(x,y,c,h);try{if(c!==0||!a3Fuori()||(typeof A3RUB!=='undefined'&&A3RUB.has(y*N+x)))return;const d=a3Danno(a3Dist(x,y)),r=a3H(x,y,11);
+{const f0=floor;floor=function(x,y,c,h){f0(x,y,c,h);try{const rv=Zk==='a3rovine';if((c!==0&&!(rv&&c===4))||!(a3Fuori()||rv)||(typeof A3RUB!=='undefined'&&A3RUB.has(y*N+x)))return;const d=rv?(c===4?.5:1.6):a3Danno(a3Dist(x,y)),r=a3H(x,y,11);
   // macchie di bruciato di grandezze diverse (non caselle intere tutte uguali)
   if(r<d*.55){const q=a3H(x,y,12),o=a3H(x,y,14)*.3;if(r<d*.18)box(x,y,-.02,1,1,.05,'#2e261e');else if(r<d*.38)box(x+o,y+q*.3,-.02,.7,.7,.05,'#3a3026');else box(x+.2+o,y+.2+q*.4,-.02,.4,.4,.05,'#433628');
     if(r<d*.1)box(x+.3,y+.4,0,.3,.2,.2,'#5a4a3a')}}catch(_){}}}
@@ -27,9 +27,9 @@ const a3Fuori=()=>a3Fin()&&(Zk==='town'||Zk==='nord'||Zk==='campi'||Zk==='porto'
 const A3BD=new Map();
 function a3Case(){A3BD.clear();if(!a3Fuori()||!TB)return;TB.forEach((b,i)=>{if(!b||b.w==null)return;const d=a3Danno(a3Dist(b.x+b.w/2-.5,b.y+b.h/2-.5)),r=a3H(b.x,b.y,13);
   if(Zk==='town'&&d>.55&&r<d*.62)A3BD.set(i,2);else if(r<d*.9)A3BD.set(i,1)})}
-{const b0=bld;bld=function(x,y,h){try{if(A3BD.size&&a3Fuori()){const i=BM[y][x],k=A3BD.get(i);if(k){const b=TB[i],a=a3H(x,y,21);
+{const b0=bld;bld=function(x,y,h){try{const rv=Zk==='a3rovine';if((A3BD.size&&a3Fuori())||rv){const i=BM[y][x],k=rv?2:A3BD.get(i);if(k&&TB[i]){const b=TB[i],a=a3H(x,y,21);
   if(k===2){const e=Math.min(x-b.x,b.x+b.w-1-x,y-b.y,b.y+b.h-1-y);
-    if(e===0){const hh=(b.ht||20)*(.2+a*.4);box(x,y,0,1,1,hh,b.wall||'#8a8a8a',.6+h*.1);if(a>.4)box(x+.2,y+.1,hh,.5,.6,2+a*4,b.wall||'#8a8a8a',.55)}else box(x,y,0,1,1,1.5,'#3a3028',.8);
+    if(e===0){const hh=(b.ht||20)*(.2+a*.4)*(rv?.55:1);box(x,y,0,1,1,hh,b.wall||'#8a8a8a',.6+h*.1);if(a>.4)box(x+.2,y+.1,hh,.5,.6,2+a*4,b.wall||'#8a8a8a',.55)}else box(x,y,0,1,1,1.5,'#3a3028',.8);
     box(x+.1,y+.15,0,.7,.6,3+a*3,'#5a5048',.7);box(x+.05,y+.5,2+a*3,.9,.08,.8,'#2a1a10');if(a>.5)box(x+.3,y+.3,4,.08,.6,.8,'#2a1a10');if(a>.7)box(x+.15,y+.6,5,.5,.3,1.2,shx(b.roof||'#8a3a2a',.5));return}
   b0(x,y,h);const a0=g.globalAlpha;g.globalAlpha=a0*.38;box(x,y,0,1,1,(b.ht||20)*(.6+a*.5),'#000000');g.globalAlpha=a0;return}}}catch(_){}return b0(x,y,h)}}
 /* ---- fuochi, macerie, fumo ---- */

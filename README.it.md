@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 10.0.1** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 10.0.2** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -297,8 +297,8 @@ posto si apre una crepa: dalle altre realtà, prese dall'ombra del prologo, arri
 
 - **Il raduno.** L'uomo senza forma ti chiede di radunare tutti: Re Malakar al castello, suo fratello Aldric in cella,
   la Regina Elara, Lia al tempio, Ugo alla bottega. L'obiettivo è sempre in alto, e il «!» indica chi ascoltare.
-- **Le battaglie.** La piazza, le mura di Aldoria, la Riva secca, i ponti fra le realtà (le isole del prologo,
-  giocabili), il vuoto. I personaggi radunati, e i boss che hai risparmiato, **combattono accanto a te**. Se muori
+- **Le battaglie.** La piazza (i nemici escono dalla fontana spaccata), le mura di Aldoria, l'Aldoria perduta (un'Aldoria
+  di un'altra realtà ridotta in macerie), i ponti fra le realtà (le isole del prologo, giocabili), il vuoto. I personaggi radunati, e i boss che hai risparmiato, **combattono accanto a te**. Se muori
   riparti dall'inizio della battaglia senza perdere niente; se esci, la battaglia ricomincia da capo.
 - **Undici filmati e sette brani nuovi**, i titoli di coda e una scena dopo i titoli. Si rivedono da «Prologo e filmati».
 - **Il cristallo Phobes.** Alla fine le sette gemme si fondono (quelle che ti mancano le completa la storia): l'abilità

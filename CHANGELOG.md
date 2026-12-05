@@ -6,6 +6,20 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.0.2 — Act III: fixes after the first playthrough (December 5, 2026)
+
+- **Every enemy comes out of the fountain.** In the city (and in the lost Aldoria) the waves come out of the broken
+  fountain, just outside the basin, with a purple ring: no more enemies in awkward corners or inside the rubble.
+- **The lost Aldoria replaces the room with the four doors.** The battle after the walls is no longer on the Dry Bank:
+  through the crack you reach an Aldoria from another reality, already taken by the shadow. Collapsed houses, fires, ash,
+  burnt trees, nobody. Aldric's film is shot there too.
+- **Malakar's strike fixed.** The flash is no longer a big white cube but a glow over the whole screen; Malakar comes in
+  from the side and no longer hides the Wanderer, and the staff really goes through him. The other flashes of the act
+  (Aldric, Ugo, the revelation, Phobes, the throne) are fixed the same way.
+- For developers: `node tools/prova_atto3.js` (53 tests).
+
+---
+
 ## 10.0.1 — The Voxeliaverse right away, from the developer panel (December 5, 2026)
 
 - In the developer panel, "⚔ Hero and story" tab, there is a **🌌 The Voxeliaverse** row: "Unlock now" gives the seventh

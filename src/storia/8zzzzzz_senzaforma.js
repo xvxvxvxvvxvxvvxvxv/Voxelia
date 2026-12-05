@@ -40,3 +40,5 @@ function senzaformaL(ph){return SFORMA[((ph|0)%12+12)%12]}
 {const m0=mkNpc;mkNpc=function(id,x,y,o){const e=m0(id,x,y,o);if(id==='senzaforma'){e.m=senzaformaL(0);e.sfo=1}return e}}
 // mentre lo si disegna cambia fase: cinque fasi al secondo, il giro intero in 2,4 secondi
 {const e0=ent;ent=function(e){if(e&&e.sfo)e.m=senzaformaL(Math.floor(performance.now()/200));return e0.apply(this,arguments)}}
+// Nei filmati si usa lo stesso ciclo, ma scandito dal tempo dell’inquadratura.
+function fSenzaforma(o){return fA('c_senzaforma',Object.assign({n:'senzaforma',L:lt=>senzaformaL(Math.floor(lt*5)),rig:true},o))}

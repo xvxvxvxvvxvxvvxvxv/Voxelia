@@ -5,6 +5,20 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.0.2 — Atto III: le correzioni dopo la prima partita (5 dicembre 2026)
+
+- **I nemici escono tutti dalla fontana.** In città (e nell'Aldoria perduta) le ondate escono dalla fontana spaccata,
+  appena fuori dalla vasca, con un anello viola: niente più nemici negli angoli scomodi o dentro le macerie.
+- **Al posto della stanza delle quattro porte, l'Aldoria perduta.** La battaglia dopo le mura non è più sulla Riva secca:
+  dalla crepa si arriva in un'Aldoria di un'altra realtà, già presa dall'ombra. Case crollate, fuochi, cenere, alberi
+  bruciati, nessuno. Anche il filmato di Aldric è girato lì.
+- **Il colpo di Malakar sistemato.** Il lampo non è più un grande cubo bianco ma un bagliore su tutto lo schermo; Malakar
+  arriva dal fianco e non copre più il Viandante, e il bastone lo attraversa davvero. Corretti allo stesso modo gli altri
+  lampi dell'atto (Aldric, Ugo, la rivelazione, Phobes, il trono).
+- Per chi sviluppa: `node tools/prova_atto3.js` (53 prove).
+
+---
+
 ## 10.0.1 — Il Voxeliaverse subito, dal pannello sviluppatore (5 dicembre 2026)
 
 - Nel pannello sviluppatore, scheda «⚔ Eroe e storia», c'è la riga **🌌 Il Voxeliaverse**: «Sblocca subito» dà la settima

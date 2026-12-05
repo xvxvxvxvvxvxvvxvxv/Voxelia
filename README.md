@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 10.0.1** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 10.0.2** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -299,8 +299,9 @@ the ending of Story Mode.
 - **The gathering.** The formless man asks you to gather everyone: King Malakar at the castle, his brother Aldric in
   his cell, Queen Elara, Lia at the temple, Ugo at his shop. The objective is always at the top, and the "!" shows who
   to listen to.
-- **The battles.** The square, the walls of Aldoria, the Dry Bank, the bridges between realities (the islands from the
-  prologue, now playable), the void. The characters you gathered, and the bosses you spared, **fight beside you**. If you
+- **The battles.** The square (the enemies come out of the broken fountain), the walls of Aldoria, the lost Aldoria (an
+  Aldoria from another reality reduced to rubble), the bridges between realities (the islands from the prologue, now
+  playable), the void. The characters you gathered, and the bosses you spared, **fight beside you**. If you
   die you start the battle again without losing anything; if you leave, the battle starts over.
 - **Eleven films and seven new tracks**, the end credits and a scene after the credits. You can watch them again from
   "Prologue and films".

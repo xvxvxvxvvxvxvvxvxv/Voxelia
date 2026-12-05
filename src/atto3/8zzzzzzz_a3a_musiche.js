@@ -32,7 +32,7 @@ Object.assign(TRK,{
     B:{ch:[5,3,1,0],m:'9:4 8:4 7:8  5:4 4:4 3:8  4:2 3:2 2:2 1:2 2:8  0:16'}}})});
 // quale brano, durante l'atto
 function a3Mus(){if(!a3War())return null;const T=a3T(),bat=T&&(T.t==='kill'||T.t==='boss')&&T.z===Zk;
-  if(Zk==='town')return bat?'a3_guerra':'a3_crepa';if(Zk==='vvriva'||Zk==='a3ponti')return 'a3_guerra';if(Zk==='a3vuoto')return bat?'a3_ombra':'a3_crepa';return null}
+  if(Zk==='town')return bat?'a3_guerra':'a3_crepa';if(Zk==='a3rovine'||Zk==='a3ponti')return 'a3_guerra';if(Zk==='a3vuoto')return bat?'a3_ombra':'a3_crepa';return null}
 {const z0=zoneMus;zoneMus=function(){try{const m=a3Mus();if(m)return m}catch(_){}return z0()}}
 {const l0=loadPost;loadPost=function(k){const r=l0.apply(this,arguments);try{const m=a3Mus();if(m)music(m)}catch(_){}return r}}
 {const a0=a3Adv;a3Adv=function(){a0.apply(this,arguments);try{const m=a3Mus();if(m)music(m)}catch(_){}}}

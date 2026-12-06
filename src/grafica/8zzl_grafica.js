@@ -52,7 +52,7 @@ const _setBody737=setBody;setBody=function(k){let h=_setBody737(k);if(k==='gfx')
 {const a0=applySet;applySet=function(k){a0(k);if(k==='gam'||k==='sat'||k==='con')uFx()}}
 document.head.insertAdjacentHTML('beforeend',`<style>.gfxv{font-weight:600;color:#ffd84a;margin-left:6px;font-size:12px}</style>`);
 uFx();
-/* ---- più fluido: l'acqua ---- 
+/* ---- più fluido: l'acqua ----
    L'acqua (fiumi, laghi, mare) era la cosa più pesante da disegnare: migliaia di caselle riempite e ripassate a ogni
    fotogramma. Ora si disegna su un foglio a parte poche volte al secondo (le onde sono lente) e a ogni fotogramma si copia
    il foglio, spostato con la telecamera. Con gli effetti Ultra (riflessi) resta il disegno di prima. */

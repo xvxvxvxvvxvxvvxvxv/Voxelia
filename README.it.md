@@ -635,7 +635,7 @@ da `/versioni/<versione>/` con due garanzie:
 
 ## Il server multigiocatore
 
-`server.js` è un solo file per Node.js 16+ **senza dipendenze npm**. Serve il gioco e il pannello admin, tiene le
+`server.js` avvia il server per Node.js 16+ **senza dipendenze npm**. Serve il gioco e il pannello admin, tiene le
 **stanze** (chi scrive lo stesso codice gioca insieme), la **chat** con i link cliccabili, gli **scambi**, l'**arena
 PvP** con il suo negozio, la **classifica**, i **cicli dei dungeon** e l'**orologio del mondo** condivisi, i **nemici
 condivisi** (tutti vedono gli stessi), i **Mondi della community** e i **plugin**.
@@ -715,6 +715,9 @@ Il Quest offre la realtà virtuale solo su pagine **https** o su `localhost`.
 I plugin sono file `.js` nella cartella `plugins/`. Si caricano all'avvio o con **Plugin → Ricarica** nel pannello admin,
 e si accendono e spengono senza riavviare. Come scriverne uno è spiegato in [plugins/LEGGIMI.md](plugins/LEGGIMI.md); le
 loro versioni sono in [plugins/CHANGELOG.md](plugins/CHANGELOG.md).
+
+L'acqua del borgo in rete e il mondo stagionale sono servizi di Tomorrow avviati con il server. I loro archivi restano
+nei file `<DATA_FILE>.acqua.*.json` e `<DATA_FILE>.stagione.*.json`.
 
 > ⚠️ Un plugin è codice che gira sul server con tutti i permessi: installa solo plugin di cui ti fidi.
 

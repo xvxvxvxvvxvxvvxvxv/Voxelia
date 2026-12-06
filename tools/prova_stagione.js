@@ -5,18 +5,28 @@ const os = require('node:os');
 const path = require('node:path');
 const {spawn} = require('node:child_process');
 const {chromium} = require('playwright');
+const {creaMese} = require('../server/tomorrow/stagione');
 
 async function main(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'voxelia-gelo-'));
+  const dati=path.join(dir,'save.json');
+  const plugins=path.join(dir,'plugins');
+  fs.mkdirSync(plugins);
+  fs.writeFileSync(dati,JSON.stringify({plugOff:['acqua','stagione']}));
+  fs.writeFileSync(dati+'.acqua.prova.json',JSON.stringify({esito:'aperta',rev:2,giorno:1}));
   const orologio=path.join(dir,'ora');
   let ora=Date.UTC(2026,11,30,12);
   const imposta=t=>{ora=t;fs.writeFileSync(orologio,String(t))};
   imposta(ora);
+  const stagioneEsistente=creaMese(ora);
+  fs.writeFileSync(dati+'.stagione.indice.json',JSON.stringify([stagioneEsistente.id]));
+  fs.writeFileSync(dati+'.stagione.'+stagioneEsistente.id+'.json',JSON.stringify(stagioneEsistente));
   const port=44000+Math.floor(Math.random()*500), url='http://127.0.0.1:'+port;
   const server=spawn(process.execPath,['-e',
     "const fs=require('node:fs');Date.now=()=>Number(fs.readFileSync(process.env.TEST_VOXELIA_ORA,'utf8'));require('./server.js')"],
     {cwd:path.resolve(__dirname,'..'),windowsHide:true,stdio:'ignore',env:{...process.env,
-      PORT:String(port),DATA_FILE:path.join(dir,'save.json'),TEST_VOXELIA_ORA:orologio,ADMIN_PASSWORD:'testlocale'}});
+      PORT:String(port),DATA_FILE:dati,PLUGINS_DIR:plugins,MONDI_DIR:path.join(dir,'mondi'),
+      TEST_VOXELIA_ORA:orologio,ADMIN_PASSWORD:'testlocale'}});
   let browser;
   try{
     let pronto=false;
@@ -27,6 +37,13 @@ async function main(){
     assert.ok(pronto,'server di prova non pronto');
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
     const errors=[];
+    const acqua=await browser.newPage();
+    await acqua.goto(url);
+    await acqua.evaluate(()=>{
+      SET.film=0;SET.cine=0;owMenu();$('owrc').value='prova';owGo(1,null);cl();
+    });
+    await acqua.waitForFunction(()=>acquaConnessa()&&acquaStato()?.esito==='aperta');
+    await acqua.close();
     async function entra(nome){
       const p=await browser.newPage({locale:'it-IT',viewport:{width:1280,height:800}});
       p.on('pageerror',e=>errors.push(e.message));

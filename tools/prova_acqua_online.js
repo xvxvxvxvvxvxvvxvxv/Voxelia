@@ -1,11 +1,11 @@
 // Verifica il protocollo del plugin con un archivio condiviso tra due avvii.
 const assert = require('node:assert/strict');
-const plugin = require('../plugins/acqua');
+const servizio = require('../server/tomorrow/acqua');
 const archivio = new Map(), utenti = [];
 let minuto = 480;
 function avvia() {
   const azioni = {};
-  plugin.setup({
+  servizio.setup({
     get gameMinute() { return minuto; },
     durableRoom(room, value) {
       if (value) archivio.set(room, JSON.stringify(value));

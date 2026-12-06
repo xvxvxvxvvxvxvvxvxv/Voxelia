@@ -9,7 +9,8 @@
 // All'avvio chiede la password del pannello admin (oppure la legge da ADMIN_PASSWORD).
 // I dati (classifica, punti arena, cicli dei dungeon, impostazioni, ban) vengono salvati in voxelia-data.json.
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os'), zlib = require('zlib');
-const stagione = require('./plugins/stagione');
+const acqua = require('./server/tomorrow/acqua');
+const stagione = require('./server/tomorrow/stagione');
 const VER = '10.0.3';
 const PORT = process.env.PORT || 3000;
 // certificato e chiave in formato PEM: se ci sono entrambi il server parla solo https/wss
@@ -586,7 +587,7 @@ function onMsg(c, j) {
       if (c.joined) return;
       c.code = str(j.code, 16).toLowerCase().replace(/[^a-z0-9]/g, '');
       c.name = str(j.name, 14) || 'Eroe';
-      if (stagione.riservata(c.code) && (j.stagione !== c.code || c.code !== stagione.codice(Date.now()) || !live().some(p=>p.id==='stagione'))) {
+      if (stagione.riservata(c.code) && (j.stagione !== c.code || c.code !== stagione.codice(Date.now()))) {
         kick(c, 'Accedi al mese attivo dal menu del mondo stagionale.'); return;
       }
       const b = banOf(c);
@@ -964,16 +965,28 @@ function adminAct(j, req) {
    Istruzioni complete e un esempio: plugins/LEGGIMI.md e plugins/_esempio.js (creati alla prima partenza). */
 const PLUG_DIR = process.env.PLUGINS_DIR ? path.resolve(process.env.PLUGINS_DIR) : path.join(__dirname, 'plugins');
 const PLUGS = [];            // tutti i plugin trovati, anche spenti o con errori
+const TOMORROW_SERVICES = new Map();
 const CMDS = new Map();      // comando di chat → { pl, desc, fn }
 const PLUG_EVENTS = ['start', 'stop', 'join', 'leave', 'zone', 'chat', 'message', 'arena', 'dungeon', 'drop', 'pickup', 'trade'];
 const GIVE_KINDS = ['gold', 'xp', 'pot', 'lv', 'item', 'heal', 'tp'];
-const plugLog = (pl, s) => { LOG.push({ id: ++logId, t: Date.now(), k: 'plugin', s: '[' + pl.name + '] ' + s }); if (LOG.length > 400) LOG.shift(); console.log('[plugin ' + pl.id + '] ' + s); };
+const plugLog = (pl, s) => { LOG.push({ id: ++logId, t: Date.now(), k: pl.core ? 'sys' : 'plugin', s: '[' + pl.name + '] ' + s }); if (LOG.length > 400) LOG.shift(); console.log('[' + (pl.core ? 'tomorrow' : 'plugin') + ' ' + pl.id + '] ' + s); };
 function plugFail(pl, where, e) {
   pl.errors = (pl.errors || 0) + 1; pl.lastErr = where + ': ' + (e && e.message || String(e));
   plugLog(pl, 'errore in ' + where + ': ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : String(e)));
 }
 function safe(pl, where, fn, args) { try { return fn.apply(null, args || []); } catch (e) { plugFail(pl, where, e); return undefined; } }
 const live = () => PLUGS.filter(p => p.ok && !p.off);
+const networkService = id => TOMORROW_SERVICES.get(id) || live().find(p => p.id === id);
+
+function loadTomorrowServices() {
+  for (const [id, mod] of Object.entries({ acqua, stagione })) {
+    // Gli identificatori sono usati sia dal protocollo sia dai nomi dei file persistenti.
+    const servizio = { id, name: mod.name, core: true, H: {}, routes: [] };
+    mod.setup(makeApi(servizio));
+    TOMORROW_SERVICES.set(id, servizio);
+    plugLog(servizio, 'servizio attivo');
+  }
+}
 
 // Crea la cartella plugins/ con le istruzioni e un esempio spento, se non esiste
 function plugInit() {
@@ -1100,6 +1113,7 @@ function plugScan() {
 function loadPlugins() {
   const made = plugInit(); if (made) { log('sys', 'Creata la cartella dei plugin: ' + PLUG_DIR); console.log('Creata la cartella dei plugin (istruzioni in LEGGIMI.md): ' + PLUG_DIR); }
   for (const f of plugScan()) {
+    if (TOMORROW_SERVICES.has(f.id)) continue;
     const pl = { id: f.id, name: f.id, version: '', description: '', author: '', file: path.relative(__dirname, f.entry) || f.entry, dir: f.dir, cfgFile: f.cfgFile,
       ok: false, off: false, err: '', errors: 0, H: {}, cmds: [], routes: [], timers: new Set(), client: [], stop: null, config: {} };
     PLUGS.push(pl);
@@ -1156,7 +1170,7 @@ function plugMsg(c, j) {
   }
   if (j.t === 'x') {
     const now = Date.now(); if (now - (c.xt || 0) > 1000) { c.xt = now; c.xn = 0; } if (++c.xn > 30) return false;
-    const pl = live().find(p => p.id === j.pl); if (!pl || !c.name) return false;
+    const pl = networkService(j.pl); if (!pl || !c.name) return false;
     for (const fn of pl.H['c:' + str(j.e, 40)] || []) safe(pl, 'onClient ' + j.e, fn, [pview(c, pl), j.d]);
     return false;
   }
@@ -1194,7 +1208,7 @@ function runCommand(c, s) {
 }
 // pagine e API web dei plugin: /plugins/<id>/<percorso>
 function plugRoute(req, res, u) {
-  const m = u.match(/^\/plugins\/([^/]+)(\/.*)?$/), pl = m && live().find(p => p.id === decodeURIComponent(m[1]));
+  const m = u.match(/^\/plugins\/([^/]+)(\/.*)?$/), pl = m && networkService(decodeURIComponent(m[1]));
   if (!pl) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Plugin non trovato'); return; }
   const sub = m[2] || '/', r = pl.routes.find(x => x.p === sub && (x.m === '*' || x.m === req.method)) || pl.routes.find(x => x.p.endsWith('/*') && sub.startsWith(x.p.slice(0, -1)) && (x.m === '*' || x.m === req.method));
   if (!r) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Pagina non trovata'); return; }
@@ -1394,6 +1408,7 @@ setInterval(() => {
 
 (async () => {
   setPw(await choosePassword());
+  loadTomorrowServices();
   loadPlugins();
   try { gamePage(); } catch (e) {}   // prepara la pagina del gioco mentre il server inizia ad ascoltare
   srv.listen(PORT, process.env.VOXELIA_HOST || '0.0.0.0', () => {

@@ -637,7 +637,7 @@ version opens from `/versioni/<version>/` with two guarantees:
 
 ## The multiplayer server
 
-`server.js` is a single file for Node.js 16+ **with no npm dependencies**. It serves the game and the admin panel, and
+`server.js` starts the Node.js 16+ server **with no npm dependencies**. It serves the game and the admin panel, and
 keeps the **rooms** (whoever types the same code plays together), the **chat** with clickable links, **trading**, the
 **PvP arena** with its shop, the **leaderboard**, the shared **dungeon cycles** and **world clock**, **shared enemies**
 (everyone sees the same ones), the **Community worlds** and the **plugins**.
@@ -717,6 +717,9 @@ The Quest only offers virtual reality on **https** pages or on `localhost`.
 Plugins are `.js` files in the `plugins/` folder. They load at startup or with **Plugins → Reload** in the admin panel,
 and can be turned on and off without restarting. How to write one is explained (in Italian) in
 [plugins/LEGGIMI.md](plugins/LEGGIMI.md); their versions are in [plugins/CHANGELOG.md](plugins/CHANGELOG.md).
+
+Tomorrow's shared village water and seasonal worlds start with the server. Their data stays in
+`<DATA_FILE>.acqua.*.json` and `<DATA_FILE>.stagione.*.json`.
 
 > ⚠️ A plugin is code that runs on the server with full permissions: only install plugins you trust.
 

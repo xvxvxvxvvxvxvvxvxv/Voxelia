@@ -10,6 +10,7 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 COPY server.js admin.html voxelia.html ./
+COPY server ./server
 # I plugin stanno nell'immagine (cartella plugins/ del repository), non nel volume.
 COPY plugins ./plugins
 # Le versioni precedenti del gioco (si giocano da /versioni/<versione>/, solo da soli).

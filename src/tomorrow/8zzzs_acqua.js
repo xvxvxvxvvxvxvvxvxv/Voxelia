@@ -23,6 +23,7 @@ VXP.on('acqua','stato',d=>{
   if(cambiato){
     acquaMettiInPiazza();acquaAggiornaVasca();hud();
     if(acquaInPiazza()&&(PM==='owb'||PM==='cisterna'))pn(PM);
+    else if(PM==='twrapido')twRapidoAcquaAggiorna();
   }
 });
 

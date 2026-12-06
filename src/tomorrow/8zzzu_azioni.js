@@ -52,6 +52,21 @@ function twSegnalazioni(){
   return note;
 }
 
+function twRapidoAcquaHTML(){
+  if(acquaInPiazza())return acquaRegistro();
+  const obiettivo=acquaObiettivo();
+  return obiettivo?'<p>'+esc(obiettivo)+'</p>':'';
+}
+
+// Aggiorna solo lo stato dell'acqua, senza cambiare la scheda selezionata.
+function twRapidoAcquaAggiorna(){
+  const el=$('twrapido-acqua');
+  if(!el)return;
+  const fuoco=el.contains(document.activeElement);
+  el.innerHTML=twRapidoAcquaHTML();
+  if(fuoco)$('pn').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+}
+
 function twRapido(scheda='registro'){
   if(!twOn())return;
   const borgo=P.tw.set;
@@ -67,8 +82,7 @@ function twRapido(scheda='registro'){
   }else{
     const k=twP(Zk)?Zk:P.tw.at;
     corpo='<p>Domani · '+esc(WXT[wxAt(k,gDay()+1)].n)+'</p>';
-    if(acquaInPiazza())corpo+=acquaRegistro();
-    else if(acquaObiettivo())corpo+='<p>'+esc(acquaObiettivo())+'</p>';
+    corpo+='<div id="twrapido-acqua">'+twRapidoAcquaHTML()+'</div>';
     if(borgo)corpo+='<h4>'+esc(borgo.n)+'</h4>'+twScorteHTML(borgo)+'<button onclick="RG.tab=\'set\';pn(\'regno\')">Gestisci il borgo</button>';
   }
   const schede=[['registro','Registro'],['contratti','Contratti'],['carovane','Carovane']];

@@ -21,6 +21,9 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **Azioni rapide di Tomorrow:** registro, contratti, carovane e mappa del mondo si aprono dallo stesso menu. La mappa segnala scorte critiche e carovane in viaggio.
 - **Controller:** sulla mappa di Tomorrow puoi scegliere una regione e impostare una destinazione con la croce o la levetta sinistra. Vicino a porte e personaggi compare il pulsante assegnato a «Interagisci», anche se lo hai cambiato.
 - **Corona e compagni:** le gemme nel menu seguono l’ordine dei pulsanti delle modalità, e i compagni scambiati conservano addestramento, elemento, taglia e forme.
+- **Correzioni a Tomorrow:** il Registro rapido aperto si aggiorna quando qualcuno nella stanza sceglie come rifornire il borgo. Con «Continua», il gioco ripristina i bersagli dei contratti procedurali salvati, comprese le Infestazioni attive.
+- **Prestazioni grafiche e del server:** la vista 2D salta il terreno fuori schermo e puoi continuare a giocare in 2D mentre si prepara la scena 3D. Il server riduce il lavoro per aggiornare la presenza degli altri giocatori e comprime le versioni del gioco in background.
+- **Tomorrow online:** i contratti dell’acqua condivisa e i mondi stagionali sono integrati nel server di gioco, senza plugin separati. I dati già salvati restano validi.
 
 ---
 

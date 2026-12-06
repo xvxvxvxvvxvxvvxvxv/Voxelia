@@ -22,6 +22,9 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **Tomorrow quick actions:** open the journal, contracts, caravans and world map from one menu. The map shows low supplies and travelling caravans.
 - **Controller:** choose a region and set a waypoint on the Tomorrow map with the D-pad or left stick. Prompts near doors and characters show the button assigned to Interact, including remapped controls.
 - **Crown and companions:** the menu gems follow the order of the mode buttons, and traded companions keep their training, element, size and forms.
+- **Tomorrow fixes:** the open Quick Journal updates when anyone in the room chooses how to supply the village. Continuing a saved game restores procedural contract targets, including active Infestations.
+- **Rendering and server performance:** the 2D view skips off-screen terrain, and you can keep playing in 2D while the 3D scene is prepared. The server reduces work for multiplayer presence updates and compresses game versions in the background.
+- **Tomorrow online:** shared water contracts and seasonal worlds now run directly in the game server, without separate plugins. Existing saved data is still used.
 
 ---
 

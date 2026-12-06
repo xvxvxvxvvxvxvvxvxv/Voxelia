@@ -5,6 +5,8 @@
    Il nome del Viandante non compare prima di a3_rivela: fino ad allora è «l'ombra».
    Le parole del Viandante sono quelle scritte dall'autore, parola per parola. */
 const a3Ac=(id,p,f,o)=>fA('c_'+id+(o&&o.k?o.k:''),Object.assign({n:id,p,f:f||[0,1]},o||{}));
+const a3SFPrima=(p,f,o)=>fSenzaforma(Object.assign({p,f},o));
+// La rivelazione conserva i modelli e le dissolvenze originali.
 const a3SFa=(p,f,o)=>fA('c_senzaforma'+(o&&o.k?o.k:''),Object.assign({n:'senzaforma',p,f:f||[0,1]},o||{}));
 const A3WHO={sf:T88('L\'uomo senza forma','The formless man'),mal:T88('Re Malakar','King Malakar'),ald:T88('Aldric','Aldric'),ugo:T88('Il mercante Ugo','Ugo the merchant'),rosa:T88('Mamma Rosa','Mama Rosa'),via:T88('Il Viandante','The Wanderer'),nina:T88('Nina','Nina')};
 // il lampo e il nero: sopra tutto lo schermo (un riquadro colorato trasparente), non un cubo nella scena
@@ -37,7 +39,7 @@ Object.assign(FILMS,{
   {d:7,st:'town',night:.45,cam:[[36,39.5,1.3],[36,38.5,1.6]],tx:T88('Dove c\'era l\'acqua si apre una crepa. Dentro non c\'è il buio: c\'è un viola che si muove, come un cielo visto da sotto.','Where the water was, a crack opens. Inside there is no darkness: there is a purple that moves, like a sky seen from below.'),
    act:[fA('hero',{hero:1,p:[36.5,41.5],f:[0,-1]})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt)}},
   {d:7,st:'town',night:.45,cam:[[36.5,40,1.55],[36.5,40.3,1.8]],who:A3WHO.sf,tx:T88('«Non avere paura del portale. Abbi paura di quello che ci passerà.»','"Don\'t be afraid of the portal. Be afraid of what will come through it."'),
-   act:[fA('hero',{hero:1,p:[36.5,41.6],f:[0,-1]}),a3SFa([36.5,39.9],[0,1],{in:[.3,1.4],glow:'200,170,255'})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt+3,.45)}}]},
+   act:[fA('hero',{hero:1,p:[36.5,41.6],f:[0,-1]}),a3SFPrima([36.5,39.9],[0,1],{in:[.3,1.4],glow:'200,170,255'})],fx:lt=>{a3FilmRotta(1);a3FxCrepa(lt+3,.45)}}]},
  a3_raduno:{n:T88('Atto III · Il raduno','Act III · The gathering'),mus:'a3_guerra',L:[
   {d:8,st:'town',night:.25,cam:[[36.5,42,.85],[36.5,40.5,1.05]],tx:T88('Uno dopo l\'altro, arrivano tutti. Il Re e suo fratello, fianco a fianco per la prima volta da vent\'anni. La Regina. La guaritrice. Il mercante, con il grembiule sotto l\'armatura.','One after another, they all come. The King and his brother, side by side for the first time in twenty years. The Queen. The healer. The merchant, with his apron under his armour.'),
    act:[fA('hero',{hero:1,p:[36.5,40.2],f:[0,-1]}),a3Ac('malakar_re',[34.5,41.5],[0,-1]),a3Ac('aldric_p',[35.5,41.5],[0,-1]),a3Ac('elara',[37.5,41.5],[0,-1]),a3Ac('lia',[38.5,41.5],[0,-1]),a3Ac('ugo',[39.5,41.5],[0,-1]),
@@ -66,9 +68,9 @@ Object.assign(FILMS,{
  a3_ponti:{n:T88('Atto III · I ponti fra le realtà','Act III · The bridges between realities'),mus:'a3_guerra',L:[
   {d:8,st:'vvguerra',cam:[[12,12,.6],[24,24,.7]],tx:T88('Oltre la crepa dell\'Aldoria perduta ci sono i ponti. Le realtà che resistono hanno mandato i loro eserciti: bandiere che non hai mai visto, sulla stessa strada.','Beyond the crack in the lost Aldoria are the bridges. The realities still standing have sent their armies: banners you have never seen, on the same road.'),fx:lt=>vvWarFx(lt,{armi:1})},
   {d:7,st:'a3ponti',cam:[[6.5,8,1.4],[6.5,8.3,1.6]],who:A3WHO.sf,tx:T88('«Vado avanti, ad aprire la strada. Ci rivedremo in fondo. Te lo prometto.»','"I\'ll go on ahead, to open the way. We will meet again at the end. I promise you."'),
-   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFa([6.5,7.3],[0,1]),a3Ac('malakar_re',[5.4,9.2],[1,-1]),a3Ac('ugo',[7.6,9.3],[-1,-1]),a3Ac('lia',[5.6,10.2],[1,-1])]},
+   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFPrima([6.5,7.3],[0,1]),a3Ac('malakar_re',[5.4,9.2],[1,-1]),a3Ac('ugo',[7.6,9.3],[-1,-1]),a3Ac('lia',[5.6,10.2],[1,-1])]},
   {d:5,st:'a3ponti',cam:[[6.5,7.5,1.6],[6.5,7.2,1.7]],tx:T88('E l\'uomo senza forma si sfalda in cubi di luce, e sparisce oltre il ponte.','And the formless man crumbles into cubes of light, and vanishes beyond the bridge.'),
-   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFa([6.5,7.3],[0,1],{out:[1,2]})],fx:lt=>{for(let i=0;i<8;i++){const k=Math.max(0,(lt-1)/3),a=i/8*6.283;box(6.5+Math.cos(a+lt)*k*2,7.3+Math.sin(a+lt)*k*2,12+k*20,.2,.2,.2,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.6)}}}]},
+   act:[fA('hero',{hero:1,p:[6.5,9],f:[0,-1]}),a3SFPrima([6.5,7.3],[0,1],{out:[1,2]})],fx:lt=>{for(let i=0;i<8;i++){const k=Math.max(0,(lt-1)/3),a=i/8*6.283;box(6.5+Math.cos(a+lt)*k*2,7.3+Math.sin(a+lt)*k*2,12+k*20,.2,.2,.2,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.6)}}}]},
  a3_ugo:{n:T88('Atto III · Ugo','Act III · Ugo'),mus:'a3_ugo',L:[
   {d:6,st:'a3ponti',cam:[[20,17,1.2],[20,16.5,1.4]],tx:T88('Sul ponte più lungo, un mago spezzato alza la mano verso di te. Ugo lo vede prima di tutti.','On the longest bridge, a broken mage raises his hand towards you. Ugo sees him before anyone else.'),
    act:[fA('hero',{hero:1,p:[20.5,18],f:[0,-1]}),a3Ac('ugo',[21.6,18.2],[-1,-1]),fA('mg',{boss:'a3_mago',p:[20.5,14.6],f:[0,1]})]},
@@ -213,4 +215,4 @@ a3Fine=function(){const o=a3O();if(o.fin)return;o.fin=1;o.s=A3S.length;save();tr
 // i funerali sono grigi anche rivisti dal menu: finito il filmato, il colore torna com'era
 {const p0=filmPlay;filmPlay=function(id,cb){if(id==='a3_dopo'){const c0=cb;cb=function(){try{uFx()}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}
 // finito un filmato dell'atto, le macerie della piazza tornano quelle della città in cui si sta giocando
-{const p0=filmPlay;filmPlay=function(id,cb){if(typeof id==='string'&&id.startsWith('a3_')){const c0=cb;cb=function(){try{A3RUB.clear();if(Zk==='town'&&A3RUBL)for(const k of A3RUBL)A3RUB.add(k)}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}
+{const p0=filmPlay;filmPlay=function(id,cb){if(typeof id==='string'&&id.startsWith('a3_')){const c0=cb;cb=function(){try{a3RipristinaMacerie()}catch(_){}if(c0)c0.apply(this,arguments)}}return p0.call(this,id,cb)}}

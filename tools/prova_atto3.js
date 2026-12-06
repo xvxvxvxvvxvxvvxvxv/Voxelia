@@ -15,6 +15,13 @@ const H=`const dorme=(ms)=>new Promise(r=>setTimeout(r,ms||80));window.__film=[]
   const uccidi=()=>{for(const e of nemici()){e.hp=0;kill(e)}};
   const dici=async()=>{a3Talk();await dorme(30);for(let i=0;i<40&&A3SAY;i++){a3Page();await dorme(5)}await dorme(30)};
   const npc=id=>ents.find(e=>e.k==='npc'&&e.nid===id);`;
+// Il proiettore vero conclude la scena e richiama il gioco; si accorcia solo l'attesa.
+const FILM_REALE=`filmPlay=window.__fp0;
+  const fineFilm=async(id)=>{
+    for(let k=0;k<500&&(!CN||CN.film!==id||CN.t===0);k++)await dorme(20);
+    if(!CN||CN.film!==id||CN.t===0)throw new Error('il filmato non parte: '+id);
+    CN.t=CN.L.reduce((tot,s)=>tot+s.d,0)-.1;filmDraw(.2);
+    if(CN&&CN.film===id)throw new Error('il filmato non finisce: '+id)};`;
 const PROVE=[
   ['non parte prima del finale del Voxeliaverse',`${NUOVA}${H}P.te=2;P.vv={fin:0,p:{},pr:1};delete P.a3;await va('town');if(a3On())throw new Error('a3On vero senza il Voxeliaverse');if(window.__film.some(f=>f.startsWith('a3_')))throw new Error('è partito '+window.__film)`],
   ['dopo il finale parte con la crepa in città',`${NUOVA}${H}atto(0);await va('town');await dorme(400);if(a3O().s<1)throw new Error('passo '+a3O().s);if(FILMS.a3_crepa&&!window.__film.includes('a3_crepa'))throw new Error('niente filmato: '+window.__film)`],
@@ -62,6 +69,25 @@ PROVE.push(
   ['zone: le ondate escono tutte dalla fontana, fuori dalla vasca',`${NUOVA}${H}const chk=()=>{const L=nemici();if(!L.length)throw new Error('nessuno');for(const e of L){if(e.__ok)continue;const d=Math.hypot(e.px-36,e.py-36);
       if(d>5.2)throw new Error('nemico lontano dalla fontana: '+e.px.toFixed(1)+','+e.py.toFixed(1));if(A3RUB.has((e.py|0)*N+(e.px|0)))throw new Error('nemico dentro la vasca: '+e.px.toFixed(1)+','+e.py.toFixed(1));e.__ok=1}};
     for(const s of[2,A3S.findIndex((q,j)=>q.t==='kill'&&j>5)]){atto(s);await va('town');chk();for(let k=0;k<3;k++){const e=nemici()[0];e.hp=0;kill(e);await dorme(30);chk()}}`],
+  ['zone: dopo il raduno la seconda battaglia esce dalla fontana',`${NUOVA}${H}${FILM_REALE}
+    const i=A3S.findIndex(q=>q.film==='a3_raduno');atto(i);
+    let uscita;const onda=a3Ondata;
+    a3Ondata=function(){const n=fx.length;onda();if(!uscita&&a3O().s===i+1)uscita={nemici:nemici().map(e=>[e.px,e.py]),anelli:fx.slice(n).filter(f=>f.k==='ring')}};
+    load('town');const mappa=DEC;await fineFilm('a3_raduno');
+    if(Zk!=='town'||DEC!==mappa||!uscita)throw new Error('la battaglia non parte sulla stessa mappa');
+    const {nemici:L,anelli:A}=uscita;
+    if(L.length!==A3S[i+1].w)throw new Error('nemici della prima ondata: '+L.length);
+    const dentro=L.filter(([x,y])=>x>=33&&x<39&&y>=33&&y<39);
+    if(dentro.length||A.length!==L.length||!L.every(([x,y])=>A.some(f=>f.x===x&&f.y===y)))
+      throw new Error(dentro.length+' nemici nella vasca, '+A.length+' anelli per '+L.length+' nemici');
+    if(L.some(([x,y])=>x<32||x>=40||y<32||y>=40))throw new Error('un nemico è lontano dal bordo della fontana');
+    if(!a3Rotta())throw new Error('le macerie della fontana sono sparite')`],
+  ['zone: dopo Aldric la fontana resta in macerie nell’Aldoria perduta',`${NUOVA}${H}${FILM_REALE}
+    const i=A3S.findIndex(q=>q.film==='a3_aldric');atto(i,{dead:{tommaso:1}});
+    load('a3rovine');const mappa=DEC,prima=[...A3RUB];await fineFilm('a3_aldric');
+    if(Zk!=='a3rovine'||DEC!==mappa||a3O().s!==i+1)throw new Error('il filmato non torna alla stessa mappa');
+    if(!prima.length||A3RUB.size!==prima.length||!prima.every(k=>A3RUB.has(k)))throw new Error('le macerie della fontana sono sparite');
+    if(!ents.some(e=>e.k==='a3po'&&e.to==='a3ponti'))throw new Error('manca la crepa per i ponti')`],
   ['zone: i ponti fra le realtà si caricano e si giocano',`${NUOVA}${H}const i=A3S.findIndex(q=>q.t==='kill'&&q.z==='a3ponti');atto(i,{dead:{tommaso:1,aldric:1}});await va('a3ponti');if(Zk!=='a3ponti')throw new Error(Zk);
     if(!WK(M[P.py|0][P.px|0]))throw new Error('eroe nel vuoto');if(!nemici().length)throw new Error('nessun nemico');if(!ents.some(e=>e.k==='a3po'&&e.to==='town'))throw new Error('niente ritorno');
     const ok=nemici().every(e=>{const d=bfs(P.px|0,P.py|0);return d[(e.py|0)*N+(e.px|0)]>=0});if(!ok)throw new Error('un nemico non è raggiungibile');await dorme(300)`],
@@ -147,6 +173,36 @@ PROVE.push(
     for(const f of['Abbiamo vinto questa battaglia','la guerra è dietro l’angolo','Non so cosa ci prospetta il futuro','sono sicuro di una cosa','Insieme arriveremo in fondo a questa storia','scopriremo colui che ci ha fatto tutto questo'])if(!t.includes(f))throw new Error('manca: '+f);
     if(!F.L.every(s=>(s.act||[]).some(a=>a.hero)))throw new Error('il Campione non è in ogni inquadratura');if(!F.L.some(s=>(s.act||[]).filter(a=>a.n&&a.n!=='malakar_re').length>=3))throw new Error('pochi sopravvissuti');
     const k=A3S.findIndex(q=>q.film==='a3_giuramento');if(k<0||k!==A3S.findIndex(q=>q.film==='a3_malakar')+1||A3S[k+1].film!=='a3_phobes')throw new Error('ordine dei passi');if(!TRK[F.mus])throw new Error('musica '+F.mus)`]);
+PROVE.push(
+  ['filmati: l’Uomo senza forma usa il modello animato prima della rivelazione',`${NUOVA}
+    let modello;const disegna=drawHero;drawHero=function(L){modello=L;return disegna.apply(this,arguments)};
+    const prova=(a,lt,atteso,scena)=>{modello=null;fActPrep(a,null);fActDraw(a,fActAt(a,lt,null),lt);
+      if(!atteso(modello))throw new Error('modello sbagliato: '+scena+' a '+lt+' s')};
+    try{
+      for(const id of ['vv_prologo','a3_crepa','a3_ponti']){
+        const scene=FILMS[id].L.filter(s=>(s.act||[]).some(a=>a.n==='senzaforma'));
+        if(!scene.length)throw new Error('nessun attore: '+id);
+        for(const s of scene){
+          if(!s.drop.includes('senzaforma'))throw new Error('comparsa duplicata: '+id);
+          const a=s.act.find(a=>a.n==='senzaforma');
+          for(const lt of [1.25,1.45])prova(a,lt,L=>L===senzaformaL(Math.floor(lt*5)),id)}}
+      const r=FILMS.a3_rivela.L,umano=r[1].act.find(a=>a.n==='viandante'),trasformato=r[2].act.find(a=>a.n==='senzaforma');
+      prova(umano,2,L=>L&&!SFORMA.includes(L),'rivelazione: Viandante');
+      prova(trasformato,4,L=>L&&!SFORMA.includes(L),'rivelazione: dopo la trasformazione');
+    }finally{drawHero=disegna}`]);
+PROVE.push(
+  ['phobes: il pulsante touch appare solo dopo lo sblocco e mostra la ricarica',`${NUOVA}${H}
+    SET.tch=1;touchApply();atto(A3S.length,{fin:1});P.skl={[SKL[0].id]:1};await va('town');touchTick();
+    const tasto=()=>document.querySelector('#tsk button[aria-label="Phobes"]');
+    if(tasto())throw new Error('Phobes presente prima dello sblocco');
+    const prima=$('tsk').querySelectorAll('button').length;if(prima!==1)throw new Error('manca la tecnica normale');
+    a3Phobes();touchTick();const b=tasto();
+    if(!b||!b.getClientRects().length)throw new Error('Phobes non compare nei comandi touch');
+    if($('tsk').querySelectorAll('button').length!==prima+1)throw new Error('elenco delle tecniche touch errato');
+    const tocca=()=>b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,pointerType:'touch'}));tocca();touchTick();
+    const scade=P.skc.phobes;if(!(scade>t)||!b.classList.contains('cool')||!/^\\d+$/.test(b.querySelector('.tcd').textContent))throw new Error('Phobes non si attiva o non mostra la ricarica');
+    tocca();if(P.skc.phobes!==scade)throw new Error('il secondo tocco ignora la ricarica');
+    P.skc.phobes=t;touchTick();if(b.classList.contains('cool')||b.querySelector('.tcd').textContent)throw new Error('la ricarica non scompare')`]);
 const sel=PROVE.filter(([n])=>n.includes(FILTRO));
 if(!sel.length){console.error('✗ nessuna prova con «'+FILTRO+'»');process.exit(1)}
 (async()=>{const b=await chromium.launch();let ko=0;

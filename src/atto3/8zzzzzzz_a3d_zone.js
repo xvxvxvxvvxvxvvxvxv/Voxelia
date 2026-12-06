@@ -9,8 +9,12 @@
 // la piazza in pezzi: le caselle della vasca diventano macerie camminabili
 const A3RUB=new Set();
 const a3Rotta=()=>Zk==='town'&&A3RUB.size>0;
-let A3RUBL=null;  // le macerie della città vera (i filmati, nel palco, possono cambiarle: finito il filmato tornano queste)
-function a3Rompi(){A3RUB.clear();A3RUBL=null;if(!(Zk==='a3rovine'||(Zk==='town'&&(a3War()||a3Fin()))))return;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'||DEC[y][x]==='ɸ'){M[y][x]=0;DEC[y][x]='';A3RUB.add(y*N+x)}A3RUBL=new Set(A3RUB)}  // la vasca e il bordo
+// I segni della fontana spariscono al primo passaggio: conserva le caselle per ogni mappa, non per zona.
+const A3RUBMAP=new WeakMap();
+function a3RipristinaMacerie(){A3RUB.clear();const celle=A3RUBMAP.get(DEC);if(celle)for(const k of celle)A3RUB.add(k)}
+function a3Rompi(){if(!A3RUBMAP.has(DEC)){const celle=new Set();
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(DEC[y][x]==='ɷ'||DEC[y][x]==='ɸ'){M[y][x]=0;DEC[y][x]='';celle.add(y*N+x)}
+  A3RUBMAP.set(DEC,celle)}a3RipristinaMacerie()}
 const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;return v-Math.floor(v)};
 {const f0=floor;floor=function(x,y,c,h){if((Zk==='town'||Zk==='a3rovine')&&A3RUB.size&&A3RUB.has(y*N+x)){
   box(x,y,-.2,1,1,.2,(x+y)&1?'#3a3430':'#33302c');const r=a3H(x,y,1),q=a3H(x,y,2);
@@ -23,7 +27,7 @@ const a3H=(x,y,s)=>{const v=Math.sin(x*127.1+y*311.7+(s||0)*74.7)*43758.5453;ret
 // fuochi e macerie intorno alla piazza (il dopo, nel file del dopo, ne mette in tutta la città)
 function a3Fuochi(cx,cy,R,n,seed){const L=[];for(let i=0;i<n*4&&L.length<n;i++){const a=a3H(i,seed,3)*6.283,r=3+a3H(i,seed,4)*R,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy+Math.sin(a)*r);
   if(x<1||y<1||x>=N-1||y>=N-1||!WK(M[y][x])||A3RUB.has(y*N+x))continue;if(L.some(q=>Math.abs(q[0]-x)+Math.abs(q[1]-y)<2))continue;L.push([x,y,a3H(i,seed,5)])}return L}
-{const s0=a3Setup;a3Setup=function(){try{if(Zk==='a3rovine')a3Rompi();else if(Zk==='town'){if(a3War()||a3Fin())a3Rompi();else A3RUB.clear()}}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
+{const s0=a3Setup;a3Setup=function(){try{if(Zk==='a3rovine'||(Zk==='town'&&(a3War()||a3Fin())))a3Rompi();else A3RUB.clear()}catch(x){console.warn('Atto III',x)}s0.apply(this,arguments);
   try{if(Zk==='town'&&a3War()){for(const[x,y,k]of a3Fuochi(36,36,9,14,1))ents.push({k:'a3d',a3x:1,kind:k<.55?'fuoco':k<.8?'maceria':'carro',px:x+.5,py:y+.5})}
     if(Zk==='a3ponti')a3Eserciti()}catch(x){console.warn('Atto III',x)}}}
 // le cose della guerra: fuoco, macerie, carro rovesciato, gli eserciti sui ponti, le case delle isole, i cubi del vuoto

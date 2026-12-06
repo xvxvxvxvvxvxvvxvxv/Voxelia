@@ -44,7 +44,7 @@ const INA=[
   {id:'chat',kb:1,n:'Chat',k:'Enter',g:'menu',e:'💬'},
   // solo per il controller (non sono tasti del gioco)
   {id:'pause',n:'Pausa',k:'Escape',g:'pad',e:'⏸️',pad:1},
-  {id:'menu',n:'Menu rapido (la ruota)',k:null,g:'pad',e:'🎡',pad:1},
+  {id:'menu',n:'Menu rapido',k:null,g:'pad',e:'🎡',pad:1},
   {id:'ok',n:'Conferma nei menu',k:null,g:'pad',e:'✅',pad:1},
   {id:'back',n:'Indietro nei menu',k:null,g:'pad',e:'↩️',pad:1},
 ];

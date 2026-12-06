@@ -53,7 +53,7 @@ function stgBuild(k){if(STG[k])return STG[k];const dg=k.startsWith('dg:')?k.slic
 const FSET={};
 
 /* ---- gli attori ----
-   n: personaggio (NPCS), hero:1 l'eroe con il suo equipaggiamento, boss:'chiave' un nemico, L:()=>modello per gli oggetti.
+   n: personaggio (NPCS), hero:1 l'eroe con il suo equipaggiamento, boss:'chiave' un nemico, L:()=>modello esplicito (prevale sul modello NPC di n).
    p:[x,y] dove sta · go:[[x,y],...] dove cammina (con t0 inizio e v velocità; nei luoghi veri la strada si cerca da sola)
    f: verso cui guarda (numero 0-7, [dx,dy], 'id' di un altro attore, o 'cam' verso lo spettatore)
    in:[t,durata] / out:[t,durata] dissolvenze · talk:[t0,t1] gesti mentre parla · z altezza · s scala · ghost:1 trasparente
@@ -88,12 +88,12 @@ function fActDraw(a,r,lt){if(r.al<=.01)return;const pe=FPE[a.id]||(FPE[a.id]={id
   pe.path=r.mov?[1]:[];pe.nmv=r.mov?t:-9;pe.mvT=r.mov?t:-9;let L=null,rig=false,fc=r.mov?r.fc:fStraight(r.fc);
   const kn=typeof a.kneel==='function'?a.kneel(lt):a.kneel;
   if(a.hero){L=a._L||(a._L=fHeroModel());if(r.mov)L=walkLegs(L,t*10);else if(kn)L=L.map(q=>q[2]<6?q:[q[0],q[1],q[2]-4,q[3],q[4],q[5],q[6]]);rig=true}
-  else if(a.n){let M0=fNpcModel(a.n);if(a.an&&M0.an!==a.an){const k=a.n+'|'+a.an;M0=FMC[k]||(FMC[k]=Object.assign(M0.slice(),{an:a.an,g:M0.g,rg:M0.rg,kind:M0.kind,top:M0.top,fem:M0.fem}))}
+  else if(a.n&&!a.L){let M0=fNpcModel(a.n);if(a.an&&M0.an!==a.an){const k=a.n+'|'+a.an;M0=FMC[k]||(FMC[k]=Object.assign(M0.slice(),{an:a.an,g:M0.g,rg:M0.rg,kind:M0.kind,top:M0.top,fem:M0.fem}))}
     if(a.ghostC){const k=a.n+'|g|'+a.ghostC;M0=FMC[k]||(FMC[k]=ghostL(M0,.55,a.ghostC))}
     const pa=PA,pm=PM,tk=a.talk&&lt>=a.talk[0]&&lt<=a.talk[1];if(tk){PA=pe;PM='npc'}try{L=M0.rg&&M0.g?npcPose(M0,pe):M0}finally{PA=pa;PM=pm}if(kn)L=L.map(q=>q[2]<6?q:[q[0],q[1],q[2]-4,q[3],q[4],q[5],q[6],q[7]]);rig=true}
-  if(L&&a.filt)L=L.filter(a.filt);  // 10.0.3: togliere pezzi del modello (per esempio il bastone, quando lo disegna il filmato)
   else if(a.boss){const b=E[a.boss];if(!b)return;L=b.m;if(L&&L.rg){L=rigPose(L,pe);rig=true}else rig=false}
   else if(a.L){L=a.L(lt,r);rig=!!a.rig}
+  if(L&&a.filt)L=L.filter(a.filt);  // 10.0.3: togliere pezzi del modello (per esempio il bastone, quando lo disegna il filmato)
   if(!L)return;const s=a.s||1;if(s!==1){const L0=L;L=scl(L0,s);if(L0.rg){L.rg=1;L.g=L0.g}}
   if(a.lie){let top=1;for(const q of L)top=Math.max(top,q[2]+q[5]);const k=.9/top;L=L.map(q=>[q[0],q[2]*k-.45,(q[1]+.3)*8,q[3],q[5]*k,Math.max(.6,q[4]*8),q[6]]);rig=false}
   const ga=a.ghost?(.55+Math.sin(t*2+a.id.length)*.12):1,al=r.al*ga,z=r.z+(a.ghost?8+Math.sin(t*1.7)*3:0)+(r.mov&&(a.hero||a.n)?Math.abs(Math.sin(t*9+pe.nph))*1.5:0);

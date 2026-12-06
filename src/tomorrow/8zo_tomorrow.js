@@ -196,8 +196,23 @@ function twEdge(){if(!twOn()||!P||P.hp<=0||PM||!String(Zk).startsWith('tw:')||OW
       P.px=bx+.5;P.py=by+.5;P.path=[];P.tg=null;camX=PX(P.px,P.py);camY=PY(P.px,P.py,10)}finally{OW.tx=0}};
   if(typeof irisGo==='function'&&cineOK())irisGo(go);else go()}
 const _upd716=upd;upd=function(dt){_upd716(dt);if(twOn())twEdge()};
+// Al primo caricamento begin ha già ripristinato eroe e stanza, ma bacheca, HUD e mostri
+// della regione possono già leggere i contratti. Ripristina prima i loro riferimenti.
+let twRiprendiContratti=false;
+function twCaricaContratti(){
+  P.ow=owFix(P.ow);
+  for(const C of P.ow.act.concat(P.ow.off))for(const s of C.steps||[]){
+    if(s.z)zd(s.z);
+    if(s.t)twType(s.t);
+    if(s.nid)twNpc(s.nid);
+    if(s.g&&s.g.t)twType(s.g.t);
+  }
+}
 // 'town' nel mondo di Tomorrow è il villaggio dove ti risvegli; si ricordano le regioni visitate
-const _load716=load;load=function(k,from){if(twOn()&&k==='town'){k=P.tw.home||'tw:0,0';from=undefined}_load716(k,from);
+const _load716=load;load=function(k,from){if(twOn()){
+    if(twRiprendiContratti){twRiprendiContratti=false;twCaricaContratti()}
+    if(k==='town'){k=P.tw.home||'tw:0,0';from=undefined}
+  }_load716(k,from);
   if(twOn()&&String(Zk).startsWith('tw:')){P.tw.at=Zk;P.tw.vis[Zk]=1;if(ZZ.vil)P.tw.home=Zk;
     for(const C of P.ow.act){const s=owCur(C);if(s&&s.k==='reach'&&s.z===Zk)owNext(C,'Regione raggiunta!')}}};
 // i forzieri aperti restano aperti
@@ -302,11 +317,12 @@ const _d3Backdrop716=d3Backdrop;d3Backdrop=function(){if(!(ZZ&&ZZ.tw))return _d3
 
 /* ---- avvio: eroe nuovo, eroe che torna, eroe del vecchio Mondo aperto ---- */
 const _newP716=newP;newP=function(){const p=_newP716();if(OW.on)p.tw=twFix(null);return p};
-const _begin716=begin;begin=function(d,s){_begin716(d,s);if(!OW.on)return;
+const _begin716=begin;begin=function(d,s){
+  twRiprendiContratti=!!(OW.next&&s?.p?.tw?.seed);
+  try{_begin716(d,s)}finally{twRiprendiContratti=false}
+  if(!OW.on)return;
   if(!P.tw||!P.tw.seed){P.tw=twFix(null);if(P.ow){P.ow.act=[];P.ow.off=[];P.ow.day=0}if(s)setTimeout(()=>{PA={ti:'Tomorrow',tx:'Il tuo eroe del Mondo aperto ha varcato i confini del regno: tiene livello, oggetti, reperti e reputazione, ma i vecchi contratti di Aldoria sono rimasti là.\n\nDavanti a te c\'è una terra nuova. Cerca la bacheca del villaggio.'};pn('txt')},600)}
   else P.tw=twFix(P.tw);
-  // le zone dei contratti in corso esistono di nuovo (nomi, specie, dungeon) prima che il resoconto le nomini
-  for(const C of P.ow.act.concat(P.ow.off))for(const st of C.steps||[]){if(st.z){zd(st.z)}if(st.t)twType(st.t);if(st.nid)twNpc(st.nid);if(st.g&&st.g.t)twType(st.g.t)}
   if(!String(Zk).startsWith('tw:'))load(P.tw.at&&twP(P.tw.at)?P.tw.at:P.tw.home);
   if(!s&&(PM==='txt'||!PM)){PA={ti:'Tomorrow',tx:'Oltre i confini del regno si apre una terra che nessuna mappa ha mai disegnato. Si genera mentre cammini e non finisce mai.\n\nSei a '+(ZZ?ZZ.n:'')+', il villaggio di partenza. La Bacheca dei Contratti è in piazza: lì c\'è sempre lavoro. Ogni contratto nasce da zero e ti dice in che direzione andare.\n\nCammina oltre il bordo di una regione per passare a quella accanto. Più ti allontani dal villaggio, più i mostri sono forti e il bottino prezioso. I mostri cambiano da una terra all\'altra: difficilmente incontrerai due volte la stessa specie.\n\nTasti: M mappa del mondo, J contratti, I zaino, R interagisci, B vista 3D, Esc pausa.'};pn('txt')}
   hud();save()};

@@ -5,6 +5,21 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.0.3 — Atto III: il colpo di Malakar, rifatto (6 dicembre 2026)
+
+- **Un filmato nuovo, «Il colpo di Malakar».** Finito il suo discorso, il Viandante crolla a terra. Malakar attraversa il
+  vuoto piano, stringe il bastone con tutte e due le mani (la pietra in cima si accende sempre più forte), lo alza e
+  dice: «Questo è per mio fratello. E per tutte le persone morte.» Il bastone scende: la crepa di luce si spegne, i cubi
+  di otto colori saltano via e il corpo si sfalda in polvere. Malakar resta in ginocchio, il bastone piantato nella pietra.
+- **Un filmato nuovo, «Il giuramento».** Malakar parla al Campione e agli ultimi rimasti: «Abbiamo vinto questa
+  battaglia. Ma la guerra è dietro l'angolo. Non so cosa ci prospetta il futuro. Ma sono sicuro di una cosa: insieme
+  arriveremo in fondo a questa storia, e scopriremo colui che ci ha fatto tutto questo.» Uno alla volta, alzano le armi.
+  Con un brano nuovo, «Il giuramento».
+- Il vecchio colpo (in piedi, a metà della frase) non c'è più. Tutti e due i filmati si rivedono da «Prologo e filmati».
+- Per chi sviluppa: `node tools/prova_atto3.js` (54 prove).
+
+---
+
 ## 10.0.2 — Atto III: le correzioni dopo la prima partita (5 dicembre 2026)
 
 - **I nemici escono tutti dalla fontana.** In città (e nell'Aldoria perduta) le ondate escono dalla fontana spaccata,

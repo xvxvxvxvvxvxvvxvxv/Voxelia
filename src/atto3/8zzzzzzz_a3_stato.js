@@ -62,6 +62,8 @@ const A3S=[
  {t:'film',z:'a3vuoto',film:'a3_vuoto',ob:T88('Il vuoto: in fondo ai ponti c\'è l\'ultima crepa','The void: at the end of the bridges is the last crack')},
  {t:'boss',z:'a3vuoto',e:'a3_ombra',at:[16,9],ob:T88('Sconfiggi l\'ombra','Defeat the shadow')},
  {t:'film',z:'a3vuoto',film:'a3_rivela',ob:T88('La rivelazione','The revelation')},
+ {t:'film',z:'a3vuoto',film:'a3_malakar',ob:T88('Il colpo di Malakar','Malakar\'s strike')},
+ {t:'film',z:'a3vuoto',film:'a3_giuramento',ob:T88('Il giuramento','The oath')},
  {t:'film',z:'a3vuoto',film:'a3_phobes',end:1,ob:T88('Le sette gemme','The seven gems')}];
 const a3T=()=>a3On()&&!a3Fin()?A3S[a3O().s]||null:null;
 const A3ZN={town:T88('Aldoria','Aldoria'),in_castle:T88('il castello','the castle'),cas_prigioni:T88('le prigioni','the prisons'),in_temple:T88('il Tempio della Luce','the Temple of Light'),a3rovine:T88('l\'Aldoria perduta','the lost Aldoria'),a3ponti:T88('i ponti fra le realtà','the bridges between realities'),a3vuoto:T88('il vuoto','the void')};

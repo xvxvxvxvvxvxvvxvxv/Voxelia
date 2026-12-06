@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 10.0.2** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 10.0.3** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -300,7 +300,7 @@ posto si apre una crepa: dalle altre realtà, prese dall'ombra del prologo, arri
 - **Le battaglie.** La piazza (i nemici escono dalla fontana spaccata), le mura di Aldoria, l'Aldoria perduta (un'Aldoria
   di un'altra realtà ridotta in macerie), i ponti fra le realtà (le isole del prologo, giocabili), il vuoto. I personaggi radunati, e i boss che hai risparmiato, **combattono accanto a te**. Se muori
   riparti dall'inizio della battaglia senza perdere niente; se esci, la battaglia ricomincia da capo.
-- **Undici filmati e sette brani nuovi**, i titoli di coda e una scena dopo i titoli. Si rivedono da «Prologo e filmati».
+- **Tredici filmati e otto brani nuovi**, i titoli di coda e una scena dopo i titoli. Si rivedono da «Prologo e filmati».
 - **Il cristallo Phobes.** Alla fine le sette gemme si fondono (quelle che ti mancano le completa la storia): l'abilità
   Phobes (tasto 5, o il pulsante 💠), +20% di vita e di danno, il titolo «Portatore di Phobes».
 
@@ -308,7 +308,8 @@ posto si apre una crepa: dalle altre realtà, prese dall'ombra del prologo, arri
 <summary><b>Attenzione: questa parte racconta il finale</b></summary>
 
 Nella guerra cadono il piccolo Tommaso, Aldric e Ugo. L'ombra, vinta, è il Viandante dei dilemmi della piazza, cioè
-l'uomo senza forma: Malakar lo infilza con il bastone. Dopo la fine Aldoria è grigia e in rovina (molto al centro, poco
+l'uomo senza forma: quando cade a terra Malakar lo infilza con il bastone, poi giura agli ultimi rimasti che insieme
+scopriranno chi ha fatto tutto questo. Dopo la fine Aldoria è grigia e in rovina (molto al centro, poco
 ai bordi e nei quartieri), ma funziona: al posto della fontana c'è il memoriale dei caduti, e la bottega di Ugo la tiene
 la sua apprendista, Nina.
 </details>

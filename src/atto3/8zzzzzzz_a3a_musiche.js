@@ -27,6 +27,10 @@ Object.assign(TRK,{
   a3_funerale:BSONG({bpm:58,root:53,sc:'dor',ld:'str',lv:.05,echo:1,bs:'long',bv:.08,cp:'pad bell',dr:'none',form:'AABA',parts:{
     A:{ch:[0,3,0,4],m:'0:8 2:4 3:4  4:12 2:4  3:6 2:2 0:8  1:16'},
     B:{ch:[5,3,6,0],m:'7:8 5:8  6:6 4:2 3:8  4:4 3:4 2:4 1:4  0:16'}}}),
+  // il giuramento: Malakar parla agli ultimi rimasti (maggiore, ottoni e archi, lento, la speranza dopo tutto)
+  a3_giuramento:BSONG({bpm:76,root:52,sc:'maj',ld:'brass',lv:.045,echo:1,bs:'long',bv:.09,cp:'pad ens',dr:'soft',dv:.6,form:'AABA',parts:{
+    A:{ch:[0,4,5,3],m:'0:6 2:2 4:8  4:4 5:4 4:8  5:6 4:2 2:8  3:4 2:4 1:8'},
+    B:{ch:[5,3,0,4],m:'7:8 5:8  6:4 5:4 3:8  4:4 5:4 7:8  8:16'}}}),
   a3_trono:BSONG({bpm:76,root:48,sc:'min',ld:'mbox',lv:.04,echo:1,bs:'long',bv:.07,cp:'drone',dr:'none',form:'AB',parts:{
     A:{ch:[0,5,0,4],m:'7:2 4:2 2:2 0:2 2:2 4:2 7:4  8:2 7:2 5:2 3:2 5:8  7:2 4:2 2:2 0:2 2:2 4:2 7:4  6:8 r:8'},
     B:{ch:[5,3,1,0],m:'9:4 8:4 7:8  5:4 4:4 3:8  4:2 3:2 2:2 1:2 2:8  0:16'}}})});

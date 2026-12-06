@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 10.0.2** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 10.0.3** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -303,7 +303,7 @@ the ending of Story Mode.
   Aldoria from another reality reduced to rubble), the bridges between realities (the islands from the prologue, now
   playable), the void. The characters you gathered, and the bosses you spared, **fight beside you**. If you
   die you start the battle again without losing anything; if you leave, the battle starts over.
-- **Eleven films and seven new tracks**, the end credits and a scene after the credits. You can watch them again from
+- **Thirteen films and eight new tracks**, the end credits and a scene after the credits. You can watch them again from
   "Prologue and films".
 - **The Phobes crystal.** At the end the seven gems fuse (the ones you're missing are completed by the story): the
   Phobes skill (key 5, or the 💠 button), +20% health and damage, the title "Bearer of Phobes".
@@ -312,7 +312,8 @@ the ending of Story Mode.
 <summary><b>Warning: this part tells the ending</b></summary>
 
 In the war little Tommaso, Aldric and Ugo fall. The shadow, once defeated, is the Wanderer of the square's dilemmas,
-that is the formless man: Malakar runs him through with his staff. After the ending Aldoria is grey and in ruins (badly
+that is the formless man: when he falls to the ground Malakar runs him through with his staff, then swears to the last
+ones left that together they will find out who did all this. After the ending Aldoria is grey and in ruins (badly
 in the centre, lightly at the edges and in the districts), but it works: the memorial to the fallen stands where the
 fountain was, and Ugo's shop is run by his apprentice, Nina.
 </details>

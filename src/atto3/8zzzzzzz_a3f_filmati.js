@@ -5,7 +5,7 @@
    Il nome del Viandante non compare prima di a3_rivela: fino ad allora è «l'ombra».
    Le parole del Viandante sono quelle scritte dall'autore, parola per parola. */
 const a3Ac=(id,p,f,o)=>fA('c_'+id+(o&&o.k?o.k:''),Object.assign({n:id,p,f:f||[0,1]},o||{}));
-const a3SFa=(p,f,o)=>fA('c_senzaforma',Object.assign({n:'senzaforma',p,f:f||[0,1]},o||{}));
+const a3SFa=(p,f,o)=>fA('c_senzaforma'+(o&&o.k?o.k:''),Object.assign({n:'senzaforma',p,f:f||[0,1]},o||{}));
 const A3WHO={sf:T88('L\'uomo senza forma','The formless man'),mal:T88('Re Malakar','King Malakar'),ald:T88('Aldric','Aldric'),ugo:T88('Il mercante Ugo','Ugo the merchant'),rosa:T88('Mamma Rosa','Mama Rosa'),via:T88('Il Viandante','The Wanderer'),nina:T88('Nina','Nina')};
 // il lampo e il nero: sopra tutto lo schermo (un riquadro colorato trasparente), non un cubo nella scena
 function a3Flash(a,rgb){if(a<=0)return;g.save();g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='rgba('+(rgb||'255,255,255')+','+Math.min(1,a)+')';g.fillRect(0,0,W,H);g.restore()}
@@ -98,15 +98,29 @@ Object.assign(FILMS,{
   {d:9,st:'a3vuoto',cam:[[16.5,12.4,2],[16.5,12.4,2]],who:A3WHO.via,tx:T88('«C\'è soltanto un futuro su 1.934.328 realtà. L\'unico futuro per salvarci tutti, l\'unico modo, è l\'estinzione: il reset di tutte le realtà fino alla seguente.»','"There is only one future in 1,934,328 realities. The only future that saves us all, the only way, is extinction: the reset of every reality until the next."'),act:[a3SFa([16.5,12],[0,1],{talk:[.2,8]})],
    fx:lt=>{for(let i=0;i<24;i++){const a=i/24*6.283+lt*.2,r=6+(i%3);box(16.5+Math.cos(a)*r,12+Math.sin(a)*r,20+Math.sin(lt+i)*4,.3,.3,.3,i%5?'#3a2a5a':'#c8a8ff',1.3+(i%5?0:.4))}}},
   {d:7,st:'a3vuoto',cam:[[16.5,12.4,2.1],[16.5,12.4,2.2]],who:A3WHO.via,tx:T88('«L\'unico modo per porre fine al loop. Ma ormai è tardi…»','"The only way to put an end to the loop. But now it is too late…"'),act:[a3SFa([16.5,12],[0,1],{talk:[.2,6]})]},
-  {d:8,st:'a3vuoto',cam:[[16.5,12.5,1.8],[16.5,12.3,2.5]],who:A3WHO.via,tx:T88('«Voi esseri sapete solo combattere e uccidere. Non rimarrà nulla di voi. NULLA. Perché siete nati per uccidere, e morirete—»','"You beings only know how to fight and kill. Nothing will remain of you. NOTHING. Because you were born to kill, and you will die—"'),act:[a3SFa([16.5,12],[0,1],{talk:[.2,7]})]},
-  {d:6,st:'a3vuoto',cam:[[16,12.3,1.8],[16,12.4,2.1]],tx:T88('Il bastone di Malakar lo trapassa da parte a parte, prima che finisca la frase.','Malakar\'s staff runs him through, before he can finish the sentence.'),
-   act:[a3SFa([16.5,12],[0,1],{glow:'200,170,255'}),a3Ac('malakar_re',[13.4,14.6],[1,-1],{go:[[13.4,14.6],[15.4,12.9]],v:2.6,t0:.2,glow:'200,140,255'})],
-   fx:lt=>{if(lt>1.3)a3Bastone(Math.min(1,(lt-1.3)*5));if(lt>1.3&&lt<2)a3Flash((2-lt)*1.1,'230,210,255')}},
-  {d:7,st:'a3vuoto',cam:[[15.9,12.4,2],[15.9,12.5,2.2]],who:A3WHO.mal,tx:T88('«Per mio fratello. Per Ugo. Per il piccolo Tommaso.»','"For my brother. For Ugo. For little Tommaso."'),
-   act:[a3SFa([16.5,12],[0,1],{glow:'200,170,255'}),a3Ac('malakar_re',[15.4,12.9],[1,-1],{talk:[.3,6],glow:'200,140,255'})],fx:()=>a3Bastone(1)},
-  {d:8,st:'a3vuoto',cam:[[16.5,12.3,1.7],[16.5,12.5,1.4]],tx:T88('Il Viandante guarda il bastone, poi te. Sembra quasi sorpreso. Poi la crepa di luce sul suo petto si spegne, e di lui resta solo un anello di otto cubi che cade a terra.','The Wanderer looks at the staff, then at you. He seems almost surprised. Then the crack of light on his chest goes out, and all that remains of him is a ring of eight cubes falling to the ground.'),
-   act:[a3SFa([16.5,12],[0,1],{out:[2.5,2.5],glow:'200,170,255'}),a3Ac('malakar_re',[15.1,13.2],[1,-1],{go:[[15.4,12.9],[15.1,13.2]],v:.6,t0:.5}),fA('hero',{hero:1,p:[16.6,14.2],f:[0,-1]})],
-   fx:lt=>{const k=Math.max(0,Math.min(1,(lt-3)/2));for(let i=0;i<8;i++){const a=i/8*6.283;box(16.5+Math.cos(a)*.6,12+Math.sin(a)*.6,30*(1-k)+.1,.2,.2,.2,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.4)}}}]},
+  {d:8,st:'a3vuoto',cam:[[16.5,12.5,1.8],[16.5,12.3,2.5]],who:A3WHO.via,tx:T88('«Voi esseri sapete solo combattere e uccidere. Non rimarrà nulla di voi. NULLA. Perché siete nati per uccidere, e morirete.»','"You beings only know how to fight and kill. Nothing will remain of you. NOTHING. Because you were born to kill, and you will die."'),act:[a3SFa([16.5,12],[0,1],{talk:[.2,7]})]},
+  {d:7,st:'a3vuoto',night:.2,cam:[[16.5,12.6,1.7],[16.5,12.9,1.4]],tx:T88('Poi le forze lo lasciano. Il Viandante cade in ginocchio, e poi a terra, sulla pietra fredda del vuoto.','Then his strength leaves him. The Wanderer falls to his knees, and then to the ground, on the cold stone of the void.'),
+   act:[a3SFa([16.5,12],[0,1],{out:[2.2,1.4],glow:'200,170,255'}),a3SFa([16.5,12.3],[0,1],{k:'t',lie:1,in:[2.6,1.4]}),fA('hero',{hero:1,p:[17.8,14.6],f:[-1,-1]})]}]},
+ a3_malakar:{n:T88('Atto III · Il colpo di Malakar','Act III · Malakar\'s strike'),mus:'a3_viandante',L:[
+  {d:8,st:'a3vuoto',night:.3,cam:[[16.4,14.6,1],[16.1,13.4,1.35]],tx:T88('Il Viandante è a terra. La crepa di luce sul suo petto trema, come una candela al vento. Nessuno parla.','The Wanderer is on the ground. The crack of light on his chest flickers, like a candle in the wind. Nobody speaks.'),
+   act:[a3SFa([16.5,12.3],[0,1],{lie:1}),a3Ac('malakar_re',[13.2,15.4],[1,-1],{go:[[13.2,15.4],[15.6,13]],v:.7,t0:.6}),fA('hero',{hero:1,p:[17.8,14.6],f:[-1,-1]}),a3Ac('lia',[18.7,14.1],[-1,-1])],fx:lt=>a3Petto(lt,1)},
+  {d:7,st:'a3vuoto',night:.35,cam:[[15.7,12.9,2.5],[15.7,12.85,2.8]],tx:T88('Malakar stringe il bastone con tutte e due le mani. Le nocche diventano bianche. La pietra in cima si accende, sempre più forte.','Malakar grips his staff with both hands. His knuckles turn white. The stone at the top lights up, brighter and brighter.'),
+   act:[a3Ac('malakar_re',[15.6,13],[1,-1],{glow:'200,140,255',filt:A3NOST}),a3SFa([16.5,12.3],[0,1],{lie:1})],fx:lt=>{a3Petto(lt,1);a3BastoneSu(15.6,13,0,Math.min(1,lt/5))}},
+  {d:7,st:'a3vuoto',night:.4,cam:[[15.9,12.7,2],[15.9,12.7,2.25]],who:A3WHO.mal,tx:T88('«Questo è per mio fratello. E per tutte le persone morte.»','"This is for my brother. And for all the people who died."'),
+   act:[a3Ac('malakar_re',[15.6,13],[1,-1],{talk:[.3,5],glow:'200,140,255',filt:A3NOST}),a3SFa([16.5,12.3],[0,1],{lie:1})],fx:lt=>{a3Petto(lt,1);a3BastoneSu(15.6,13,Math.min(1,Math.max(0,(lt-3.5)/1.5)),1)}},
+  {d:6,st:'a3vuoto',night:.4,cam:[[16.1,12.6,2.25],[16.1,12.6,2.45]],tx:T88('Il bastone scende.','The staff comes down.'),
+   act:[a3Ac('malakar_re',[15.6,13],[1,-1],{glow:'200,140,255',filt:A3NOST}),a3SFa([16.5,12.3],[0,1],{lie:1})],
+   fx:lt=>{const k=Math.max(0,Math.min(1,(lt-.5)/.3));if(k<1)a3BastoneSu(15.6,13,1-k*.2,1);else a3BastoneGiu(1);a3Petto(lt,k<1?1:Math.max(0,1-(lt-.8)/1.5));if(lt>.8)a3Schegge(lt-.8);if(lt>.8&&lt<1.6)a3Flash((1.6-lt)*1.1,'210,170,255')}},
+  {d:8,st:'a3vuoto',night:.3,cam:[[16.3,12.7,1.85],[16.3,12.9,1.5]],tx:T88('La crepa di luce si spegne. Il corpo si sfalda in una polvere di cubi, e il vuoto, per la prima volta, è in silenzio.','The crack of light goes out. The body crumbles into a dust of cubes, and the void, for the first time, is silent.'),
+   act:[a3Ac('malakar_re',[15.6,13],[1,-1],{kneel:1,filt:A3NOST}),a3SFa([16.5,12.3],[0,1],{lie:1,out:[1.5,3]}),fA('hero',{hero:1,p:[17.8,14.6],f:[-1,-1]})],fx:lt=>{a3BastoneGiu(1);a3Polvere(lt)}},
+  {d:6,st:'a3vuoto',night:.25,cam:[[16.4,13.6,1.6],[16.4,13.8,1.4]],tx:T88('Malakar resta in ginocchio a lungo. Il bastone resta piantato nella pietra, dove prima c\'era il Viandante.','Malakar stays on his knees for a long time. The staff stays planted in the stone, where the Wanderer used to be.'),
+   act:[a3Ac('malakar_re',[15.6,13],[1,-1],{kneel:1,filt:A3NOST}),fA('hero',{hero:1,go:[[17.8,14.6],[16.9,13.9]],v:.6,t0:1,f:[-1,-1]}),a3Ac('lia',[18.7,14.1],[-1,-1])],fx:()=>a3BastoneGiu(1)}]},
+ a3_giuramento:{n:T88('Atto III · Il giuramento','Act III · The oath'),mus:'a3_giuramento',L:[
+  {d:7,st:'a3vuoto',night:.15,cam:[[16.5,18.6,1],[16.5,17.3,1.2]],tx:T88('Gli ultimi rimasti si radunano intorno al Re. Pochi. Stanchi. Vivi.','The last ones left gather around the King. Few. Tired. Alive.'),act:a3Sopravvissuti(),fx:()=>a3BastoneGiu(1,16.5,12.3)},
+  {d:7,st:'a3vuoto',night:.15,cam:[[16.5,15.6,2],[16.5,15.7,2.2]],who:A3WHO.mal,tx:T88('«Abbiamo vinto questa battaglia. Ma la guerra è dietro l’angolo.»','"We have won this battle. But the war is just around the corner."'),act:a3Sopravvissuti({talk:[.3,6]})},
+  {d:7,st:'a3vuoto',night:.15,cam:[[16.5,17.6,1.7],[16.6,17.6,1.9]],who:A3WHO.mal,tx:T88('«Non so cosa ci prospetta il futuro. Ma sono sicuro di una cosa.»','"I don\'t know what the future holds for us. But I am sure of one thing."'),act:a3Sopravvissuti({talk:[.2,6]})},
+  {d:9,st:'a3vuoto',night:.15,cam:[[16.5,15.8,2.1],[16.5,16.9,1.15]],who:A3WHO.mal,tx:T88('«Insieme arriveremo in fondo a questa storia. E scopriremo colui che ci ha fatto tutto questo.»','"Together we will get to the end of this story. And we will find out who did all this to us."'),act:a3Sopravvissuti({talk:[.2,7],glow:'200,140,255'})},
+  {d:7,st:'a3vuoto',night:.15,cam:[[16.5,17.2,1.2],[16.5,17.8,1]],tx:T88('Nessuno risponde. Non serve. Uno alla volta, alzano le armi verso il Re.','Nobody answers. There is no need. One by one, they raise their weapons towards the King.'),act:a3Sopravvissuti(),fx:lt=>a3Armi(lt)}]},
  a3_phobes:{n:T88('Atto III · Il cristallo Phobes','Act III · The Phobes crystal'),mus:'a3_viandante',L:[
   {d:7,st:'a3vuoto',cam:[[16.5,15,1.4],[16.5,15,1.7]],tx:T88('Il suo potere non se ne va. Ti cerca. Gli otto cubi si alzano da terra e ti girano intorno, sempre più veloci.','His power does not leave. It seeks you. The eight cubes rise from the ground and circle you, faster and faster.'),
    act:[fA('hero',{hero:1,p:[16.5,15],f:[0,1]})],fx:lt=>{for(let i=0;i<8;i++){const a=i/8*6.283+lt*lt*.25,r=2.2-lt*.15;box(16.5+Math.cos(a)*r,15+Math.sin(a)*r,8+lt*2,.25,.25,.25,['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'][i],1.6)}}},
@@ -131,15 +145,34 @@ Object.assign(FILMS,{
    act:[fA('tr',{L:a3Trono,p:[16.5,14]}),fA('hero',{hero:1,p:[16.5,14.5],f:[0,1],kneel:1,z:7})],fx:lt=>a3Cristallo(17.1,14.9,40+Math.abs(Math.sin(lt*2.2))*9,1.7,lt,1)},
   {d:7,st:'a3vuoto',cam:[[16.5,14.6,2.4],[16.5,14.6,2.6]],tx:T88('Aspetta. Non sa ancora che cosa. Ma qualcosa, prima o poi, arriverà.','Waiting. He doesn\'t know for what, yet. But something, sooner or later, will come.'),
    act:[fA('tr',{L:a3Trono,p:[16.5,14]}),fA('hero',{hero:1,p:[16.5,14.5],f:[0,1],kneel:1,z:7})],fx:lt=>{a3Cristallo(17.1,14.9,40+Math.abs(Math.sin(lt*2.2))*9,1.7,lt,1);if(lt>5)a3Flash(Math.min(1,(lt-5)/1.8),'0,0,0')}}]}});
-// il bastone di Malakar: dalla sua mano (lui arriva dal fianco), attraverso il petto del Viandante, la punta viola che esce
-// dall'altra parte (k: quanto è entrato)
-function a3Bastone(k){const x0=15.65,y0=12.7,x1=16.95,y1=11.63,n=12;for(let i=0;i<n;i++){const u=i/(n-1)*k;box(x0+(x1-x0)*u-.04,y0+(y1-y0)*u-.04,17,.08,.08,.08,'#5a3a2a')}
-  if(k>=1){box(x1-.07,y1-.07,16.9,.14,.14,.14,'#c46bff',2.2);box(x1+.05,y1+.05,16.95,.08,.08,.08,'#f0e0ff',2.4)}}
+// il bastone del modello di Malakar (asta e pietra viola): nei filmati del colpo lo si toglie, perché lo disegna il filmato
+function A3NOST(q){return!((q[6]==='#5a3a2a'&&q[0]>.2)||q[6]==='#c46bff')}
+// il bastone di Malakar nelle sue mani: dritto davanti a lui (su=0) o alzato sopra la testa (su=1); la pietra in cima si accende (luce 0..1)
+function a3BastoneSu(x,y,su,luce){const z0=su*12,cx=x+.27,cy=y-.02;box(cx-.03,cy-.03,z0,.06,.06,36,'#5a3a2a');
+  const p=Math.sin(t*9)*.5+.5;box(cx-.07,cy-.07,z0+36,.14,.14,4.5,'#c46bff',1.4+luce*(1+p*.7));if(luce>.6)box(cx-.03,cy-.03,z0+41,.06,.06,1,'#f4e8ff',1.8+p*.4)}
+// il bastone piantato nel petto del Viandante (inclinato, dalla parte di Malakar)
+function a3BastoneGiu(k,x,y){x=x==null?16.5:x;y=y==null?12.3:y;const hx=x-.55,hy=y+.5,n=10;for(let i=0;i<n;i++){const u=i/(n-1);box(hx+(x-hx)*u-.04,hy+(y-hy)*u-.04,28*(1-u)+1.5,.08,.08,.6+(1-u)*.4,'#5a3a2a')}
+  box(hx-.1,hy-.1,28.6,.2,.2,2.4,'#7a4ad8',1.3)}
+// la crepa di luce sul petto del Viandante a terra (k: quanta luce resta)
+function a3Petto(lt,k){if(k<=0)return;const p=Math.sin(lt*7)*.5+.5;box(16.47,12.05,3.2,.06,.5,.1,'#c8a8ff',1.3+k*(.6+p*.6));if(k>.5)box(16.45,12.2,3.25,.1,.2,.1,'#f0e0ff',1.6+p*.5)}
+// il colpo: schegge di luce e i cubi di otto colori che saltano via dal petto e ricadono
+function a3Schegge(dt){const C=['#c0282a','#d4af37','#2a8aff','#5ad87a','#f0e8ff','#ff7ad8','#ffb04a','#8a7aff'];for(let i=0;i<16;i++){const a=i/16*6.283+a3H(i,1,2),v=1.2+a3H(i,2,2)*1.4,r=Math.min(2.4,v*dt),z=Math.max(0,4+dt*26-dt*dt*30);
+  box(16.5+Math.cos(a)*r-.08,12.3+Math.sin(a)*r-.08,z,.16,.16,4.5,C[i%8],1.5)}for(let i=0;i<6;i++){const a0=g.globalAlpha;g.globalAlpha=a0*Math.max(0,.7-dt*.6);box(16.48+Math.cos(i)*.2,12.3+Math.sin(i)*.2,3,.04,.04,10+dt*40,'#d8c0ff',2);g.globalAlpha=a0}}
+// il corpo che si sfalda: cubetti scuri che salgono e svaniscono
+function a3Polvere(lt){for(let i=0;i<22;i++){const k=Math.max(0,Math.min(1,(lt-1.4-a3H(i,3,3)*2)/3));if(k<=0||k>=1)continue;const a0=g.globalAlpha;g.globalAlpha=a0*(1-k);
+  box(16.1+a3H(i,4,3)*.8,12+a3H(i,5,3)*.6,2+k*24,.1,.1,3,i%4?'#2a1e3a':'#c8a8ff',i%4?1:1.6);g.globalAlpha=a0}}
+// gli ultimi sopravvissuti intorno al Re (o: in più per Malakar, per esempio la voce)
+function a3SoldatoL(c){return()=>[[-.12,-.08,0,.1,.12,8,'#2a2a30'],[.02,-.08,0,.1,.12,8,'#2a2a30'],[-.16,-.12,8,.32,.24,9,c],[-.12,-.1,17,.24,.2,6,'#e0c0a0'],[-.14,-.12,22,.28,.24,2.4,shx(c,.6)],[.16,-.04,9,.05,.05,14,'#c8ccd8'],[-.26,-.14,9,.06,.3,6,shx(c,.7)]]}
+function a3Sopravvissuti(o){return[a3Ac('malakar_re',[16.5,15.2],[0,1],Object.assign({filt:A3NOST},o||{})),fA('hero',{hero:1,p:[16.5,17.1],f:[0,-1]}),a3Ac('lia',[15.3,16.8],[1,-1]),a3Ac('guardia',[17.7,16.8],[-1,-1]),a3Ac('guardia',[14.3,17.6],[1,-1],{k:'2'}),
+  a3Ac('guardia',[18.7,17.6],[-1,-1],{k:'3'}),fA('so1',{L:a3SoldatoL('#3a6ad8'),p:[15.5,18.4]}),fA('so2',{L:a3SoldatoL('#c0282a'),p:[17.5,18.4]}),fA('so3',{L:a3SoldatoL('#2a8a4a'),p:[13.7,18.7]}),fA('so4',{L:a3SoldatoL('#d4af37'),p:[19.3,18.7]})]}
+// le armi alzate: una lama di luce sopra ognuno, una dopo l'altra
+function a3Armi(lt){const P2=[[15.3,16.8],[17.7,16.8],[14.3,17.6],[18.7,17.6],[15.5,18.4],[17.5,18.4],[13.7,18.7],[19.3,18.7],[16.5,17.1]];P2.forEach(([x,y],i)=>{const k=Math.max(0,Math.min(1,(lt-.6-i*.35)/.6));if(k<=0)return;
+  box(x+.12,y-.05,22+k*8,.05,.05,12,'#d8dce8',1.3+k*.4);box(x+.09,y-.08,34+k*8,.11,.11,.6,'#f0e8ff',1.6+k*.5)})}
 // il trono nero: alto, con lo schienale a punte e una crepa viola
 function a3Trono(){return[[-.6,-.6,0,1.2,1.2,2,'#0c0814'],[-.5,-.5,2,1,1,5,'#120c1c'],[-.5,-.6,7,1,.25,26,'#0c0814'],[-.5,-.6,33,.18,.2,6,'#160e22'],[-.09,-.6,33,.18,.2,9,'#160e22'],[.32,-.6,33,.18,.2,6,'#160e22'],
   [-.6,-.5,7,.12,1,6,'#160e22'],[.48,-.5,7,.12,1,6,'#160e22'],[-.04,-.34,10,.08,.02,18,'#c8a8ff',1.5]]}
 // nei filmati dell'atto i personaggi in scena sono attori: quelli fermi nel palco con lo stesso nome non si disegnano
-const A3FILM=['a3_crepa','a3_raduno','a3_tommaso','a3_aldric','a3_ponti','a3_ugo','a3_vuoto','a3_rivela','a3_phobes','a3_dopo','a3_trono'];
+const A3FILM=['a3_crepa','a3_raduno','a3_tommaso','a3_aldric','a3_ponti','a3_ugo','a3_vuoto','a3_rivela','a3_malakar','a3_giuramento','a3_phobes','a3_dopo','a3_trono'];
 for(const id of A3FILM)for(const s of FILMS[id].L){const d=(s.act||[]).map(a=>a.n).filter(Boolean);if(d.length)s.drop=[...new Set([...(s.drop||[]),...d])]}
 /* ---- i titoli di coda ---- */
 const A3TIT=()=>[['h',T88('VOXELIA','VOXELIA')],['s',T88('Atto III · La guerra delle realtà','Act III · The War of Realities')],['g',''],

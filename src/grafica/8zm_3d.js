@@ -324,7 +324,7 @@ function d3Overlay(){g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.text
     const w=(e.boss||(e.b&&e.b.pt)?60:30)*clamp(14/q[2],.6,1.6);g.fillStyle='#000a';g.fillRect(q[0]-w/2,q[1],w,5);g.fillStyle=e.k==='pl'?'#44aaff':e.k==='tr'?'#4a8aff':e.enr?'#ff7a2a':'#ee3333';g.fillRect(q[0]-w/2,q[1],w*Math.max(0,e.hp/e.mx),5)}
   if(SET.dmg){g.font='bold 16px Georgia,serif';g.lineWidth=3;g.strokeStyle='#000';for(const p of pop){const q=d3Proj(p.x,p.y,48+(1-p.t)*24);if(!q)continue;g.globalAlpha=Math.min(1,p.t*2);g.fillStyle=p.c;if(typeof vxText==='function')vxText(p.s,q[0],q[1],1,1);else{g.strokeText(p.s,q[0],q[1]);g.fillText(p.s,q[0],q[1])}}g.globalAlpha=1}
   if(typeof partDraw==='function')partDraw();if(typeof sfxDraw==='function'&&false)sfxDraw();
-  if(SET.wasd&&IT&&!PM&&!(typeof TCH!=='undefined'&&TCH.on)){g.setTransform(DPR,0,0,DPR,0,0);const q=d3Proj(IT.px,IT.py,IT.k==='npc'?44:IT.k==='po'?40:20);if(q)keycap(q[0]+26,q[1],'R')}}
+  const k=interactionHint();if(k){g.setTransform(DPR,0,0,DPR,0,0);const q=d3Proj(IT.px,IT.py,IT.k==='npc'?44:IT.k==='po'?40:20);if(q)keycap(q[0]+26,q[1],k)}}
 
 /* ---- accendere e spegnere ---- */
 function d3Show(on){if(!D3.cv)return;const was=D3.act;D3.act=on?1:0;D3.cv.style.display=on?'block':'none';document.body.classList.toggle('v3d',!!on);if(was!==D3.act){d3Btn();if(!on&&started){g.setTransform(DPR,0,0,DPR,0,0)}}}

@@ -31,19 +31,37 @@ function twRI(rx,ry){const k=rx+','+ry;let I=TWRI.get(k);if(I)return I;const cit
   I={h:twHub(rx,ry),e:[[TWR,twEdgeY(rx,ry)],[0,twEdgeY(rx-1,ry)],[twEdgeX(rx,ry),TWR],[twEdgeX(rx,ry-1),0]],city,vil,gem:city&&twCityGem(rx,ry),dun:!vil&&twDun(rx,ry),lv:twLv(rx,ry)};
   TWRI.set(k,I);if(TWRI.size>5000)TWRI.delete(TWRI.keys().next().value);return I}
 /* ---- la mappa ---- */
-const TWM={cx:0,cy:0,z:64,sel:null,drag:null,tgt:new Set()};
-function twMapOpen(){const p=twP(String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;
+const TWM={cx:0,cy:0,z:64,sel:null,pick:false,drag:null,tgt:new Set()};
+function twMapOpen(){const p=twP(String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;TWM.pick=false;TWM.drag=null;
   edPanel('twmap',`<div class="twmw"><div class="twmh"><h3>🗺 Mappa del mondo</h3><span class="mu">${Object.keys(P.tw.vis).length} regioni esplorate</span></div>
+    <div class="twmpick"><button id="twmpick" type="button" aria-describedby="twmhelp" onclick="twMapPickAction()">${T88('Scegli regione','Select region')}</button>
+      <small id="twmhelp" hidden>${T88('Croce o levetta per scegliere, Conferma per mettere la bandierina e Indietro per uscire. Da tastiera: frecce, Invio ed Esc.','Use the D-pad or stick to select, Confirm to set a waypoint, and Back to leave selection. Keyboard: arrows, Enter, and Esc.')}</small></div>
     <div class="twmb"><div class="twmc"><canvas id="twmc" width="760" height="500"></canvas><div class="twmz"><button onclick="twMapZoom(1.25)" title="Avvicina">＋</button><button onclick="twMapZoom(.8)" title="Allontana">－</button><button onclick="twMapHome()" title="Centra su di te">◎</button></div></div>
     <aside id="twms" class="twms"></aside></div>
     <div class="twml"><span><i class="lg c"></i>Città</span><span><i class="lg v"></i>Villaggio</span><span><i class="lg d"></i>Dungeon</span><span><i class="lg s"></i>Contratto</span><span><i class="lg w"></i>Destinazione</span><span><i class="lg h"></i>Tu</span><span class="mu">Trascina per muoverti · rotellina per avvicinare · clic su una regione per la sua scheda</span></div>
     <button onclick="cl()">Chiudi</button></div>`);
   TWM.tgt=new Set();for(const C of P.ow.act){const s=owCur(C);if(s&&s.z){const tz=String(s.z).startsWith('twd_')?(twDG(s.z.split('@')[0])||{}).ent:s.z;if(tz)TWM.tgt.add(tz)}}
-  const c=$('twmc');c.onpointerdown=e=>{TWM.drag={x:e.clientX,y:e.clientY,cx:TWM.cx,cy:TWM.cy,m:0};c.setPointerCapture(e.pointerId)};
+  const c=$('twmc');c.onpointerdown=e=>{if(TWM.pick)twMapPick(false);TWM.drag={x:e.clientX,y:e.clientY,cx:TWM.cx,cy:TWM.cy,m:0};c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{const d=TWM.drag;if(!d)return;const r=c.getBoundingClientRect(),k=c.width/r.width,dx=(e.clientX-d.x)*k,dy=(e.clientY-d.y)*k;if(Math.abs(dx)+Math.abs(dy)>4)d.m=1;TWM.cx=d.cx-dx/TWM.z;TWM.cy=d.cy-dy/TWM.z;twMapDraw()};
   c.onpointerup=e=>{const d=TWM.drag;TWM.drag=null;if(d&&!d.m){const r=c.getBoundingClientRect(),k=c.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;TWM.sel=[Math.floor(TWM.cx+(x-c.width/2)/TWM.z),Math.floor(TWM.cy+(y-c.height/2)/TWM.z)];twMapSide();twMapDraw()}};
   c.onwheel=e=>{e.preventDefault();twMapZoom(e.deltaY<0?1.15:.87)};
   TWM.sel=[Math.floor(TWM.cx),Math.floor(TWM.cy)];twMapSide();twMapDraw();if(!TWM.raf)TWM.raf=requestAnimationFrame(twMapAnim)}
+// Il controller muove una regione alla volta solo in modalità selezione; zoom e altri pulsanti restano navigabili.
+const twMapPicking=()=>PM==='twmap'&&TWM.pick;
+function twMapPick(on){if(PM!=='twmap')return;TWM.pick=!!on;
+  $('twmpick').textContent=on?T88('Conferma destinazione','Confirm waypoint'):T88('Scegli regione','Select region');
+  $('twmhelp').hidden=!on;twMapDraw()}
+function twMapPickMove(dx,dy){if(!twMapPicking()||!TWM.sel)return;
+  const [rx,ry]=TWM.sel;TWM.sel=[rx+dx,ry+dy];TWM.cx=TWM.sel[0]+.5;TWM.cy=TWM.sel[1]+.5;twMapSide();twMapDraw()}
+function twMapWaypoint(k){P.tw.wp=k;twMapSide();twMapDraw();hud();save()}
+function twMapPickAction(){if(!twMapPicking()){twMapPick(true);return}
+  twMapPick(false);if(TWM.sel)twMapWaypoint(twK(...TWM.sel))}
+addEventListener('keydown',e=>{if(PM!=='twmap')return;
+  if(e.target.id==='twmpick'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)twMapPickAction();return}
+  if(!twMapPicking())return;
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!d&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();
+  if(d)twMapPickMove(...d);else twMapPick(false)},true);
 function twMapAnim(){TWM.raf=0;if(PM!=='twmap'||!$('twmc'))return;twMapDraw();TWM.raf=requestAnimationFrame(twMapAnim)}
 function twMapZoom(k){TWM.z=clamp(TWM.z*k,26,130);twMapDraw()}
 function twMapHome(){const p=twP(String(Zk).startsWith('tw:')?Zk:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;twMapDraw()}
@@ -86,7 +104,7 @@ function twMapDraw(){const c=$('twmc');if(!c)return;const q=c.getContext('2d'),W
     q.strokeStyle=`rgba(255,216,74,${1-pu})`;q.lineWidth=3;q.beginPath();q.arc(X,Y,8+pu*22,0,6.3);q.stroke();q.fillStyle='#ffd84a';q.strokeStyle='#2a1a0a';q.lineWidth=2;q.beginPath();q.arc(X,Y,7,0,6.3);q.fill();q.stroke();
     q.strokeStyle='#ffd84a';q.lineWidth=3;q.strokeRect(sx(p[0])+1.5,sy(p[1])+1.5,Z2-3,Z2-3)}
   // la regione scelta
-  if(TWM.sel){q.strokeStyle='#ffffff';q.lineWidth=2;q.setLineDash([5,4]);q.strokeRect(sx(TWM.sel[0])+3,sy(TWM.sel[1])+3,Z2-6,Z2-6);q.setLineDash([])}
+  if(TWM.sel){q.strokeStyle=TWM.pick?'#ffd84a':'#ffffff';q.lineWidth=TWM.pick?3:2;q.setLineDash([5,4]);q.strokeRect(sx(TWM.sel[0])+3,sy(TWM.sel[1])+3,Z2-6,Z2-6);q.setLineDash([])}
   // la rosa dei venti
   q.save();q.translate(W2-46,46);q.fillStyle='rgba(240,228,200,.85)';q.beginPath();q.arc(0,0,30,0,6.3);q.fill();q.strokeStyle='#5a3a1a';q.lineWidth=1.5;q.stroke();
   for(let i=0;i<4;i++){q.rotate(Math.PI/2);q.fillStyle=i===3?'#a8402f':'#5a3a1a';q.beginPath();q.moveTo(0,-24);q.lineTo(5,0);q.lineTo(-5,0);q.closePath();q.fill()}
@@ -102,7 +120,7 @@ function twMapSide(){const el=$('twms');if(!el||!TWM.sel)return;const[rx,ry]=TWM
     <p><span class="twdg" style="color:${danger[1]}">● ${danger[0]}</span></p><p class="mu">${kn===2?'Esplorata':kn?'Ai confini delle terre che conosci':'Nessuno te ne ha parlato'} · ${twDir(rx-here[0],ry-here[1])}</p>
     ${places.length?`<ul class="twmpl">${places.map(p=>`<li>${twEsc(p)}</li>`).join('')}</ul>`:''}
     ${cs.length?`<div class="twmct"><b>✦ Contratti qui</b>${cs.map(C=>`<div>${twEsc(C.ti)}<small>${twEsc(owStepTxt(C))}</small></div>`).join('')}</div>`:''}
-    ${P.tw.wp===k?`<button onclick="P.tw.wp=null;twMapSide();twMapDraw();hud()">✕ Togli la destinazione</button>`:`<button class="pri" onclick="P.tw.wp='${k}';twMapSide();twMapDraw();hud();save()">🚩 Imposta come destinazione</button>`}`}
+    ${P.tw.wp===k?`<button onclick="twMapWaypoint(null)">✕ Togli la destinazione</button>`:`<button class="pri" onclick="twMapWaypoint('${k}')">🚩 Imposta come destinazione</button>`}`}
 openMap=function(){if(twOn()){twMapOpen();return}_openMap716()};
 // arrivati alla destinazione, la bandierina si toglie
 const _load717m=load;load=function(k,from){_load717m(k,from);if(twOn()&&P.tw.wp&&Zk===P.tw.wp){P.tw.wp=null;banner('Destinazione raggiunta',ZZ.n,'mappa')}};
@@ -149,6 +167,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .twmsb{border-left:5px solid var(--bc);padding:2px 0 2px 9px;margin-bottom:6px}.twmsb b{display:block;font-size:16px;color:#ffe8b0}.twmsb small{opacity:.8}
 .twdg{font-weight:bold}.twmpl{margin:6px 0 6px 18px;padding:0}.twmct{border:1px solid #ffd84a55;border-radius:7px;padding:6px 8px;margin:6px 0;background:rgba(255,216,74,.06)}.twmct div{margin-top:4px}.twmct small{display:block;opacity:.8}
 .twms button{width:100%;margin-top:6px}.twms button.pri,.twk button.pri{border-color:#ffd84a!important;color:#ffd84a}
+.twmpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}.twmpick small{flex:1 1 190px}
 .twml{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;margin:8px 0}.lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid #2a1a0a}
 .lg.c{background:#e8dcc0}.lg.v{background:#a8402f}.lg.d{background:#6a6a70}.lg.s{background:#ffd84a}.lg.w{background:#c0392b}.lg.h{background:#ffd84a;border-radius:50%}
 @media (max-width:760px){.twmb{flex-direction:column}.twms{width:auto}}

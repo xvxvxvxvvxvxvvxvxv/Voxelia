@@ -1720,7 +1720,7 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
   if(out)nightDraw();
   if(SET.ultra&&!z.dg)grade(out&&NK<.5);
   sfxDraw();vfDraw();tourDraw();partDraw();ffDraw();bldLabDraw(etichette,world,insegne);
-  if(SET.wasd&&IT&&!PM&&!(typeof TCH!=='undefined'&&TCH.on)){g.setTransform(DPR,0,0,DPR,0,0);const[X,Y]=scr(IT.px,IT.py,IT.k==='npc'?26:IT.k==='po'?22:12);keycap(X+26*S,Y,'R')}}
+  const k=interactionHint();if(k){g.setTransform(DPR,0,0,DPR,0,0);const[X,Y]=scr(IT.px,IT.py,IT.k==='npc'?26:IT.k==='po'?22:12);keycap(X+26*S,Y,k)}}
 let MINIF=0;
 function mini(){if(!SET.mini||!MC)return;if(SET.fast!==0&&(++MINIF&1))return;const s=130/N;mm.clearRect(0,0,130,130);mm.drawImage(MC,0,0);
   for(const e of ents){if(e.k==='tc'||e.k==='cho'||e.k==='resx'||e.k==='ship'||e.k==='dead'||e.k==='figura')continue;mm.fillStyle=e.k==='tr'?'#5a9aff':e.k==='en'?(e.boss?'#ff00ff':'#ff4444'):e.k==='po'?'#44eeff':e.k==='ch'?'#ffaa33':e.k==='npc'?(e.qm?'#ffd84a':'#eeee99'):e.k==='shard'||e.k==='lore'?'#ffffff':'#dddddd';const r=e.boss||e.k==='po'?4:3;mm.fillRect(e.px*s-r/2,e.py*s-r/2,r,r)}
@@ -1799,8 +1799,13 @@ function ffDraw(){if(!FF.length)return;g.setTransform(S*DPR,0,0,S*DPR,(W/2-camX*
   for(const f of FF){g.globalAlpha=(Math.sin(f.ph)+1)/2*(fo?.8:.55)+.1;g.drawImage(sp,PX(f.x,f.y)-r,PY(f.x,f.y,f.z+Math.sin(f.ph*.6)*5)-r,2*r,2*r)}
   g.globalAlpha=1;g.globalCompositeOperation='source-over'}
 // tasto da premere per interagire con ciò che è vicino
-function keycap(x,y,k){g.fillStyle='rgba(16,19,26,.88)';g.strokeStyle='#f5b942';g.lineWidth=1.5;g.beginPath();if(g.roundRect)g.roundRect(x-10,y-10,20,20,4);else g.rect(x-10,y-10,20,20);g.fill();g.stroke();
-  g.fillStyle='#fff';g.font='bold 12px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(k,x,y+1);g.textBaseline='alphabetic'}
+function interactionHint(){
+  if(!IT||PM||(typeof TCH!=='undefined'&&TCH.on))return '';
+  return padInteractionHint()||(SET.wasd?keyName(kbOf('use')||'r'):'');
+}
+function keycap(x,y,k){g.font='bold 12px Georgia,serif';const w=Math.max(20,Math.ceil(g.measureText(k).width)+10);
+  g.fillStyle='rgba(16,19,26,.88)';g.strokeStyle='#f5b942';g.lineWidth=1.5;g.beginPath();if(g.roundRect)g.roundRect(x-w/2,y-10,w,20,4);else g.rect(x-w/2,y-10,w,20);g.fill();g.stroke();
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(k,x,y+1);g.textBaseline='alphabetic'}
 
 /* ================= cielo con nuvole voxel ================= */
 const SKY={town:['#3f84d4','#86bce8','#d9eef9'],arena:['#3f84d4','#86bce8','#d9eef9'],forest:['#4a92d6','#a3d3f0','#e2f3fa'],desert:['#3a7fc8','#9cc4e6','#f3e1b8'],peaks:['#4e6f94','#a9c0d8','#eaf0f6']};

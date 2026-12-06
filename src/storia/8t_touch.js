@@ -16,7 +16,7 @@ function touchBuild(){if($('tc'))return;const el=document.createElement('div');e
   el.innerHTML=`<div id="tjz"><div id="tjb"><div id="tjk"></div></div></div>
   ${B('t-area','esplosione','Colpo','big')}${B('t-lunge','pugnale','Affondo')}${B('t-dodge','vortice','Schiva')}${B('t-pot','pozione','Pozione')}
   <div id="tsk"></div>
-  <button id="t-use" class="tuse" hidden><img src="${icoU('mano')}" alt=""><b></b></button>
+  <button id="t-use" class="tuse" hidden><img src="${icoU('mano')}" alt=""><b></b><span class="t-use-key" hidden></span></button>
   <button id="t-menu" class="tmenu" aria-label="Menu"><img src="${ICON('zaino',3).u}" alt=""><b>Menu</b></button>
   <div id="tmn" hidden><div class="tmb"></div></div>`;
   document.body.appendChild(el);
@@ -89,7 +89,9 @@ function touchTick(){if(!TCH.on)return;const hide=!started||PM||document.body.cl
   const pn2=$('t-potn');if(pn2&&pn2.textContent!==String(P.pot))pn2.textContent=P.pot;$('t-pot').classList.toggle('dis',P.pot<=0);
   touchSkills();
   const u=$('t-use'),e=typeof IT!=='undefined'?IT:null;if(e!==TCH.lastIT){TCH.lastIT=e;if(!e)u.hidden=true;else{const d=TUSE[e.k]||['Usa','mano'];u.hidden=false;u.querySelector('img').src=icoU(d[1]);
-      u.querySelector('b').textContent=d[0]+(e.n&&e.k!=='dr'?' · '+String(e.n).split(' · ')[0].slice(0,22):'')}}}
+      u.querySelector('b').textContent=d[0]+(e.n&&e.k!=='dr'?' · '+String(e.n).split(' · ')[0].slice(0,22):'')}}
+  const cap=u.querySelector('.t-use-key'),k=e?padInteractionHint():'';
+  if(cap.textContent!==k)cap.textContent=k;cap.hidden=!k}
 setInterval(touchTick,100);
 
 // zoom con due dita sulla mappa del gioco
@@ -145,6 +147,7 @@ ${[['move','#tjz'],['atk','#t-area'],['lunge','#t-lunge'],['dodge','#t-dodge'],[
 .tuse{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(196px * var(--s) + env(safe-area-inset-bottom,0px));max-width:min(62vw,300px);display:flex;align-items:center;gap:6px;padding:6px 14px 6px 8px;border-radius:24px;
   background:linear-gradient(180deg,#4cd07a,#2a8a4a);border:2px solid #c8ffd8;color:#fff;font:bold calc(14px * var(--s)) Georgia,serif;box-shadow:0 4px 0 #0f4a24,0 8px 16px #0007;animation:tuse .25s ease-out}
 .tuse img{width:calc(24px * var(--s));height:calc(24px * var(--s));image-rendering:pixelated;flex-shrink:0}.tuse b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0008}
+.t-use-key{flex:none;padding:2px 6px;border:1px solid #c8ffd8;border-radius:6px;background:#0f4a24;font-size:calc(11px * var(--s));white-space:nowrap}
 .tuse[hidden]{display:none}@keyframes tuse{from{transform:scale(.7);opacity:0}}
 body.touch #tsk:not(:empty)~.tuse{right:calc(78px * var(--s) + env(safe-area-inset-right,0px))}
 .tmenu{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(58px * var(--s));height:calc(58px * var(--s));border-radius:14px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;

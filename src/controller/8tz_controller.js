@@ -120,8 +120,8 @@ function padDefault(){const C=padCands();if(!C.length){padFocus(null);return}
   // prima la scheda scelta, poi il primo pulsante vero (non una scritta cliccabile, non la ✕) in ordine di lettura
   const ord=C.slice().sort((a,b)=>(Math.abs(a.r.top-b.r.top)>8?a.r.top-b.r.top:a.r.left-b.r.left));
   const skip=c=>c.el.id==='devbtn'||c.el.matches('.stx,[aria-label="Chiudi"],[aria-label="Close"]');
-  const pick=C.find(c=>c.el.matches('[autofocus],[aria-selected="true"]'))||ord.find(c=>c.el.tagName==='BUTTON'&&!skip(c))||ord.find(c=>!skip(c))||ord[0];padFocus(pick.el)}
-function padMove(dx,dy){const f=PAD.f;
+  const pick=C.find(c=>c.el.id==='twmpick'||c.el.matches('[autofocus],[aria-selected="true"]'))||ord.find(c=>c.el.tagName==='BUTTON'&&!skip(c))||ord.find(c=>!skip(c))||ord[0];padFocus(pick.el)}
+function padMove(dx,dy){if(PM==='twmap'&&twMapPicking()){twMapPickMove(dx,dy);return}const f=PAD.f;
   // cursori e menu a tendina: destra e sinistra cambiano il valore
   if(f&&dx&&!dy&&f.matches('input[type=range]')){const st=+f.step||((+f.max-+f.min)/20)||1;f.value=clamp(+f.value+dx*st,+f.min,+f.max);f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));return}
   if(f&&dx&&!dy&&f.tagName==='SELECT'){const n=clamp(f.selectedIndex+dx,0,f.options.length-1);if(n!==f.selectedIndex){f.selectedIndex=n;f.dispatchEvent(new Event('change',{bubbles:true}))}return}
@@ -169,6 +169,10 @@ function padHud(on){
 const PAD_TOUCH=['atk','lunge','dodge','pot','sk1','sk2','sk3','sk4'];
 function padHas(g,id){const k=padOf(id);if(!k)return false;
   const i=+k.slice(1).replace(/[+udlr-]$/,'');return k[0]==='b'?!!g.buttons?.[i]:Number.isFinite(g.axes?.[i])}
+function padInteractionHint(){
+  if(!INP.o.on||!PAD.g||!document.body.classList.contains('pad')||!padHas(PAD.g,'use'))return '';
+  return padGlyph(padOf('use'));
+}
 function padScreen(g){
   const enabled=!!(g&&INP.o.on),quick=enabled&&padHas(g,'menu')&&padHas(g,'ok');
   document.body.classList.toggle('pad-quick',quick);
@@ -219,7 +223,7 @@ function padLoop(n){requestAnimationFrame(padLoop);const dt=Math.min(.05,padT0?(
     // levetta destra: scorre la finestra
     const[,ry]=padStick(g,true);if(ry){const sp=(PAD.f&&padScroller(PAD.f))||padScroller(document.elementFromPoint(innerWidth/2,innerHeight/2));if(sp)sp.scrollTop+=ry*900*dt}
     if(ed('ok'))padPress();
-    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else if(padVis('tmn'))touchMenu(0);else{vKey('Escape',true);vKey('Escape',false)}}
+    if(ed('back')||ed('pause')){if(PAD.hud)padHud(0);else if(PM==='twmap'&&twMapPicking())twMapPick(false);else if(padVis('tmn'))touchMenu(0);else{vKey('Escape',true);vKey('Escape',false)}}
     // nei minigiochi di testo (scavo, pesca…) non serve altro; nei dialoghi i numeri delle risposte restano coi tasti
   }else{
     for(const a of PADA){if(padUI(a.id))continue;

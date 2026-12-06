@@ -103,7 +103,17 @@ function pvRenNo(){PV.ren=null;pn('pets')}
   h3.insertAdjacentHTML('afterend',`<details class="pvinc"><summary>✨ Le varianti: il piccolo può nascere con una di queste (una volta su due circa)</summary><div class="pvl">${L.map(V=>`<span style="--c:${PVT[V.r].c}"><b>${V.i} ${esc(V.n)}</b><small>${PVT[V.r].n} · +${Math.round(PVT[V.r].b*100)}% attacco · ${esc(V.d)}</small></span>`).join('')}</div><p class="x43t">Se un genitore ha una variante, la passa al piccolo una volta su quattro; se ce l'hanno tutti e due uguale, una volta su due.</p></details>`)}}
 // ---- lo scambio dei compagni ----
 const pvTrPet=id=>P.pets&&P.pets.find(p=>p.id===id);
-function pvPackPet(p){const o={id:String(p.id).slice(0,16),t:String(p.t).slice(0,60),n:String(p.n).slice(0,22),lv:p.lv|0,xp:Math.max(0,Math.round(p.xp||0))};if(pvOk(p.vr)){o.vr=p.vr;o.vh=p.vh|0}if(String(p.t).startsWith('x47.'))o.xd=pvDefs(p.t);return o}
+function pvCopyTraining(p,o){
+  if(ELK55.includes(p.el)){o.el=p.el;o.elv=petElLv(p)}
+  if(SZ55.some(([size])=>size===p.sz55))o.sz55=p.sz55;
+  if(p.up55)o.up55={a:upN(p,'a'),v:upN(p,'v'),s:upN(p,'s')};
+  for(const k of ['fm55','cm55'])if(p[k]&&pvType(p[k]))o[k]=p[k]
+}
+function pvPackPet(p){const o={id:String(p.id).slice(0,16),t:String(p.t).slice(0,60),n:String(p.n).slice(0,22),lv:p.lv|0,xp:Math.max(0,Math.round(p.xp||0))};
+  if(pvOk(p.vr)){o.vr=p.vr;o.vh=p.vh|0}
+  pvCopyTraining(p,o);
+  for(const type of [p.t,o.fm55,o.cm55])if(type&&type.startsWith('x47.'))o.xd=pvDefs(type,o.xd);
+  return o}
 const pvPetRow=(p,btn)=>`<div class="it"><span>🐾 <b>${esc(p.n)}</b> ${pvTag(p.vr)} <span class="mu">livello ${p.lv|0}${E[p.t]&&E[p.t].n?' · '+esc(String(E[p.t].n).replace(/^[^A-Za-zÀ-ÿ]+/,'')):''}</span></span>${btn?`<span>${btn}</span>`:''}</div>`;
 {const h0=tradeHTML;tradeHTML=function(){let h=h0();const T=NET.tr;if(!T||!h)return h;T.mine.pe=Array.isArray(T.mine.pe)?T.mine.pe.filter(id=>pvTrPet(id)):[];const you=T.you||{},th=T.them||{};
   const yp=Array.isArray(you.pe)?you.pe:[],tp=Array.isArray(th.pe)?th.pe:[];if(!domOn()&&!tp.length)return h;
@@ -119,9 +129,9 @@ function pvTrRem(id){const T=NET.tr;if(!T)return;T.mine.pe=(T.mine.pe||[]).filte
 {const d0=trDone;trDone=function(m){try{pvTrDone(m)}catch(e){console.warn('scambio compagni',e)}d0(m)}}
 function pvTrDone(m){const give=m.give||{},get=m.get||{},gp=Array.isArray(give.pe)?give.pe:[],rp=Array.isArray(get.pe)?get.pe:[];if(!gp.length&&!rp.length)return;domFix();
   for(const q of gp){const i=P.pets.findIndex(p=>p.id===q.id);if(i<0)continue;if(DOM.pet&&DOM.pet.p===P.pets[i])domDismiss(1);P.pets.splice(i,1);if(P.pet===i)P.pet=null;else if(P.pet!=null&&P.pet>i)P.pet--}
-  let n=0;for(const q of rp){if(!q||!q.t)continue;let tk=String(q.t);if(tk.startsWith('x47.')&&q.xd&&typeof q.xd==='object'){P.x47=P.x47||{};for(const id in q.xd)if(!P.x47[id])P.x47[id]=q.xd[id];x47Reg()}
+  let n=0;for(const q of rp){if(!q||!q.t)continue;let tk=String(q.t);if(q.xd&&typeof q.xd==='object'){P.x47=P.x47||{};for(const id in q.xd)if(!P.x47[id])P.x47[id]=q.xd[id];x47Reg()}
     if(!pvType(tk))continue;const p={id:uid(),t:tk,n:String(q.n||'Compagno').replace(/[<>]/g,'').slice(0,22),lv:clamp(q.lv|0,1,40),xp:Math.max(0,q.xp|0),hp:0,bd:typeof gDay==='function'?gDay():0};
-    if(pvOk(q.vr)){p.vr=q.vr;p.vh=clamp(q.vh|0,0,359)}p.hp=domStats(p).mx;P.pets.push(p);P.bst[tk]=(P.bst[tk]|0)+1;n++}
+    if(pvOk(q.vr)){p.vr=q.vr;p.vh=clamp(q.vh|0,0,359)}pvCopyTraining(q,p);p.hp=domStats(p).mx;P.pets.push(p);P.bst[tk]=(P.bst[tk]|0)+1;n++}
   if(n)setTimeout(()=>{msg('Hai ricevuto '+n+(n>1?' compagni':' compagno')+' (tasto N)'+(P.pets.length>domMax()?': la stalla è oltre il limite, libera un posto':''));if(cineOK())sparks(P.px,P.py,20,['#7aff8a','#ffffff'],90)},1600);save()}
 // ---- il profilo di un eroe: anche i suoi compagni ----
 {const m0=myProf;myProf=function(){const o=m0();try{if(Array.isArray(P.pets)&&P.pets.length)o.cp=P.pets.slice(0,16).map((p,i)=>[pvLabel(p).slice(0,40),p.lv|0,pvOk(p.vr)?p.vr:'',i===P.pet?1:0])}catch(e){}return o}}

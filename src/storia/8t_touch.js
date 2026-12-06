@@ -65,7 +65,9 @@ function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
 const TMENU=[['zaino','Zaino',()=>tog('inv')],['pergamena','Missioni',()=>tog('q')],['libro','Diario',()=>tog('dia')],['mappa','Mappa',()=>openMap()],
   ['pennello','Aspetto',()=>openLook()],['trofeo','Classifica',()=>tog('lb')],['gente','Giocatori',()=>tog('who')],['speech','Chat',()=>touchChat(1)],['ingranaggio','Opzioni',()=>openSet()]];
 function touchMenu(on,pad=false){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
-    const L=pad&&typeof a3Ph==='function'&&a3Ph()?[...TMENU,['frammento','Phobes',()=>a3PhobesUsa()]]:TMENU;
+    const L=[...TMENU];
+    if(typeof twOn==='function'&&twOn())L.push(['pergamena','Tomorrow',twRapido]);
+    if(pad&&typeof a3Ph==='function'&&a3Ph())L.push(['frammento','Phobes',()=>a3PhobesUsa()]);
     b.innerHTML=L.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
     b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);L[+x.dataset.i][2]()})}
   m.hidden=!on;document.body.classList.toggle('tmenu-on',!!on)}

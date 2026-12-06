@@ -32,7 +32,13 @@ function carGo(){const S=P.tw.set,to=CAR.to,r=CAR.r,n=Math.min(CAR.n,P.res[r]|0)
   carList().push(C);setLog(S,'Partita una carovana per '+carName(to)+': '+n+' '+(RESN[r]||r).toLowerCase());jingle([60,64,67],.1,'triangle');msg('La carovana è partita per '+carName(to)+(CAR.esc?' con la scorta':''));save();hud();pn('regno')}
 // il viaggio, l'assalto e l'arrivo (in tempo vero: le carovane viaggiano anche mentre non giochi)
 function carTick(){if(typeof twOn!=='function'||!twOn()||!P.tw)return;const now=Date.now();let ch=0;
-  for(const C of carList()){if(C.done)continue;const A=C.atk;
+  if(acquaInPiazza()&&acquaStato())acquaAggiornaVasca();
+  for(const C of carList()){if(C.done)continue;
+    if(C.civica==='acqua'){
+      if(!NET.code&&now>=C.t0+C.dur&&acquaConsegna(C))ch=1;
+      continue;
+    }
+    const A=C.atk;
     if(A&&A.st==='wait'&&now>=A.at){if(C.esc){A.st='won';msg('La scorta della carovana per '+carName(C.tk)+' ha respinto i banditi');ch=1}else{A.st='live';A.until=now+180000;banner('🐫 Carovana assalita!','I banditi la attaccano a '+carName(A.k)+': hai 3 minuti per difenderla (M per la mappa)','spade');tone(120,.4,'sawtooth',.06);ch=1}}
     if(A&&A.st==='live'){if(Zk===A.k)carFight(C);if(now>A.until){A.st='lost';C.n=Math.ceil(C.n/2);const S=csSets().find(s=>s.k===C.fk);if(S)setLog(S,'I banditi hanno preso metà del carico della carovana per '+carName(C.tk));msg('Troppo tardi: i banditi hanno preso metà del carico');ch=1}}
     if(now>=C.t0+C.dur&&!(A&&A.st==='live')){C.done=1;ch=1;const S=csSets().find(s=>s.k===C.fk),T=csSets().find(s=>s.k===C.tk);

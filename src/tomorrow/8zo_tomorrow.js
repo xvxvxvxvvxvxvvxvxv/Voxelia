@@ -31,13 +31,13 @@ const twF=(x,y,s)=>twV(x,y,s)*.6+twV(x*2.1,y*2.1,s+1)*.28+twV(x*4.3,y*4.3,s+2)*.
 /* ---- biomi, livello, luoghi ---- */
 const TWBT={prato:'forest',bosco:'forest',deserto:'desert',neve:'peaks',cenere:'peaks'};
 const TWBN={prato:'Prati',bosco:'Boschi',deserto:'Dune',neve:'Vette',cenere:'Lande di cenere'};
-function twBio(rx,ry){if(!rx&&!ry)return'prato';const T=twF(rx/5.5,ry/5.5,11),Wt=twF(rx/4.5,ry/4.5,23),dd=Math.hypot(rx,ry);
+function twBio(rx,ry){if(STAGIONE.partita){const r=STAGIONE.partita.regole;return (!rx&&!ry)||stagioneOrigine(rx,ry)?r.borghi:r.bioma}if(!rx&&!ry)return'prato';const T=twF(rx/5.5,ry/5.5,11),Wt=twF(rx/4.5,ry/4.5,23),dd=Math.hypot(rx,ry);
   if(dd>3.5&&twF(rx/3.2,ry/3.2,41)>.68)return'cenere';if(T<.36)return'neve';if(T>.62&&Wt<.52)return'deserto';if(Wt>.53)return'bosco';return'prato'}
 const twLv=(rx,ry)=>1+Math.floor(Math.hypot(rx,ry)*1.25);
 // le città: la prima a due regioni dalla partenza, poi rare; i villaggi più spessi. Una città conta anche come villaggio.
 let TWC1=null,TWC1S=null;const twCity1=()=>{const s=twSeed();if(TWC1S===s)return TWC1;let b=null,bh=2;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){if(Math.max(Math.abs(x),Math.abs(y))!==2)continue;const h=twI(x,y,107);if(h<bh){bh=h;b=[x,y]}}TWC1S=s;return TWC1=b};
-const twCity=(rx,ry)=>{const c=twCity1();if(c&&c[0]===rx&&c[1]===ry)return true;return Math.max(Math.abs(rx),Math.abs(ry))>=4&&twI(rx,ry,109)<.05};
-const twVil=(rx,ry)=>(!rx&&!ry)||twCity(rx,ry)||(Math.max(Math.abs(rx),Math.abs(ry))>=2&&twI(rx,ry,101)<.13);
+const twCity=(rx,ry)=>{if(STAGIONE.partita)return stagioneOrigine(rx,ry);const c=twCity1();if(c&&c[0]===rx&&c[1]===ry)return true;return Math.max(Math.abs(rx),Math.abs(ry))>=4&&twI(rx,ry,109)<.05};
+const twVil=(rx,ry)=>(!rx&&!ry)||twCity(rx,ry)||(!STAGIONE.partita&&Math.max(Math.abs(rx),Math.abs(ry))>=2&&twI(rx,ry,101)<.13);
 const twDun=(rx,ry)=>!twVil(rx,ry)&&((rx===1&&ry===0)||twI(rx,ry,103)<.38);
 const twEnc=n=>n<0?'m'+(-n):''+n,twDec=s=>s[0]==='m'?-(+s.slice(1)):+s;
 const twDid=(rx,ry)=>'twd_'+twEnc(rx)+'_'+twEnc(ry);
@@ -48,7 +48,7 @@ const TWP1=['Vel','Mor','Ast','Kael','Ith','Sar','Or','Lum','Drav','Nyx','Thal',
 const TWP2=['a','e','i','o','ae','ia','u','','ar','en'];const TWP3=['ris','dan','thil','gor','wyn','mir','vane','nar','kesh','lith','dor','rax','mund','sel','mora','thas'];
 const twProp=r=>{const p=TWP1[Math.floor(r()*TWP1.length)]+TWP2[Math.floor(r()*TWP2.length)]+TWP3[Math.floor(r()*TWP3.length)];return p[0].toUpperCase()+p.slice(1)};
 const twVilName=(rx,ry)=>{const r=twRnd('vn',rx,ry),a=TWV1[Math.floor(r()*TWV1.length)],b=TWV2[Math.floor(r()*TWV2.length)];return r()<.5?a+b:a+' '+b[0].toUpperCase()+b.slice(1)};
-function twName(rx,ry){if(twVil(rx,ry))return twVilName(rx,ry);const r=twRnd('rn',rx,ry),b=twBio(rx,ry);return TWBN[b]+' di '+twProp(r)}
+function twName(rx,ry){if(STAGIONE.partita){if(!rx&&!ry)return STAGIONE.partita.regole.base;if(stagioneOrigine(rx,ry))return STAGIONE.partita.regole.origine}if(twVil(rx,ry))return twVilName(rx,ry);const r=twRnd('rn',rx,ry),b=twBio(rx,ry);return TWBN[b]+' di '+twProp(r)}
 
 /* ---- le specie: varianti dei mostri del regno, con colori, taglia, forza e nome propri ---- */
 const TWEP=['delle Ceneri','di Brina','del Vespro','delle Paludi','di Ossidiana','dei Rovi','della Notte','di Sangue','delle Rovine','del Vento','d\'Ambra','di Pietra','del Crepuscolo','dei Cristalli','delle Maree','del Sole Nero','di Ruggine','dell\'Abisso','delle Lucciole','di Cenere Viva','del Tuono','delle Nebbie','di Giada','del Lutto'];

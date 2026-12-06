@@ -57,7 +57,7 @@ table.lb{width:100%;border-collapse:collapse}table.lb td,table.lb th{padding:3px
 .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
 .mpan{background:rgba(10,14,30,.78);backdrop-filter:blur(5px);border:1px solid #f5b94255;border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px #0006}
 .mpan h3{margin:0 0 10px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#f5b942;display:flex;align-items:center;gap:6px}
-.hrow{display:flex;gap:12px;align-items:center}#mport{width:110px;height:140px;flex-shrink:0;background:radial-gradient(circle at 50% 60%,#3a4870,#141826);border-radius:6px;border:1px solid #f5b94244}
+.hrow{display:flex;gap:12px;align-items:center}.mport{width:110px;height:140px;flex-shrink:0;background:radial-gradient(circle at 50% 60%,#3a4870,#141826);border-radius:6px;border:1px solid #f5b94244}
 .hfld{flex:1;display:flex;flex-direction:column;gap:6px}.hfld label{font-size:11px;color:#c8cede;letter-spacing:.5px}
 .mbtn,.mfoot button,.dcard{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;margin:8px 0 0;transition:transform .15s,background .15s,box-shadow .15s}
 .mbtn small,.mfoot small,.dcard small{display:block;opacity:.75;font-size:12px;line-height:1.35}.mbtn img,.mfoot img{width:24px;height:24px;flex-shrink:0}
@@ -178,7 +178,7 @@ body.hudedit #qt{min-width:150px;min-height:30px}
 <div id="msel"><button class="mode" onclick="mode('story')"><b>📜 Modalità Storia</b><small>Il Regno Perduto: crea il tuo eroe, scegli la difficoltà, rivivi il prologo e riunisci la Corona di Voxel.</small></button><button class="mode parco" onclick="mode('parco')"><i class="nw">NUOVO</i><b>🎡 Parco giochi</b><small>Voxelia Studio: costruisci i tuoi mondi con mappe, personaggi, dialoghi, missioni, armi, musiche e cinematiche, e giocali.</small></button><button class="mode mondi" onclick="mbOpen()"><i class="nw2">NUOVO</i><b>🌐 Mondi della community</b><small>Gioca ai mondi creati dagli altri giocatori, dai le stelle, commenta e pubblica i tuoi. I più giocati del momento finiscono in evidenza.</small></button></div>
 <div id="mstory" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><p class="lore mslore">Il Re Lich Malakar ha spezzato la Corona di Voxel in sei frammenti. Esplora Aldoria, accetta missioni, conquista sette dungeon che rinascono a ogni vittoria e sfida gli altri eroi nel Colosseo.</p><div class="mgrid">
 <section class="mpan mhero" aria-label="Il tuo eroe"><h3><img class="hi" data-i="corona" width="20" alt=""> Il tuo eroe</h3>
-<div class="hrow"><canvas id="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="nm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="rc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
+<div class="hrow"><canvas id="mport" class="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="nm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="rc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
 <button class="mbtn" onclick="openLook()"><img data-i="pennello" width="24" alt=""><span><b>Aspetto dell'eroe</b><small>Pelle, capelli, occhi, barba, vestiti, mantello e corporatura.</small></span></button>
 <p class="mnote">Multigiocatore: chi usa lo stesso codice entra nello stesso mondo. Arena, classifica e scambi richiedono il server (node server.js).</p>
 <div id="cont"></div></section>
@@ -190,6 +190,19 @@ body.hudedit #qt{min-width:150px;min-height:30px}
 <button class="dcard d3" onclick="newGame(3)"><img data-i="teschio" width="32" alt=""><b>Incubo</b><small>HP ×2,2, danni ×2. Morte permanente: se cadi, il salvataggio viene cancellato.</small></button>
 </div></section></div>
 <div class="mfilm"><button class="mbtn" onclick="playIntro()"><img data-i="pergamena" width="24" alt=""><span><b>Prologo</b><small>La storia della Corona di Voxel, raccontata dall'inizio</small></span></button><button class="mbtn" onclick="filmMenu()"><img data-i="libro" width="24" alt=""><span><b>Scene della storia</b><small>Rivedi i filmati che hai già sbloccato giocando</small></span></button></div></div>
+<div id="mow" hidden>
+<button class="mback" onclick="mode('')">← Torna alle modalità</button>
+<p class="lore mslore">Esplora le terre procedurali di Tomorrow, accetta contratti nei borghi e scopri come cambiano con le tue scelte.</p>
+<div class="mgrid">
+<section class="mpan mhero" aria-label="Il tuo eroe"><h3><img class="hi" data-i="corona" width="20" alt=""> Il tuo eroe</h3>
+<div class="hrow"><canvas class="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="ownm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="owrc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
+<button class="mbtn" onclick="openLook()"><img data-i="pennello" width="24" alt=""><span><b>Aspetto dell'eroe</b><small>Pelle, capelli, occhi, barba, vestiti, mantello e corporatura.</small></span></button>
+<p class="mnote">Multigiocatore: usa lo stesso codice dei tuoi amici per entrare nella loro stanza sul server Voxelia.</p>
+<div id="owcont"></div><div id="owtransfer"></div></section>
+<section class="mpan mnew" aria-label="Nuova partita"><h3><img class="hi" data-i="spade" width="20" alt=""> Nuova partita</h3>
+<div class="dgrid" id="owdifficulty"></div></section></div>
+<div class="mfilm" id="owextras"><button class="mbtn" onclick="twFilmAgain()"><img data-i="pergamena" width="24" alt=""><span><b>Il reset dell'universo</b><small>Rivedi il filmato di Tomorrow</small></span></button></div>
+<div id="stagione-menu"></div></div>
 <div id="mdim" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🌀 Voxelia Dimension</h3><p class="lore">Una notte, nella Foresta di Elmwood, una cabina blu è apparsa dal nulla. Chi entra viene trascinato attraverso il tempo...</p><div class="dgrid" id="mdimb"></div><p class="mnote">Il nome scritto nella Modalità Storia vale anche qui. Il viaggio si salva a parte e non tocca la tua partita della storia.</p></section></div>
 <div id="mparco" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🎡 Parco giochi · Voxelia Studio</h3><p class="lore">Crea il tuo mondo con tutto ciò che c'è in Voxelia: terreni, muri, case, arredi, personaggi, nemici e boss. Scrivi dialoghi a scelte, missioni, armi con effetti speciali, musiche e cinematiche. Poi giocalo, pubblicalo nei Mondi della community o regalalo a un amico con un file.</p><div id="mparcob"></div><p class="mnote">I mondi si salvano in questo browser. Esportali in un file per non perderli. Il nome scritto nella Modalità Storia vale anche qui.</p></section></div>
 <nav class="mfoot" aria-label="Altre opzioni">

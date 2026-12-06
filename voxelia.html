@@ -57,7 +57,7 @@ table.lb{width:100%;border-collapse:collapse}table.lb td,table.lb th{padding:3px
 .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
 .mpan{background:rgba(10,14,30,.78);backdrop-filter:blur(5px);border:1px solid #f5b94255;border-radius:6px;padding:14px 16px;box-shadow:0 10px 30px #0006}
 .mpan h3{margin:0 0 10px;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#f5b942;display:flex;align-items:center;gap:6px}
-.hrow{display:flex;gap:12px;align-items:center}#mport{width:110px;height:140px;flex-shrink:0;background:radial-gradient(circle at 50% 60%,#3a4870,#141826);border-radius:6px;border:1px solid #f5b94244}
+.hrow{display:flex;gap:12px;align-items:center}.mport{width:110px;height:140px;flex-shrink:0;background:radial-gradient(circle at 50% 60%,#3a4870,#141826);border-radius:6px;border:1px solid #f5b94244}
 .hfld{flex:1;display:flex;flex-direction:column;gap:6px}.hfld label{font-size:11px;color:#c8cede;letter-spacing:.5px}
 .mbtn,.mfoot button,.dcard{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:10px 12px;margin:8px 0 0;transition:transform .15s,background .15s,box-shadow .15s}
 .mbtn small,.mfoot small,.dcard small{display:block;opacity:.75;font-size:12px;line-height:1.35}.mbtn img,.mfoot img{width:24px;height:24px;flex-shrink:0}
@@ -178,7 +178,7 @@ body.hudedit #qt{min-width:150px;min-height:30px}
 <div id="msel"><button class="mode" onclick="mode('story')"><b>📜 Modalità Storia</b><small>Il Regno Perduto: crea il tuo eroe, scegli la difficoltà, rivivi il prologo e riunisci la Corona di Voxel.</small></button><button class="mode parco" onclick="mode('parco')"><i class="nw">NUOVO</i><b>🎡 Parco giochi</b><small>Voxelia Studio: costruisci i tuoi mondi con mappe, personaggi, dialoghi, missioni, armi, musiche e cinematiche, e giocali.</small></button><button class="mode mondi" onclick="mbOpen()"><i class="nw2">NUOVO</i><b>🌐 Mondi della community</b><small>Gioca ai mondi creati dagli altri giocatori, dai le stelle, commenta e pubblica i tuoi. I più giocati del momento finiscono in evidenza.</small></button></div>
 <div id="mstory" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><p class="lore mslore">Il Re Lich Malakar ha spezzato la Corona di Voxel in sei frammenti. Esplora Aldoria, accetta missioni, conquista sette dungeon che rinascono a ogni vittoria e sfida gli altri eroi nel Colosseo.</p><div class="mgrid">
 <section class="mpan mhero" aria-label="Il tuo eroe"><h3><img class="hi" data-i="corona" width="20" alt=""> Il tuo eroe</h3>
-<div class="hrow"><canvas id="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="nm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="rc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
+<div class="hrow"><canvas id="mport" class="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="nm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="rc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
 <button class="mbtn" onclick="openLook()"><img data-i="pennello" width="24" alt=""><span><b>Aspetto dell'eroe</b><small>Pelle, capelli, occhi, barba, vestiti, mantello e corporatura.</small></span></button>
 <p class="mnote">Multigiocatore: chi usa lo stesso codice entra nello stesso mondo. Arena, classifica e scambi richiedono il server (node server.js).</p>
 <div id="cont"></div></section>
@@ -190,6 +190,19 @@ body.hudedit #qt{min-width:150px;min-height:30px}
 <button class="dcard d3" onclick="newGame(3)"><img data-i="teschio" width="32" alt=""><b>Incubo</b><small>HP ×2,2, danni ×2. Morte permanente: se cadi, il salvataggio viene cancellato.</small></button>
 </div></section></div>
 <div class="mfilm"><button class="mbtn" onclick="playIntro()"><img data-i="pergamena" width="24" alt=""><span><b>Prologo</b><small>La storia della Corona di Voxel, raccontata dall'inizio</small></span></button><button class="mbtn" onclick="filmMenu()"><img data-i="libro" width="24" alt=""><span><b>Scene della storia</b><small>Rivedi i filmati che hai già sbloccato giocando</small></span></button></div></div>
+<div id="mow" hidden>
+<button class="mback" onclick="mode('')">← Torna alle modalità</button>
+<p class="lore mslore">Esplora le terre procedurali di Tomorrow, accetta contratti nei borghi e scopri come cambiano con le tue scelte.</p>
+<div class="mgrid">
+<section class="mpan mhero" aria-label="Il tuo eroe"><h3><img class="hi" data-i="corona" width="20" alt=""> Il tuo eroe</h3>
+<div class="hrow"><canvas class="mport" width="110" height="140" aria-label="Anteprima dell'eroe"></canvas><div class="hfld"><label>Nome<input id="ownm" maxlength="14" placeholder="Il tuo nome da eroe"></label><label>Codice stanza<input id="owrc" maxlength="16" placeholder="Vuoto = da solo"></label></div></div>
+<button class="mbtn" onclick="openLook()"><img data-i="pennello" width="24" alt=""><span><b>Aspetto dell'eroe</b><small>Pelle, capelli, occhi, barba, vestiti, mantello e corporatura.</small></span></button>
+<p class="mnote">Multigiocatore: usa lo stesso codice dei tuoi amici per entrare nella loro stanza sul server Voxelia.</p>
+<div id="owcont"></div><div id="owtransfer"></div></section>
+<section class="mpan mnew" aria-label="Nuova partita"><h3><img class="hi" data-i="spade" width="20" alt=""> Nuova partita</h3>
+<div class="dgrid" id="owdifficulty"></div></section></div>
+<div class="mfilm" id="owextras"><button class="mbtn" onclick="twFilmAgain()"><img data-i="pergamena" width="24" alt=""><span><b>Il reset dell'universo</b><small>Rivedi il filmato di Tomorrow</small></span></button></div>
+<div id="stagione-menu"></div></div>
 <div id="mdim" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🌀 Voxelia Dimension</h3><p class="lore">Una notte, nella Foresta di Elmwood, una cabina blu è apparsa dal nulla. Chi entra viene trascinato attraverso il tempo...</p><div class="dgrid" id="mdimb"></div><p class="mnote">Il nome scritto nella Modalità Storia vale anche qui. Il viaggio si salva a parte e non tocca la tua partita della storia.</p></section></div>
 <div id="mparco" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🎡 Parco giochi · Voxelia Studio</h3><p class="lore">Crea il tuo mondo con tutto ciò che c'è in Voxelia: terreni, muri, case, arredi, personaggi, nemici e boss. Scrivi dialoghi a scelte, missioni, armi con effetti speciali, musiche e cinematiche. Poi giocalo, pubblicalo nei Mondi della community o regalalo a un amico con un file.</p><div id="mparcob"></div><p class="mnote">I mondi si salvano in questo browser. Esportali in un file per non perderli. Il nome scritto nella Modalità Storia vale anche qui.</p></section></div>
 <nav class="mfoot" aria-label="Altre opzioni">
@@ -4063,7 +4076,7 @@ function wsUrl(){const s=!window.GAME_WS&&window.GAME_SRV;if(s){try{const u=new 
   return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws'}
 function netConnect(){if(!(window.GAME_WS||window.GAME_SRV)||!NET.code||NET.ws)return;NET.kicked=0;NET.cfg={pvp:1,trade:1,chat:1,xpm:1,gm:1};NET.st='connessione…';
   const open=()=>{if(!started||!NET.code)return;let ws;try{ws=new WebSocket(wsUrl())}catch(e){NET.st='errore di connessione';return}NET.ws=ws;
-    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',code:NET.code,name:NET.name}));
+    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',code:NET.code,name:NET.name,stagione:STAGIONE.partita?.id}));
     ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m&&typeof m==='object')netMsg(m)};
     ws.onclose=()=>{if(NET.ws!==ws)return;NET.ok=false;NET.ws=null;NET.peers={};NET.st='riconnessione…';if(NET.tr||NET.trq){NET.tr=NET.trq=null;if(PM==='trade'||PM==='treq'){PM=0;$('pn').style.display='none'}}if(NET.kicked)return;setTimeout(open,2000)};
     ws.onerror=()=>{try{ws.close()}catch(e){}}};
@@ -4098,7 +4111,16 @@ function netMsg(m){switch(m.t){
   case 'gerr':{const o=NET.pd[m.u];if(o){delete NET.pd[m.u];if(P.inv.length<INV)P.inv.push(o.it);else dropLocal(o.it,o.x,o.y)}msg(m.s||'Non è stato possibile gettarlo a terra');hud();break}}}
 /* ---- oggetti gettati a terra in multigiocatore: li tiene il server, chi li raccoglie per primo li prende ---- */
 function gClean(o){if(!o||typeof o!=='object'||!'whcs'.includes(o.s)||String(o.s).length!==1)return null;const n=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
-  return{u:String(o.u||uid()).slice(0,12),s:o.s,r:n(o.r,0,3),v:n(o.v,1,99999),n:String(o.n||'Oggetto').slice(0,40),p:n(o.p,0,999999),hp:n(o.hp,0,9999),cr:n(o.cr,0,50),up:n(o.up,0,5)}}
+  const it={u:String(o.u||uid()).slice(0,12),s:o.s,r:n(o.r,0,3),v:n(o.v,1,99999),n:String(o.n||'Oggetto').slice(0,96),p:n(o.p,0,999999),hp:n(o.hp,0,9999),cr:n(o.cr,0,50),up:n(o.up,0,5)};
+  if(o.s==='w'){
+    if(ELK55.includes(o.el)){it.el=o.el;it.elv=elLv(o)}
+    if(o.ml)it.ml=n(o.ml,0,10);
+    if(o.wx)it.wx=n(o.wx,0,Number.MAX_SAFE_INTEGER);
+    if(it.ml>=3&&o.wt)it.wt=String(o.wt).slice(0,40)
+  }
+  if(o.uq){it.uq=o.uq;uqFix(it)}
+  if(it.s==='w')wpnGrowQuiet(it);
+  return it}
 function addG(q){if(!q||ents.some(e=>e.gid===q.gid))return;const it=gClean(q.it);if(!it)return;ents.push({k:'dr',px:clamp(+q.x||0,.5,N-.5),py:clamp(+q.y||0,.5,N-.5),it,gid:String(q.gid),by:String(q.by||'').slice(0,14)})}
 function netDrop(it,x,y){NET.pd[it.u]={it,x,y,t:performance.now()};NET.send({t:'drop',it,x:+x.toFixed(2),y:+y.toFixed(2),rm:rmKey()})}
 // se il server non conferma entro 6 secondi, l'oggetto resta a terra solo per te (non va perso)
@@ -4186,7 +4208,7 @@ function mtile(x,y){const a=((x%24)+24)%24,b=((y%24)+24)%24,h=hh(a,b);
   else if(h>.86)box(x+.1,y+.1,0,.8,.8,6+h*8,'#8d8f99');
   else if(h>.84&&a%6===0){box(x+.1,y+.1,0,.8,.8,20,'#d8c8a8');box(x+.06,y+.06,20,.88,.88,6,'#a8402f')}}
 // ritratto dell'eroe nel menu
-function menuPort(){const c=$('mport');if(c)paintHero(c,APM,{c:-1,h:APM.hh?-1:-1,w:1,wv:20,s:-1},0,0)}
+function menuPort(){for(const c of document.querySelectorAll('#menu canvas.mport'))paintHero(c,APM,{c:-1,h:-1,w:1,wv:20,s:-1},0,0)}
 let MINT=0;
 
 /* ================= 6.8: musiche scritte — temi, basso, accordi, batteria e riverbero ================= */
@@ -8683,7 +8705,9 @@ function touchStick(e){const b=$('tjb'),k=$('tjk');if(!b)return;
 const TMENU=[['zaino','Zaino',()=>tog('inv')],['pergamena','Missioni',()=>tog('q')],['libro','Diario',()=>tog('dia')],['mappa','Mappa',()=>openMap()],
   ['pennello','Aspetto',()=>openLook()],['trofeo','Classifica',()=>tog('lb')],['gente','Giocatori',()=>tog('who')],['speech','Chat',()=>touchChat(1)],['ingranaggio','Opzioni',()=>openSet()]];
 function touchMenu(on,pad=false){TCH.menu=on?1:0;const m=$('tmn');if(!m)return;if(on){const b=m.querySelector('.tmb');
-    const L=pad&&typeof a3Ph==='function'&&a3Ph()?[...TMENU,['frammento','Phobes',()=>a3PhobesUsa()]]:TMENU;
+    const L=[...TMENU];
+    if(typeof twOn==='function'&&twOn())L.push(['pergamena','Tomorrow',twRapido]);
+    if(pad&&typeof a3Ph==='function'&&a3Ph())L.push(['frammento','Phobes',()=>a3PhobesUsa()]);
     b.innerHTML=L.map(([ic,n],i)=>`<button data-i="${i}"><img src="${icoU(ic)}" alt=""><b>${n}</b></button>`).join('');
     b.querySelectorAll('button').forEach(x=>x.onclick=ev=>{ev.stopPropagation();touchMenu(0);L[+x.dataset.i][2]()})}
   m.hidden=!on;document.body.classList.toggle('tmenu-on',!!on)}
@@ -12578,7 +12602,9 @@ function uqNew(lv,s,rm,own){s=s||'whcs'[Math.floor(Math.random()*4)];const b=uqB
 // ricalcola tutto dal seme (all'avvio, dopo uno scambio): tiene solo u, up, ml, wx e la provenienza
 function uqFix(it){if(!it||!it.uq||typeof it.uq!=='object')return it;const o=it.uq;if(!/^[a-z0-9]{6,16}$/.test(String(o.sd||''))||!'whcs'.includes(it.s)){delete it.uq;return it}
   const b=uqBuild({sd:o.sd,s:it.s,lv:o.lv,rm:o.rm,own:Array.isArray(o.own)?o.own.map(x=>String(x).slice(0,14)):[]});
-  for(const k of['r','v','n','p','cr','hp'])delete it[k];Object.assign(it,{r:b.r,v:b.v,n:b.n,p:b.p,uq:b.uq});if(b.cr)it.cr=b.cr;if(b.hp)it.hp=b.hp;return it}
+  for(const k of['r','v','n','p','cr','hp'])delete it[k];Object.assign(it,{r:b.r,v:b.v,n:b.n,p:b.p,uq:b.uq});if(b.cr)it.cr=b.cr;if(b.hp)it.hp=b.hp;
+  if(it.s==='w'&&it.ml>=3&&it.wt)it.n+=' «'+it.wt+'»';
+  return it}
 // un unico arrivato da un plugin (mercatino, case) porta solo il seme: lo completiamo la prima volta che serve
 const uqEns=it=>{if(it&&it.uq&&!it.uq.a)uqFix(it);return it};
 function uqFixAll(){if(!P)return;for(const it of(P.inv||[]).concat(Object.values(P.eq||{}),P.stash||[]))if(it&&it.uq)uqFix(it);UQK=''}
@@ -12953,21 +12979,32 @@ const _begin714=begin;begin=function(d,s){OW.on=!!OW.next;OW.next=0;if(!OW.on)do
   if(!s&&PM==='txt'){PA={ti:'Il Mondo aperto',tx:'Sono passati anni dalla caduta di Malakar. La Corona è di nuovo intera e il regno è aperto a chiunque abbia una spada e pochi scrupoli.\n\nIl lavoro si trova alla Bacheca dei Contratti, qui in piazza (la colonna di luce dorata indica i contratti da riscuotere). Ogni contratto è unico: un committente, un luogo, un bersaglio con nome e i suoi punti di forza. I testimoni ti dicono cosa ti aspetta: ascoltali.\n\nIl bottino del Mondo aperto è fatto di oggetti unici: ognuno ha il suo seme, i suoi poteri, la sua storia e il suo numero di serie. Sono la moneta degli scambi fra eroi: armi, armature, reperti e pozioni passano di mano dalla finestra di scambio.\n\nTasti: J missioni e contratti, I zaino, R interagisci, Q pozione.'};pn('txt')}
   hud();save()};
 const _save714=save;save=function(){if(!P||!started||MODE!=='story'){_save714();return}const s0=LS.set;
-  LS.set=function(k,v){if(k===SAVEK&&v&&v.p){v.p.rep=P.rep||[];if(OW.on){v.p.ow=P.ow;v.p.tw=P.tw;v.ow=1;k=OWK}}return s0.call(LS,k,v)};try{_save714()}finally{LS.set=s0}};
-const _die714o=die;die=function(){if(!OW.on){_die714o();return}const d0=LS.del;LS.del=function(k){return d0.call(LS,k===SAVEK?OWK:k)};try{_die714o()}finally{LS.del=d0}};
+  LS.set=function(k,v){if(k===SAVEK&&v&&v.p){v.p.rep=P.rep||[];if(OW.on){v.p.ow=P.ow;v.p.tw=P.tw;v.ow=1;k=stagioneSalvataggio();if(STAGIONE.partita)v.stagione=STAGIONE.partita.id}}return s0.call(LS,k,v)};try{_save714()}finally{LS.set=s0}};
+const _die714o=die;die=function(){if(!OW.on){_die714o();return}const d0=LS.del;LS.del=function(k){return d0.call(LS,k===SAVEK?stagioneSalvataggio():k)};try{_die714o()}finally{LS.del=d0}};
 const _toMenu714=toMenu;toMenu=function(){_toMenu714();OW.on=false;document.body.classList.remove('owm');owMenu()};
 function owNew(d){const s=LS.get(OWK,null);if(s&&s.p){ovrOw(s,()=>owGo(d,null));return}owGo(d,null)}
 function owCont(){const s=LS.get(OWK,null);if(!s||!s.p)return;owGo(s.df|0,s)}
 // begin() legge nome e stanza dai campi della storia: li prestiamo per un attimo e poi li rimettiamo come erano
 function owGo(d,s){const a=$('ownm'),b=$('owrc'),n=$('nm'),r=$('rc'),n0=n?n.value:'',r0=r?r.value:'';if(a&&n)n.value=a.value;if(b&&r)r.value=b.value;OW.next=1;try{begin(d,s)}finally{if(n)n.value=n0;if(r)r.value=r0}}
-function owMenu(){const el=$('mowb');if(!el)return;const s=LS.get(OWK,null),st=LS.get(SAVEK,null);
-  const nm=(s&&s.name)||($('nm')&&$('nm').value)||(st&&st.name)||'',rc=(s&&s.code)||($('rc')&&$('rc').value)||'';
-  el.innerHTML=`<div class="hrow"><div class="hfld"><label>Nome<input id="ownm" maxlength="14" placeholder="Il tuo nome da eroe" value="${esc(nm)}"></label><label>Codice stanza<input id="owrc" maxlength="16" placeholder="Vuoto = da solo" value="${esc(rc)}"></label></div></div>
-  <button class="mbtn" onclick="openLook()">${ico('pennello',24)}<span><b>Aspetto dell'eroe</b><small>Lo stesso della Modalità Storia.</small></span></button>
-  ${s&&s.p?`<button class="mbtn cont" onclick="owCont()">${ico('gioca',24)}<span><b>Continua: ${esc(s.name)}</b><small>Livello ${s.p.lv|0} · ${DFS[s.df]?DFS[s.df].n:''} · contratti completati ${(s.p.ow&&s.p.ow.done)|0} · salvato ${esc(new Date(s.t).toLocaleString(i18Loc()))}</small></span></button>`:''}
-  <h4>Nuovo mondo</h4><div class="dgrid">${DFS.map((D,i)=>`<button class="dcard d${i}" onclick="owNew(${i})"><b>${esc(D.n)}</b><small>${['Nemici più deboli, più bottino.','L\'esperienza bilanciata.','Nemici resistenti, meno bottino.','Morte permanente: se cadi, il mondo si cancella.'][i]||''}</small></button>`).join('')}</div>`;iconFill(el)}
+function owMenu(){
+  const el=$('mow');
+  if(!el)return;
+  const s=LS.get(OWK,null),st=LS.get(SAVEK,null);
+  $('ownm').value=s?.name||$('nm').value||st?.name||'';
+  $('owrc').value=s?.p?(s.code||''):$('rc').value;
+  $('owcont').innerHTML=s?.p?`<button class="mbtn cont" onclick="owCont()">${ico('gioca',24)}<span><b>Continua: ${esc(s.name)}</b><small>Livello ${s.p.lv|0} · ${DFS[s.df]?.n||''} · contratti completati ${s.p.ow?.done|0} · salvato ${esc(new Date(s.t).toLocaleString(i18Loc()))}</small></span></button>`:'';
+  const difficolta=$('owdifficulty');
+  if(!difficolta.children.length){
+    $('mstory').querySelectorAll('.dgrid .dcard').forEach((originale,i)=>{
+      const scheda=originale.cloneNode(true);
+      scheda.setAttribute('onclick','owNew('+i+')');
+      difficolta.appendChild(scheda);
+    });
+  }
+  iconFill(el);
+  menuPort();
+}
 document.getElementById('msel')&&document.getElementById('msel').insertAdjacentHTML('beforeend',`<button class="mode ow" onclick="mode('ow')"><i class="nw3">ANTEPRIMA</i><b>🌅 Tomorrow</b><small>Un mondo nuovo e senza confini, generato mentre cammini: villaggi, dungeon e mostri sempre diversi, contratti nati da zero, armi e armature uniche da scambiare con gli altri eroi.</small></button>`);
-document.getElementById('mparco')&&document.getElementById('mparco').insertAdjacentHTML('afterend',`<div id="mow" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🌅 Tomorrow <small class="mu">anteprima</small></h3><p class="lore">Oltre i confini del regno si apre una terra che nessuna mappa ha mai disegnato. Si genera mentre cammini e non finisce mai: boschi, prati, deserti, vette innevate e lande di cenere, villaggi da scoprire, dungeon che nessuno ha mai visto e mostri che difficilmente incontrerai due volte. Più ti allontani dal villaggio di partenza, più il mondo è pericoloso e il bottino prezioso. Ogni contratto delle bacheche dei villaggi nasce da zero, e ogni arma, elmo, corazza e scudo è un pezzo unico.</p><div id="mowb"></div><p class="mnote">Tomorrow ha un eroe e un salvataggio tutti suoi: la tua partita della storia non viene toccata. Con un codice stanza giocate tutti nello stesso mondo e potete scambiare oggetti unici, reperti, oro e pozioni.</p></section></div>`);
 const _mode714=mode;mode=function(m){const w=$('mow');if(m==='ow'){$('msel').hidden=true;$('mstory').hidden=true;$('mdim').hidden=true;const pc=$('mparco');if(pc)pc.hidden=true;if(w){w.hidden=false;owMenu();menuAnim(w)}tone(520,.05,'triangle');return}if(w)w.hidden=true;_mode714(m)};
 document.head.insertAdjacentHTML('beforeend',`<style>
 #msel .mode.ow{border-color:#ffae2b;background:linear-gradient(160deg,rgba(80,50,10,.85),rgba(20,40,60,.85))}
@@ -13465,13 +13502,13 @@ const twF=(x,y,s)=>twV(x,y,s)*.6+twV(x*2.1,y*2.1,s+1)*.28+twV(x*4.3,y*4.3,s+2)*.
 /* ---- biomi, livello, luoghi ---- */
 const TWBT={prato:'forest',bosco:'forest',deserto:'desert',neve:'peaks',cenere:'peaks'};
 const TWBN={prato:'Prati',bosco:'Boschi',deserto:'Dune',neve:'Vette',cenere:'Lande di cenere'};
-function twBio(rx,ry){if(!rx&&!ry)return'prato';const T=twF(rx/5.5,ry/5.5,11),Wt=twF(rx/4.5,ry/4.5,23),dd=Math.hypot(rx,ry);
+function twBio(rx,ry){if(STAGIONE.partita){const r=STAGIONE.partita.regole;return (!rx&&!ry)||stagioneOrigine(rx,ry)?r.borghi:r.bioma}if(!rx&&!ry)return'prato';const T=twF(rx/5.5,ry/5.5,11),Wt=twF(rx/4.5,ry/4.5,23),dd=Math.hypot(rx,ry);
   if(dd>3.5&&twF(rx/3.2,ry/3.2,41)>.68)return'cenere';if(T<.36)return'neve';if(T>.62&&Wt<.52)return'deserto';if(Wt>.53)return'bosco';return'prato'}
 const twLv=(rx,ry)=>1+Math.floor(Math.hypot(rx,ry)*1.25);
 // le città: la prima a due regioni dalla partenza, poi rare; i villaggi più spessi. Una città conta anche come villaggio.
 let TWC1=null,TWC1S=null;const twCity1=()=>{const s=twSeed();if(TWC1S===s)return TWC1;let b=null,bh=2;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){if(Math.max(Math.abs(x),Math.abs(y))!==2)continue;const h=twI(x,y,107);if(h<bh){bh=h;b=[x,y]}}TWC1S=s;return TWC1=b};
-const twCity=(rx,ry)=>{const c=twCity1();if(c&&c[0]===rx&&c[1]===ry)return true;return Math.max(Math.abs(rx),Math.abs(ry))>=4&&twI(rx,ry,109)<.05};
-const twVil=(rx,ry)=>(!rx&&!ry)||twCity(rx,ry)||(Math.max(Math.abs(rx),Math.abs(ry))>=2&&twI(rx,ry,101)<.13);
+const twCity=(rx,ry)=>{if(STAGIONE.partita)return stagioneOrigine(rx,ry);const c=twCity1();if(c&&c[0]===rx&&c[1]===ry)return true;return Math.max(Math.abs(rx),Math.abs(ry))>=4&&twI(rx,ry,109)<.05};
+const twVil=(rx,ry)=>(!rx&&!ry)||twCity(rx,ry)||(!STAGIONE.partita&&Math.max(Math.abs(rx),Math.abs(ry))>=2&&twI(rx,ry,101)<.13);
 const twDun=(rx,ry)=>!twVil(rx,ry)&&((rx===1&&ry===0)||twI(rx,ry,103)<.38);
 const twEnc=n=>n<0?'m'+(-n):''+n,twDec=s=>s[0]==='m'?-(+s.slice(1)):+s;
 const twDid=(rx,ry)=>'twd_'+twEnc(rx)+'_'+twEnc(ry);
@@ -13482,7 +13519,7 @@ const TWP1=['Vel','Mor','Ast','Kael','Ith','Sar','Or','Lum','Drav','Nyx','Thal',
 const TWP2=['a','e','i','o','ae','ia','u','','ar','en'];const TWP3=['ris','dan','thil','gor','wyn','mir','vane','nar','kesh','lith','dor','rax','mund','sel','mora','thas'];
 const twProp=r=>{const p=TWP1[Math.floor(r()*TWP1.length)]+TWP2[Math.floor(r()*TWP2.length)]+TWP3[Math.floor(r()*TWP3.length)];return p[0].toUpperCase()+p.slice(1)};
 const twVilName=(rx,ry)=>{const r=twRnd('vn',rx,ry),a=TWV1[Math.floor(r()*TWV1.length)],b=TWV2[Math.floor(r()*TWV2.length)];return r()<.5?a+b:a+' '+b[0].toUpperCase()+b.slice(1)};
-function twName(rx,ry){if(twVil(rx,ry))return twVilName(rx,ry);const r=twRnd('rn',rx,ry),b=twBio(rx,ry);return TWBN[b]+' di '+twProp(r)}
+function twName(rx,ry){if(STAGIONE.partita){if(!rx&&!ry)return STAGIONE.partita.regole.base;if(stagioneOrigine(rx,ry))return STAGIONE.partita.regole.origine}if(twVil(rx,ry))return twVilName(rx,ry);const r=twRnd('rn',rx,ry),b=twBio(rx,ry);return TWBN[b]+' di '+twProp(r)}
 
 /* ---- le specie: varianti dei mostri del regno, con colori, taglia, forza e nome propri ---- */
 const TWEP=['delle Ceneri','di Brina','del Vespro','delle Paludi','di Ossidiana','dei Rovi','della Notte','di Sangue','delle Rovine','del Vento','d\'Ambra','di Pietra','del Crepuscolo','dei Cristalli','delle Maree','del Sole Nero','di Ruggine','dell\'Abisso','delle Lucciole','di Cenere Viva','del Tuono','delle Nebbie','di Giada','del Lutto'];
@@ -14000,20 +14037,20 @@ function twRI(rx,ry){const k=rx+','+ry;let I=TWRI.get(k);if(I)return I;const cit
   TWRI.set(k,I);if(TWRI.size>5000)TWRI.delete(TWRI.keys().next().value);return I}
 /* ---- la mappa ---- */
 const TWM={cx:0,cy:0,z:64,sel:null,pick:false,drag:null,tgt:new Set()};
-function twMapOpen(){const p=twP(String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;TWM.pick=false;TWM.drag=null;
+function twMapOpen(regione){const p=twP(typeof regione==='string'?regione:String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;TWM.pick=false;TWM.drag=null;
   edPanel('twmap',`<div class="twmw"><div class="twmh"><h3>🗺 Mappa del mondo</h3><span class="mu">${Object.keys(P.tw.vis).length} regioni esplorate</span></div>
     <div class="twmpick"><button id="twmpick" type="button" aria-describedby="twmhelp" onclick="twMapPickAction()">${T88('Scegli regione','Select region')}</button>
       <small id="twmhelp" hidden>${T88('Croce o levetta per scegliere, Conferma per mettere la bandierina e Indietro per uscire. Da tastiera: frecce, Invio ed Esc.','Use the D-pad or stick to select, Confirm to set a waypoint, and Back to leave selection. Keyboard: arrows, Enter, and Esc.')}</small></div>
     <div class="twmb"><div class="twmc"><canvas id="twmc" width="760" height="500"></canvas><div class="twmz"><button onclick="twMapZoom(1.25)" title="Avvicina">＋</button><button onclick="twMapZoom(.8)" title="Allontana">－</button><button onclick="twMapHome()" title="Centra su di te">◎</button></div></div>
     <aside id="twms" class="twms"></aside></div>
-    <div class="twml"><span><i class="lg c"></i>Città</span><span><i class="lg v"></i>Villaggio</span><span><i class="lg d"></i>Dungeon</span><span><i class="lg s"></i>Contratto</span><span><i class="lg w"></i>Destinazione</span><span><i class="lg h"></i>Tu</span><span class="mu">Trascina per muoverti · rotellina per avvicinare · clic su una regione per la sua scheda</span></div>
-    <button onclick="cl()">Chiudi</button></div>`);
+    <div class="twml"><span><i class="lg c"></i>Città</span><span><i class="lg v"></i>Villaggio</span><span><i class="lg d"></i>Dungeon</span><span>✦ Contratto</span><span>💧 Scorte critiche</span><span>🐫 Carovana</span><span><i class="lg w"></i>Destinazione</span><span><i class="lg h"></i>Tu</span><span class="mu">Trascina per muoverti · rotellina per avvicinare · clic su una regione per la sua scheda</span></div>
+    <div id="tw-map-avvisi" class="srow"></div><button onclick="cl()">Chiudi</button></div>`);
   TWM.tgt=new Set();for(const C of P.ow.act){const s=owCur(C);if(s&&s.z){const tz=String(s.z).startsWith('twd_')?(twDG(s.z.split('@')[0])||{}).ent:s.z;if(tz)TWM.tgt.add(tz)}}
   const c=$('twmc');c.onpointerdown=e=>{if(TWM.pick)twMapPick(false);TWM.drag={x:e.clientX,y:e.clientY,cx:TWM.cx,cy:TWM.cy,m:0};c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{const d=TWM.drag;if(!d)return;const r=c.getBoundingClientRect(),k=c.width/r.width,dx=(e.clientX-d.x)*k,dy=(e.clientY-d.y)*k;if(Math.abs(dx)+Math.abs(dy)>4)d.m=1;TWM.cx=d.cx-dx/TWM.z;TWM.cy=d.cy-dy/TWM.z;twMapDraw()};
   c.onpointerup=e=>{const d=TWM.drag;TWM.drag=null;if(d&&!d.m){const r=c.getBoundingClientRect(),k=c.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;TWM.sel=[Math.floor(TWM.cx+(x-c.width/2)/TWM.z),Math.floor(TWM.cy+(y-c.height/2)/TWM.z)];twMapSide();twMapDraw()}};
   c.onwheel=e=>{e.preventDefault();twMapZoom(e.deltaY<0?1.15:.87)};
-  TWM.sel=[Math.floor(TWM.cx),Math.floor(TWM.cy)];twMapSide();twMapDraw();if(!TWM.raf)TWM.raf=requestAnimationFrame(twMapAnim)}
+  TWM.sel=[Math.floor(TWM.cx),Math.floor(TWM.cy)];twMapAvvisi();twMapSide();twMapDraw();if(!TWM.raf)TWM.raf=requestAnimationFrame(twMapAnim)}
 // Il controller muove una regione alla volta solo in modalità selezione; zoom e altri pulsanti restano navigabili.
 const twMapPicking=()=>PM==='twmap'&&TWM.pick;
 function twMapPick(on){if(PM!=='twmap')return;TWM.pick=!!on;
@@ -14030,7 +14067,26 @@ addEventListener('keydown',e=>{if(PM!=='twmap')return;
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(!d&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();
   if(d)twMapPickMove(...d);else twMapPick(false)},true);
-function twMapAnim(){TWM.raf=0;if(PM!=='twmap'||!$('twmc'))return;twMapDraw();TWM.raf=requestAnimationFrame(twMapAnim)}
+function twMapAvvisi(){
+  const el=$('tw-map-avvisi');
+  if(!el)return;
+  const note=twSegnalazioni(), firma=JSON.stringify([...note]);
+  if(firma===TWM.avvisiFirma&&el.dataset.firma===firma)return;
+  TWM.avvisi=note;TWM.avvisiFirma=firma;el.dataset.firma=firma;
+  el.replaceChildren();
+  for(const [k,voci] of note){
+    const b=document.createElement('button');
+    b.textContent=voci.map(n=>twAvvisoIcona(n.tipo)).filter((n,i,a)=>a.indexOf(n)===i).join(' ')+
+      ' '+carName(k);
+    b.onclick=()=>{TWM.sel=twP(k);TWM.cx=TWM.sel[0]+.5;TWM.cy=TWM.sel[1]+.5;twMapSide();twMapDraw()};
+    el.appendChild(b);
+  }
+  twMapSide();
+}
+const twAvvisoIcona=tipo=>({scorta:'💧',carovana:'🐫',contratto:'✦'})[tipo];
+function twMapAnim(){TWM.raf=0;if(PM!=='twmap'||!$('twmc'))return;
+  if(!TWM.aggiornata||performance.now()-TWM.aggiornata>=1000){TWM.aggiornata=performance.now();twMapAvvisi()}
+  twMapDraw();TWM.raf=requestAnimationFrame(twMapAnim)}
 function twMapZoom(k){TWM.z=clamp(TWM.z*k,26,130);twMapDraw()}
 function twMapHome(){const p=twP(String(Zk).startsWith('tw:')?Zk:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;twMapDraw()}
 const twKnown=(rx,ry)=>{if(P.tw.vis[twK(rx,ry)])return 2;for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(P.tw.vis[twK(rx+x,ry+y)])return 1;return 0};
@@ -14065,6 +14121,13 @@ function twMapDraw(){const c=$('twmc');if(!c)return;const q=c.getContext('2d'),W
     else if(I.dun&&kn===2)ic(X+Z2*.18,Y-Z2*.12,'d',s*.9);
     if(kn&&Z2>=56&&!vil){q.globalAlpha=.75;q.font=`${Math.round(10*s+1)}px Georgia,serif`;q.fillStyle=I.lv>P.lv+3?'#8a1a1a':'#4a3420';q.fillText('liv. '+I.lv,sx(rx)+Z2/2,sy(ry)+Z2*.88);q.globalAlpha=1}
     const k2=twK(rx,ry);if(TWM.tgt.has(k2)){const p=.6+.4*Math.sin(now*4);q.fillStyle=`rgba(255,200,40,${p})`;q.font=`bold ${Math.round(18*s+4)}px serif`;q.fillText('✦',X+Z2*.3,Y-Z2*.3)}
+    const note=TWM.avvisi?.get(k2);
+    if(note){
+      q.font='bold '+Math.max(14,Math.round(17*s))+'px sans-serif';q.fillStyle='#132230';
+      if(note.some(n=>n.tipo==='scorta'))q.fillText('💧',sx(rx)+Z2*.2,sy(ry)+Z2*.2);
+      if(note.some(n=>n.tipo==='carovana'))q.fillText('🐫',sx(rx)+Z2*.8,sy(ry)+Z2*.8);
+      if(note.some(n=>n.tipo==='contratto'))q.fillText('✦',sx(rx)+Z2*.8,sy(ry)+Z2*.2);
+    }
     if(P.tw.wp===k2){q.fillStyle='#c0392b';q.beginPath();q.moveTo(X-Z2*.28,Y+Z2*.12);q.lineTo(X-Z2*.28,Y-Z2*.3);q.lineTo(X-Z2*.06,Y-Z2*.22);q.lineTo(X-Z2*.28,Y-Z2*.14);q.fill();q.strokeStyle='#2a1a0a';q.lineWidth=1.5;q.beginPath();q.moveTo(X-Z2*.28,Y+Z2*.12);q.lineTo(X-Z2*.28,Y-Z2*.3);q.stroke()}
     if(P.tw.camp&&P.tw.camp.k===k2)ic(sx(rx)+P.tw.camp.x/TWR*Z2,sy(ry)+P.tw.camp.y/TWR*Z2,'t',s*.8)}
   // tu
@@ -14088,6 +14151,7 @@ function twMapSide(){const el=$('twms');if(!el||!TWM.sel)return;const[rx,ry]=TWM
     <p><span class="twdg" style="color:${danger[1]}">● ${danger[0]}</span></p><p class="mu">${kn===2?'Esplorata':kn?'Ai confini delle terre che conosci':'Nessuno te ne ha parlato'} · ${twDir(rx-here[0],ry-here[1])}</p>
     ${places.length?`<ul class="twmpl">${places.map(p=>`<li>${twEsc(p)}</li>`).join('')}</ul>`:''}
     ${cs.length?`<div class="twmct"><b>✦ Contratti qui</b>${cs.map(C=>`<div>${twEsc(C.ti)}<small>${twEsc(owStepTxt(C))}</small></div>`).join('')}</div>`:''}
+    ${(TWM.avvisi?.get(k)||[]).map(n=>`<p>${twAvvisoIcona(n.tipo)} ${twEsc(n.testo)}</p>`).join('')}
     ${P.tw.wp===k?`<button onclick="twMapWaypoint(null)">✕ Togli la destinazione</button>`:`<button class="pri" onclick="twMapWaypoint('${k}')">🚩 Imposta come destinazione</button>`}`}
 openMap=function(){if(twOn()){twMapOpen();return}_openMap716()};
 // arrivati alla destinazione, la bandierina si toglie
@@ -14108,22 +14172,26 @@ owCard=function(C,i,mode){const F=OWF[C.fa],R=C.rw,mods=Object.keys(C.mods),cur=
 owHTML=function(){if(!P||!P.ow)return'';owRefresh();const O=P.ow,tb=OW.tab,tw=twOn();
   const tab=(k,n,c)=>`<button class="twtb${tb===k?' on':''}" onclick="OW.tab='${k}';pn('owb')">${n}${c!=null?`<em>${c}</em>`:''}</button>`;
   let h=`<div class="twbd"><header class="twbh"><div><h3>✦ Bacheca dei Contratti</h3><small>${tw&&ZZ?twEsc(ZZ.n)+' · ':''}giorno ${gDay()}</small></div><div class="twtabs">${tab('off','Offerte',O.off.length)}${tab('act','In corso',O.act.length+'/3')}${tab('rep','Reputazione')}${tab('bag','Reperti',(P.rep||[]).length)}</div></header><div class="twbc">`;
+  if(STAGIONE.partita&&tb==='off')h+=stagioneRegistro();
+  if(acquaInPiazza()&&(tb==='off'||(tb==='act'&&acquaObiettivo())))h+=acquaRegistro();
   if(tb==='off')h+=O.off.length?O.off.map((C,i)=>owCard(C,i,'off')).join(''):'<p class="twe">Per oggi non c\'è altro: torna domani.</p>';
-  else if(tb==='act')h+=O.act.length?O.act.map((C,i)=>owCard(C,i,'act')).join(''):'<p class="twe">Nessun contratto in corso: scegline uno fra le offerte.</p>';
+  else if(tb==='act')h+=O.act.length?O.act.map((C,i)=>owCard(C,i,'act')).join(''):acquaObiettivo()?'':'<p class="twe">Nessun contratto in corso: scegline uno fra le offerte.</p>';
   else if(tb==='rep'){h+=`<p class="mu">Contratti completati ${O.done} · falliti ${O.fail}. La reputazione alta fa crescere le paghe; da «Stimato» in su la bacheca propone ogni giorno un contratto d'onore.</p><div class="twrg">`+OWFK.map(k=>{const v=O.rep[k]|0,ti=owTier(v),nx=OWRT[ti+1],pc=nx?Math.round((v-OWRT[ti][0])/(nx[0]-OWRT[ti][0])*100):100;
       return`<div class="twrc" style="--fc:${OWF[k].c}"><span class="twkc">${TWFC[k]||'✦'}</span><div><b>${twEsc(OWF[k].n)}</b><small>${OWRT[ti][1]} · ${v}${nx?' / '+nx[0]:''}</small><div class="owbar"><i style="width:${pc}%;background:${OWF[k].c}"></i></div></div></div>`}).join('')+'</div>';
     if(O.log.length)h+=`<h4>Ultimi contratti</h4>`+O.log.map(l=>`<div class="twlg"><span>${'★'.repeat(l.st)}</span> ${twEsc(l.ti)} <small>giorno ${l.d}</small></div>`).join('')}
   else{const L=P.rep||[];h+=`<p class="mu">I reperti si collezionano, si scambiano con gli altri eroi o si vendono qui per il loro valore.</p><div class="twrp">`+(L.length?L.map((x,i)=>`<div class="twri r${x.r|0}"><b>🏺 ${twEsc(x.n)}</b><small>${twEsc(x.d||'')}</small><button onclick="owSellRep(${i})">Vendi · ${x.p|0}💰</button></div>`).join(''):'<p class="twe">Ancora nessun reperto: li danno i contratti.</p>')+'</div>'}
   return h+`</div><footer class="twbf"><button onclick="cl()">Chiudi</button></footer></div>`};
 // i contratti nel pannello J
-const _pn717m=pn;pn=function(m,arg){_pn717m(m,arg);if(m==='q'&&twOn()&&PM==='q'){const pe=$('pn'),o=pe&&pe.querySelector('.owq');if(o)o.outerHTML=`<div class="owq twq"><h3>✦ Contratti</h3>${P.ow.act.length?P.ow.act.map((C,i)=>{const s=owCur(C);return`<div class="twqi" style="--fc:${OWF[C.fa].c}"><span class="twkc">${TWFC[C.fa]||'✦'}</span><div><b>${twEsc(C.ti)}</b><span class="twks">${'★'.repeat(C.st)}</span><small><i>${TWSI[s.k]||'•'}</i> ${twEsc(owStepTxt(C,s))}</small></div></div>`}).join(''):'<p class="mu">Nessun contratto: le bacheche sono nelle piazze dei villaggi e delle città (M: mappa).</p>'}${P.tw&&P.tw.wp?`<p class="twwp">🚩 Destinazione: <b>${twEsc(twZ(P.tw.wp).n)}</b> · ${twEsc(twWpDir())}</p>`:''}</div>`}};
+const _pn717m=pn;pn=function(m,arg){_pn717m(m,arg);if(m==='q'&&twOn()&&PM==='q'){const pe=$('pn'),o=pe&&pe.querySelector('.owq');const acqua=acquaObiettivo();if(o)o.outerHTML=`<div class="owq twq"><h3>✦ Contratti</h3>${acqua?`<p>💧 ${twEsc(acqua)}</p>`: ''}${P.ow.act.length?P.ow.act.map((C,i)=>{const s=owCur(C);return`<div class="twqi" style="--fc:${OWF[C.fa].c}"><span class="twkc">${TWFC[C.fa]||'✦'}</span><div><b>${twEsc(C.ti)}</b><span class="twks">${'★'.repeat(C.st)}</span><small><i>${TWSI[s.k]||'•'}</i> ${twEsc(owStepTxt(C,s))}</small></div></div>`}).join(''):acqua?'':'<p class="mu">Nessun contratto: le bacheche sono nelle piazze dei villaggi e delle città (M: mappa).</p>'}${P.tw&&P.tw.wp?`<p class="twwp">🚩 Destinazione: <b>${twEsc(twZ(P.tw.wp).n)}</b> · ${twEsc(twWpDir())}</p>`:''}</div>`}};
 const twWpDir=()=>{const a=twP(P.tw.wp),b=twP(String(Zk).startsWith('tw:')?Zk:P.tw.at)||[0,0];return a?twDir(a[0]-b[0],a[1]-b[1]):''};
 // il resoconto in alto a destra
 let TWQh='';
 const _hud717m=hud;hud=function(){_hud717m();if(!twOn()||!P||!$('qt'))return;let q='';
   for(const C of P.ow.act){const s=owCur(C);let dl='';if(C.dl){const m=Math.max(0,C.dl-gNow());dl=`<em>⏳ ${Math.floor(m/60)}h${String(Math.floor(m%60)).padStart(2,'0')}</em>`}
     q+=`<div class="twqt" style="--fc:${OWF[C.fa].c}"><b>${TWFC[C.fa]||'✦'} ${twEsc(C.ti)}</b><span><i>${TWSI[s.k]||'•'}</i>${twEsc(owStepTxt(C,s))}</span>${dl}</div>`}
-  if(!P.ow.act.length)q+=`<div class="twqt" style="--fc:#ffd84a"><b>✦ Nessun contratto</b><span>Cerca la bacheca di un villaggio · M: mappa</span></div>`;
+  const obiettivoAcqua=acquaObiettivo();
+  if(obiettivoAcqua)q+=`<div class="twqt" style="--fc:#80cfda"><b>💧 Acqua per il borgo</b><span>${twEsc(obiettivoAcqua)}</span></div>`;
+  if(!P.ow.act.length&&!obiettivoAcqua)q+=`<div class="twqt" style="--fc:#ffd84a"><b>✦ Nessun contratto</b><span>Cerca la bacheca di un villaggio · M: mappa</span></div>`;
   if(P.tw.wp)q+=`<div class="twqt" style="--fc:#ff6a5a"><b>🚩 ${twEsc(twZ(P.tw.wp).n)}</b><span>${twEsc(twWpDir())}</span></div>`;
   const all=q+(QTh||'');if(all!==TWQh||!$('qt').querySelector('.twqt')){TWQh=all;$('qt').innerHTML=all}};
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -15522,7 +15590,6 @@ FILMS.tw_intro={n:'Tomorrow · il reset dell\'universo',mus:'tw_reset',L:[
 const TWFK0='voxelia_twfilm';
 const _owGo723=owGo;owGo=function(d,s){if(!s&&SET.film!==0&&!LS.get(TWFK0,0)){LS.set(TWFK0,1);const nm=$('ownm')?$('ownm').value:'',rc=$('owrc')?$('owrc').value:'';filmPlay('tw_intro',()=>{if($('ownm'))$('ownm').value=nm;if($('owrc'))$('owrc').value=rc;_owGo723(d,s)});return}_owGo723(d,s)};
 function twFilmAgain(){filmPlay('tw_intro',()=>{if(!started){$('menu').style.display='flex';inMenu=1;music('menu')}})}
-if(typeof owMenu==='function'){const _om723=owMenu;owMenu=function(){_om723();const el=$('mowb');if(el&&!el.querySelector('.twfa')){const b=document.createElement('button');b.className='mbtn twfa';b.innerHTML='<span><b>🎬 Il reset dell\'universo</b><small>Rivedi il filmato di Tomorrow</small></span>';b.onclick=twFilmAgain;el.appendChild(b)}}}
 /* ---- i cimeli di Aldoria ---- */
 const CIM=[
   {id:'lama',n:'Lama di Aldric il Primo',s:'w',st:'La spada con cui fu fondata Aldoria. La lama ricorda ancora il mare.'},
@@ -16029,11 +16096,11 @@ function setFix(S){S=S||(P.tw&&P.tw.set);if(!S)return S;if(S.pop==null){S.pop=Ma
   S.via=S.via|0;S.fame=S.fame|0;S.mag=S.mag||{};S.log=S.log||[];return S}
 function setCount(S,cs){const Ly=S.lay;let n=0;if(Ly&&Ly.d)for(const k in Ly.d)if(cs.includes(Ly.d[k]))n++;return n}
 function setCap(S){const Ly=S.lay,nc=Ly&&Ly.b?Ly.b.filter(b=>b.k==='casa').length:2+(S.lv|0)*2;return nc*4+setB('locanda')*2+2}
-function setStats(S){S=S||P.tw.set;const crops=S.lay?setCount(S,['g','q','v']):(S.dec&&S.dec.giardino?5:0),wells=setCount(S,['W','ʬ']),zam=setCount(S,['U']),fo=S.lay&&S.lay.p?S.lay.p.length:(S.dec&&S.dec.fontana?1:0);
+function setStats(S,giorno){S=S||P.tw.set;const crops=S.lay?setCount(S,['g','q','v']):(S.dec&&S.dec.giardino?5:0),wells=setCount(S,['W','ʬ']),zam=setCount(S,['U']),fo=S.lay&&S.lay.p?S.lay.p.length:(S.dec&&S.dec.fontana?1:0);
   const pop=S.pop|0,st={pop,cap:setCap(S),fp:2+setB('fattoria')*7+setB('granaio')*2+Math.floor(crops/3),fc:Math.ceil(pop*.8),wp:3+setB('pozzo')*8+wells*3+fo*6+zam*2+(S.riv?4:0),wc:Math.ceil(pop*.8),
     fcap:40+setB('granaio')*40+setB('fattoria')*10,wcap:40+setB('pozzo')*40,tax:pop*6+setB('mercato')*30+setB('locanda')*10,prod:{},crops,wells:wells+fo+zam};
   if(setB('segheria'))st.prod.legna=setB('segheria')*4;if(setB('cava')){st.prod.pietra=setB('cava')*3;st.prod.argilla=setB('cava')}
-  st.pow=typeof setPower==='function'?setPower(S):setB('torre')*10;if(typeof setStatsX==='function')setStatsX(S,st);return st}
+  st.pow=typeof setPower==='function'?setPower(S):setB('torre')*10;if(typeof setStatsX==='function')setStatsX(S,st,giorno);return st}
 function setLog(S,s){S.log.unshift({d:gDay(),s});S.log.length=Math.min(S.log.length,12);S.nlog=(S.nlog|0)+1}
 function setDay(S){const st=setStats(S);S.cash=(S.cash|0)+st.tax;for(const k in st.prod)S.mag[k]=(S.mag[k]|0)+st.prod[k];
   const c=(S.cibo|0)+st.fp-st.fc,w=(S.acqua|0)+st.wp-st.wc;S.cibo=clamp(c,0,st.fcap);S.acqua=clamp(w,0,st.wcap);
@@ -16074,6 +16141,7 @@ function setHTML2(){const S=setFix(P.tw.set);setAccrue();const st=setStats(S),he
     +setTile('💰','Monete',(S.cash|0),'+'+st.tax+' al giorno · tasse')
     +setTile('⚔','Potenza dell\'esercito',st.pow,typeof setPowerSub==='function'?setPowerSub(S):(setB('torre')?'le guardie delle torri':'nessun esercito'))
     +setTile('🧱','Materiali',SETMAT.map(k=>(P.res[k]|0)).join(' · '),SETMAT.map(k=>SETMI[k]).join(' · ')+(Object.values(S.mag).some(v=>v>0)?'<br>nel magazzino: '+Object.keys(S.mag).filter(k=>S.mag[k]>0).map(k=>S.mag[k]+' '+(SETMI[k]||(RESN[k]||k).toLowerCase())).join(' '):''))+`</div>`;
+  h+=twScorteHTML(S);
   const tips=[];if(df<0)tips.push('Il cibo non basta: costruisci la Fattoria o il Granaio, semina campi con l\'editor o porta grano, mele e uova.');if(dw<0)tips.push('L\'acqua non basta: costruisci la Cisterna, o metti pozzi e fontane con l\'editor.');
   if(S.via)tips.push(S.via+' abitanti sono andati via: torneranno quando ci saranno abbastanza cibo e acqua (e case libere).');if(st.pop>=st.cap&&!S.via)tips.push('Il borgo è pieno: con l\'Espansione o nuove case arrivano altri abitanti.');
   if(tips.length)h+=`<div class="stips">${tips.map(x=>`<p>⚠ ${x}</p>`).join('')}</div>`;
@@ -17429,6 +17497,8 @@ const CRGEM=[
  {k:'film',g:'Diamante',c:[200,240,255],m:'Prologo e filmati',s:'La storia della Corona',d:'Il prologo raccontato dall\'inizio e le scene della storia che hai già sbloccato.',go:()=>playIntro(),alt:[['▶ Prologo',()=>playIntro()],['🎞 Scene della storia',()=>filmMenu()]]}];
 const CRW={ok:null,gl:null,cv:null,vis:0,sel:-1,hov:-1,th:0,thv:.32,lt:0,t:0,go:null,drag:null,cam:{tx:0,ty:19,tz:0,d:150,p:.3,sy:null},mesh:[],gp:[]};
 const CRR=20.5,CRGY=6;   // raggio della fascia e altezza delle gemme
+// Sul lato frontale le modalità si leggono da sinistra a destra, come i pulsanti.
+const crAngle=i=>-(CRGEM[i].angle??i*Math.PI/3);
 
 /* ---- la geometria: scatole orientate (centro, mezze misure, angolo), 36 byte per vertice ---- */
 function crBuild(){const V=[],I=[];const box=(cx,cy,cz,hw,hh,hd,a,col,mat,gid)=>{const ca=Math.cos(a),sa=Math.sin(a);
@@ -17446,7 +17516,7 @@ function crBuild(){const V=[],I=[];const box=(cx,cy,cz,hw,hh,hd,a,col,mat,gid)=>
   // il velluto dentro: una cupola bassa e morbida
   for(let k=0;k<11;k++){const f=k/11,r=18.7*Math.sqrt(1-f*f)+.4,z=2+k*1.55,n=Math.max(10,Math.round(r*1.6));for(let s2=0;s2<n;s2++){const a=s2/n*Math.PI*2+k*.21;box(Math.cos(a)*r/2,z+.8,Math.sin(a)*r/2,Math.PI*r/n*1.12,.8,r/2,a,[132-k*3,18+k,38+k],1,0)}}
   // sei punte grandi con la gemma in cima, sei piccole fra una e l'altra
-  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),r=CRR,gc=CRGEM[i].c,gb=gc.map(v=>Math.min(255,v*1.2+30)),gd=gc.map(v=>v*.72);
+  for(let i=0;i<6;i++){const a=crAngle(i),ca=Math.cos(a),sa=Math.sin(a),r=CRR,gc=CRGEM[i].c,gb=gc.map(v=>Math.min(255,v*1.2+30)),gd=gc.map(v=>v*.72);
     for(let L=0;L<7;L++){const w=3.6-L*.5;box(ca*r,12.2+L*2.2+1.1,sa*r,w,1.1,1.2,a,L%2?G:GL,0,0)}
     box(ca*r,29.6,sa*r,1.5,1.5,1.5,a,GL,0,0);if(CRGEM[i].broken){box(ca*(r+.5),31.4,sa*(r+.5),.5,.6,.5,a+.5,gc,2,i+1);box(ca*(r-.3),32.1,sa*(r-.3),.4,.45,.4,a-.3,CRGEM[i].c.map(v=>v*.7),2,i+1)}else box(ca*(r+.2),32.3,sa*(r+.2),.9,1.2,.9,a+.785,gc,2,i+1);
     // la gemma sulla fascia, tagliata a rombo: castone d'oro, pietra, faccette e punta
@@ -17521,7 +17591,7 @@ function crInit(){if(CRW.ok!=null)return CRW.ok;CRW.ok=false;try{
 const crRotY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])};
 const crWrap=a=>{a=(a+Math.PI)%(Math.PI*2);if(a<0)a+=Math.PI*2;return a-Math.PI};
 // dove sta la gemma i nel mondo, con la corona girata di th
-function crGemW(i,th){const a=i/6*Math.PI*2-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}
+function crGemW(i,th){const a=crAngle(i)-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}
 function crProj(p){const m=CRW.vp;if(!m)return null;const x=p[0],y=p[1],z=p[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<.1)return null;
   return[((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*CRW.W,(1-((m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5+.5))*CRW.H]}
 const crLocked=i=>!!(CRGEM[i].lock&&CRGEM[i].lock());
@@ -17529,8 +17599,8 @@ const crLocked=i=>!!(CRGEM[i].lock&&CRGEM[i].lock());
 function crFrame(dt){const gl=CRW.gl,cv=CRW.cv,dpr=Math.min(2,window.devicePixelRatio||1),Wc=cv.clientWidth||innerWidth,Hc=cv.clientHeight||innerHeight;CRW.W=Wc;CRW.H=Hc;
   const w=Math.round(Wc*dpr),h=Math.round(Hc*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}CRW.t+=dt;const k=1-Math.exp(-dt*3.2),c=CRW.cam;
   // la corona gira da sola; con una gemma scelta si ferma con la gemma davanti
-  if(CRW.drag){}else if(CRW.sel>=0){const tg=(CRW.sel===6&&typeof CR7A!=='undefined'?CR7A:CRW.sel/6*Math.PI*2)-Math.PI/2;   // 8.9: la settima gemma, senza colore (8zzzzw_stanza.js)
-  CRW.th+=crWrap(tg-CRW.th)*Math.min(1,dt*3.4);CRW.thv=0}
+  if(CRW.drag){}else if(CRW.sel>=0){
+  CRW.th+=(CRW.target-CRW.th)*Math.min(1,dt*3.4);CRW.thv=0}
   else{CRW.thv+=(.32-CRW.thv)*Math.min(1,dt*1.5);CRW.th+=CRW.thv*dt}
   // l'inquadratura: lo spazio libero fra il titolo e la scheda in basso
   const hd=document.querySelector('#menu .mhead'),ui=document.querySelector('#crown .crui');let top=hd&&CRW.sel<0?hd.getBoundingClientRect().bottom+4:Hc*.03,bot=ui?ui.getBoundingClientRect().top-4:Hc*.72;
@@ -17560,8 +17630,22 @@ function crCard(){const card=$('crcard'),hint=$('crhint');if(!card)return;const 
   card.innerHTML=`<div class="crg"><i></i><span>${G.g}</span><small>${G.s}</small></div><h2>${G.m}</h2><p>${lk?G.lk:G.d}</p><div class="crbtn"><button class="crarr" onclick="crStep(-1)" aria-label="Gemma precedente">◀</button>${
     lk?`<button class="crgo" disabled>${G.broken?'💔 Spezzata · in attesa':'🔒 Sigillata'}</button>`:G.alt?G.alt.map((a,j)=>`<button class="crgo" onclick="crGo(${j})">${a[0]}</button>`).join(''):'<button class="crgo" onclick="crGo()">Entra ▶</button>'}<button class="crarr" onclick="crStep(1)" aria-label="Gemma successiva">▶</button></div>`;
   if(typeof menuAnim==='function')menuAnim(card)}
-function crPick(i){if(CRW.go)return;if(i===CRW.sel)return;CRW.sel=i;document.body.classList.toggle('crsel',i>=0);crCard();if(i>=0){try{tone(520+i*70,.08,'triangle',.04);setTimeout(()=>tone(780+i*70,.1,'sine',.03),70)}catch(_){}}}
-function crStep(d){crPick(CRW.sel<0?(d>0?0:5):(CRW.sel+d+6)%6)}
+function crPick(i,target){if(CRW.go)return;if(i===CRW.sel)return;CRW.sel=i;
+  if(i>=0)CRW.target=target??(CRW.th+crWrap(crAngle(i)-Math.PI/2-CRW.th));
+  document.body.classList.toggle('crsel',i>=0);crCard();if(i>=0){try{tone(520+i*70,.08,'triangle',.04);setTimeout(()=>tone(780+i*70,.1,'sine',.03),70)}catch(_){}}}
+function crStep(d){
+  // Vista dall'alto, una rotazione oraria diminuisce th. Parti dalla destinazione
+  // dell'ultimo clic anche se la corona la sta ancora raggiungendo.
+  const from=CRW.sel<0?CRW.th:CRW.target,turn=2*Math.PI;
+  let next=-1,step=Infinity;
+  for(let i=0;i<CRGEM.length;i++){
+    if(i===CRW.sel)continue;
+    const delta=crAngle(i)-Math.PI/2-from;
+    const distance=(((-d*delta)%turn)+turn)%turn;
+    if(distance<step){next=i;step=distance}
+  }
+  if(next>=0)crPick(next,from-d*step)
+}
 function crGo(j){const i=CRW.sel;if(i<0||CRW.go||crLocked(i))return;const G=CRGEM[i],fn=G.alt&&j!=null?G.alt[j][1]:G.go;CRW.go={i,t0:performance.now()};
   try{[0,1,2,3].forEach(n=>setTimeout(()=>tone([523,659,784,1046][n]*(1+i*.06),.22,'sine',.05),n*90))}catch(_){}
   const fl=$('crflash');if(fl){fl.style.background=`radial-gradient(circle at 50% 45%,rgb(${G.c.map(v=>Math.min(255,v+90)).join(',')}),rgb(${G.c.join(',')}) 60%)`;fl.style.transition='none'}
@@ -17576,13 +17660,13 @@ function crLoop(now){if(!CRW.vis)return;const dt=Math.min(.1,Math.max(0,(now-CRW
 setInterval(()=>{if(CRW.vis&&!crWant())crShow(0);if(!CRW.vis){if(CRW.ok==null){const m=$('menu');if(m&&m.style.display!=='none'&&typeof inMenu!=='undefined'&&inMenu)crInit()}if(crWant())crShow(1)}},200);
 
 // mouse e dita: passare sopra una gemma la illumina, cliccarla la sceglie, trascinare fa girare la corona
-function crHit(x,y){let best=-1,bd=1e9;for(let i=0;i<6;i++){const p=crGemW(i,CRW.th);if(p[2]<4)continue;const s=crProj(p);if(!s)continue;const dd=Math.hypot(s[0]-x,s[1]-y);
+function crHit(x,y){let best=-1,bd=1e9;for(let i=0;i<CRGEM.length;i++){const p=crGemW(i,CRW.th);if(p[2]<4)continue;const s=crProj(p);if(!s)continue;const dd=Math.hypot(s[0]-x,s[1]-y);
   const R=Math.max(26,40*150/Math.max(30,CRW.cam.d));if(dd<R&&dd<bd){bd=dd;best=i}}return best}
 const crOnUi=e=>!!(e.target&&e.target.closest&&e.target.closest('button,a,input,select,textarea,#crcard,.mfoot,.mhead,#mb,#set,#chg,#look,#fmenu,#vmenu,dialog'));
 addEventListener('pointermove',e=>{if(!CRW.vis)return;if(CRW.drag){const dx=e.clientX-CRW.drag.x;CRW.drag.x=e.clientX;if(Math.abs(e.clientX-CRW.drag.x0)>6)CRW.drag.m=1;CRW.th-=dx*.008;return}
   const h=crOnUi(e)?-1:crHit(e.clientX,e.clientY);if(h!==CRW.hov){CRW.hov=h;document.body.classList.toggle('crhov',h>=0);if(h>=0)try{tone(900+h*40,.03,'sine',.015)}catch(_){}}});
 addEventListener('pointerdown',e=>{if(!CRW.vis||crOnUi(e)||crBusy()||CRW.go)return;CRW.drag={x:e.clientX,x0:e.clientX,m:0}});
-addEventListener('pointerup',e=>{if(!CRW.vis||!CRW.drag)return;const d=CRW.drag;CRW.drag=null;if(d.m)return;if(crOnUi(e)||crBusy())return;const h=crHit(e.clientX,e.clientY);
+addEventListener('pointerup',e=>{if(!CRW.vis||!CRW.drag)return;const d=CRW.drag;CRW.drag=null;if(d.m){if(CRW.sel>=0)CRW.target=CRW.th+crWrap(crAngle(CRW.sel)-Math.PI/2-CRW.th);return}if(crOnUi(e)||crBusy())return;const h=crHit(e.clientX,e.clientY);
   if(h>=0){if(h===CRW.sel)crGo();else crPick(h)}else if(CRW.sel>=0)crPick(-1)});
 addEventListener('keydown',e=>{if(!CRW.vis||crBusy()||CRW.go)return;const k=e.key;
   if(k==='ArrowRight'||k==='d'||k==='D'){crStep(1);e.preventDefault()}else if(k==='ArrowLeft'||k==='a'||k==='A'){crStep(-1);e.preventDefault()}
@@ -18265,14 +18349,14 @@ const WXTAB={primavera:[['sereno',.45],['pioggia',.35],['temporale',.1],['nebbia
 // la stagione: una settimana ciascuna, dal lunedì (UTC), uguale per tutti
 function ssnNow(){const w=Math.floor((Date.now()/86400000+3)/7);return SSN[((w%4)+4)%4]}
 // il tempo di oggi nel mondo, e com'è nel bioma di una regione
-function wxWorld(){const s=ssnNow(),r=sd(hs('meteo|'+(typeof twWorld==='function'?twWorld():'')+'|'+gDay()+'|'+s.k))();let a=0;for(const[k,p]of WXTAB[s.k]){a+=p;if(r<a)return k}return'sereno'}
-function wxAt(k){const w=wxWorld(),p=twP(k);if(!p)return w;const b=twBio(p[0],p[1]);
+function wxWorld(giorno=gDay()){const s=ssnNow(),r=sd(hs('meteo|'+(typeof twWorld==='function'?twWorld():'')+'|'+giorno+'|'+s.k))();let a=0;for(const[k,p]of WXTAB[s.k]){a+=p;if(r<a)return k}return'sereno'}
+function wxAt(k,giorno=gDay()){const w=wxWorld(giorno),p=twP(k);if(!p)return w;const b=twBio(p[0],p[1]);
   if(b==='deserto'||b==='cenere')return w==='neve'||w==='pioggia'?(b==='deserto'?'sabbia':'sereno'):w==='nebbia'?'sereno':w;
   if(b==='neve')return w==='pioggia'?'neve':w==='siccita'?'sereno':w;return w}
 const wxHere=()=>typeof twOn==='function'&&twOn()&&String(Zk).startsWith('tw:')&&!!SKY[Zk]&&!(ZZ&&(ZZ.int||ZZ.dg));
 // gli effetti sui borghi: raccolto, acqua, umore
-{const x0=typeof setStatsX==='function'?setStatsX:null;setStatsX=function(S,st){if(x0)x0(S,st);if(!S||!S.k)return;const s=ssnNow(),W=WXT[wxAt(S.k)]||{};
-  st.fp=Math.max(0,Math.round(st.fp*(s.fp||1)*(W.fp||1)));st.wp=Math.max(0,Math.round(st.wp*(W.wp||1)));st.wx=wxAt(S.k);st.ssn=s.k}}
+{const x0=typeof setStatsX==='function'?setStatsX:null;setStatsX=function(S,st,giorno){if(x0)x0(S,st);if(!S||!S.k)return;const s=ssnNow(),meteo=wxAt(S.k,giorno),W=WXT[meteo]||{};
+  st.fp=Math.max(0,Math.round(st.fp*(s.fp||1)*(W.fp||1)));st.wp=Math.max(0,Math.round(st.wp*(W.wp||1)));st.wx=meteo;st.ssn=s.k}}
 CITMOD.push(S=>{const s=ssnNow(),W=WXT[wxAt(S.k)]||{},v=(s.f||0)+(W.f||0)+(wxAt(S.k)==='sereno'?3:0);return v<0?{v,s:s.k==='inverno'?'fa freddo e le giornate sono corte':'il tempo è brutto'}:v});
 // in autunno, la domenica è festa del raccolto: più felicità
 CITMOD.push(()=>ssnNow().k==='autunno'&&new Date().getUTCDay()===0?10:0);
@@ -18334,7 +18418,13 @@ function carGo(){const S=P.tw.set,to=CAR.to,r=CAR.r,n=Math.min(CAR.n,P.res[r]|0)
   carList().push(C);setLog(S,'Partita una carovana per '+carName(to)+': '+n+' '+(RESN[r]||r).toLowerCase());jingle([60,64,67],.1,'triangle');msg('La carovana è partita per '+carName(to)+(CAR.esc?' con la scorta':''));save();hud();pn('regno')}
 // il viaggio, l'assalto e l'arrivo (in tempo vero: le carovane viaggiano anche mentre non giochi)
 function carTick(){if(typeof twOn!=='function'||!twOn()||!P.tw)return;const now=Date.now();let ch=0;
-  for(const C of carList()){if(C.done)continue;const A=C.atk;
+  if(acquaInPiazza()&&acquaStato())acquaAggiornaVasca();
+  for(const C of carList()){if(C.done)continue;
+    if(C.civica==='acqua'){
+      if(!NET.code&&now>=C.t0+C.dur&&acquaConsegna(C))ch=1;
+      continue;
+    }
+    const A=C.atk;
     if(A&&A.st==='wait'&&now>=A.at){if(C.esc){A.st='won';msg('La scorta della carovana per '+carName(C.tk)+' ha respinto i banditi');ch=1}else{A.st='live';A.until=now+180000;banner('🐫 Carovana assalita!','I banditi la attaccano a '+carName(A.k)+': hai 3 minuti per difenderla (M per la mappa)','spade');tone(120,.4,'sawtooth',.06);ch=1}}
     if(A&&A.st==='live'){if(Zk===A.k)carFight(C);if(now>A.until){A.st='lost';C.n=Math.ceil(C.n/2);const S=csSets().find(s=>s.k===C.fk);if(S)setLog(S,'I banditi hanno preso metà del carico della carovana per '+carName(C.tk));msg('Troppo tardi: i banditi hanno preso metà del carico');ch=1}}
     if(now>=C.t0+C.dur&&!(A&&A.st==='live')){C.done=1;ch=1;const S=csSets().find(s=>s.k===C.fk),T=csSets().find(s=>s.k===C.tk);
@@ -19317,6 +19407,169 @@ const _ent748r=ent;ent=function(e){if(e.k==='bac48'){const n=BAC.L?BAC.L.filter(
   for(let i=0;i<Math.min(6,n);i++)box(e.px-.4+(i%3)*.28,e.py-.11,11+Math.floor(i/3)*8,.2,.02,6,['#f4ecd0','#ffe8a0','#e8f0ff'][i%3]);return}_ent748r(e)};
 (function(){const st=document.createElement('style');st.textContent=`.bac48f{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0}.bac48f label{display:flex;flex-direction:column;font-size:13px;gap:3px}.bac48f select,.bac48f input{padding:4px}`;document.head.appendChild(st)})();
 
+/* L'acqua del villaggio di partenza. La pianta resta nella cache procedurale,
+   la scelta e il giorno della consegna viaggiano con l'eroe di Tomorrow. */
+const ACQUA_BORGO='tw:0,0';
+const ACQUA_CAP=24, ACQUA_CONSUMO=6;
+const ACQUA_RETE={ws:null,stato:undefined,pendente:null};
+const acquaConnessa=()=>NET.ok&&NET.ws===ACQUA_RETE.ws&&ACQUA_RETE.stato!==undefined;
+const acquaInPiazza=()=>twOn()&&Zk===ACQUA_BORGO&&(!NET.code||acquaConnessa());
+const acquaStato=()=>NET.code?(acquaConnessa()?ACQUA_RETE.stato:null):P.tw.acquaCivica;
+
+function acquaInvia(azione){
+  if(!acquaConnessa()||ACQUA_RETE.pendente)return;
+  const richiesta={azione,rev:acquaStato()?.rev||0,id:uid()};
+  ACQUA_RETE.pendente=richiesta;
+  VXP.send('acqua','azione',richiesta);
+}
+
+VXP.on('acqua','stato',d=>{
+  if(!twOn()||!NET.ok||d.room!==NET.code||ACQUA_RETE.ws!==NET.ws)return;
+  const cambiato=JSON.stringify(ACQUA_RETE.stato)!==JSON.stringify(d.stato);
+  ACQUA_RETE.stato=d.stato;
+  if(d.id===ACQUA_RETE.pendente?.id)ACQUA_RETE.pendente=null;
+  if(d.errore)msg(d.errore);
+  if(cambiato){
+    acquaMettiInPiazza();acquaAggiornaVasca();hud();
+    if(acquaInPiazza()&&(PM==='owb'||PM==='cisterna'))pn(PM);
+  }
+});
+
+setInterval(()=>{
+  if(!started||!twOn()||STAGIONE.partita||!NET.code||!NET.ok)return;
+  if(ACQUA_RETE.ws!==NET.ws){
+    ACQUA_RETE.ws=NET.ws;
+    ACQUA_RETE.stato=undefined;
+    ACQUA_RETE.pendente=null;
+  }
+  VXP.send('acqua','stato');
+  if(ACQUA_RETE.pendente)VXP.send('acqua','azione',ACQUA_RETE.pendente);
+},1500);
+
+function acquaObiettivo(){
+  if(!twOn())return '';
+  const stato=acquaStato();
+  if(!stato)return '';
+  const nome=twName(0,0);
+  if(stato.esito==='chiusa')return 'Riapri la chiusa a nord della piazza di '+nome+'.';
+  if(stato.esito==='carovana')return 'Una carovana sta portando acqua a '+nome+'.';
+  return '';
+}
+
+// Con la chiusa aperta entrano 12 misure al giorno e il borgo ne beve 6.
+// Il carro dà invece una scorta una tantum. Leggere il registro è senza effetti.
+function acquaRiserva(stato){
+  if(!stato||stato.giorno==null)return 0;
+  const giorni=Math.max(0,gDay()-stato.giorno);
+  if(stato.esito==='aperta')return Math.min(ACQUA_CAP,6+giorni*(12-ACQUA_CONSUMO));
+  if(stato.esito==='consegnata')return Math.max(0,stato.carico-giorni*ACQUA_CONSUMO);
+  return 0;
+}
+
+function acquaRegistro(){
+  const stato=acquaStato(),riserva=acquaRiserva(stato);
+  let testo,azioni='';
+  if(!stato){
+    testo='La cisterna è a secco. Riapri la chiusa a nord della piazza per avere acqua ogni giorno, oppure incarica il mercante di portare due giorni di scorte. Il borgo paga il viaggio.';
+    azioni='<button onclick="acquaScegli(\'chiusa\')">Ripara l’acquedotto</button> <button onclick="acquaScegli(\'carovana\')">Manda la carovana</button>';
+  }else if(stato.esito==='chiusa'){
+    testo='Hai preso in carico l’acquedotto. Segui la strada che sale dalla piazza e aziona la chiusa accanto ai campi.';
+  }else if(stato.esito==='carovana'){
+    const viaggio=NET.code?null:carList().find(c=>c.id===stato.viaggio);
+    const arrivo=stato.arrivo||(viaggio?viaggio.t0+viaggio.dur:0);
+    const secondi=Math.max(0,Math.ceil((arrivo-Date.now())/1000));
+    testo='Il mercante è in viaggio. '+(secondi?'Arrivo previsto fra '+secondi+' s.':'Il carro è in arrivo.')+' La cisterna è ancora vuota.';
+  }else if(stato.esito==='aperta'){
+    testo='La chiusa è aperta dal giorno '+stato.giorno+'. L’acquedotto porta 12 misure al giorno. Il borgo ne consuma 6. Riserva: '+riserva+'/'+ACQUA_CAP+'.';
+  }else{
+    testo='Il giorno '+stato.giorno+' il mercante ha scaricato le botti. La condotta è ancora lesionata. '+(riserva?'Restano '+riserva+' misure, sufficienti per '+(riserva/ACQUA_CONSUMO)+' giorni.':'Le scorte sono esaurite.');
+  }
+  return '<article class="twk"><div class="twkr" style="--fc:#498999">💧</div><div class="twkb"><h4>L’acqua di '+esc(ZZ.n)+'</h4><p>'+testo+'</p>'+azioni+'</div></article>';
+}
+
+function acquaScegli(scelta){
+  if(!acquaInPiazza()||acquaStato()||!['chiusa','carovana'].includes(scelta))return;
+  if(NET.code){acquaInvia(scelta);return}
+  const stato={esito:scelta};
+  if(scelta==='carovana'){
+    const origine=twK(...twCity1()),meteo=WXT[wxAt(origine)];
+    stato.viaggio='acqua:'+ACQUA_BORGO;
+    carList().push({id:stato.viaggio,civica:'acqua',fk:origine,tk:ACQUA_BORGO,
+      fn:carName(origine),r:'acqua',n:2*ACQUA_CONSUMO,t0:Date.now(),
+      dur:Math.round(Math.max(90,carDist(origine,ACQUA_BORGO)*75)*(meteo.car||1)*1000)});
+  }
+  P.tw.acquaCivica=stato;
+  save();cl();
+  msg(scelta==='chiusa'?'La chiusa si trova sulla strada a nord della piazza.':'La carovana è partita. Torna alla cisterna dopo il suo arrivo.');
+}
+
+function acquaConsegna(carovana){
+  const stato=acquaStato();
+  if(!stato||stato.esito!=='carovana'||stato.viaggio!==carovana.id)return false;
+  stato.esito='consegnata';stato.giorno=gDay();stato.carico=carovana.n;
+  carovana.done=1;
+  acquaAggiornaVasca();
+  msg('Il mercante ha scaricato le botti al villaggio di partenza.');
+  if(acquaInPiazza()&&(PM==='owb'||PM==='cisterna'))pn(PM);
+  return true;
+}
+
+// Applichiamo la vasca solo alla griglia in uso. Sia il fondo asciutto
+// sia l'acqua restano invalicabili, come nel villaggio originario.
+function acquaAggiornaVasca(){
+  if(!acquaInPiazza())return;
+  const cisterna=ents.find(e=>e.k==='cisterna');
+  if(!cisterna)return;
+  const tipo=acquaRiserva(acquaStato())>0?2:6,x=Math.floor(cisterna.px)+1,y=Math.floor(cisterna.py)-2;
+  if(M[y][x]===tipo)return;
+  for(let j=y;j<=y+1;j++)for(let i=x;i<=x+1;i++)M[j][i]=tipo;
+  FC=null;
+}
+
+function acquaMettiInPiazza(){
+  if(!acquaInPiazza()||ents.some(e=>e.k==='cisterna'))return;
+  const [x,y]=twHub(0,0);
+  ents.push({k:'cisterna',n:'Cisterna del borgo',px:x-.5,py:y+.5},
+    {k:'chiusa',n:'Chiusa dell’acquedotto',px:x+1.5,py:y-13.5});
+  acquaAggiornaVasca();
+}
+const acquaLoadPost=loadPost;
+loadPost=function(k){acquaLoadPost(k);acquaMettiInPiazza()};
+
+ITK.add('cisterna');ITK.add('chiusa');
+X43P.cisterna=()=>acquaRegistro()+'<button onclick="cl()">Chiudi</button>';
+const acquaAct=act;
+act=function(e){
+  if(!acquaInPiazza()||!e)return acquaAct(e);
+  if(e.k==='cisterna'){pn('cisterna');return}
+  if(e.k!=='chiusa')return acquaAct(e);
+  const stato=acquaStato();
+  if(stato&&stato.esito==='chiusa'){
+    if(NET.code){acquaInvia('apri');return}
+    stato.esito='aperta';stato.giorno=gDay();
+    acquaAggiornaVasca();save();msg('Hai riaperto la chiusa. L’acqua scorre fino alla piazza!');
+  }else msg(stato&&stato.esito==='aperta'?'L’acqua scorre verso la cisterna.':'La chiusa è bloccata. Consulta il registro in piazza.');
+};
+
+const acquaEnt=ent;
+ent=function(e){
+  if(e.k!=='cisterna'&&e.k!=='chiusa')return acquaEnt(e);
+  const stato=acquaStato(),aperta=stato&&stato.esito==='aperta';
+  const x=e.px,y=e.py;
+  if(e.k==='chiusa'){
+    box(x-.45,y-.2,0,.18,.4,24,'#836545');box(x+.28,y-.2,0,.18,.4,24,'#836545');
+    box(x-.3,y-.12,aperta?13:0,.6,.24,15,'#97683b');box(x-.1,y-.2,22,.2,.4,5,'#c79854');
+    return;
+  }
+  box(x-.25,y-.25,0,.45,.45,20,'#897e69');box(x-.15,y-.55,15,.8,.25,5,'#9b7955');
+  if(aperta)box(x+.55,y-.55,0,.13,.23,16,'#70d6e5');
+  if(stato&&stato.esito==='consegnata'){
+    for(const dx of [1.7,2.2]){
+      box(x+dx,y-.8,0,.44,.44,13,'#996637');box(x+dx-.02,y-.82,7,.48,.48,2,'#514c49');
+    }
+  }
+};
+
 /* ================= 7.48: nuovo capitolo — il regno oltre il mare =================
    Dal livello 10, al Porto di Aldoria la Capitana Marina porta l'eroe a Thalassa, il regno oltre il mare: una città bianca
    sul mare, con il palazzo della Regina, il mercato e il molo. La Regina Nerea è scomparsa nel Tempio di Giada, nel cuore
@@ -19514,6 +19767,214 @@ const _ent748t=ent;ent=function(e){if(e.k==='cls48b'){drawL([[-.4,-.1,0,.8,.2,6,
   [['#ffd84a',20],['#d8d8e8',14],['#d08a4a',8]].forEach(([c,z],i)=>box(e.px-.25+i*.18,e.py-.12,z+6,.12,.02,3,c,1.2));return}_ent748t(e)};
 {const p0=pn;pn=function(m,arg){p0(m,arg);if(m==='dia'&&PM==='dia'){const pe=$('pn');if(pe&&!pe.querySelector('.cls48b'))pe.insertAdjacentHTML('afterbegin',`<button class="cls48b" onclick="CLS.d=null;pn('cls48')">🏅 Classifiche della settimana</button>`)}}}
 (function(){const st=document.createElement('style');st.textContent=`button.cls48b{width:100%;margin-bottom:6px}.cls48me{background:#ffd27a22;border-radius:4px}`;document.head.appendChild(st)})();
+
+const STAGIONE={partita:null, catalogo:null, premi:[], stato:null};
+const STAGIONE_API='/plugins/stagione/';
+const stagioneSalvataggio=()=>STAGIONE.partita?'voxelia_stagione_'+STAGIONE.partita.id:OWK;
+const stagioneOrigine=(x,y)=>STAGIONE.partita?.origine[0]===x&&STAGIONE.partita?.origine[1]===y;
+const stagioneId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+function stagioneProfilo(){
+  let token=LS.get('voxelia_stagione_profilo',null);
+  if(!token){token=stagioneId();LS.set('voxelia_stagione_profilo',token)}
+  return token;
+}
+
+async function stagioneApri(){
+  const pannello=$('stagione-menu');
+  if(!pannello)return;
+  pannello.textContent='Caricamento del mondo stagionale…';
+  try{
+    const r=await fetch(STAGIONE_API);
+    if(!r.ok)throw Error();
+    STAGIONE.catalogo=await r.json();
+    const premi=await fetch(STAGIONE_API+'premi',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token:stagioneProfilo()})});
+    if(premi.ok){
+      for(const premio of (await premi.json()).premi){
+        const collezione=LS.get('voxelia_stagione_premi',{});
+        collezione[premio.id]=premio;
+        LS.set('voxelia_stagione_premi',collezione);
+      }
+    }
+    const mese=STAGIONE.catalogo.attiva;
+    pannello.innerHTML='<h4>'+esc(mese.regole.icona+' '+mese.tema)+'</h4><p>'+esc(mese.regole.descrizione)+'</p>'+
+      '<button onclick="stagioneEntra()">Entra nel mese '+esc(mese.id.slice(4))+'</button>'+
+      STAGIONE.catalogo.archivi.map((m,i)=>'<button onclick="stagioneArchivio('+i+')">Archivio '+esc(m.id.slice(4))+'</button>').join('')+
+      Object.values(LS.get('voxelia_stagione_premi',{})).map(p=>'<p>❄ '+esc(p.titolo)+' · 🏆 '+esc(p.trofeo)+' · '+esc(p.cosmetico)+' · '+esc(p.id.slice(4))+'</p>').join('')+
+      '<div id="stagione-archivio"></div>';
+  }catch(e){pannello.textContent='Il mondo stagionale è disponibile dal server di gioco.'}
+}
+
+function stagioneArchivio(i){
+  const m=STAGIONE.catalogo.archivi[i], pannello=$('stagione-archivio');
+  if(!m||!pannello)return;
+  const r=m.regole;
+  const consegne=r.merci.map(([merce])=>m.arrivi.filter(c=>c.risorsa===merce).reduce((n,c)=>n+c.quantita,0)+' misure di '+merce);
+  pannello.innerHTML='<h4>'+esc(m.tema)+' · '+esc(m.id.slice(4))+'</h4><p>Archivio in sola lettura · '+m.totale+'/'+m.obiettivo+' misure consegnate</p>'+
+    '<table aria-label="Carta della stagione"><tbody>'+[0,5,10,15,20].map(j=>'<tr>'+
+      m.carta.slice(j,j+5).map(c=>'<td title="'+esc(c.borgo||c.bioma)+' ('+c.x+', '+c.y+')">'+
+      (c.borgo?(c.x||c.y?'🏘':'📦'):c.via?'🐫':esc(r.icona))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+
+    '<p>📦 '+esc(r.base)+' · 🏘 '+esc(r.origine)+' · 🐫 Via della carovana · '+esc(r.icona+' '+r.passi)+'</p>'+
+    '<p>'+esc(consegne.join(' · '))+'</p>';
+}
+
+function stagioneEntra(){
+  const mese=STAGIONE.catalogo?.attiva;
+  if(started||!mese)return;
+  STAGIONE.partita=mese;STAGIONE.stato=mese;
+  const s=LS.get(stagioneSalvataggio(),null);
+  const n=$('nm'),r=$('rc'),nome=n.value,codice=r.value;
+  n.value=$('ownm')?.value||nome;r.value=mese.id;OW.next=1;
+  try{begin(1,s);cl();msg(mese.tema+'. Consulta la bacheca per trovare '+mese.regole.origine+'.')}
+  finally{n.value=nome;r.value=codice}
+}
+
+function stagioneRegistro(){
+  const m=STAGIONE.stato;
+  if(!m)return '';
+  const r=m.regole;
+  const a=twP(Zk), origine=a&&stagioneOrigine(...a);
+  const secondi=r.durata%60000/1000;
+  const durata=Math.floor(r.durata/60000)+' min'+(secondi?' '+secondi+' s':'');
+  const bottoni=origine&&NET.ok&&m.totale<m.obiettivo
+    ? r.merci.map(([merce,quantita])=>`<button data-merce="${esc(merce)}" onclick="stagioneSpedisci(this.dataset.merce)">Spedisci ${quantita} misure di ${esc(merce)}</button>`).join(' ')
+    : '';
+  return '<article class="twk"><div class="twkb"><h4>'+esc(r.icona+' '+r.base)+'</h4>'+
+    '<p>'+m.totale+'/'+m.obiettivo+' misure consegnate · '+m.inViaggio+' carovane in viaggio</p>'+
+    (origine?'<p>Il mercante fornisce il carico. Tempo di viaggio '+durata+'.</p>':
+      '<p>'+esc(r.origine)+' · '+esc(twDir(...m.origine))+'</p><button onclick="stagioneDestinazione()">Segna il borgo sulla mappa</button>')+
+    bottoni+'</div></article>';
+}
+function stagioneSpedisci(risorsa){
+  if(STAGIONE.partita&&NET.ok)VXP.send('stagione','carovana',{risorsa,token:stagioneProfilo(),id:stagioneId()});
+}
+function stagioneDestinazione(){
+  if(!STAGIONE.partita)return;
+  P.tw.wp=twK(...STAGIONE.partita.origine);save();twMapOpen();
+}
+
+VXP.on('stagione','stato',m=>{
+  if(m.id!==STAGIONE.partita?.id)return;
+  const prima=STAGIONE.stato;
+  STAGIONE.stato=m;
+  if(PM==='owb'&&(prima?.totale!==m.totale||prima?.inViaggio!==m.inViaggio))pn('owb');
+});
+VXP.on('stagione','errore',m=>{if(STAGIONE.partita)msg(m.testo)});
+setInterval(()=>{
+  if(STAGIONE.partita&&started&&NET.ok)VXP.send('stagione','stato');
+},2000);
+
+const stagioneMenu=owMenu;
+owMenu=function(){
+  stagioneMenu();
+  const extra=$('owextras');
+  if(window.GAME_WS&&extra&&!$('owseason'))extra.insertAdjacentHTML('beforeend',
+    '<button id="owseason" class="mbtn" onclick="stagioneApri()"><span><b>❄ Mondo stagionale e archivio</b><small>Gioca il mese attivo o consulta quelli conclusi.</small></span></button>');
+};
+const stagioneRitorno=toMenu;
+toMenu=function(){stagioneRitorno();STAGIONE.partita=null;STAGIONE.stato=null};
+
+const stagioneConfine=twEdge;
+twEdge=function(){
+  if(STAGIONE.partita&&started){
+    const a=twP(Zk);
+    if(a){
+      const x=clamp(P.px,a[0]===-2?.6:0,a[0]===2?N-.6:N);
+      const y=clamp(P.py,a[1]===-2?.6:0,a[1]===2?N-.6:N);
+      if(x!==P.px||y!==P.py){P.px=x;P.py=y;P.path=[];return}
+    }
+  }
+  stagioneConfine();
+};
+
+function twBilancioScorte(borgo){
+  return csWith(borgo,()=>{
+    const giorno=gDay()+1, st=setStats(borgo,giorno);
+    const scorte=[
+      {nome:'Acqua',saldo:st.wp-st.wc,quantita:borgo.acqua|0},
+      {nome:'Cibo',saldo:st.fp-st.fc,quantita:borgo.cibo|0}
+    ].map(s=>({...s,giorni:s.saldo<0?Math.floor(s.quantita/-s.saldo):Infinity}));
+    return {scorte,meteo:WXT[st.wx].n};
+  });
+}
+
+function twScorteHTML(borgo){
+  const {scorte,meteo}=twBilancioScorte(borgo);
+  const acqua=scorte[0],cibo=scorte[1],livello=borgo.b?.pozzo||0;
+  const costruisci=acqua.saldo<0&&livello<TWSB.pozzo.max&&fzCan('costruire',borgo)
+    ? ' Puoi ampliare la cisterna dal registro.' : '';
+  const rifornisci=cibo.saldo<0?' Porta del cibo o invia rifornimenti da un’altra tua città.':'';
+  return '<div class="stips"><p><b>Domani · '+esc(meteo)+'</b></p>'+
+    scorte.map(s=>'<p>'+s.nome+' · '+(s.saldo>=0?'+':'')+s.saldo+' al giorno'+
+      (Number.isFinite(s.giorni)?' · '+(s.giorni===0?'scorta insufficiente per domani':s.giorni+' giorni di scorta al ritmo previsto'):'')+'</p>').join('')+
+    ((costruisci||rifornisci)?'<p>'+costruisci+rifornisci+'</p>':'')+'</div>';
+}
+
+function twSegnalazioni(){
+  const note=new Map();
+  const aggiungi=(k,tipo,testo)=>{
+    if(!note.has(k))note.set(k,[]);
+    note.get(k).push({tipo,testo});
+  };
+  for(const borgo of csSets()){
+    if(!twP(borgo.k))continue;
+    const {scorte}=twBilancioScorte(borgo);
+    for(const s of scorte)if(s.giorni<=2)aggiungi(borgo.k,'scorta',s.nome+' · '+s.giorni+' giorni di scorta');
+  }
+  if(!STAGIONE.partita&&(!NET.code||acquaConnessa())){
+    const stato=acquaStato(),riserva=acquaRiserva(stato);
+    if(P.tw.vis[ACQUA_BORGO]&&(!stato||stato.esito==='chiusa'))aggiungi(ACQUA_BORGO,'contratto','L’acqua del borgo');
+    if(!riserva)aggiungi(ACQUA_BORGO,'scorta','Cisterna asciutta');
+    else if(stato.esito==='consegnata')aggiungi(ACQUA_BORGO,'scorta','Acqua · '+riserva/ACQUA_CONSUMO+' giorni di scorta');
+    if(NET.code&&stato?.esito==='carovana')aggiungi(ACQUA_BORGO,'carovana','Carovana d’acqua in arrivo');
+  }
+  if(STAGIONE.stato?.inViaggio)aggiungi('tw:0,0','carovana',STAGIONE.stato.inViaggio+' carovane stagionali in arrivo');
+  const ora=Date.now();
+  for(const c of carList()){
+    if(c.done||(c.civica&&NET.code))continue;
+    const da=twP(c.fk),a=twP(c.tk);
+    if(!da||!a)continue;
+    const progresso=clamp((ora-c.t0)/c.dur,0,1);
+    const k=c.atk?.st==='live'?c.atk.k:twK(...da.map((v,i)=>Math.round(v+(a[i]-v)*progresso)));
+    aggiungi(k,'carovana','Carovana per '+carName(c.tk)+(c.atk?.st==='live'?' · assalita':' · posizione stimata'));
+  }
+  return note;
+}
+
+function twRapido(scheda='registro'){
+  if(!twOn())return;
+  const borgo=P.tw.set;
+  let corpo='';
+  if(scheda==='contratti'){
+    corpo=P.ow.act.map(c=>'<p><b>'+esc(c.ti)+'</b> · '+esc(owStepTxt(c))+'</p>').join('')||'<p>Nessun contratto ordinario in corso.</p>';
+    if(ents.some(e=>e.k==='owb'))corpo+='<button onclick="OW.tab=\'off\';pn(\'owb\')">Bacheca locale</button>';
+  }else if(scheda==='carovane'){
+    for(const [k,note] of twSegnalazioni())for(const n of note)if(n.tipo==='carovana')
+      corpo+='<p><button onclick="twMapOpen(\''+k+'\')">'+esc(n.testo)+'</button></p>';
+    if(!corpo)corpo='<p>Nessuna carovana in viaggio.</p>';
+    if(borgo)corpo+='<button onclick="pn(\'car44\')">Nuova carovana</button>';
+  }else{
+    const k=twP(Zk)?Zk:P.tw.at;
+    corpo='<p>Domani · '+esc(WXT[wxAt(k,gDay()+1)].n)+'</p>';
+    if(acquaInPiazza())corpo+=acquaRegistro();
+    else if(acquaObiettivo())corpo+='<p>'+esc(acquaObiettivo())+'</p>';
+    if(borgo)corpo+='<h4>'+esc(borgo.n)+'</h4>'+twScorteHTML(borgo)+'<button onclick="RG.tab=\'set\';pn(\'regno\')">Gestisci il borgo</button>';
+  }
+  const schede=[['registro','Registro'],['contratti','Contratti'],['carovane','Carovane']];
+  edPanel('twrapido','<h3>Tomorrow</h3><div class="srow">'+schede.map(([k,n])=>
+    '<button aria-pressed="'+(k===scheda)+'" onclick="twRapido(\''+k+'\')">'+n+'</button>').join('')+
+    '<button onclick="twMapOpen()">Mappa</button></div>'+corpo+'<button onclick="cl()">Chiudi</button>');
+}
+
+const twAzioniHud=hud;
+hud=function(){
+  twAzioniHud();
+  const barra=$('bar'), prima=$('twrapido-btn');
+  if(!barra||!!prima===!!twOn())return;
+  if(prima)prima.remove();
+  else barra.insertAdjacentHTML('beforeend','<button id="twrapido-btn" onclick="twRapido()" title="Tomorrow">'+ico('pergamena',24)+'<span>Tomorrow</span></button>');
+  wheelBuild();
+};
 
 /* ================= 7.49: Thalassa più ricca — luoghi, personaggi, leggende e il mistero della Perla =================
    - Thalassa: la piazza con la fontana del Serpente, il Santuario del Mare con Fratel Corallo, il faro sullo scoglio, le
@@ -20021,7 +20482,7 @@ const HX={key:{story:SAVEK,ow:OWK},nome:{story:'Modalità Storia',ow:'Tomorrow'}
 function hxSum(s){let a=2166136261,b=0x811c9dc5^0x5bd1e995;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^(c+i&65535),16777619)}
   return(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
 function hxKindNow(){return typeof OW!=='undefined'&&OW.on?'ow':'story'}
-function hxCanExportNow(){return started&&P&&MODE!=='dim'&&!(typeof EDPLAY!=='undefined'&&EDPLAY)&&!(typeof DEV!=='undefined'&&DEV.sess)}
+function hxCanExportNow(){return started&&P&&MODE!=='dim'&&!STAGIONE.partita&&!(typeof EDPLAY!=='undefined'&&EDPLAY)&&!(typeof DEV!=='undefined'&&DEV.sess)}
 function hxFile(s,kind){const n=String(s.name||'eroe').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'')||'eroe',
     d=new Date(),dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   return'voxelia_'+n+'_liv'+(s.p.lv|0)+'_'+(kind==='ow'?'tomorrow':'storia')+'_'+dd+'.voxelia-eroe.json'}
@@ -20042,6 +20503,7 @@ function hxCheck(txt){let o;try{o=JSON.parse(txt)}catch(e){return{ok:false,err:'
   if(!(o.v>=1)||o.v>1)return{ok:false,err:'Il file viene da una versione più nuova del gioco: aggiorna Voxelia e riprova.'};
   const kind=o.modo;if(!HX.key[kind])return{ok:false,err:'Il file non dice di che modalità è l\'eroe.'};
   const s=o.dati;if(!s||typeof s!=='object'||!s.p||typeof s.p!=='object')return{ok:false,err:'Nel file manca l\'eroe.'};
+  if(s.stagione)return{ok:false,err:'L’eroe di un mese stagionale appartiene a quel mondo.'};
   if(hxSum(JSON.stringify(s))!==o.controllo)return{ok:false,err:'Il file è stato modificato o si è rovinato: il codice di controllo non torna. Non lo importo.'};
   if((s.v|0)>HX.SAVEV)return{ok:false,err:'Il salvataggio viene da una versione più nuova del gioco: aggiorna Voxelia e riprova.'};
   if(hxIncubo(s))return{ok:false,err:'È un eroe in difficoltà Incubo: con la morte permanente non si importa.'};
@@ -20073,7 +20535,7 @@ function hxRow(kind){const s=LS.get(HX.key[kind],null),has=!!(s&&s.p),inc=has&&h
   return`<div class="hxr"><button class="mbtn hxb" onclick="hxExport('${kind}')" ${has&&!inc?'':'disabled'}><span><b>📤 Esporta l'eroe</b><small>${inc?'Non con Incubo: la morte è permanente':has?'Scarica un file con '+esc(s.name)+', livello '+(s.p.lv|0):'Nessun eroe salvato'}</small></span></button>
     <button class="mbtn hxb" onclick="hxImport()"><span><b>📥 Importa un eroe</b><small>Da un file .voxelia-eroe.json</small></span></button></div>`}
 {const _cont752=contHTML;contHTML=function(){_cont752();const c=$('cont');if(c&&!c.querySelector('.hxr'))c.insertAdjacentHTML('beforeend',hxRow('story'))}}
-if(typeof owMenu==='function'){const _om752=owMenu;owMenu=function(){_om752();const el=$('mowb');if(!el||el.querySelector('.hxr'))return;const h=el.querySelector('h4');if(h)h.insertAdjacentHTML('beforebegin',hxRow('ow'));else el.insertAdjacentHTML('beforeend',hxRow('ow'))}}
+{const _om752=owMenu;owMenu=function(){_om752();$('owtransfer').innerHTML=hxRow('ow')}}
 if(typeof pauseHTML==='function'){const _ph752=pauseHTML;pauseHTML=function(){const h=_ph752();if(!hxCanExportNow())return h;
   const inc=typeof DF!=='undefined'&&DFS.indexOf(DF)===3,b=inc?`<button class="psb" disabled>${ico('pergamena',20)||'📤'}<span><b>Esporta l'eroe</b><small>Non con Incubo: la morte è permanente</small></span></button>`:`<button class="psb" onclick="hxExport()">${ico('pergamena',20)||'📤'}<span><b>Esporta l'eroe</b><small>Salva e scarica un file con l'eroe</small></span></button>`,i=h.indexOf('<button class="psb dn"');
   return i<0?h:h.slice(0,i)+b+h.slice(i)}}
@@ -20191,7 +20653,17 @@ function pvRenNo(){PV.ren=null;pn('pets')}
   h3.insertAdjacentHTML('afterend',`<details class="pvinc"><summary>✨ Le varianti: il piccolo può nascere con una di queste (una volta su due circa)</summary><div class="pvl">${L.map(V=>`<span style="--c:${PVT[V.r].c}"><b>${V.i} ${esc(V.n)}</b><small>${PVT[V.r].n} · +${Math.round(PVT[V.r].b*100)}% attacco · ${esc(V.d)}</small></span>`).join('')}</div><p class="x43t">Se un genitore ha una variante, la passa al piccolo una volta su quattro; se ce l'hanno tutti e due uguale, una volta su due.</p></details>`)}}
 // ---- lo scambio dei compagni ----
 const pvTrPet=id=>P.pets&&P.pets.find(p=>p.id===id);
-function pvPackPet(p){const o={id:String(p.id).slice(0,16),t:String(p.t).slice(0,60),n:String(p.n).slice(0,22),lv:p.lv|0,xp:Math.max(0,Math.round(p.xp||0))};if(pvOk(p.vr)){o.vr=p.vr;o.vh=p.vh|0}if(String(p.t).startsWith('x47.'))o.xd=pvDefs(p.t);return o}
+function pvCopyTraining(p,o){
+  if(ELK55.includes(p.el)){o.el=p.el;o.elv=petElLv(p)}
+  if(SZ55.some(([size])=>size===p.sz55))o.sz55=p.sz55;
+  if(p.up55)o.up55={a:upN(p,'a'),v:upN(p,'v'),s:upN(p,'s')};
+  for(const k of ['fm55','cm55'])if(p[k]&&pvType(p[k]))o[k]=p[k]
+}
+function pvPackPet(p){const o={id:String(p.id).slice(0,16),t:String(p.t).slice(0,60),n:String(p.n).slice(0,22),lv:p.lv|0,xp:Math.max(0,Math.round(p.xp||0))};
+  if(pvOk(p.vr)){o.vr=p.vr;o.vh=p.vh|0}
+  pvCopyTraining(p,o);
+  for(const type of [p.t,o.fm55,o.cm55])if(type&&type.startsWith('x47.'))o.xd=pvDefs(type,o.xd);
+  return o}
 const pvPetRow=(p,btn)=>`<div class="it"><span>🐾 <b>${esc(p.n)}</b> ${pvTag(p.vr)} <span class="mu">livello ${p.lv|0}${E[p.t]&&E[p.t].n?' · '+esc(String(E[p.t].n).replace(/^[^A-Za-zÀ-ÿ]+/,'')):''}</span></span>${btn?`<span>${btn}</span>`:''}</div>`;
 {const h0=tradeHTML;tradeHTML=function(){let h=h0();const T=NET.tr;if(!T||!h)return h;T.mine.pe=Array.isArray(T.mine.pe)?T.mine.pe.filter(id=>pvTrPet(id)):[];const you=T.you||{},th=T.them||{};
   const yp=Array.isArray(you.pe)?you.pe:[],tp=Array.isArray(th.pe)?th.pe:[];if(!domOn()&&!tp.length)return h;
@@ -20207,9 +20679,9 @@ function pvTrRem(id){const T=NET.tr;if(!T)return;T.mine.pe=(T.mine.pe||[]).filte
 {const d0=trDone;trDone=function(m){try{pvTrDone(m)}catch(e){console.warn('scambio compagni',e)}d0(m)}}
 function pvTrDone(m){const give=m.give||{},get=m.get||{},gp=Array.isArray(give.pe)?give.pe:[],rp=Array.isArray(get.pe)?get.pe:[];if(!gp.length&&!rp.length)return;domFix();
   for(const q of gp){const i=P.pets.findIndex(p=>p.id===q.id);if(i<0)continue;if(DOM.pet&&DOM.pet.p===P.pets[i])domDismiss(1);P.pets.splice(i,1);if(P.pet===i)P.pet=null;else if(P.pet!=null&&P.pet>i)P.pet--}
-  let n=0;for(const q of rp){if(!q||!q.t)continue;let tk=String(q.t);if(tk.startsWith('x47.')&&q.xd&&typeof q.xd==='object'){P.x47=P.x47||{};for(const id in q.xd)if(!P.x47[id])P.x47[id]=q.xd[id];x47Reg()}
+  let n=0;for(const q of rp){if(!q||!q.t)continue;let tk=String(q.t);if(q.xd&&typeof q.xd==='object'){P.x47=P.x47||{};for(const id in q.xd)if(!P.x47[id])P.x47[id]=q.xd[id];x47Reg()}
     if(!pvType(tk))continue;const p={id:uid(),t:tk,n:String(q.n||'Compagno').replace(/[<>]/g,'').slice(0,22),lv:clamp(q.lv|0,1,40),xp:Math.max(0,q.xp|0),hp:0,bd:typeof gDay==='function'?gDay():0};
-    if(pvOk(q.vr)){p.vr=q.vr;p.vh=clamp(q.vh|0,0,359)}p.hp=domStats(p).mx;P.pets.push(p);P.bst[tk]=(P.bst[tk]|0)+1;n++}
+    if(pvOk(q.vr)){p.vr=q.vr;p.vh=clamp(q.vh|0,0,359)}pvCopyTraining(q,p);p.hp=domStats(p).mx;P.pets.push(p);P.bst[tk]=(P.bst[tk]|0)+1;n++}
   if(n)setTimeout(()=>{msg('Hai ricevuto '+n+(n>1?' compagni':' compagno')+' (tasto N)'+(P.pets.length>domMax()?': la stalla è oltre il limite, libera un posto':''));if(cineOK())sparks(P.px,P.py,20,['#7aff8a','#ffffff'],90)},1600);save()}
 // ---- il profilo di un eroe: anche i suoi compagni ----
 {const m0=myProf;myProf=function(){const o=m0();try{if(Array.isArray(P.pets)&&P.pets.length)o.cp=P.pets.slice(0,16).map((p,i)=>[pvLabel(p).slice(0,40),p.lv|0,pvOk(p.vr)?p.vr:'',i===P.pet?1:0])}catch(e){}return o}}
@@ -20946,7 +21418,7 @@ function zaf88Sync(){if(typeof CRGEM==='undefined')return;const G=CRGEM.find(q=>
   try{if(CRW.gl&&typeof crMeshUp==='function')CRW.mesh=crMeshUp(CRW.gl)}catch(e){console.warn('Corona',e)}}
 const cr80=()=>{const o=LS.get(CRK80,{})||{};o.g=o.g||{};o.c=o.c||{};return o};
 const cr80n=()=>GEM80.filter(G=>cr80().g[G.k]).length;
-function cr80Got(k,quiet){const o=cr80();if(o.g[k])return false;o.g[k]=Date.now();LS.set(CRK80,o);if(k==='zaffiro88')zaf88Sync();const G=GEM80.find(q=>q.k===k),n=cr80n();if(quiet||!G)return true;
+function cr80Got(k,quiet){if(STAGIONE.partita)return false;const o=cr80();if(o.g[k])return false;o.g[k]=Date.now();LS.set(CRK80,o);if(k==='zaffiro88')zaf88Sync();const G=GEM80.find(q=>q.k===k),n=cr80n();if(quiet||!G)return true;
   const go=()=>{banner('💎 '+G.n+' della Corona',(n<NG80?'Schegge riunite: '+n+'/'+NG80+' · le vedi nell\'Album della Corona':'Le sei schegge sono riunite: il Cuore della Corona si è aperto'),'corona');jingle([64,68,71,76,80,83,88],.09,'triangle');if(typeof flash==='function')flash(G.c,.45,700);if(cineOK()&&P)sparks(P.px,P.py,50,[G.c,'#ffffff','#ffd84a'],160)};
   if(started)setTimeout(go,2200);return true}
 function cr80Count(k,n){const o=cr80();o.c[k]=(o.c[k]|0)+(n||1);LS.set(CRK80,o)}
@@ -22395,22 +22867,18 @@ f9After=first=>{setTimeout(()=>{try{cr7Sync()}catch(_){}if(started)irisGo(()=>lo
 /* ---- la settima gemma sulla Corona del menu (dalla 8.9, testi nuovi nella 9.1) ---- */
 function cr7Has(){try{const o=cr80();return!!(o.cu9&&o.cu9.f7)}catch(_){return false}}
 function cr7Sync(){if(typeof CRGEM==='undefined'||!cr7Has()||CRGEM.some(g=>g.k==='settima'))return;
-  CRGEM.push({k:'settima',g:T88('Senza colore','Colorless'),c:[236,244,255],m:T88('Il Voxeliaverse','The Voxeliaverse'),s:T88('Le Aldorie del «e se...»','The Aldorias of "what if..."'),
+  CRGEM.push({k:'settima',angle:Math.PI/6,g:T88('Senza colore','Colorless'),c:[236,244,255],m:T88('Il Voxeliaverse','The Voxeliaverse'),s:T88('Le Aldorie del «e se...»','The Aldorias of "what if..."'),
     d:T88('La settima gemma, il frammento dei Fondatori. Porta alla Riva secca, dove l\'uomo senza forma ti aspetta: dietro le sue porte ci sono le Aldorie in cui la storia è andata in un altro modo, e se...','The seventh gem, the Founders\' fragment. It leads to the Dry Bank, where the formless man is waiting: behind his doors are the Aldorias where the story went another way, what if...'),go:()=>vvEnter()});
-  const ch=document.getElementById('crchips');if(ch&&!ch.querySelector('[data-i="6"]')){const b=document.createElement('button');b.dataset.i='6';b.style.setProperty('--gc','rgb(236,244,255)');b.title=T88('Senza colore','Colorless')+': '+T88('Il Voxeliaverse','The Voxeliaverse');b.onclick=()=>crPick(6);b.innerHTML='<i></i><span>'+esc(T88('Il Voxeliaverse','The Voxeliaverse'))+'</span>';ch.appendChild(b)}
+  const ch=document.getElementById('crchips');if(ch&&!ch.querySelector('[data-i="6"]')){const b=document.createElement('button');b.dataset.i='6';b.style.setProperty('--gc','rgb(236,244,255)');b.title=T88('Senza colore','Colorless')+': '+T88('Il Voxeliaverse','The Voxeliaverse');b.onclick=()=>crPick(6);b.innerHTML='<i></i><span>'+esc(T88('Il Voxeliaverse','The Voxeliaverse'))+'</span>';ch.insertBefore(b,ch.querySelector('[data-i="1"]'))}
   try{if(CRW.gl&&typeof crMeshUp==='function')CRW.mesh=crMeshUp(CRW.gl)}catch(e){console.warn('Corona',e)}}
-// la gemma sulla Corona: sulla punta piccola fra il Diamante e il Rubino (a 330 gradi), a cristallo trasparente
-const CR7A=11/12*Math.PI*2;
-{const b0=crBuild;crBuild=function(){const M=b0();if(!cr7Has())return M;try{const V=M.crown.V,I=M.crown.I,a=CR7A,ca=Math.cos(a),sa=Math.sin(a),T=[-sa,0,ca],U=[0,1,0],Rr=[ca,0,sa];
+// Il cristallo trasparente occupa la punta piccola fra il Rubino e lo Smeraldo.
+{const b0=crBuild;crBuild=function(){const M=b0();if(!CRGEM[6])return M;try{const V=M.crown.V,I=M.crown.I,a=crAngle(6),ca=Math.cos(a),sa=Math.sin(a),T=[-sa,0,ca],U=[0,1,0],Rr=[ca,0,sa];
     const box=(cx,cy,cz,hw,hh,hd,col,mat,gid)=>{const F=[[Rr,T,U,hd,hw,hh],[[-Rr[0],0,-Rr[2]],T,U,hd,hw,hh],[T,Rr,U,hw,hd,hh],[[-T[0],0,-T[2]],Rr,U,hw,hd,hh],[U,T,Rr,hh,hw,hd],[[0,-1,0],T,Rr,hh,hw,hd]];
       for(const[n,p,q,dn,dp,dq]of F){const b=V.length/9;for(const[s,t2]of[[-1,-1],[1,-1],[1,1],[-1,1]])V.push(cx+n[0]*dn+p[0]*dp*s+q[0]*dq*t2,cy+n[1]*dn+p[1]*dp*s+q[1]*dq*t2,cz+n[2]*dn+p[2]*dp*s+q[2]*dq*t2,n[0],n[1],n[2],(col[0]|0)+(col[1]|0)*256+(col[2]|0)*65536,mat+gid*16,(s>0?255:0)+(t2>0?255:0)*256);I.push(b,b+1,b+2,b,b+2,b+3)}};
     const at=(rad,y,hw,hh,hd,col,mat,gid)=>box(ca*rad,y,sa*rad,hw,hh,hd,col,mat,gid);
     at(22.3,CRGY,2.4,2.6,.55,[190,132,40],0,0);at(22.75,CRGY,1.7,1.7,.5,[200,214,236],2,7);at(22.8,CRGY+1.95,.95,.6,.45,[236,244,255],2,7);at(22.8,CRGY-1.95,.95,.6,.45,[180,196,220],2,7);
     at(22.8,CRGY,.6,.95,.45,[236,244,255],2,7);at(23.3,CRGY,1.1,1.1,.35,[246,250,255],2,7);at(23.6,CRGY+.25,.55,.55,.3,[255,255,255],2,7);
     for(let L=0;L<4;L++)at(20.5,12.2+L*1.8+.9,2.2-L*.5,.9,1,[236,244,255].map(v=>v*(L%2?.9:1)),2,7);at(20.5,20.6,.85,.85,.85,[255,255,255],2,7)}catch(e){console.warn('settima gemma',e)}return M}}
-{const g0=crGemW;crGemW=function(i,th){if(i!==6)return g0(i,th);const a=CR7A-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}}
-{const h0=crHit;crHit=function(x,y){let b=h0(x,y);if(CRGEM.length<7)return b;const p=crGemW(6,CRW.th);if(p[2]>=4){const s=crProj(p);if(s){const R=Math.max(26,40*150/Math.max(30,CRW.cam.d));if(Math.hypot(s[0]-x,s[1]-y)<R)b=6}}return b}}
-crStep=function(d){const n=CRGEM.length;crPick(CRW.sel<0?(d>0?0:n-1):(CRW.sel+d+n)%n)};
 setTimeout(()=>{try{cr7Sync()}catch(_){}},700);
 
 /* ---------- il finale: «L'ultima pagina» (con le quattro pagine, alla Riva secca) ---------- */

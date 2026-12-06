@@ -269,21 +269,32 @@ const _begin714=begin;begin=function(d,s){OW.on=!!OW.next;OW.next=0;if(!OW.on)do
   if(!s&&PM==='txt'){PA={ti:'Il Mondo aperto',tx:'Sono passati anni dalla caduta di Malakar. La Corona è di nuovo intera e il regno è aperto a chiunque abbia una spada e pochi scrupoli.\n\nIl lavoro si trova alla Bacheca dei Contratti, qui in piazza (la colonna di luce dorata indica i contratti da riscuotere). Ogni contratto è unico: un committente, un luogo, un bersaglio con nome e i suoi punti di forza. I testimoni ti dicono cosa ti aspetta: ascoltali.\n\nIl bottino del Mondo aperto è fatto di oggetti unici: ognuno ha il suo seme, i suoi poteri, la sua storia e il suo numero di serie. Sono la moneta degli scambi fra eroi: armi, armature, reperti e pozioni passano di mano dalla finestra di scambio.\n\nTasti: J missioni e contratti, I zaino, R interagisci, Q pozione.'};pn('txt')}
   hud();save()};
 const _save714=save;save=function(){if(!P||!started||MODE!=='story'){_save714();return}const s0=LS.set;
-  LS.set=function(k,v){if(k===SAVEK&&v&&v.p){v.p.rep=P.rep||[];if(OW.on){v.p.ow=P.ow;v.p.tw=P.tw;v.ow=1;k=OWK}}return s0.call(LS,k,v)};try{_save714()}finally{LS.set=s0}};
-const _die714o=die;die=function(){if(!OW.on){_die714o();return}const d0=LS.del;LS.del=function(k){return d0.call(LS,k===SAVEK?OWK:k)};try{_die714o()}finally{LS.del=d0}};
+  LS.set=function(k,v){if(k===SAVEK&&v&&v.p){v.p.rep=P.rep||[];if(OW.on){v.p.ow=P.ow;v.p.tw=P.tw;v.ow=1;k=stagioneSalvataggio();if(STAGIONE.partita)v.stagione=STAGIONE.partita.id}}return s0.call(LS,k,v)};try{_save714()}finally{LS.set=s0}};
+const _die714o=die;die=function(){if(!OW.on){_die714o();return}const d0=LS.del;LS.del=function(k){return d0.call(LS,k===SAVEK?stagioneSalvataggio():k)};try{_die714o()}finally{LS.del=d0}};
 const _toMenu714=toMenu;toMenu=function(){_toMenu714();OW.on=false;document.body.classList.remove('owm');owMenu()};
 function owNew(d){const s=LS.get(OWK,null);if(s&&s.p){ovrOw(s,()=>owGo(d,null));return}owGo(d,null)}
 function owCont(){const s=LS.get(OWK,null);if(!s||!s.p)return;owGo(s.df|0,s)}
 // begin() legge nome e stanza dai campi della storia: li prestiamo per un attimo e poi li rimettiamo come erano
 function owGo(d,s){const a=$('ownm'),b=$('owrc'),n=$('nm'),r=$('rc'),n0=n?n.value:'',r0=r?r.value:'';if(a&&n)n.value=a.value;if(b&&r)r.value=b.value;OW.next=1;try{begin(d,s)}finally{if(n)n.value=n0;if(r)r.value=r0}}
-function owMenu(){const el=$('mowb');if(!el)return;const s=LS.get(OWK,null),st=LS.get(SAVEK,null);
-  const nm=(s&&s.name)||($('nm')&&$('nm').value)||(st&&st.name)||'',rc=(s&&s.code)||($('rc')&&$('rc').value)||'';
-  el.innerHTML=`<div class="hrow"><div class="hfld"><label>Nome<input id="ownm" maxlength="14" placeholder="Il tuo nome da eroe" value="${esc(nm)}"></label><label>Codice stanza<input id="owrc" maxlength="16" placeholder="Vuoto = da solo" value="${esc(rc)}"></label></div></div>
-  <button class="mbtn" onclick="openLook()">${ico('pennello',24)}<span><b>Aspetto dell'eroe</b><small>Lo stesso della Modalità Storia.</small></span></button>
-  ${s&&s.p?`<button class="mbtn cont" onclick="owCont()">${ico('gioca',24)}<span><b>Continua: ${esc(s.name)}</b><small>Livello ${s.p.lv|0} · ${DFS[s.df]?DFS[s.df].n:''} · contratti completati ${(s.p.ow&&s.p.ow.done)|0} · salvato ${esc(new Date(s.t).toLocaleString(i18Loc()))}</small></span></button>`:''}
-  <h4>Nuovo mondo</h4><div class="dgrid">${DFS.map((D,i)=>`<button class="dcard d${i}" onclick="owNew(${i})"><b>${esc(D.n)}</b><small>${['Nemici più deboli, più bottino.','L\'esperienza bilanciata.','Nemici resistenti, meno bottino.','Morte permanente: se cadi, il mondo si cancella.'][i]||''}</small></button>`).join('')}</div>`;iconFill(el)}
+function owMenu(){
+  const el=$('mow');
+  if(!el)return;
+  const s=LS.get(OWK,null),st=LS.get(SAVEK,null);
+  $('ownm').value=s?.name||$('nm').value||st?.name||'';
+  $('owrc').value=s?.p?(s.code||''):$('rc').value;
+  $('owcont').innerHTML=s?.p?`<button class="mbtn cont" onclick="owCont()">${ico('gioca',24)}<span><b>Continua: ${esc(s.name)}</b><small>Livello ${s.p.lv|0} · ${DFS[s.df]?.n||''} · contratti completati ${s.p.ow?.done|0} · salvato ${esc(new Date(s.t).toLocaleString(i18Loc()))}</small></span></button>`:'';
+  const difficolta=$('owdifficulty');
+  if(!difficolta.children.length){
+    $('mstory').querySelectorAll('.dgrid .dcard').forEach((originale,i)=>{
+      const scheda=originale.cloneNode(true);
+      scheda.setAttribute('onclick','owNew('+i+')');
+      difficolta.appendChild(scheda);
+    });
+  }
+  iconFill(el);
+  menuPort();
+}
 document.getElementById('msel')&&document.getElementById('msel').insertAdjacentHTML('beforeend',`<button class="mode ow" onclick="mode('ow')"><i class="nw3">ANTEPRIMA</i><b>🌅 Tomorrow</b><small>Un mondo nuovo e senza confini, generato mentre cammini: villaggi, dungeon e mostri sempre diversi, contratti nati da zero, armi e armature uniche da scambiare con gli altri eroi.</small></button>`);
-document.getElementById('mparco')&&document.getElementById('mparco').insertAdjacentHTML('afterend',`<div id="mow" hidden><button class="mback" onclick="mode('')">← Torna alle modalità</button><section class="mpan"><h3>🌅 Tomorrow <small class="mu">anteprima</small></h3><p class="lore">Oltre i confini del regno si apre una terra che nessuna mappa ha mai disegnato. Si genera mentre cammini e non finisce mai: boschi, prati, deserti, vette innevate e lande di cenere, villaggi da scoprire, dungeon che nessuno ha mai visto e mostri che difficilmente incontrerai due volte. Più ti allontani dal villaggio di partenza, più il mondo è pericoloso e il bottino prezioso. Ogni contratto delle bacheche dei villaggi nasce da zero, e ogni arma, elmo, corazza e scudo è un pezzo unico.</p><div id="mowb"></div><p class="mnote">Tomorrow ha un eroe e un salvataggio tutti suoi: la tua partita della storia non viene toccata. Con un codice stanza giocate tutti nello stesso mondo e potete scambiare oggetti unici, reperti, oro e pozioni.</p></section></div>`);
 const _mode714=mode;mode=function(m){const w=$('mow');if(m==='ow'){$('msel').hidden=true;$('mstory').hidden=true;$('mdim').hidden=true;const pc=$('mparco');if(pc)pc.hidden=true;if(w){w.hidden=false;owMenu();menuAnim(w)}tone(520,.05,'triangle');return}if(w)w.hidden=true;_mode714(m)};
 document.head.insertAdjacentHTML('beforeend',`<style>
 #msel .mode.ow{border-color:#ffae2b;background:linear-gradient(160deg,rgba(80,50,10,.85),rgba(20,40,60,.85))}

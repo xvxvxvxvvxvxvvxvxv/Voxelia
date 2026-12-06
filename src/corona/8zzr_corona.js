@@ -12,6 +12,8 @@ const CRGEM=[
  {k:'film',g:'Diamante',c:[200,240,255],m:'Prologo e filmati',s:'La storia della Corona',d:'Il prologo raccontato dall\'inizio e le scene della storia che hai già sbloccato.',go:()=>playIntro(),alt:[['▶ Prologo',()=>playIntro()],['🎞 Scene della storia',()=>filmMenu()]]}];
 const CRW={ok:null,gl:null,cv:null,vis:0,sel:-1,hov:-1,th:0,thv:.32,lt:0,t:0,go:null,drag:null,cam:{tx:0,ty:19,tz:0,d:150,p:.3,sy:null},mesh:[],gp:[]};
 const CRR=20.5,CRGY=6;   // raggio della fascia e altezza delle gemme
+// Sul lato frontale le modalità si leggono da sinistra a destra, come i pulsanti.
+const crAngle=i=>-(CRGEM[i].angle??i*Math.PI/3);
 
 /* ---- la geometria: scatole orientate (centro, mezze misure, angolo), 36 byte per vertice ---- */
 function crBuild(){const V=[],I=[];const box=(cx,cy,cz,hw,hh,hd,a,col,mat,gid)=>{const ca=Math.cos(a),sa=Math.sin(a);
@@ -29,7 +31,7 @@ function crBuild(){const V=[],I=[];const box=(cx,cy,cz,hw,hh,hd,a,col,mat,gid)=>
   // il velluto dentro: una cupola bassa e morbida
   for(let k=0;k<11;k++){const f=k/11,r=18.7*Math.sqrt(1-f*f)+.4,z=2+k*1.55,n=Math.max(10,Math.round(r*1.6));for(let s2=0;s2<n;s2++){const a=s2/n*Math.PI*2+k*.21;box(Math.cos(a)*r/2,z+.8,Math.sin(a)*r/2,Math.PI*r/n*1.12,.8,r/2,a,[132-k*3,18+k,38+k],1,0)}}
   // sei punte grandi con la gemma in cima, sei piccole fra una e l'altra
-  for(let i=0;i<6;i++){const a=i/6*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),r=CRR,gc=CRGEM[i].c,gb=gc.map(v=>Math.min(255,v*1.2+30)),gd=gc.map(v=>v*.72);
+  for(let i=0;i<6;i++){const a=crAngle(i),ca=Math.cos(a),sa=Math.sin(a),r=CRR,gc=CRGEM[i].c,gb=gc.map(v=>Math.min(255,v*1.2+30)),gd=gc.map(v=>v*.72);
     for(let L=0;L<7;L++){const w=3.6-L*.5;box(ca*r,12.2+L*2.2+1.1,sa*r,w,1.1,1.2,a,L%2?G:GL,0,0)}
     box(ca*r,29.6,sa*r,1.5,1.5,1.5,a,GL,0,0);if(CRGEM[i].broken){box(ca*(r+.5),31.4,sa*(r+.5),.5,.6,.5,a+.5,gc,2,i+1);box(ca*(r-.3),32.1,sa*(r-.3),.4,.45,.4,a-.3,CRGEM[i].c.map(v=>v*.7),2,i+1)}else box(ca*(r+.2),32.3,sa*(r+.2),.9,1.2,.9,a+.785,gc,2,i+1);
     // la gemma sulla fascia, tagliata a rombo: castone d'oro, pietra, faccette e punta
@@ -104,7 +106,7 @@ function crInit(){if(CRW.ok!=null)return CRW.ok;CRW.ok=false;try{
 const crRotY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])};
 const crWrap=a=>{a=(a+Math.PI)%(Math.PI*2);if(a<0)a+=Math.PI*2;return a-Math.PI};
 // dove sta la gemma i nel mondo, con la corona girata di th
-function crGemW(i,th){const a=i/6*Math.PI*2-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}
+function crGemW(i,th){const a=crAngle(i)-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}
 function crProj(p){const m=CRW.vp;if(!m)return null;const x=p[0],y=p[1],z=p[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<.1)return null;
   return[((m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5+.5)*CRW.W,(1-((m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5+.5))*CRW.H]}
 const crLocked=i=>!!(CRGEM[i].lock&&CRGEM[i].lock());
@@ -112,8 +114,8 @@ const crLocked=i=>!!(CRGEM[i].lock&&CRGEM[i].lock());
 function crFrame(dt){const gl=CRW.gl,cv=CRW.cv,dpr=Math.min(2,window.devicePixelRatio||1),Wc=cv.clientWidth||innerWidth,Hc=cv.clientHeight||innerHeight;CRW.W=Wc;CRW.H=Hc;
   const w=Math.round(Wc*dpr),h=Math.round(Hc*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}CRW.t+=dt;const k=1-Math.exp(-dt*3.2),c=CRW.cam;
   // la corona gira da sola; con una gemma scelta si ferma con la gemma davanti
-  if(CRW.drag){}else if(CRW.sel>=0){const tg=(CRW.sel===6&&typeof CR7A!=='undefined'?CR7A:CRW.sel/6*Math.PI*2)-Math.PI/2;   // 8.9: la settima gemma, senza colore (8zzzzw_stanza.js)
-  CRW.th+=crWrap(tg-CRW.th)*Math.min(1,dt*3.4);CRW.thv=0}
+  if(CRW.drag){}else if(CRW.sel>=0){
+  CRW.th+=(CRW.target-CRW.th)*Math.min(1,dt*3.4);CRW.thv=0}
   else{CRW.thv+=(.32-CRW.thv)*Math.min(1,dt*1.5);CRW.th+=CRW.thv*dt}
   // l'inquadratura: lo spazio libero fra il titolo e la scheda in basso
   const hd=document.querySelector('#menu .mhead'),ui=document.querySelector('#crown .crui');let top=hd&&CRW.sel<0?hd.getBoundingClientRect().bottom+4:Hc*.03,bot=ui?ui.getBoundingClientRect().top-4:Hc*.72;
@@ -143,8 +145,22 @@ function crCard(){const card=$('crcard'),hint=$('crhint');if(!card)return;const 
   card.innerHTML=`<div class="crg"><i></i><span>${G.g}</span><small>${G.s}</small></div><h2>${G.m}</h2><p>${lk?G.lk:G.d}</p><div class="crbtn"><button class="crarr" onclick="crStep(-1)" aria-label="Gemma precedente">◀</button>${
     lk?`<button class="crgo" disabled>${G.broken?'💔 Spezzata · in attesa':'🔒 Sigillata'}</button>`:G.alt?G.alt.map((a,j)=>`<button class="crgo" onclick="crGo(${j})">${a[0]}</button>`).join(''):'<button class="crgo" onclick="crGo()">Entra ▶</button>'}<button class="crarr" onclick="crStep(1)" aria-label="Gemma successiva">▶</button></div>`;
   if(typeof menuAnim==='function')menuAnim(card)}
-function crPick(i){if(CRW.go)return;if(i===CRW.sel)return;CRW.sel=i;document.body.classList.toggle('crsel',i>=0);crCard();if(i>=0){try{tone(520+i*70,.08,'triangle',.04);setTimeout(()=>tone(780+i*70,.1,'sine',.03),70)}catch(_){}}}
-function crStep(d){crPick(CRW.sel<0?(d>0?0:5):(CRW.sel+d+6)%6)}
+function crPick(i,target){if(CRW.go)return;if(i===CRW.sel)return;CRW.sel=i;
+  if(i>=0)CRW.target=target??(CRW.th+crWrap(crAngle(i)-Math.PI/2-CRW.th));
+  document.body.classList.toggle('crsel',i>=0);crCard();if(i>=0){try{tone(520+i*70,.08,'triangle',.04);setTimeout(()=>tone(780+i*70,.1,'sine',.03),70)}catch(_){}}}
+function crStep(d){
+  // Vista dall'alto, una rotazione oraria diminuisce th. Parti dalla destinazione
+  // dell'ultimo clic anche se la corona la sta ancora raggiungendo.
+  const from=CRW.sel<0?CRW.th:CRW.target,turn=2*Math.PI;
+  let next=-1,step=Infinity;
+  for(let i=0;i<CRGEM.length;i++){
+    if(i===CRW.sel)continue;
+    const delta=crAngle(i)-Math.PI/2-from;
+    const distance=(((-d*delta)%turn)+turn)%turn;
+    if(distance<step){next=i;step=distance}
+  }
+  if(next>=0)crPick(next,from-d*step)
+}
 function crGo(j){const i=CRW.sel;if(i<0||CRW.go||crLocked(i))return;const G=CRGEM[i],fn=G.alt&&j!=null?G.alt[j][1]:G.go;CRW.go={i,t0:performance.now()};
   try{[0,1,2,3].forEach(n=>setTimeout(()=>tone([523,659,784,1046][n]*(1+i*.06),.22,'sine',.05),n*90))}catch(_){}
   const fl=$('crflash');if(fl){fl.style.background=`radial-gradient(circle at 50% 45%,rgb(${G.c.map(v=>Math.min(255,v+90)).join(',')}),rgb(${G.c.join(',')}) 60%)`;fl.style.transition='none'}
@@ -159,13 +175,13 @@ function crLoop(now){if(!CRW.vis)return;const dt=Math.min(.1,Math.max(0,(now-CRW
 setInterval(()=>{if(CRW.vis&&!crWant())crShow(0);if(!CRW.vis){if(CRW.ok==null){const m=$('menu');if(m&&m.style.display!=='none'&&typeof inMenu!=='undefined'&&inMenu)crInit()}if(crWant())crShow(1)}},200);
 
 // mouse e dita: passare sopra una gemma la illumina, cliccarla la sceglie, trascinare fa girare la corona
-function crHit(x,y){let best=-1,bd=1e9;for(let i=0;i<6;i++){const p=crGemW(i,CRW.th);if(p[2]<4)continue;const s=crProj(p);if(!s)continue;const dd=Math.hypot(s[0]-x,s[1]-y);
+function crHit(x,y){let best=-1,bd=1e9;for(let i=0;i<CRGEM.length;i++){const p=crGemW(i,CRW.th);if(p[2]<4)continue;const s=crProj(p);if(!s)continue;const dd=Math.hypot(s[0]-x,s[1]-y);
   const R=Math.max(26,40*150/Math.max(30,CRW.cam.d));if(dd<R&&dd<bd){bd=dd;best=i}}return best}
 const crOnUi=e=>!!(e.target&&e.target.closest&&e.target.closest('button,a,input,select,textarea,#crcard,.mfoot,.mhead,#mb,#set,#chg,#look,#fmenu,#vmenu,dialog'));
 addEventListener('pointermove',e=>{if(!CRW.vis)return;if(CRW.drag){const dx=e.clientX-CRW.drag.x;CRW.drag.x=e.clientX;if(Math.abs(e.clientX-CRW.drag.x0)>6)CRW.drag.m=1;CRW.th-=dx*.008;return}
   const h=crOnUi(e)?-1:crHit(e.clientX,e.clientY);if(h!==CRW.hov){CRW.hov=h;document.body.classList.toggle('crhov',h>=0);if(h>=0)try{tone(900+h*40,.03,'sine',.015)}catch(_){}}});
 addEventListener('pointerdown',e=>{if(!CRW.vis||crOnUi(e)||crBusy()||CRW.go)return;CRW.drag={x:e.clientX,x0:e.clientX,m:0}});
-addEventListener('pointerup',e=>{if(!CRW.vis||!CRW.drag)return;const d=CRW.drag;CRW.drag=null;if(d.m)return;if(crOnUi(e)||crBusy())return;const h=crHit(e.clientX,e.clientY);
+addEventListener('pointerup',e=>{if(!CRW.vis||!CRW.drag)return;const d=CRW.drag;CRW.drag=null;if(d.m){if(CRW.sel>=0)CRW.target=CRW.th+crWrap(crAngle(CRW.sel)-Math.PI/2-CRW.th);return}if(crOnUi(e)||crBusy())return;const h=crHit(e.clientX,e.clientY);
   if(h>=0){if(h===CRW.sel)crGo();else crPick(h)}else if(CRW.sel>=0)crPick(-1)});
 addEventListener('keydown',e=>{if(!CRW.vis||crBusy()||CRW.go)return;const k=e.key;
   if(k==='ArrowRight'||k==='d'||k==='D'){crStep(1);e.preventDefault()}else if(k==='ArrowLeft'||k==='a'||k==='A'){crStep(-1);e.preventDefault()}

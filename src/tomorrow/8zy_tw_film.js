@@ -113,7 +113,6 @@ FILMS.tw_intro={n:'Tomorrow · il reset dell\'universo',mus:'tw_reset',L:[
 const TWFK0='voxelia_twfilm';
 const _owGo723=owGo;owGo=function(d,s){if(!s&&SET.film!==0&&!LS.get(TWFK0,0)){LS.set(TWFK0,1);const nm=$('ownm')?$('ownm').value:'',rc=$('owrc')?$('owrc').value:'';filmPlay('tw_intro',()=>{if($('ownm'))$('ownm').value=nm;if($('owrc'))$('owrc').value=rc;_owGo723(d,s)});return}_owGo723(d,s)};
 function twFilmAgain(){filmPlay('tw_intro',()=>{if(!started){$('menu').style.display='flex';inMenu=1;music('menu')}})}
-if(typeof owMenu==='function'){const _om723=owMenu;owMenu=function(){_om723();const el=$('mowb');if(el&&!el.querySelector('.twfa')){const b=document.createElement('button');b.className='mbtn twfa';b.innerHTML='<span><b>🎬 Il reset dell\'universo</b><small>Rivedi il filmato di Tomorrow</small></span>';b.onclick=twFilmAgain;el.appendChild(b)}}}
 /* ---- i cimeli di Aldoria ---- */
 const CIM=[
   {id:'lama',n:'Lama di Aldric il Primo',s:'w',st:'La spada con cui fu fondata Aldoria. La lama ricorda ancora il mare.'},

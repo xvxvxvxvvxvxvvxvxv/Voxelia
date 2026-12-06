@@ -46,11 +46,11 @@ function setFix(S){S=S||(P.tw&&P.tw.set);if(!S)return S;if(S.pop==null){S.pop=Ma
   S.via=S.via|0;S.fame=S.fame|0;S.mag=S.mag||{};S.log=S.log||[];return S}
 function setCount(S,cs){const Ly=S.lay;let n=0;if(Ly&&Ly.d)for(const k in Ly.d)if(cs.includes(Ly.d[k]))n++;return n}
 function setCap(S){const Ly=S.lay,nc=Ly&&Ly.b?Ly.b.filter(b=>b.k==='casa').length:2+(S.lv|0)*2;return nc*4+setB('locanda')*2+2}
-function setStats(S){S=S||P.tw.set;const crops=S.lay?setCount(S,['g','q','v']):(S.dec&&S.dec.giardino?5:0),wells=setCount(S,['W','ʬ']),zam=setCount(S,['U']),fo=S.lay&&S.lay.p?S.lay.p.length:(S.dec&&S.dec.fontana?1:0);
+function setStats(S,giorno){S=S||P.tw.set;const crops=S.lay?setCount(S,['g','q','v']):(S.dec&&S.dec.giardino?5:0),wells=setCount(S,['W','ʬ']),zam=setCount(S,['U']),fo=S.lay&&S.lay.p?S.lay.p.length:(S.dec&&S.dec.fontana?1:0);
   const pop=S.pop|0,st={pop,cap:setCap(S),fp:2+setB('fattoria')*7+setB('granaio')*2+Math.floor(crops/3),fc:Math.ceil(pop*.8),wp:3+setB('pozzo')*8+wells*3+fo*6+zam*2+(S.riv?4:0),wc:Math.ceil(pop*.8),
     fcap:40+setB('granaio')*40+setB('fattoria')*10,wcap:40+setB('pozzo')*40,tax:pop*6+setB('mercato')*30+setB('locanda')*10,prod:{},crops,wells:wells+fo+zam};
   if(setB('segheria'))st.prod.legna=setB('segheria')*4;if(setB('cava')){st.prod.pietra=setB('cava')*3;st.prod.argilla=setB('cava')}
-  st.pow=typeof setPower==='function'?setPower(S):setB('torre')*10;if(typeof setStatsX==='function')setStatsX(S,st);return st}
+  st.pow=typeof setPower==='function'?setPower(S):setB('torre')*10;if(typeof setStatsX==='function')setStatsX(S,st,giorno);return st}
 function setLog(S,s){S.log.unshift({d:gDay(),s});S.log.length=Math.min(S.log.length,12);S.nlog=(S.nlog|0)+1}
 function setDay(S){const st=setStats(S);S.cash=(S.cash|0)+st.tax;for(const k in st.prod)S.mag[k]=(S.mag[k]|0)+st.prod[k];
   const c=(S.cibo|0)+st.fp-st.fc,w=(S.acqua|0)+st.wp-st.wc;S.cibo=clamp(c,0,st.fcap);S.acqua=clamp(w,0,st.wcap);
@@ -91,6 +91,7 @@ function setHTML2(){const S=setFix(P.tw.set);setAccrue();const st=setStats(S),he
     +setTile('💰','Monete',(S.cash|0),'+'+st.tax+' al giorno · tasse')
     +setTile('⚔','Potenza dell\'esercito',st.pow,typeof setPowerSub==='function'?setPowerSub(S):(setB('torre')?'le guardie delle torri':'nessun esercito'))
     +setTile('🧱','Materiali',SETMAT.map(k=>(P.res[k]|0)).join(' · '),SETMAT.map(k=>SETMI[k]).join(' · ')+(Object.values(S.mag).some(v=>v>0)?'<br>nel magazzino: '+Object.keys(S.mag).filter(k=>S.mag[k]>0).map(k=>S.mag[k]+' '+(SETMI[k]||(RESN[k]||k).toLowerCase())).join(' '):''))+`</div>`;
+  h+=twScorteHTML(S);
   const tips=[];if(df<0)tips.push('Il cibo non basta: costruisci la Fattoria o il Granaio, semina campi con l\'editor o porta grano, mele e uova.');if(dw<0)tips.push('L\'acqua non basta: costruisci la Cisterna, o metti pozzi e fontane con l\'editor.');
   if(S.via)tips.push(S.via+' abitanti sono andati via: torneranno quando ci saranno abbastanza cibo e acqua (e case libere).');if(st.pop>=st.cap&&!S.via)tips.push('Il borgo è pieno: con l\'Espansione o nuove case arrivano altri abitanti.');
   if(tips.length)h+=`<div class="stips">${tips.map(x=>`<p>⚠ ${x}</p>`).join('')}</div>`;

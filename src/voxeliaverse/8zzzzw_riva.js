@@ -59,22 +59,18 @@ f9After=first=>{setTimeout(()=>{try{cr7Sync()}catch(_){}if(started)irisGo(()=>lo
 /* ---- la settima gemma sulla Corona del menu (dalla 8.9, testi nuovi nella 9.1) ---- */
 function cr7Has(){try{const o=cr80();return!!(o.cu9&&o.cu9.f7)}catch(_){return false}}
 function cr7Sync(){if(typeof CRGEM==='undefined'||!cr7Has()||CRGEM.some(g=>g.k==='settima'))return;
-  CRGEM.push({k:'settima',g:T88('Senza colore','Colorless'),c:[236,244,255],m:T88('Il Voxeliaverse','The Voxeliaverse'),s:T88('Le Aldorie del «e se...»','The Aldorias of "what if..."'),
+  CRGEM.push({k:'settima',angle:Math.PI/6,g:T88('Senza colore','Colorless'),c:[236,244,255],m:T88('Il Voxeliaverse','The Voxeliaverse'),s:T88('Le Aldorie del «e se...»','The Aldorias of "what if..."'),
     d:T88('La settima gemma, il frammento dei Fondatori. Porta alla Riva secca, dove l\'uomo senza forma ti aspetta: dietro le sue porte ci sono le Aldorie in cui la storia è andata in un altro modo, e se...','The seventh gem, the Founders\' fragment. It leads to the Dry Bank, where the formless man is waiting: behind his doors are the Aldorias where the story went another way, what if...'),go:()=>vvEnter()});
-  const ch=document.getElementById('crchips');if(ch&&!ch.querySelector('[data-i="6"]')){const b=document.createElement('button');b.dataset.i='6';b.style.setProperty('--gc','rgb(236,244,255)');b.title=T88('Senza colore','Colorless')+': '+T88('Il Voxeliaverse','The Voxeliaverse');b.onclick=()=>crPick(6);b.innerHTML='<i></i><span>'+esc(T88('Il Voxeliaverse','The Voxeliaverse'))+'</span>';ch.appendChild(b)}
+  const ch=document.getElementById('crchips');if(ch&&!ch.querySelector('[data-i="6"]')){const b=document.createElement('button');b.dataset.i='6';b.style.setProperty('--gc','rgb(236,244,255)');b.title=T88('Senza colore','Colorless')+': '+T88('Il Voxeliaverse','The Voxeliaverse');b.onclick=()=>crPick(6);b.innerHTML='<i></i><span>'+esc(T88('Il Voxeliaverse','The Voxeliaverse'))+'</span>';ch.insertBefore(b,ch.querySelector('[data-i="1"]'))}
   try{if(CRW.gl&&typeof crMeshUp==='function')CRW.mesh=crMeshUp(CRW.gl)}catch(e){console.warn('Corona',e)}}
-// la gemma sulla Corona: sulla punta piccola fra il Diamante e il Rubino (a 330 gradi), a cristallo trasparente
-const CR7A=11/12*Math.PI*2;
-{const b0=crBuild;crBuild=function(){const M=b0();if(!cr7Has())return M;try{const V=M.crown.V,I=M.crown.I,a=CR7A,ca=Math.cos(a),sa=Math.sin(a),T=[-sa,0,ca],U=[0,1,0],Rr=[ca,0,sa];
+// Il cristallo trasparente occupa la punta piccola fra il Rubino e lo Smeraldo.
+{const b0=crBuild;crBuild=function(){const M=b0();if(!CRGEM[6])return M;try{const V=M.crown.V,I=M.crown.I,a=crAngle(6),ca=Math.cos(a),sa=Math.sin(a),T=[-sa,0,ca],U=[0,1,0],Rr=[ca,0,sa];
     const box=(cx,cy,cz,hw,hh,hd,col,mat,gid)=>{const F=[[Rr,T,U,hd,hw,hh],[[-Rr[0],0,-Rr[2]],T,U,hd,hw,hh],[T,Rr,U,hw,hd,hh],[[-T[0],0,-T[2]],Rr,U,hw,hd,hh],[U,T,Rr,hh,hw,hd],[[0,-1,0],T,Rr,hh,hw,hd]];
       for(const[n,p,q,dn,dp,dq]of F){const b=V.length/9;for(const[s,t2]of[[-1,-1],[1,-1],[1,1],[-1,1]])V.push(cx+n[0]*dn+p[0]*dp*s+q[0]*dq*t2,cy+n[1]*dn+p[1]*dp*s+q[1]*dq*t2,cz+n[2]*dn+p[2]*dp*s+q[2]*dq*t2,n[0],n[1],n[2],(col[0]|0)+(col[1]|0)*256+(col[2]|0)*65536,mat+gid*16,(s>0?255:0)+(t2>0?255:0)*256);I.push(b,b+1,b+2,b,b+2,b+3)}};
     const at=(rad,y,hw,hh,hd,col,mat,gid)=>box(ca*rad,y,sa*rad,hw,hh,hd,col,mat,gid);
     at(22.3,CRGY,2.4,2.6,.55,[190,132,40],0,0);at(22.75,CRGY,1.7,1.7,.5,[200,214,236],2,7);at(22.8,CRGY+1.95,.95,.6,.45,[236,244,255],2,7);at(22.8,CRGY-1.95,.95,.6,.45,[180,196,220],2,7);
     at(22.8,CRGY,.6,.95,.45,[236,244,255],2,7);at(23.3,CRGY,1.1,1.1,.35,[246,250,255],2,7);at(23.6,CRGY+.25,.55,.55,.3,[255,255,255],2,7);
     for(let L=0;L<4;L++)at(20.5,12.2+L*1.8+.9,2.2-L*.5,.9,1,[236,244,255].map(v=>v*(L%2?.9:1)),2,7);at(20.5,20.6,.85,.85,.85,[255,255,255],2,7)}catch(e){console.warn('settima gemma',e)}return M}}
-{const g0=crGemW;crGemW=function(i,th){if(i!==6)return g0(i,th);const a=CR7A-th,r=23.5;return[Math.cos(a)*r,CRGY,Math.sin(a)*r]}}
-{const h0=crHit;crHit=function(x,y){let b=h0(x,y);if(CRGEM.length<7)return b;const p=crGemW(6,CRW.th);if(p[2]>=4){const s=crProj(p);if(s){const R=Math.max(26,40*150/Math.max(30,CRW.cam.d));if(Math.hypot(s[0]-x,s[1]-y)<R)b=6}}return b}}
-crStep=function(d){const n=CRGEM.length;crPick(CRW.sel<0?(d>0?0:n-1):(CRW.sel+d+n)%n)};
 setTimeout(()=>{try{cr7Sync()}catch(_){}},700);
 
 /* ---------- il finale: «L'ultima pagina» (con le quattro pagine, alla Riva secca) ---------- */

@@ -7,6 +7,20 @@ const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),FILT
 const NUOVA=`localStorage.setItem('voxelia_intro','1');localStorage.setItem('voxelia_tour','1');SET.film=0;SET.cine=0;SET.lang='it';begin(1,null);try{cl()}catch(e){}`;
 const H=`const f7=()=>{const o=cr80();o.cu9=Object.assign(o.cu9||{},{f7:1});LS.set(CRK80,o)};const arriva=e=>{const x=e.px|0,y=e.py|0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++){const u=x+a,v=y+b;if(u>=0&&v>=0&&u<N&&v<N&&WK(M[v][u])&&path(P.px|0,P.py|0,u,v).length)return true}return false};`;
 const PROVE=[
+  ['ordine e rotazione delle gemme del menu',`${H}
+    const buttons=()=>Array.from(document.querySelectorAll('#crchips button'),b=>CRGEM[+b.dataset.i].k);
+    for(const unlocked of [false,true]){
+      if(unlocked){f7();cr7Sync();cr7Sync()}
+      const expected=['story',...(unlocked?['settima']:[]),'ow','rotta','parco','mondi','film'];
+      if(String(buttons())!==String(expected))throw new Error('ordine dei pulsanti: '+buttons());
+      crPick(0);
+      if(unlocked){crPick(6);const xs=[0,6,1].map(i=>crGemW(i,CRW.target)[0]);if(!(xs[0]<xs[1]&&xs[1]<xs[2]))throw new Error('ordine visivo Storia, Voxeliaverse, Tomorrow');crPick(0)}
+      for(const dir of [1,-1])for(let n=1;n<=expected.length;n++){
+        const before=CRW.target;crStep(dir);
+        const k=expected[(expected.length+dir*n)%expected.length];
+        if(CRGEM[CRW.sel].k!==k||(CRW.target-before)*dir>=0)throw new Error('freccia '+dir+' verso '+k)
+      }
+    }`],
   ['mappe vecchie',`for(const[k,N,nb]of[['v20',24,4],['v40',48,11],['v51',48,12],['v60',72,25]]){const m=VVMAP[k];if(!m)throw new Error('manca '+k);if(m.N!==N)throw new Error(k+': N '+m.N);
       if(m.M.length!==N||m.M.some(r=>r.length!==N)||m.D.length!==N||m.D.some(r=>r.length!==N))throw new Error(k+': righe sbagliate');if(m.TB.length!==nb)throw new Error(k+': edifici '+m.TB.length);
       if(!m.np.length)throw new Error(k+': nessun personaggio');const c=m.M[m.sp[1]][m.sp[0]];if(c!=='0'&&c!=='4')throw new Error(k+': partenza su '+c);if(!m.col||!m.col.a)throw new Error(k+': colori')}`],

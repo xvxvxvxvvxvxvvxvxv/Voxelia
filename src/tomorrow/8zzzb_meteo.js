@@ -18,14 +18,14 @@ const WXTAB={primavera:[['sereno',.45],['pioggia',.35],['temporale',.1],['nebbia
 // la stagione: una settimana ciascuna, dal lunedì (UTC), uguale per tutti
 function ssnNow(){const w=Math.floor((Date.now()/86400000+3)/7);return SSN[((w%4)+4)%4]}
 // il tempo di oggi nel mondo, e com'è nel bioma di una regione
-function wxWorld(){const s=ssnNow(),r=sd(hs('meteo|'+(typeof twWorld==='function'?twWorld():'')+'|'+gDay()+'|'+s.k))();let a=0;for(const[k,p]of WXTAB[s.k]){a+=p;if(r<a)return k}return'sereno'}
-function wxAt(k){const w=wxWorld(),p=twP(k);if(!p)return w;const b=twBio(p[0],p[1]);
+function wxWorld(giorno=gDay()){const s=ssnNow(),r=sd(hs('meteo|'+(typeof twWorld==='function'?twWorld():'')+'|'+giorno+'|'+s.k))();let a=0;for(const[k,p]of WXTAB[s.k]){a+=p;if(r<a)return k}return'sereno'}
+function wxAt(k,giorno=gDay()){const w=wxWorld(giorno),p=twP(k);if(!p)return w;const b=twBio(p[0],p[1]);
   if(b==='deserto'||b==='cenere')return w==='neve'||w==='pioggia'?(b==='deserto'?'sabbia':'sereno'):w==='nebbia'?'sereno':w;
   if(b==='neve')return w==='pioggia'?'neve':w==='siccita'?'sereno':w;return w}
 const wxHere=()=>typeof twOn==='function'&&twOn()&&String(Zk).startsWith('tw:')&&!!SKY[Zk]&&!(ZZ&&(ZZ.int||ZZ.dg));
 // gli effetti sui borghi: raccolto, acqua, umore
-{const x0=typeof setStatsX==='function'?setStatsX:null;setStatsX=function(S,st){if(x0)x0(S,st);if(!S||!S.k)return;const s=ssnNow(),W=WXT[wxAt(S.k)]||{};
-  st.fp=Math.max(0,Math.round(st.fp*(s.fp||1)*(W.fp||1)));st.wp=Math.max(0,Math.round(st.wp*(W.wp||1)));st.wx=wxAt(S.k);st.ssn=s.k}}
+{const x0=typeof setStatsX==='function'?setStatsX:null;setStatsX=function(S,st,giorno){if(x0)x0(S,st);if(!S||!S.k)return;const s=ssnNow(),meteo=wxAt(S.k,giorno),W=WXT[meteo]||{};
+  st.fp=Math.max(0,Math.round(st.fp*(s.fp||1)*(W.fp||1)));st.wp=Math.max(0,Math.round(st.wp*(W.wp||1)));st.wx=meteo;st.ssn=s.k}}
 CITMOD.push(S=>{const s=ssnNow(),W=WXT[wxAt(S.k)]||{},v=(s.f||0)+(W.f||0)+(wxAt(S.k)==='sereno'?3:0);return v<0?{v,s:s.k==='inverno'?'fa freddo e le giornate sono corte':'il tempo è brutto'}:v});
 // in autunno, la domenica è festa del raccolto: più felicità
 CITMOD.push(()=>ssnNow().k==='autunno'&&new Date().getUTCDay()===0?10:0);

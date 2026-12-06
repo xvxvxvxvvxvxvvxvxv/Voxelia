@@ -16,7 +16,7 @@ const HX={key:{story:SAVEK,ow:OWK},nome:{story:'Modalità Storia',ow:'Tomorrow'}
 function hxSum(s){let a=2166136261,b=0x811c9dc5^0x5bd1e995;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^(c+i&65535),16777619)}
   return(a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')}
 function hxKindNow(){return typeof OW!=='undefined'&&OW.on?'ow':'story'}
-function hxCanExportNow(){return started&&P&&MODE!=='dim'&&!(typeof EDPLAY!=='undefined'&&EDPLAY)&&!(typeof DEV!=='undefined'&&DEV.sess)}
+function hxCanExportNow(){return started&&P&&MODE!=='dim'&&!STAGIONE.partita&&!(typeof EDPLAY!=='undefined'&&EDPLAY)&&!(typeof DEV!=='undefined'&&DEV.sess)}
 function hxFile(s,kind){const n=String(s.name||'eroe').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w\-]+/g,'_').replace(/^_+|_+$/g,'')||'eroe',
     d=new Date(),dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   return'voxelia_'+n+'_liv'+(s.p.lv|0)+'_'+(kind==='ow'?'tomorrow':'storia')+'_'+dd+'.voxelia-eroe.json'}
@@ -37,6 +37,7 @@ function hxCheck(txt){let o;try{o=JSON.parse(txt)}catch(e){return{ok:false,err:'
   if(!(o.v>=1)||o.v>1)return{ok:false,err:'Il file viene da una versione più nuova del gioco: aggiorna Voxelia e riprova.'};
   const kind=o.modo;if(!HX.key[kind])return{ok:false,err:'Il file non dice di che modalità è l\'eroe.'};
   const s=o.dati;if(!s||typeof s!=='object'||!s.p||typeof s.p!=='object')return{ok:false,err:'Nel file manca l\'eroe.'};
+  if(s.stagione)return{ok:false,err:'L’eroe di un mese stagionale appartiene a quel mondo.'};
   if(hxSum(JSON.stringify(s))!==o.controllo)return{ok:false,err:'Il file è stato modificato o si è rovinato: il codice di controllo non torna. Non lo importo.'};
   if((s.v|0)>HX.SAVEV)return{ok:false,err:'Il salvataggio viene da una versione più nuova del gioco: aggiorna Voxelia e riprova.'};
   if(hxIncubo(s))return{ok:false,err:'È un eroe in difficoltà Incubo: con la morte permanente non si importa.'};
@@ -68,7 +69,7 @@ function hxRow(kind){const s=LS.get(HX.key[kind],null),has=!!(s&&s.p),inc=has&&h
   return`<div class="hxr"><button class="mbtn hxb" onclick="hxExport('${kind}')" ${has&&!inc?'':'disabled'}><span><b>📤 Esporta l'eroe</b><small>${inc?'Non con Incubo: la morte è permanente':has?'Scarica un file con '+esc(s.name)+', livello '+(s.p.lv|0):'Nessun eroe salvato'}</small></span></button>
     <button class="mbtn hxb" onclick="hxImport()"><span><b>📥 Importa un eroe</b><small>Da un file .voxelia-eroe.json</small></span></button></div>`}
 {const _cont752=contHTML;contHTML=function(){_cont752();const c=$('cont');if(c&&!c.querySelector('.hxr'))c.insertAdjacentHTML('beforeend',hxRow('story'))}}
-if(typeof owMenu==='function'){const _om752=owMenu;owMenu=function(){_om752();const el=$('mowb');if(!el||el.querySelector('.hxr'))return;const h=el.querySelector('h4');if(h)h.insertAdjacentHTML('beforebegin',hxRow('ow'));else el.insertAdjacentHTML('beforeend',hxRow('ow'))}}
+{const _om752=owMenu;owMenu=function(){_om752();$('owtransfer').innerHTML=hxRow('ow')}}
 if(typeof pauseHTML==='function'){const _ph752=pauseHTML;pauseHTML=function(){const h=_ph752();if(!hxCanExportNow())return h;
   const inc=typeof DF!=='undefined'&&DFS.indexOf(DF)===3,b=inc?`<button class="psb" disabled>${ico('pergamena',20)||'📤'}<span><b>Esporta l'eroe</b><small>Non con Incubo: la morte è permanente</small></span></button>`:`<button class="psb" onclick="hxExport()">${ico('pergamena',20)||'📤'}<span><b>Esporta l'eroe</b><small>Salva e scarica un file con l'eroe</small></span></button>`,i=h.indexOf('<button class="psb dn"');
   return i<0?h:h.slice(0,i)+b+h.slice(i)}}

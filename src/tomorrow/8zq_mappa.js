@@ -32,20 +32,20 @@ function twRI(rx,ry){const k=rx+','+ry;let I=TWRI.get(k);if(I)return I;const cit
   TWRI.set(k,I);if(TWRI.size>5000)TWRI.delete(TWRI.keys().next().value);return I}
 /* ---- la mappa ---- */
 const TWM={cx:0,cy:0,z:64,sel:null,pick:false,drag:null,tgt:new Set()};
-function twMapOpen(){const p=twP(String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;TWM.pick=false;TWM.drag=null;
+function twMapOpen(regione){const p=twP(typeof regione==='string'?regione:String(Zk).startsWith('tw:')?Zk:(ZZ&&ZZ.out)?ZZ.out:(ZZ&&ZZ.dg&&DG[ZZ.dg])?DG[ZZ.dg].ent:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;TWM.sel=null;TWM.pick=false;TWM.drag=null;
   edPanel('twmap',`<div class="twmw"><div class="twmh"><h3>🗺 Mappa del mondo</h3><span class="mu">${Object.keys(P.tw.vis).length} regioni esplorate</span></div>
     <div class="twmpick"><button id="twmpick" type="button" aria-describedby="twmhelp" onclick="twMapPickAction()">${T88('Scegli regione','Select region')}</button>
       <small id="twmhelp" hidden>${T88('Croce o levetta per scegliere, Conferma per mettere la bandierina e Indietro per uscire. Da tastiera: frecce, Invio ed Esc.','Use the D-pad or stick to select, Confirm to set a waypoint, and Back to leave selection. Keyboard: arrows, Enter, and Esc.')}</small></div>
     <div class="twmb"><div class="twmc"><canvas id="twmc" width="760" height="500"></canvas><div class="twmz"><button onclick="twMapZoom(1.25)" title="Avvicina">＋</button><button onclick="twMapZoom(.8)" title="Allontana">－</button><button onclick="twMapHome()" title="Centra su di te">◎</button></div></div>
     <aside id="twms" class="twms"></aside></div>
-    <div class="twml"><span><i class="lg c"></i>Città</span><span><i class="lg v"></i>Villaggio</span><span><i class="lg d"></i>Dungeon</span><span><i class="lg s"></i>Contratto</span><span><i class="lg w"></i>Destinazione</span><span><i class="lg h"></i>Tu</span><span class="mu">Trascina per muoverti · rotellina per avvicinare · clic su una regione per la sua scheda</span></div>
-    <button onclick="cl()">Chiudi</button></div>`);
+    <div class="twml"><span><i class="lg c"></i>Città</span><span><i class="lg v"></i>Villaggio</span><span><i class="lg d"></i>Dungeon</span><span>✦ Contratto</span><span>💧 Scorte critiche</span><span>🐫 Carovana</span><span><i class="lg w"></i>Destinazione</span><span><i class="lg h"></i>Tu</span><span class="mu">Trascina per muoverti · rotellina per avvicinare · clic su una regione per la sua scheda</span></div>
+    <div id="tw-map-avvisi" class="srow"></div><button onclick="cl()">Chiudi</button></div>`);
   TWM.tgt=new Set();for(const C of P.ow.act){const s=owCur(C);if(s&&s.z){const tz=String(s.z).startsWith('twd_')?(twDG(s.z.split('@')[0])||{}).ent:s.z;if(tz)TWM.tgt.add(tz)}}
   const c=$('twmc');c.onpointerdown=e=>{if(TWM.pick)twMapPick(false);TWM.drag={x:e.clientX,y:e.clientY,cx:TWM.cx,cy:TWM.cy,m:0};c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{const d=TWM.drag;if(!d)return;const r=c.getBoundingClientRect(),k=c.width/r.width,dx=(e.clientX-d.x)*k,dy=(e.clientY-d.y)*k;if(Math.abs(dx)+Math.abs(dy)>4)d.m=1;TWM.cx=d.cx-dx/TWM.z;TWM.cy=d.cy-dy/TWM.z;twMapDraw()};
   c.onpointerup=e=>{const d=TWM.drag;TWM.drag=null;if(d&&!d.m){const r=c.getBoundingClientRect(),k=c.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;TWM.sel=[Math.floor(TWM.cx+(x-c.width/2)/TWM.z),Math.floor(TWM.cy+(y-c.height/2)/TWM.z)];twMapSide();twMapDraw()}};
   c.onwheel=e=>{e.preventDefault();twMapZoom(e.deltaY<0?1.15:.87)};
-  TWM.sel=[Math.floor(TWM.cx),Math.floor(TWM.cy)];twMapSide();twMapDraw();if(!TWM.raf)TWM.raf=requestAnimationFrame(twMapAnim)}
+  TWM.sel=[Math.floor(TWM.cx),Math.floor(TWM.cy)];twMapAvvisi();twMapSide();twMapDraw();if(!TWM.raf)TWM.raf=requestAnimationFrame(twMapAnim)}
 // Il controller muove una regione alla volta solo in modalità selezione; zoom e altri pulsanti restano navigabili.
 const twMapPicking=()=>PM==='twmap'&&TWM.pick;
 function twMapPick(on){if(PM!=='twmap')return;TWM.pick=!!on;
@@ -62,7 +62,26 @@ addEventListener('keydown',e=>{if(PM!=='twmap')return;
   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if(!d&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();
   if(d)twMapPickMove(...d);else twMapPick(false)},true);
-function twMapAnim(){TWM.raf=0;if(PM!=='twmap'||!$('twmc'))return;twMapDraw();TWM.raf=requestAnimationFrame(twMapAnim)}
+function twMapAvvisi(){
+  const el=$('tw-map-avvisi');
+  if(!el)return;
+  const note=twSegnalazioni(), firma=JSON.stringify([...note]);
+  if(firma===TWM.avvisiFirma&&el.dataset.firma===firma)return;
+  TWM.avvisi=note;TWM.avvisiFirma=firma;el.dataset.firma=firma;
+  el.replaceChildren();
+  for(const [k,voci] of note){
+    const b=document.createElement('button');
+    b.textContent=voci.map(n=>twAvvisoIcona(n.tipo)).filter((n,i,a)=>a.indexOf(n)===i).join(' ')+
+      ' '+carName(k);
+    b.onclick=()=>{TWM.sel=twP(k);TWM.cx=TWM.sel[0]+.5;TWM.cy=TWM.sel[1]+.5;twMapSide();twMapDraw()};
+    el.appendChild(b);
+  }
+  twMapSide();
+}
+const twAvvisoIcona=tipo=>({scorta:'💧',carovana:'🐫',contratto:'✦'})[tipo];
+function twMapAnim(){TWM.raf=0;if(PM!=='twmap'||!$('twmc'))return;
+  if(!TWM.aggiornata||performance.now()-TWM.aggiornata>=1000){TWM.aggiornata=performance.now();twMapAvvisi()}
+  twMapDraw();TWM.raf=requestAnimationFrame(twMapAnim)}
 function twMapZoom(k){TWM.z=clamp(TWM.z*k,26,130);twMapDraw()}
 function twMapHome(){const p=twP(String(Zk).startsWith('tw:')?Zk:P.tw.at)||[0,0];TWM.cx=p[0]+.5;TWM.cy=p[1]+.5;twMapDraw()}
 const twKnown=(rx,ry)=>{if(P.tw.vis[twK(rx,ry)])return 2;for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(P.tw.vis[twK(rx+x,ry+y)])return 1;return 0};
@@ -97,6 +116,13 @@ function twMapDraw(){const c=$('twmc');if(!c)return;const q=c.getContext('2d'),W
     else if(I.dun&&kn===2)ic(X+Z2*.18,Y-Z2*.12,'d',s*.9);
     if(kn&&Z2>=56&&!vil){q.globalAlpha=.75;q.font=`${Math.round(10*s+1)}px Georgia,serif`;q.fillStyle=I.lv>P.lv+3?'#8a1a1a':'#4a3420';q.fillText('liv. '+I.lv,sx(rx)+Z2/2,sy(ry)+Z2*.88);q.globalAlpha=1}
     const k2=twK(rx,ry);if(TWM.tgt.has(k2)){const p=.6+.4*Math.sin(now*4);q.fillStyle=`rgba(255,200,40,${p})`;q.font=`bold ${Math.round(18*s+4)}px serif`;q.fillText('✦',X+Z2*.3,Y-Z2*.3)}
+    const note=TWM.avvisi?.get(k2);
+    if(note){
+      q.font='bold '+Math.max(14,Math.round(17*s))+'px sans-serif';q.fillStyle='#132230';
+      if(note.some(n=>n.tipo==='scorta'))q.fillText('💧',sx(rx)+Z2*.2,sy(ry)+Z2*.2);
+      if(note.some(n=>n.tipo==='carovana'))q.fillText('🐫',sx(rx)+Z2*.8,sy(ry)+Z2*.8);
+      if(note.some(n=>n.tipo==='contratto'))q.fillText('✦',sx(rx)+Z2*.8,sy(ry)+Z2*.2);
+    }
     if(P.tw.wp===k2){q.fillStyle='#c0392b';q.beginPath();q.moveTo(X-Z2*.28,Y+Z2*.12);q.lineTo(X-Z2*.28,Y-Z2*.3);q.lineTo(X-Z2*.06,Y-Z2*.22);q.lineTo(X-Z2*.28,Y-Z2*.14);q.fill();q.strokeStyle='#2a1a0a';q.lineWidth=1.5;q.beginPath();q.moveTo(X-Z2*.28,Y+Z2*.12);q.lineTo(X-Z2*.28,Y-Z2*.3);q.stroke()}
     if(P.tw.camp&&P.tw.camp.k===k2)ic(sx(rx)+P.tw.camp.x/TWR*Z2,sy(ry)+P.tw.camp.y/TWR*Z2,'t',s*.8)}
   // tu
@@ -120,6 +146,7 @@ function twMapSide(){const el=$('twms');if(!el||!TWM.sel)return;const[rx,ry]=TWM
     <p><span class="twdg" style="color:${danger[1]}">● ${danger[0]}</span></p><p class="mu">${kn===2?'Esplorata':kn?'Ai confini delle terre che conosci':'Nessuno te ne ha parlato'} · ${twDir(rx-here[0],ry-here[1])}</p>
     ${places.length?`<ul class="twmpl">${places.map(p=>`<li>${twEsc(p)}</li>`).join('')}</ul>`:''}
     ${cs.length?`<div class="twmct"><b>✦ Contratti qui</b>${cs.map(C=>`<div>${twEsc(C.ti)}<small>${twEsc(owStepTxt(C))}</small></div>`).join('')}</div>`:''}
+    ${(TWM.avvisi?.get(k)||[]).map(n=>`<p>${twAvvisoIcona(n.tipo)} ${twEsc(n.testo)}</p>`).join('')}
     ${P.tw.wp===k?`<button onclick="twMapWaypoint(null)">✕ Togli la destinazione</button>`:`<button class="pri" onclick="twMapWaypoint('${k}')">🚩 Imposta come destinazione</button>`}`}
 openMap=function(){if(twOn()){twMapOpen();return}_openMap716()};
 // arrivati alla destinazione, la bandierina si toglie
@@ -140,22 +167,26 @@ owCard=function(C,i,mode){const F=OWF[C.fa],R=C.rw,mods=Object.keys(C.mods),cur=
 owHTML=function(){if(!P||!P.ow)return'';owRefresh();const O=P.ow,tb=OW.tab,tw=twOn();
   const tab=(k,n,c)=>`<button class="twtb${tb===k?' on':''}" onclick="OW.tab='${k}';pn('owb')">${n}${c!=null?`<em>${c}</em>`:''}</button>`;
   let h=`<div class="twbd"><header class="twbh"><div><h3>✦ Bacheca dei Contratti</h3><small>${tw&&ZZ?twEsc(ZZ.n)+' · ':''}giorno ${gDay()}</small></div><div class="twtabs">${tab('off','Offerte',O.off.length)}${tab('act','In corso',O.act.length+'/3')}${tab('rep','Reputazione')}${tab('bag','Reperti',(P.rep||[]).length)}</div></header><div class="twbc">`;
+  if(STAGIONE.partita&&tb==='off')h+=stagioneRegistro();
+  if(acquaInPiazza()&&(tb==='off'||(tb==='act'&&acquaObiettivo())))h+=acquaRegistro();
   if(tb==='off')h+=O.off.length?O.off.map((C,i)=>owCard(C,i,'off')).join(''):'<p class="twe">Per oggi non c\'è altro: torna domani.</p>';
-  else if(tb==='act')h+=O.act.length?O.act.map((C,i)=>owCard(C,i,'act')).join(''):'<p class="twe">Nessun contratto in corso: scegline uno fra le offerte.</p>';
+  else if(tb==='act')h+=O.act.length?O.act.map((C,i)=>owCard(C,i,'act')).join(''):acquaObiettivo()?'':'<p class="twe">Nessun contratto in corso: scegline uno fra le offerte.</p>';
   else if(tb==='rep'){h+=`<p class="mu">Contratti completati ${O.done} · falliti ${O.fail}. La reputazione alta fa crescere le paghe; da «Stimato» in su la bacheca propone ogni giorno un contratto d'onore.</p><div class="twrg">`+OWFK.map(k=>{const v=O.rep[k]|0,ti=owTier(v),nx=OWRT[ti+1],pc=nx?Math.round((v-OWRT[ti][0])/(nx[0]-OWRT[ti][0])*100):100;
       return`<div class="twrc" style="--fc:${OWF[k].c}"><span class="twkc">${TWFC[k]||'✦'}</span><div><b>${twEsc(OWF[k].n)}</b><small>${OWRT[ti][1]} · ${v}${nx?' / '+nx[0]:''}</small><div class="owbar"><i style="width:${pc}%;background:${OWF[k].c}"></i></div></div></div>`}).join('')+'</div>';
     if(O.log.length)h+=`<h4>Ultimi contratti</h4>`+O.log.map(l=>`<div class="twlg"><span>${'★'.repeat(l.st)}</span> ${twEsc(l.ti)} <small>giorno ${l.d}</small></div>`).join('')}
   else{const L=P.rep||[];h+=`<p class="mu">I reperti si collezionano, si scambiano con gli altri eroi o si vendono qui per il loro valore.</p><div class="twrp">`+(L.length?L.map((x,i)=>`<div class="twri r${x.r|0}"><b>🏺 ${twEsc(x.n)}</b><small>${twEsc(x.d||'')}</small><button onclick="owSellRep(${i})">Vendi · ${x.p|0}💰</button></div>`).join(''):'<p class="twe">Ancora nessun reperto: li danno i contratti.</p>')+'</div>'}
   return h+`</div><footer class="twbf"><button onclick="cl()">Chiudi</button></footer></div>`};
 // i contratti nel pannello J
-const _pn717m=pn;pn=function(m,arg){_pn717m(m,arg);if(m==='q'&&twOn()&&PM==='q'){const pe=$('pn'),o=pe&&pe.querySelector('.owq');if(o)o.outerHTML=`<div class="owq twq"><h3>✦ Contratti</h3>${P.ow.act.length?P.ow.act.map((C,i)=>{const s=owCur(C);return`<div class="twqi" style="--fc:${OWF[C.fa].c}"><span class="twkc">${TWFC[C.fa]||'✦'}</span><div><b>${twEsc(C.ti)}</b><span class="twks">${'★'.repeat(C.st)}</span><small><i>${TWSI[s.k]||'•'}</i> ${twEsc(owStepTxt(C,s))}</small></div></div>`}).join(''):'<p class="mu">Nessun contratto: le bacheche sono nelle piazze dei villaggi e delle città (M: mappa).</p>'}${P.tw&&P.tw.wp?`<p class="twwp">🚩 Destinazione: <b>${twEsc(twZ(P.tw.wp).n)}</b> · ${twEsc(twWpDir())}</p>`:''}</div>`}};
+const _pn717m=pn;pn=function(m,arg){_pn717m(m,arg);if(m==='q'&&twOn()&&PM==='q'){const pe=$('pn'),o=pe&&pe.querySelector('.owq');const acqua=acquaObiettivo();if(o)o.outerHTML=`<div class="owq twq"><h3>✦ Contratti</h3>${acqua?`<p>💧 ${twEsc(acqua)}</p>`: ''}${P.ow.act.length?P.ow.act.map((C,i)=>{const s=owCur(C);return`<div class="twqi" style="--fc:${OWF[C.fa].c}"><span class="twkc">${TWFC[C.fa]||'✦'}</span><div><b>${twEsc(C.ti)}</b><span class="twks">${'★'.repeat(C.st)}</span><small><i>${TWSI[s.k]||'•'}</i> ${twEsc(owStepTxt(C,s))}</small></div></div>`}).join(''):acqua?'':'<p class="mu">Nessun contratto: le bacheche sono nelle piazze dei villaggi e delle città (M: mappa).</p>'}${P.tw&&P.tw.wp?`<p class="twwp">🚩 Destinazione: <b>${twEsc(twZ(P.tw.wp).n)}</b> · ${twEsc(twWpDir())}</p>`:''}</div>`}};
 const twWpDir=()=>{const a=twP(P.tw.wp),b=twP(String(Zk).startsWith('tw:')?Zk:P.tw.at)||[0,0];return a?twDir(a[0]-b[0],a[1]-b[1]):''};
 // il resoconto in alto a destra
 let TWQh='';
 const _hud717m=hud;hud=function(){_hud717m();if(!twOn()||!P||!$('qt'))return;let q='';
   for(const C of P.ow.act){const s=owCur(C);let dl='';if(C.dl){const m=Math.max(0,C.dl-gNow());dl=`<em>⏳ ${Math.floor(m/60)}h${String(Math.floor(m%60)).padStart(2,'0')}</em>`}
     q+=`<div class="twqt" style="--fc:${OWF[C.fa].c}"><b>${TWFC[C.fa]||'✦'} ${twEsc(C.ti)}</b><span><i>${TWSI[s.k]||'•'}</i>${twEsc(owStepTxt(C,s))}</span>${dl}</div>`}
-  if(!P.ow.act.length)q+=`<div class="twqt" style="--fc:#ffd84a"><b>✦ Nessun contratto</b><span>Cerca la bacheca di un villaggio · M: mappa</span></div>`;
+  const obiettivoAcqua=acquaObiettivo();
+  if(obiettivoAcqua)q+=`<div class="twqt" style="--fc:#80cfda"><b>💧 Acqua per il borgo</b><span>${twEsc(obiettivoAcqua)}</span></div>`;
+  if(!P.ow.act.length&&!obiettivoAcqua)q+=`<div class="twqt" style="--fc:#ffd84a"><b>✦ Nessun contratto</b><span>Cerca la bacheca di un villaggio · M: mappa</span></div>`;
   if(P.tw.wp)q+=`<div class="twqt" style="--fc:#ff6a5a"><b>🚩 ${twEsc(twZ(P.tw.wp).n)}</b><span>${twEsc(twWpDir())}</span></div>`;
   const all=q+(QTh||'');if(all!==TWQh||!$('qt').querySelector('.twqt')){TWQh=all;$('qt').innerHTML=all}};
 document.head.insertAdjacentHTML('beforeend',`<style>

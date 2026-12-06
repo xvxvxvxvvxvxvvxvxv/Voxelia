@@ -34,7 +34,7 @@ function zaf88Sync(){if(typeof CRGEM==='undefined')return;const G=CRGEM.find(q=>
   try{if(CRW.gl&&typeof crMeshUp==='function')CRW.mesh=crMeshUp(CRW.gl)}catch(e){console.warn('Corona',e)}}
 const cr80=()=>{const o=LS.get(CRK80,{})||{};o.g=o.g||{};o.c=o.c||{};return o};
 const cr80n=()=>GEM80.filter(G=>cr80().g[G.k]).length;
-function cr80Got(k,quiet){const o=cr80();if(o.g[k])return false;o.g[k]=Date.now();LS.set(CRK80,o);if(k==='zaffiro88')zaf88Sync();const G=GEM80.find(q=>q.k===k),n=cr80n();if(quiet||!G)return true;
+function cr80Got(k,quiet){if(STAGIONE.partita)return false;const o=cr80();if(o.g[k])return false;o.g[k]=Date.now();LS.set(CRK80,o);if(k==='zaffiro88')zaf88Sync();const G=GEM80.find(q=>q.k===k),n=cr80n();if(quiet||!G)return true;
   const go=()=>{banner('💎 '+G.n+' della Corona',(n<NG80?'Schegge riunite: '+n+'/'+NG80+' · le vedi nell\'Album della Corona':'Le sei schegge sono riunite: il Cuore della Corona si è aperto'),'corona');jingle([64,68,71,76,80,83,88],.09,'triangle');if(typeof flash==='function')flash(G.c,.45,700);if(cineOK()&&P)sparks(P.px,P.py,50,[G.c,'#ffffff','#ffd84a'],160)};
   if(started)setTimeout(go,2200);return true}
 function cr80Count(k,n){const o=cr80();o.c[k]=(o.c[k]|0)+(n||1);LS.set(CRK80,o)}

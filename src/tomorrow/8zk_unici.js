@@ -83,7 +83,9 @@ function uqNew(lv,s,rm,own){s=s||'whcs'[Math.floor(Math.random()*4)];const b=uqB
 // ricalcola tutto dal seme (all'avvio, dopo uno scambio): tiene solo u, up, ml, wx e la provenienza
 function uqFix(it){if(!it||!it.uq||typeof it.uq!=='object')return it;const o=it.uq;if(!/^[a-z0-9]{6,16}$/.test(String(o.sd||''))||!'whcs'.includes(it.s)){delete it.uq;return it}
   const b=uqBuild({sd:o.sd,s:it.s,lv:o.lv,rm:o.rm,own:Array.isArray(o.own)?o.own.map(x=>String(x).slice(0,14)):[]});
-  for(const k of['r','v','n','p','cr','hp'])delete it[k];Object.assign(it,{r:b.r,v:b.v,n:b.n,p:b.p,uq:b.uq});if(b.cr)it.cr=b.cr;if(b.hp)it.hp=b.hp;return it}
+  for(const k of['r','v','n','p','cr','hp'])delete it[k];Object.assign(it,{r:b.r,v:b.v,n:b.n,p:b.p,uq:b.uq});if(b.cr)it.cr=b.cr;if(b.hp)it.hp=b.hp;
+  if(it.s==='w'&&it.ml>=3&&it.wt)it.n+=' «'+it.wt+'»';
+  return it}
 // un unico arrivato da un plugin (mercatino, case) porta solo il seme: lo completiamo la prima volta che serve
 const uqEns=it=>{if(it&&it.uq&&!it.uq.a)uqFix(it);return it};
 function uqFixAll(){if(!P)return;for(const it of(P.inv||[]).concat(Object.values(P.eq||{}),P.stash||[]))if(it&&it.uq)uqFix(it);UQK=''}

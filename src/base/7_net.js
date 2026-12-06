@@ -10,7 +10,7 @@ function wsUrl(){const s=!window.GAME_WS&&window.GAME_SRV;if(s){try{const u=new 
   return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws'}
 function netConnect(){if(!(window.GAME_WS||window.GAME_SRV)||!NET.code||NET.ws)return;NET.kicked=0;NET.cfg={pvp:1,trade:1,chat:1,xpm:1,gm:1};NET.st='connessione…';
   const open=()=>{if(!started||!NET.code)return;let ws;try{ws=new WebSocket(wsUrl())}catch(e){NET.st='errore di connessione';return}NET.ws=ws;
-    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',code:NET.code,name:NET.name}));
+    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',code:NET.code,name:NET.name,stagione:STAGIONE.partita?.id}));
     ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}if(m&&typeof m==='object')netMsg(m)};
     ws.onclose=()=>{if(NET.ws!==ws)return;NET.ok=false;NET.ws=null;NET.peers={};NET.st='riconnessione…';if(NET.tr||NET.trq){NET.tr=NET.trq=null;if(PM==='trade'||PM==='treq'){PM=0;$('pn').style.display='none'}}if(NET.kicked)return;setTimeout(open,2000)};
     ws.onerror=()=>{try{ws.close()}catch(e){}}};
@@ -45,7 +45,16 @@ function netMsg(m){switch(m.t){
   case 'gerr':{const o=NET.pd[m.u];if(o){delete NET.pd[m.u];if(P.inv.length<INV)P.inv.push(o.it);else dropLocal(o.it,o.x,o.y)}msg(m.s||'Non è stato possibile gettarlo a terra');hud();break}}}
 /* ---- oggetti gettati a terra in multigiocatore: li tiene il server, chi li raccoglie per primo li prende ---- */
 function gClean(o){if(!o||typeof o!=='object'||!'whcs'.includes(o.s)||String(o.s).length!==1)return null;const n=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v||0)));
-  return{u:String(o.u||uid()).slice(0,12),s:o.s,r:n(o.r,0,3),v:n(o.v,1,99999),n:String(o.n||'Oggetto').slice(0,40),p:n(o.p,0,999999),hp:n(o.hp,0,9999),cr:n(o.cr,0,50),up:n(o.up,0,5)}}
+  const it={u:String(o.u||uid()).slice(0,12),s:o.s,r:n(o.r,0,3),v:n(o.v,1,99999),n:String(o.n||'Oggetto').slice(0,96),p:n(o.p,0,999999),hp:n(o.hp,0,9999),cr:n(o.cr,0,50),up:n(o.up,0,5)};
+  if(o.s==='w'){
+    if(ELK55.includes(o.el)){it.el=o.el;it.elv=elLv(o)}
+    if(o.ml)it.ml=n(o.ml,0,10);
+    if(o.wx)it.wx=n(o.wx,0,Number.MAX_SAFE_INTEGER);
+    if(it.ml>=3&&o.wt)it.wt=String(o.wt).slice(0,40)
+  }
+  if(o.uq){it.uq=o.uq;uqFix(it)}
+  if(it.s==='w')wpnGrowQuiet(it);
+  return it}
 function addG(q){if(!q||ents.some(e=>e.gid===q.gid))return;const it=gClean(q.it);if(!it)return;ents.push({k:'dr',px:clamp(+q.x||0,.5,N-.5),py:clamp(+q.y||0,.5,N-.5),it,gid:String(q.gid),by:String(q.by||'').slice(0,14)})}
 function netDrop(it,x,y){NET.pd[it.u]={it,x,y,t:performance.now()};NET.send({t:'drop',it,x:+x.toFixed(2),y:+y.toFixed(2),rm:rmKey()})}
 // se il server non conferma entro 6 secondi, l'oggetto resta a terra solo per te (non va perso)

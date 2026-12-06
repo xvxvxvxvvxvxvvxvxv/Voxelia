@@ -9,6 +9,7 @@
 // All'avvio chiede la password del pannello admin (oppure la legge da ADMIN_PASSWORD).
 // I dati (classifica, punti arena, cicli dei dungeon, impostazioni, ban) vengono salvati in voxelia-data.json.
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os'), zlib = require('zlib');
+const stagione = require('./plugins/stagione');
 const VER = '10.0.2';
 const PORT = process.env.PORT || 3000;
 // certificato e chiave in formato PEM: se ci sono entrambi il server parla solo https/wss
@@ -562,13 +563,17 @@ const banOf = c => DB.bans.find(b => (b.k && b.k === key(c.name)) || (b.ip && b.
 function onMsg(c, j) {
   switch (j.t) {
     case 'hello': {
+      if (c.joined) return;
       c.code = str(j.code, 16).toLowerCase().replace(/[^a-z0-9]/g, '');
       c.name = str(j.name, 14) || 'Eroe';
+      if (stagione.riservata(c.code) && (j.stagione !== c.code || c.code !== stagione.codice(Date.now()) || !live().some(p=>p.id==='stagione'))) {
+        kick(c, 'Accedi al mese attivo dal menu del mondo stagionale.'); return;
+      }
       const b = banOf(c);
       if (b) { log('ban', 'Rifiutato ' + c.name + ' (' + c.ip + '): bandito'); kick(c, 'Sei stato bandito da questo server' + (b.s ? ': ' + b.s : '.')); return; }
       if (CFG.lock) { kick(c, 'Il server è in manutenzione: per ora non si accettano nuovi giocatori. Riprova più tardi.'); return; }
       if (players().length > CFG.maxp) { kick(c, 'Il server è pieno (' + CFG.maxp + ' giocatori). Riprova più tardi.'); return; }
-      send(c, { t: 'id', id: c.id, ar: pub(stats(c.name)), runs: DB.runs[c.code] || {}, gm: gameMin() });
+      send(c, { t: 'id', id: c.id, ar: stagione.riservata(c.code)?null:pub(stats(c.name)), runs: DB.runs[c.code] || {}, gm: gameMin() });
       send(c, { t: 'cfg', c: pubCfg() });
       if (CFG.motd) send(c, { t: 'ann', s: CFG.motd, adm: 1 });
       if (!c.joined) {
@@ -725,6 +730,13 @@ setInterval(() => { const lim = Date.now() - 10 * 60e3; for (const [rm, G] of GR
 
 /* ---------- scambi: il server tiene le due offerte, lo scambio parte solo quando entrambi confermano ---------- */
 const trades = new Map();
+const ELEMENTS = new Set(['fuoco', 'ghiaccio', 'fulmine', 'acqua', 'veleno', 'terra', 'vento', 'ombra', 'luce']);
+function copyElement(source, target) {
+  if (ELEMENTS.has(source.el)) {
+    target.el = source.el;
+    target.elv = int(source.elv || 1, 1, 5);
+  }
+}
 function cleanItem(o) {
   if (!o || typeof o !== 'object' || o.ar) return null;
   const n = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v || 0)));
@@ -732,7 +744,15 @@ function cleanItem(o) {
   // 7.14: i reperti del Mondo aperto (trofei, curiosità): solo nome, descrizione, rarità e valore
   if (o.s === 'x') return { u, s: 'x', n: str(o.n, 40) || 'Reperto', d: str(o.d, 140), r: n(o.r, 0, 3), p: n(o.p, 0, 99999), k: str(o.k, 12) };
   if (typeof o.s !== 'string' || !['w', 'h', 'c', 's'].includes(o.s)) return null;
-  const it = { u, s: o.s, r: n(o.r, 0, 3), v: n(o.v, 1, 99999), n: str(o.n, 48) || 'Oggetto', p: n(o.p, 0, 999999), hp: n(o.hp, 0, 9999), cr: n(o.cr, 0, 50), up: n(o.up, 0, 5) };
+  const it = { u, s: o.s, r: n(o.r, 0, 3), v: n(o.v, 1, 99999), n: str(o.n, 96) || 'Oggetto', p: n(o.p, 0, 999999), hp: n(o.hp, 0, 9999), cr: n(o.cr, 0, 50), up: n(o.up, 0, 5) };
+  if (it.s === 'w') {
+    copyElement(o, it);
+    if (o.ml) it.ml = n(o.ml, 0, 10);
+    if (o.wx) it.wx = n(o.wx, 0, Number.MAX_SAFE_INTEGER);
+    if (it.ml >= 3 && o.wt) it.wt = str(o.wt, 40);
+    if (it.ml >= 5) it.wsp = 1;
+    if (it.ml >= 10) it.wlg = 1;
+  }
   // 7.14: un oggetto unico viaggia con il suo seme; chi lo riceve ricalcola tutto il resto dal seme (uqFix)
   const q = o.uq;
   if (q && typeof q === 'object' && /^[a-z0-9]{6,16}$/.test(String(q.sd || ''))) it.uq = { sd: String(q.sd), lv: n(q.lv, 1, 99), rm: n(q.rm, 0, 3), gv: n(q.gv, 1, 9), own: (Array.isArray(q.own) ? q.own : []).slice(-6).map(x => str(x, 14)).filter(Boolean) };
@@ -753,10 +773,14 @@ function cleanPet(o) {
   const n = (v, a, b) => Math.max(a, Math.min(b, Math.round(+v || 0)));
   const p = { id: str(o.id, 16) || crypto.randomBytes(4).toString('hex'), t: tk, n: str(o.n, 22) || 'Compagno', lv: n(o.lv, 1, 40), xp: n(o.xp, 0, 1e6) };
   if (PET_V.includes(o.vr)) { p.vr = o.vr; p.vh = n(o.vh, 0, 359); }
-  if (tk.startsWith('x47.')) {
+  copyElement(o, p);
+  if ([.8, .9, 1, 1.12, 1.25, 1.35].includes(o.sz55)) p.sz55 = o.sz55;
+  if (o.up55) p.up55 = { a: n(o.up55.a, 0, 10), v: n(o.up55.v, 0, 10), s: n(o.up55.s, 0, 5) };
+  for (const k of ['fm55', 'cm55']) if (typeof o[k] === 'string' && PET_T.test(o[k])) p[k] = o[k];
+  if ([tk, p.fm55, p.cm55].some(t => t && t.startsWith('x47.'))) {
     const xd = {}; let k = 0;
     if (o.xd && typeof o.xd === 'object' && !Array.isArray(o.xd)) for (const id of Object.keys(o.xd)) { if (k >= 8 || !/^[A-Za-z0-9_-]{1,24}$/.test(id)) continue; const d = cleanPetDef(o.xd[id]); if (d) { xd[id] = d; k++; } }
-    if (!xd[tk.slice(4)]) return null;
+    if (tk.startsWith('x47.') && !xd[tk.slice(4)]) return null;
     p.xd = xd;
   }
   return p;
@@ -985,6 +1009,19 @@ function makeApi(pl) {
     // dati che restano tra un riavvio e l'altro (salvati in voxelia-data.json)
     get store() { return DB.plug[pl.id] || (DB.plug[pl.id] = {}); },
     save() { touch(); },
+    get gameMinute() { return gameMin(); },
+    durableRoom(room, value) {
+      if (!/^[a-z0-9]{1,16}$/.test(room)) throw new Error('Stanza non valida');
+      const file = DATA + '.' + pl.id + '.' + room + '.json';
+      if (value === undefined) {
+        try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+        catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+      }
+      const fd = fs.openSync(file + '.tmp', 'w');
+      try { fs.writeFileSync(fd, JSON.stringify(value)); fs.fsyncSync(fd); }
+      finally { fs.closeSync(fd); }
+      fs.renameSync(file + '.tmp', file);
+    },
     log(...a) { plugLog(pl, a.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ')); },
     on(ev, fn) { if (!PLUG_EVENTS.includes(ev)) throw new Error('evento sconosciuto: ' + ev + ' (validi: ' + PLUG_EVENTS.join(', ') + ')'); if (typeof fn === 'function') (pl.H[ev] || (pl.H[ev] = [])).push(fn); return A; },
     command(name, desc, fn) {
@@ -1086,11 +1123,17 @@ const plugState = () => ({ dir: PLUG_DIR, list: PLUGS.map(p => ({ id: p.id, name
 // chiama i gestori di un evento: (evento, client, …altri argomenti); i giocatori arrivano come viste
 function emit(ev, ...a) {
   const res = [];
+  if(a.some(x=>x&&x.sock&&stagione.riservata(x.code)))return res;
   for (const pl of live()) for (const fn of pl.H[ev] || []) res.push(safe(pl, ev, fn, a.map(x => x && x.sock ? pview(x, pl) : x)));
   return res;
 }
 // ogni messaggio dal gioco passa prima dai plugin: se uno risponde false, il server non lo gestisce
 function plugMsg(c, j) {
+  if(stagione.riservata(c.code)){
+    if(c.code!==stagione.codice(Date.now())){kick(c,'La stagione si è conclusa. Consulta l’archivio dal menu.');return false}
+    if(j.t==='x'&&j.pl!=='stagione')return false;
+    if(!['x','p','po','who'].includes(j.t))return false;
+  }
   if (j.t === 'x') {
     const now = Date.now(); if (now - (c.xt || 0) > 1000) { c.xt = now; c.xn = 0; } if (++c.xn > 30) return false;
     const pl = live().find(p => p.id === j.pl); if (!pl || !c.name) return false;

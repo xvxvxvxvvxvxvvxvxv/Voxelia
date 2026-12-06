@@ -6,7 +6,7 @@ function mtile(x,y){const a=((x%24)+24)%24,b=((y%24)+24)%24,h=hh(a,b);
   else if(h>.86)box(x+.1,y+.1,0,.8,.8,6+h*8,'#8d8f99');
   else if(h>.84&&a%6===0){box(x+.1,y+.1,0,.8,.8,20,'#d8c8a8');box(x+.06,y+.06,20,.88,.88,6,'#a8402f')}}
 // ritratto dell'eroe nel menu
-function menuPort(){const c=$('mport');if(c)paintHero(c,APM,{c:-1,h:APM.hh?-1:-1,w:1,wv:20,s:-1},0,0)}
+function menuPort(){for(const c of document.querySelectorAll('#menu canvas.mport'))paintHero(c,APM,{c:-1,h:-1,w:1,wv:20,s:-1},0,0)}
 let MINT=0;
 
 /* ================= 6.8: musiche scritte — temi, basso, accordi, batteria e riverbero ================= */

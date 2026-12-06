@@ -56,22 +56,25 @@ const D3BUF={b:new ArrayBuffer(1<<22),i:new Uint32Array(1<<19)};
 function d3Grow(nv,ni){if(D3BUF.b.byteLength<nv*24){let s=D3BUF.b.byteLength;while(s<nv*24)s*=2;D3BUF.b=new ArrayBuffer(s)}if(D3BUF.i.length<ni){let s=D3BUF.i.length;while(s<ni)s*=2;D3BUF.i=new Uint32Array(s)}}
 const D3FC=[[4,5,6,7,0,1,0],[3,2,6,7,0,0,1],[0,1,5,4,0,0,-1],[1,2,6,5,1,0,0],[0,3,7,4,-1,0,0],[0,1,2,3,0,-1,0]];
 function d3Mesh(B,ctx0){let nf=0;for(let i=0;i<B.length;i+=10)nf+=B[i+5]>0?(B[i+2]>4?6:5):1;d3Grow(nf*4,nf*6);
-  const F=new Float32Array(D3BUF.b),U=new Uint8Array(D3BUF.b),I8=new Int8Array(D3BUF.b),IX=D3BUF.i;let v=0,ix=0;const C=new Array(8);
+  const F=new Float32Array(D3BUF.b),U=new Uint8Array(D3BUF.b),I8=new Int8Array(D3BUF.b),IX=D3BUF.i;let v=0,ix=0;
+  const C=Array.from({length:8},()=>[0,0,0]),pu=new Float64Array(4),pv=new Float64Array(4);
   for(let i=0;i<B.length;i+=10){const x=B[i],y=B[i+1],z=B[i+2],ro=B[i+3]<0,w=Math.abs(B[i+3]),d=B[i+4],h=B[i+5],fr=B[i+9],ctx=Math.floor(fr/10)||ctx0||0,fl=fr-Math.floor(fr/10)*10;
     const rk0=(B.rk&&B.rk[i/10])||0,al=(B.al&&B.al[i/10])||0,rk=(rk0<0?-1:1)*(Math.abs(rk0)+33*al),m=d3Mat(B[i+6],B[i+7],B[i+8],fl,ctx),cr=Math.min(255,B[i+6]*(m===6?1:Math.min(fl,1.15))),cg=Math.min(255,B[i+7]*(m===6?1:Math.min(fl,1.15))),cb=Math.min(255,B[i+8]*(m===6?1:Math.min(fl,1.15)));
     const cx=x+w/2,cy=y+d/2;
-    for(let k=0;k<8;k++){const qx=k&1^(k>>1&1),qy=k>>1&1,qz=k>>2;let px,py;if(ro){const a=(qx-.5)*w,c=(qy-.5)*d;px=cx+(a-c)*Math.SQRT1_2;py=cy+(a+c)*Math.SQRT1_2}else{px=x+qx*w;py=y+qy*d}C[k]=[px,py,z+qz*h]}
+    for(let k=0;k<8;k++){const qx=k&1^(k>>1&1),qy=k>>1&1,qz=k>>2,c=C[k];
+      if(ro){const a=(qx-.5)*w,b=(qy-.5)*d;c[0]=cx+(a-b)*Math.SQRT1_2;c[1]=cy+(a+b)*Math.SQRT1_2}else{c[0]=x+qx*w;c[1]=y+qy*d}c[2]=z+qz*h}
     const nfc=h>0?(z>4?6:5):1;
     for(let f=0;f<nfc;f++){const q=D3FC[f];let nx=q[4],ny=q[5],nz=q[6];
       if(ro&&f>0&&f<5){const a=C[q[0]],b=C[q[1]],ex=(b[0]-a[0]),ey=(b[1]-a[1]);let ux=ey,uy=-ex;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;const mx2=(C[q[0]][0]+C[q[2]][0])/2-cx,my2=(C[q[0]][1]+C[q[2]][1])/2-cy;if(ux*mx2+uy*my2<0){ux=-ux;uy=-uy}nx=ux;ny=0;nz=uy}
       // nel mondo: x→X, altezza→Y, y→Z; normale (nx, ny, nz) già in (X, Y, Z)
       const vert=Math.abs(ny)<.5;let tx,tz,ty=0;if(vert){tx=nz;tz=-nx;const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L}else{tx=1;tz=0}
-      const W=[],P=[];for(let j=0;j<4;j++){const c=C[q[j]],X=c[0]*D3TS,Y=c[2]*D3ZS,Z=c[1]*D3TS;P.push([X*tx+Z*tz,vert?Y:Z])}
-      let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of P){u0=Math.min(u0,p[0]);u1=Math.max(u1,p[0]);v0=Math.min(v0,p[1]);v1=Math.max(v1,p[1])}
+      let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;
+      for(let j=0;j<4;j++){const c=C[q[j]],X=c[0]*D3TS,Y=c[2]*D3ZS,Z=c[1]*D3TS,u=X*tx+Z*tz,p=vert?Y:Z;
+        pu[j]=u;pv[j]=p;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,p);v1=Math.max(v1,p)}
       const Wm=u1-u0,Hm=v1-v0,nob=(ro&&!vert)||m===11||m===5||m===12||Wm>25||Hm>25,WW=nob?255:Math.max(1,Math.round(Wm*10)),HH=nob?255:Math.max(1,Math.round(Hm*10));
       for(let j=0;j<4;j++){const c=C[q[j]],o=v*24,o4=o>>2;F[o4]=c[0];F[o4+1]=c[1];F[o4+2]=c[2];U[o+12]=cr;U[o+13]=cg;U[o+14]=cb;U[o+15]=m;
         I8[o+16]=Math.round(nx*127);I8[o+17]=Math.round(ny*127);I8[o+18]=Math.round(nz*127);I8[o+19]=rk;
-        U[o+20]=Wm>0?Math.round((P[j][0]-u0)/Wm*255):0;U[o+21]=Hm>0?Math.round((P[j][1]-v0)/Hm*255):0;U[o+22]=WW;U[o+23]=HH;v++}
+        U[o+20]=Wm>0?Math.round((pu[j]-u0)/Wm*255):0;U[o+21]=Hm>0?Math.round((pv[j]-v0)/Hm*255):0;U[o+22]=WW;U[o+23]=HH;v++}
       const b0=v-4;IX[ix++]=b0;IX[ix++]=b0+1;IX[ix++]=b0+2;IX[ix++]=b0;IX[ix++]=b0+2;IX[ix++]=b0+3}}
   return{nv:v,ni:ix}}
 function d3Upload(gl,o,B,ctx,dyn){const r=d3Mesh(B,ctx);if(!o)o={vb:gl.createBuffer(),ib:gl.createBuffer(),n:0};const us=dyn?gl.STREAM_DRAW:gl.STATIC_DRAW;
@@ -165,7 +168,7 @@ function d3Shadow(){const gl=D3.gl,s=D3.shr?D3.shr:D3.q>=3?2048:1024;if(D3.smS==
   const f=D3.smF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
 
 /* ---- la zona: pezzi di 16×16 caselle, preparati una volta sola ---- */
-function d3Reset(){for(const c of D3.ch.values())d3Free(c.o);D3.ch.clear();if(D3.bd){d3Free(D3.bd);D3.bd=null}D3.zk=Zk;D3.M=M;D3.N=N;D3.FC=FC;D3.lt=[];D3.full=0}
+function d3Reset(){for(const c of D3.ch.values())d3Free(c.o);D3.ch.clear();if(D3.bd){d3Free(D3.bd);D3.bd=null}D3.zk=Zk;D3.M=M;D3.N=N;D3.FC=FC;D3.lt=[];D3.bt=0;D3.bdt=0;D3.lf=0}
 function d3Tile(x,y,S,D,L,G){const c=M[y][x];if(c===9)return;const h=HHc&&HHc.length===N*N?HHc[y*N+x]:hh(x,y);
   D3CTX=c===2?5:2;const fl=d3Rec(()=>{if(c===2){WMODE=1;try{floor(x,y,2,h)}finally{WMODE=0}}else if(c===0||c===4||c===8||c===6||(c===1&&openW(x,y)))floor(x,y,c===6?(RDF.has(y*N+x)?4:0):c===1?0:c,h)},1,0);D3CTX=0;
   for(const v of fl)S.push(v);
@@ -254,15 +257,28 @@ function d3Light(){const out=!!SKY[Zk]&&!(ZZ&&ZZ.dg),h=gHour(),nk=out?NK:1,dk=ou
   else lan=nk*1.4;
   return{out,sun,sunc,zen,hz,au,ad,fog,lan,nk}}
 
+// Mostra la scena completa in 2D durante la preparazione, così il terreno resta visibile e utilizzabile.
+function d3Prepare(){
+  if(D3.zk!==Zk||D3.M!==M||D3.N!==N||(!D3.bd&&D3.FC!==FC))d3Reset();
+  if(D3.bd)return true;
+  const start=performance.now(),nc=Math.ceil(N/D3CS),total=nc*nc;
+  if(D3.ch.size<total){
+    do{d3Chunk(D3.ch.size)}while(D3.ch.size<total&&performance.now()-start<5);
+    D3.bt+=performance.now()-start;
+    return false;
+  }
+  const B=d3Backdrop();D3.bd=B.length?d3Upload(D3.gl,null,B,0,0):{n:0};D3.bdt=performance.now()-start;
+  return false;
+}
+function d3Adapt(){const now=performance.now(),fdt=D3.lf?now-D3.lf:16;D3.lf=now;if(fdt<250){D3.ft=(D3.ft||16)*.95+fdt*.05;if(D3.ft>26)D3.dr=Math.max(.5,(D3.dr||1)-.004);else if(D3.ft<19)D3.dr=Math.min(1,(D3.dr||1)+.002);
+    if(D3.dr<=.5&&D3.ft>38){D3.slow=(D3.slow||0)+fdt;if(D3.slow>5000&&D3.q>1){D3.q--;D3.slow=0;D3.dr=.8;d3Save();d3Reset();msg('Vista 3D: dettaglio abbassato a '+['','Basso','Medio'][D3.q]+' per andare più fluido');return false}}else D3.slow=0}
+  return true;
+}
 /* ---- un fotogramma in 3D ---- */
-function d3Frame(){const gl=D3.gl,cvs=D3.cv;const now=performance.now(),fdt=D3.lf?now-D3.lf:16;D3.lf=now;if(fdt<250){D3.ft=(D3.ft||16)*.95+fdt*.05;if(D3.ft>26)D3.dr=Math.max(.5,(D3.dr||1)-.004);else if(D3.ft<19)D3.dr=Math.min(1,(D3.dr||1)+.002);
-    if(D3.dr<=.5&&D3.ft>38){D3.slow=(D3.slow||0)+fdt;if(D3.slow>5000&&D3.q>1){D3.q--;D3.slow=0;D3.dr=.8;d3Save();d3Reset();msg('Vista 3D: dettaglio abbassato a '+['','Basso','Medio'][D3.q]+' per andare più fluido')}}else D3.slow=0}
+function d3Frame(){const gl=D3.gl,cvs=D3.cv;
   const rs=([.6,.6,.85,1][D3.q]||.85)*(D3.dr||1)*(D3.rsc||1),w=Math.max(1,Math.round(W*DPR*rs)),h=Math.max(1,Math.round(H*DPR*rs));const up=!!D3.fsr&&typeof d3UpInit==='function'&&d3UpInit(gl,w,h),ow=up?Math.max(1,Math.round(W*DPR)):w,oh=up?Math.max(1,Math.round(H*DPR)):h;if(cvs.width!==ow||cvs.height!==oh){cvs.width=ow;cvs.height=oh}
-  if(D3.zk!==Zk||D3.M!==M||D3.N!==N)d3Reset();
   const nc=Math.ceil(N/D3CS);
-  if(!D3.full){const t0=performance.now();for(let k=0;k<nc*nc;k++)if(!D3.ch.has(k))d3Chunk(k);D3.full=1;D3.bt=performance.now()-t0}
-  else{const k=D3.rr++%(nc*nc);d3Chunk(k)}
-  if(!D3.bd){const t0=performance.now(),B=d3Backdrop();D3.bd=B.length?d3Upload(gl,null,B,0,0):{n:0};D3.bdt=performance.now()-t0}
+  d3Chunk(D3.rr++%(nc*nc));
   // cose che si muovono: personaggi, nemici, oggetti a terra, caselle animate, proiettili, particelle del gioco
   D3.labs.length=0;const R=D3.q>=3?40:30,dl=[];
   const B=d3Rec(()=>{for(const c of D3.ch.values())for(let i=0;i<c.D.length;i+=2){const n0=D3B.length;fObj(c.D[i],c.D[i+1]);d3Rk(D3B,n0,((c.D[i]+c.D[i+1])&1)*16,0)}
@@ -336,11 +352,16 @@ function d3Btn(){const b=$('v3b');if(b){b.classList.toggle('on',!!D3.on);b.title
   const r=$('v3rot');if(r)r.style.display=D3.act?'flex':'none'}
 // il disegno del gioco: in 3D il mondo va sulla tela WebGL e su quella del gioco restano solo le scritte
 const _draw715=draw;draw=function(){if(!d3Want()||!d3Init()||D3.lost){if(D3.act)d3Show(0);_draw715();return}
-  if(!D3.act)d3Show(1);D3.f=1;if(!FC)buildFC();
-  // la telecamera del gioco classico continua a seguire l'eroe, così tornando al 2D è già al suo posto
-  const[tx,ty]=camTarget();camX+=(PX(tx,ty)-camX)*.12;camY+=(PY(tx,ty,10)-camY)*.12;if(typeof shakeTick==='function')shakeTick(1/60);GLOW.length=0;NLS.length=0;
-  try{d3Frame()}catch(e){console.error(e);D3.err=(D3.err||0)+1;if(D3.err>3){D3.on=0;d3Save();d3Show(0);msg('La vista 3D si è fermata per un errore: torno alla vista classica')}}
-  d3Overlay()};
+  if(!FC)buildFC();
+  try{
+    if(d3Prepare()&&d3Adapt()){
+      if(!D3.act)d3Show(1);
+      // La telecamera classica segue l'eroe anche durante la vista 3D.
+      const[tx,ty]=camTarget();camX+=(PX(tx,ty)-camX)*.12;camY+=(PY(tx,ty,10)-camY)*.12;if(typeof shakeTick==='function')shakeTick(1/60);GLOW.length=0;NLS.length=0;
+      d3Frame();d3Overlay();D3.f=1;return;
+    }
+  }catch(e){console.error(e);D3.err=(D3.err||0)+1;if(D3.err>3){D3.on=0;d3Save();msg('La vista 3D si è fermata per un errore: torno alla vista classica')}}
+  if(D3.act)d3Show(0);_draw715()};
 // fuori dalla partita (menu, filmati) la tela 3D si nasconde
 const _frame715=frame;frame=function(n){D3.f=0;_frame715(n);if(!D3.f&&D3.act)d3Show(0)};
 

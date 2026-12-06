@@ -1704,7 +1704,12 @@ function draw(){const z=ZZ,out=!!SKY[Zk];GLOW.length=0;NLS.length=0;
     if(e.k==='ins50'||e.k==='a1sign'){insegne.push(e);continue}const k=(e.px|0)+(e.py|0);(by[k]=by[k]||[]).push(e)}
   const vx=W/2/S+100,vy0=H/2/S+60,vy1=H/2/S+160;
   BLD_LABS=etichette;try{
-    if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40)tile(x,y)}if(by[d])by[d].sort(entCmp).forEach(ent)}
+    if(fast)fastTiles(by,vx,vy0,vy1);else for(let d=0;d<2*N-1;d++){
+      // L'altezza proiettata è uguale lungo la diagonale. Le entità hanno margini propri.
+      const ey=PY(d,0,0)-camY;
+      if(ey>-vy1&&ey<vy0+40)for(let x=Math.max(0,d-N+1);x<=Math.min(d,N-1);x++){
+        const y=d-x;if(Math.abs(PX(x,y)-camX)<vx)tile(x,y)}
+      if(by[d])by[d].sort(entCmp).forEach(ent)}
   }finally{BLD_LABS=null}
   // Le insegne sul tetto restano illuminate normalmente, ma nessun muro le ridisegna sopra.
   insegne.sort(entCmp).forEach(ent);

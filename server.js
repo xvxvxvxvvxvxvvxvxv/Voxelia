@@ -24,21 +24,34 @@ const PROTO = TLS ? 'https' : 'http';
 const DATA = process.env.DATA_FILE || path.join(__dirname, 'voxelia-data.json');
 // il gioco può chiamarsi voxelia.html oppure voxelia_v6.3.html ecc.: si usa il file voxelia*.html più recente
 const gameFile = () => { try { const f = fs.readdirSync(__dirname).filter(n => /^voxelia.*\.html$/i.test(n)).map(n => [n, fs.statSync(path.join(__dirname, n)).mtimeMs]).sort((a, b) => b[1] - a[1]); return f.length ? f[0][0] : 'voxelia.html'; } catch (e) { return 'voxelia.html'; } };
-const page = () => { const h = fs.readFileSync(path.join(__dirname, gameFile()), 'utf8').replace('<!--WS-->', '<script>window.GAME_WS=1</script>'), i = h.lastIndexOf('</body>'), sc = plugScripts(); return i < 0 || !sc ? h : h.slice(0, i) + sc + h.slice(i); };
+const page = (file, sc) => { const h = fs.readFileSync(file, 'utf8').replace('<!--WS-->', '<script>window.GAME_WS=1</script>'), i = h.lastIndexOf('</body>'); return i < 0 || !sc ? h : h.slice(0, i) + sc + h.slice(i); };
 const adminPage = () => fs.readFileSync(path.join(__dirname, 'admin.html'), 'utf8');
 /* ---------- 7.53: le pagine grandi si preparano una volta, compresse ----------
    Il gioco (circa 3 MB), le versioni precedenti e il pannello admin si costruiscono una volta sola e restano in memoria già
-   compressi: gzip subito, brotli appena pronto (si prepara in background, senza fermare il server). Si rifanno solo quando
+   compressi: prima gzip, poi brotli, entrambi fuori dal ciclo degli eventi. Si rifanno solo quando
    cambia la loro «firma» (il file, la sua data, gli script dei plugin). Ogni pagina ha l'ETag: chi l'ha già la riconferma
    con un 304 senza riscaricarla. Il gioco arriva così in circa 0,8 MB invece di 3, e le visite successive in pochi byte. */
-const PCACHE = new Map(), PC_MAX_REL = 3;
+const PCACHE = new Map(), PC_PENDING = new Map(), PC_MAX_REL = 3;
 const fsig = f => { try { const s = fs.statSync(f); return s.size + ':' + s.mtimeMs; } catch (e) { return 'x'; } };
 function packPage(key, sig, build, q) {
-  const old = PCACHE.get(key);
-  if (old && old.sig === sig) { PCACHE.delete(key); PCACHE.set(key, old); return old; }   // in fondo: è la più recente
-  const raw = Buffer.from(build(), 'utf8');
-  const c = { sig, raw, gz: zlib.gzipSync(raw, { level: 9 }), br: null, etag: '"' + crypto.createHash('sha1').update(raw).digest('base64').replace(/[^\w]/g, '').slice(0, 24) + '"' };
-  zlib.brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: q || 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (e, b) => { if (!e) c.br = b; });
+  const pendingKey = key + '|' + sig, old = PCACHE.get(key);
+  let c = old && old.sig === sig ? old : PC_PENDING.get(pendingKey);
+  if (!c) {
+    const raw = Buffer.from(build(), 'utf8');
+    c = { sig, raw, gz: null, br: null, etag: '"' + crypto.createHash('sha1').update(raw).digest('base64').replace(/[^\w]/g, '').slice(0, 24) + '"' };
+    PC_PENDING.set(pendingKey, c);
+    c.ready = new Promise(resolve => {
+      zlib.gzip(raw, { level: 9 }, (err, gz) => {
+        if (!err) c.gz = gz;
+        resolve();
+        if (PCACHE.get(key) !== c) { PC_PENDING.delete(pendingKey); return; }
+        zlib.brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: q || 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (e, br) => {
+          if (!e) c.br = br;
+          PC_PENDING.delete(pendingKey);
+        });
+      });
+    });
+  }
   PCACHE.delete(key); PCACHE.set(key, c);
   // delle versioni precedenti se ne tengono in memoria solo le ultime aperte
   const rel = [...PCACHE.keys()].filter(k => k.startsWith('rel:'));
@@ -50,12 +63,18 @@ function sendPage(req, res, c, headers) {
   const inm = String(req.headers['if-none-match'] || '');
   if (inm && inm.split(/\s*,\s*/).some(x => x.replace(/^W\//, '') === c.etag)) { res.writeHead(304, h); res.end(); return; }
   const ae = String(req.headers['accept-encoding'] || ''), ok = n => new RegExp('(^|,)\\s*' + n + '\\s*(;\\s*q=(?!0(\\.0*)?\\s*(,|$))[\\d.]+)?\\s*(,|$)').test(ae);
-  let body = c.raw;
-  if (c.br && ok('br')) { h['Content-Encoding'] = 'br'; body = c.br; } else if (ok('gzip')) { h['Content-Encoding'] = 'gzip'; body = c.gz; }
-  h['Content-Length'] = body.length;
-  res.writeHead(200, h); res.end(req.method === 'HEAD' ? undefined : body);
+  const send = () => {
+    if (res.destroyed) return;
+    let body = c.raw;
+    if (c.br && ok('br')) { h['Content-Encoding'] = 'br'; body = c.br; }
+    else if (c.gz && ok('gzip')) { h['Content-Encoding'] = 'gzip'; body = c.gz; }
+    h['Content-Length'] = body.length;
+    res.writeHead(200, h); res.end(req.method === 'HEAD' ? undefined : body);
+  };
+  if (!c.gz && ok('gzip')) { void c.ready.then(send); return; }
+  send();
 }
-const gamePage = () => { const f = path.join(__dirname, gameFile()), sc = plugScripts(); return packPage('gioco', fsig(f) + '|' + crypto.createHash('sha1').update(sc).digest('hex'), page); };
+const gamePage = () => { const f = path.join(__dirname, gameFile()), sc = plugScripts(); return packPage('gioco', f + '|' + fsig(f) + '|' + crypto.createHash('sha1').update(sc).digest('hex'), () => page(f, sc)); };
 const adminCached = () => packPage('admin', fsig(path.join(__dirname, 'admin.html')), adminPage);
 
 // Costi del negozio dell'arena (devono coincidere con la tabella AR nel gioco)
@@ -524,7 +543,8 @@ const frame = s => { const b = Buffer.from(s), l = b.length; let h;
   else if (l < 65536) { h = Buffer.alloc(4); h[0] = 0x81; h[1] = 126; h.writeUInt16BE(l, 2); }
   else { h = Buffer.alloc(10); h[0] = 0x81; h[1] = 127; h.writeBigUInt64BE(BigInt(l), 2); }
   return Buffer.concat([h, b]); };
-const send = (c, o) => { try { c.sock.write(frame(JSON.stringify(o))); } catch (e) {} };
+const sendText = (c, text) => { try { c.sock.write(frame(text)); } catch (e) {} };
+const send = (c, o) => { try { sendText(c, JSON.stringify(o)); } catch (e) {} };
 const players = () => [...clients.values()].filter(c => c.name && !c.gone);
 function kick(c, s) { if (c.gone) return; c.gone = 1; send(c, { t: 'kick', s }); setTimeout(() => { try { c.sock.end(); } catch (e) {} }, 300); }
 
@@ -1336,21 +1356,47 @@ srv.on('upgrade', (req, sock) => {
 // ogni 2 secondi misura il ping di tutti
 setInterval(() => { const now = Date.now(); for (const c of clients.values()) send(c, { t: 'pi', s: now, me: c.ping == null ? -1 : c.ping, gm: gameMin() }); }, 2000);
 
+function sendPresence(room) {
+  if (room.length === 1) { sendText(room[0], '{"t":"s","p":{}}'); return; }
+  let entries;
+  try { entries = room.map(c => JSON.stringify(c.id) + ':' + JSON.stringify(c.p)); }
+  catch (e) {
+    // Mantiene l'isolamento tra destinatari anche se uno stato non è serializzabile.
+    for (const c of room) {
+      const peers = {};
+      for (const v of room) if (v !== c) peers[v.id] = v.p;
+      send(c, { t: 's', p: peers });
+    }
+    return;
+  }
+  const all = entries.join(',');
+  let start = 0;
+  for (let i = 0; i < room.length; i++) {
+    const end = start + entries[i].length;
+    // I separatori rimangono corretti anche escludendo il primo o l'ultimo giocatore.
+    const peers = i === 0 ? all.slice(end + 1) : all.slice(0, start - 1) + all.slice(end);
+    sendText(room[i], '{"t":"s","p":{' + peers + '}}');
+    start = end + 1;
+  }
+}
+
 // 10 volte al secondo ogni giocatore riceve lo stato di chi è nella sua stessa stanza e zona
 setInterval(() => {
-  for (const [id, c] of clients) {
+  const grouped = new Map();
+  for (const c of clients.values()) {
     if (!c.p.rm || c.gone) continue;
-    const o = {};
-    for (const [k, v] of clients) if (k !== id && !v.gone && v.p.rm === c.p.rm) o[k] = v.p;
-    send(c, { t: 's', p: o });
+    const room = grouped.get(c.p.rm);
+    if (room) room.push(c);
+    else grouped.set(c.p.rm, [c]);
   }
+  for (const room of grouped.values()) sendPresence(room);
 }, 100);
 
 (async () => {
   setPw(await choosePassword());
   loadPlugins();
-  try { gamePage(); } catch (e) {}   // 7.53: la pagina del gioco è già pronta (e compressa) per il primo giocatore
-  srv.listen(PORT, '0.0.0.0', () => {
+  try { gamePage(); } catch (e) {}   // prepara la pagina del gioco mentre il server inizia ad ascoltare
+  srv.listen(PORT, process.env.VOXELIA_HOST || '0.0.0.0', () => {
     log('sys', 'Server avviato sulla porta ' + PORT);
     console.log('Voxelia ' + VER + ' in ascolto sulla porta ' + PORT);
     console.log('Stessa rete wifi:  ' + PROTO + '://localhost:' + PORT);

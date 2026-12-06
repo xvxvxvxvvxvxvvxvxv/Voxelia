@@ -46,7 +46,7 @@ PID=$!
 trap 'kill $PID 2>/dev/null; wait $PID 2>/dev/null; rm -rf "$TMP" 2>/dev/null' EXIT INT TERM
 node -e "
 const http=require('http'),zlib=require('zlib'),fs=require('fs'),P=$PORTA;
-const get=(p,h)=>new Promise((r,j)=>{const q=http.get({host:'127.0.0.1',port:P,path:p,headers:h||{}},res=>{const a=[];res.on('data',d=>a.push(d));res.on('end',()=>r({s:res.statusCode,h:res.headers,b:Buffer.concat(a)}))});q.on('error',j);q.setTimeout(20000,()=>q.destroy(new Error('tempo scaduto')))});
+  const get=(p,h,method='GET')=>new Promise((r,j)=>{const q=http.request({host:'127.0.0.1',port:P,path:p,headers:h||{},method},res=>{const a=[];res.on('data',d=>a.push(d));res.on('end',()=>r({s:res.statusCode,h:res.headers,b:Buffer.concat(a)}))});q.on('error',j);q.setTimeout(20000,()=>q.destroy(new Error('tempo scaduto')));q.end()});
 const fail=m=>{console.error('  - '+m);process.exit(1)};
 (async()=>{
   let up=false;for(let i=0;i<100&&!up;i++){try{up=(await get('/salute')).s===200}catch(e){await new Promise(r=>setTimeout(r,200))}}
@@ -60,7 +60,12 @@ const fail=m=>{console.error('  - '+m);process.exit(1)};
   if(g.h['content-encoding']!=='gzip')fail('il gioco non arriva compresso');
   if((await get('/',{'if-none-match':g.h.etag})).s!==304)fail('l\'ETag del gioco non funziona');
   const L=JSON.parse((await get('/versioni')).b);if(L.attuale!==v||!Array.isArray(L.versioni))fail('/versioni non va');
-  if(L.versioni.length){const o=L.versioni[0];const r=await get('/versioni/'+o.v+'/');if(r.s!==200||!String(r.h['content-security-policy']).includes(\"connect-src 'none'\"))fail('la versione '+o.v+' non si apre come dovrebbe')}
+  if(L.versioni.length){
+    const o=L.versioni[0],p='/versioni/'+o.v+'/',gz={'accept-encoding':'gzip'};
+    const [a,b,r,h]=await Promise.all([get(p,gz),get(p,gz),get(p),get(p,gz,'HEAD')]);
+    if([a,b,r,h].some(x=>x.s!==200||x.h.etag!==r.h.etag||!String(x.h['content-security-policy']).includes(\"connect-src 'none'\")))fail('la versione '+o.v+' non si apre come dovrebbe');
+    if([a,b,h].some(x=>x.h['content-encoding']!=='gzip'||x.h['content-length']!==a.h['content-length'])||h.b.length||!a.b.equals(b.b)||!zlib.gunzipSync(a.b).equals(r.b))fail('risposte gzip concorrenti o HEAD incoerenti per '+o.v);
+  }
   const a=await get('/admin');if(a.s!==200||a.h['x-frame-options']!=='DENY')fail('/admin non va');
   console.log('server: /salute, gioco compresso con ETag, '+L.versioni.length+' versioni precedenti, admin')
 })().catch(e=>fail(e.message));

@@ -87,7 +87,8 @@ function fTimed(fn,i){const a=performance.now(),r=fn(i);FAST.used+=performance.n
    come prima: così continuano a coprire la parte di quegli oggetti che sta sott'acqua. */
 function fastWater(){const z=ZZ;if(!z)return;const lava=z.pool==='#ff6a1a',col=z.pool||(Zk==='peaks'?'#bfe3f5':'#3b86d6'),B=lava?1.05:.9,amp=Zk==='peaks'?.02:.08;
   const vx=W/2/S+100,vy0=H/2/S+100,vy1=H/2/S+160,G={};let any=0;const ultra=SET.ultra,list=ultra?[]:null,st=FAST.st,wo=FAST.wo,fr=FAST.frame;
-  for(let d=0;d<2*N-1;d++){const y0=Math.max(0,d-N+1),y1=Math.min(d,N-1);for(let x=y0;x<=y1;x++){const y=d-x;if(M[y][x]!==2)continue;const ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(Math.abs(ex)>=vx||ey<=-vy1||ey>=vy0)continue;
+  for(let d=0;d<2*N-1;d++){const ey=PY(d,0,0)-camY;if(ey<=-vy1||ey>=vy0)continue;
+    const x0=Math.max(0,d-N+1),x1=Math.min(d,N-1);for(let x=x0;x<=x1;x++){const y=d-x;if(M[y][x]!==2||Math.abs(PX(x,y)-camX)>=vx)continue;
     if(fWspec(x,y))continue;const i=y*N+x;if((x>0&&st[i-1]!==1)||(y>0&&st[i-N]!==1)||(x>0&&y>0&&st[i-N-1]!==1)){wo[i]=fr;continue}const f=B+Math.sin(t*2+x+y)*amp,q=f*50|0,e=!(M[y][x+1]===2)||!(M[y+1]&&M[y+1][x]===2);(G[q]||(G[q]={f,t:[],e:[]})).t.push(x,y);if(e)G[q].e.push(x,y);any=1;if(list)list.push(x,y)}}
   if(!any)return;g.lineWidth=1;
   const face=(L,f,k)=>{const c=sh(col,f*k);g.fillStyle=g.strokeStyle=c;g.beginPath();for(let i=0;i<L.length;i+=2){const x=L[i],y=L[i+1];
@@ -104,8 +105,9 @@ function fWaterTile(x,y){const z=ZZ,lava=z.pool==='#ff6a1a',col=z.pool||(Zk==='p
   poly([PX(x,y),PY(x,y,-3),PX(x+1,y),PY(x+1,y,-3),PX(x+1,y+1),PY(x+1,y+1,-3),PX(x,y+1),PY(x,y+1,-3)],sh(col,f));if(SET.ultra)waterFx(x,y,lava)}
 /* ---- il giro delle caselle visibili, dal fondo verso lo schermo, con i personaggi infilati al punto giusto ---- */
 function fastTiles(by,vx,vy0,vy1){const st=FAST.st,spr=FAST.spr,k=FAST.k,fr=FAST.frame,pd=P.px+P.py,pm=P.px-P.py,vis=FAST.vis;vis.length=0;
-  for(let d=0;d<2*N-1;d++){const xa=Math.max(0,d-N+1),xb=Math.min(d,N-1);
-    for(let x=xa;x<=xb;x++){const y=d-x,ex=PX(x,y)-camX,ey=PY(x,y,0)-camY;if(!(Math.abs(ex)<vx&&ey>-vy1&&ey<vy0+40))continue;
+  for(let d=0;d<2*N-1;d++){const ey=PY(d,0,0)-camY,xa=Math.max(0,d-N+1),xb=Math.min(d,N-1);
+    // Anche fuori dal margine delle caselle, le entità mantengono il proprio ordine di disegno.
+    if(ey>-vy1&&ey<vy0+40)for(let x=xa;x<=xb;x++){const y=d-x;if(!(Math.abs(PX(x,y)-camX)<vx))continue;
       const i=y*N+x;let s=st[i];if(FAST.wo[i]===fr&&M[y][x]===2)fWaterTile(x,y);
       if(s===0){if(fBudget())s=fTimed(fClass,i);else{fDirect(x,y,pd,pm);FAST.stats.dir++;continue}}
       if(s===1)continue;

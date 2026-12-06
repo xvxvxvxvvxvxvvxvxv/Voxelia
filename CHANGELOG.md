@@ -6,6 +6,21 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.0.3 — Act III: Malakar's strike, redone (December 6, 2026)
+
+- **A new film, "Malakar's strike".** When his speech is over, the Wanderer collapses to the ground. Malakar crosses the
+  void slowly, grips his staff with both hands (the stone at the top lights up brighter and brighter), raises it and
+  says: "This is for my brother. And for all the people who died." The staff comes down: the crack of light goes out,
+  the eight-coloured cubes fly off and the body crumbles into dust. Malakar stays on his knees, the staff planted in the stone.
+- **A new film, "The oath".** Malakar speaks to the Champion and to the last ones left: "We have won this battle. But the
+  war is just around the corner. I don't know what the future holds for us. But I am sure of one thing: together we will
+  get to the end of this story, and we will find out who did all this to us." One by one, they raise their weapons. With
+  a new track, "The oath".
+- The old strike (standing, halfway through his sentence) is gone. Both films can be watched again from "Prologue and films".
+- For developers: `node tools/prova_atto3.js` (54 tests).
+
+---
+
 ## 10.0.2 — Act III: fixes after the first playthrough (December 5, 2026)
 
 - **Every enemy comes out of the fountain.** In the city (and in the lost Aldoria) the waves come out of the broken

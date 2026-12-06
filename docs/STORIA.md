@@ -135,7 +135,7 @@ Qui la cronologia del mondo e l'ordine di gioco coincidono: i dettagli sono nell
 | M-950 | Le mura di Aldoria: cade **il piccolo Tommaso**, venuto di nascosto con la spada di legno. |
 | M-960 | Oltre la crepa, l'Aldoria perduta (un'Aldoria di un'altra realtà, già presa dall'ombra: solo macerie): cade **Aldric**, davanti al fratello. |
 | M-970 | I ponti fra le realtà: l'uomo senza forma «va avanti ad aprire la strada»; cade **Ugo**, tra le braccia dell'eroe. |
-| M-980 | Il vuoto: l'ombra con l'occhio rosso cade. È **il Viandante** (quello dei dilemmi in piazza), cioè **l'uomo senza forma**. Il suo discorso (1 futuro su 1.934.328 realtà, l'estinzione, il reset); Malakar lo infilza con il bastone. |
+| M-980 | Il vuoto: l'ombra con l'occhio rosso cade. È **il Viandante** (quello dei dilemmi in piazza), cioè **l'uomo senza forma**. Il suo discorso (1 futuro su 1.934.328 realtà, l'estinzione, il reset); poi crolla a terra, e Malakar lo infilza con il bastone: «Questo è per mio fratello. E per tutte le persone morte.» Il giuramento di Malakar agli ultimi rimasti: «Abbiamo vinto questa battaglia, ma la guerra è dietro l'angolo... scopriremo colui che ci ha fatto tutto questo.» |
 | M-990 | Le sette gemme diventano il **cristallo Phobes**. I funerali in piazza; Aldoria grigia e in rovina, ma viva. L'eroe sul trono nel vuoto, il cristallo che gira come una moneta. «Continua...» |
 
 ### Era 10 · Mille anni dopo: Tomorrow
@@ -266,7 +266,7 @@ Parte dopo `P.vv.fin`, la prima volta in città. Salvataggio: **`P.a3`** (`s` pa
 | A3-30 | Le mura di Aldoria (20), con i compagni; filmato *Tommaso* | città | Tommaso |
 | A3-40 | L'Aldoria perduta (18); filmato *Aldric* | Aldoria perduta (`a3rovine`) | Aldric |
 | A3-50 | I ponti fra le realtà (24); filmato *Ugo* e il suo addio a pagine | ponti | Ugo |
-| A3-60 | Il vuoto: l'ombra (tre fasi); *La rivelazione*; *Phobes* | vuoto | il Viandante |
+| A3-60 | Il vuoto: l'ombra (tre fasi); *La rivelazione*; *Il colpo di Malakar*; *Il giuramento*; *Phobes* | vuoto | il Viandante |
 | A3-70 | Titoli di coda, *I funerali*, *Il trono nel vuoto*, «Continua...»; Aldoria dopo (grigia, danni dal centro ai bordi, memoriale, la bottega di Ugo tenuta da Nina) | | |
 
 ### L · Capitoli laterali (si fanno in parallelo)
@@ -350,4 +350,5 @@ nuovo evento.
 | Fra il Campione (A1-110) e la verità (V-50) il gioco non spinge il giocatore: deve trovare 27 segreti da solo. | Atto I → V | A1-115, V-45 |
 | ~~Il libro della dimensione A502 e il viandante senza forma.~~ Chiuso nella 10.0: il viandante senza forma è il Viandante, il nemico dell'Atto III. | AL-4 | A3-60 |
 | Il cristallo Phobes può «creare»: che cosa aspetta l'eroe sul trono nel vuoto? «Continua...» | A3-70 | il seguito |
+| «Scopriremo colui che ci ha fatto tutto questo» (Malakar): dietro il Viandante c'è qualcun altro? | A3-60 | il seguito |
 | Il prequel dei Fondatori. | Era 0 | prima di tutto |

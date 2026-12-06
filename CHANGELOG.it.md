@@ -17,6 +17,10 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
   Con un brano nuovo, «Il giuramento».
 - Il vecchio colpo (in piedi, a metà della frase) non c'è più. Tutti e due i filmati si rivedono da «Prologo e filmati».
 - Per chi sviluppa: `node tools/prova_atto3.js` (54 prove).
+- **Tomorrow:** il contratto dell’acqua di Sassofosca permette di riparare l’acquedotto o mandare una carovana di rifornimenti. Nelle stanze condivise, scelta e scorte valgono per tutti. I mondi stagionali mensili hanno salvataggi separati, obiettivi comuni e un archivio delle stagioni passate.
+- **Azioni rapide di Tomorrow:** registro, contratti, carovane e mappa del mondo si aprono dallo stesso menu. La mappa segnala scorte critiche e carovane in viaggio.
+- **Controller:** sulla mappa di Tomorrow puoi scegliere una regione e impostare una destinazione con la croce o la levetta sinistra. Vicino a porte e personaggi compare il pulsante assegnato a «Interagisci», anche se lo hai cambiato.
+- **Corona e compagni:** le gemme nel menu seguono l’ordine dei pulsanti delle modalità, e i compagni scambiati conservano addestramento, elemento, taglia e forme.
 
 ---
 
@@ -31,6 +35,7 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
   arriva dal fianco e non copre più il Viandante, e il bastone lo attraversa davvero. Corretti allo stesso modo gli altri
   lampi dell'atto (Aldric, Ugo, la rivelazione, Phobes, il trono).
 - Per chi sviluppa: `node tools/prova_atto3.js` (53 prove).
+- **Altre correzioni dell’Atto III e dell’interfaccia:** le macerie della fontana restano al loro posto dopo il filmato di Aldric. L’Uomo senza forma usa il modello animato fino alla rivelazione. Phobes si attiva dai comandi touch, le scritte degli edifici restano in primo piano e su mobile il controller apre il menu rapido senza mostrare i comandi touch duplicati.
 
 ---
 

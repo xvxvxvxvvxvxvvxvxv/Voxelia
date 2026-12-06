@@ -18,6 +18,10 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
   a new track, "The oath".
 - The old strike (standing, halfway through his sentence) is gone. Both films can be watched again from "Prologue and films".
 - For developers: `node tools/prova_atto3.js` (54 tests).
+- **Tomorrow:** Sassofosca’s water contract lets you repair the aqueduct or send a supply caravan. In shared rooms, everyone sees the same decision and water supply. Monthly seasonal worlds have separate saves, community goals and an archive of past seasons.
+- **Tomorrow quick actions:** open the journal, contracts, caravans and world map from one menu. The map shows low supplies and travelling caravans.
+- **Controller:** choose a region and set a waypoint on the Tomorrow map with the D-pad or left stick. Prompts near doors and characters show the button assigned to Interact, including remapped controls.
+- **Crown and companions:** the menu gems follow the order of the mode buttons, and traded companions keep their training, element, size and forms.
 
 ---
 
@@ -32,6 +36,7 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
   from the side and no longer hides the Wanderer, and the staff really goes through him. The other flashes of the act
   (Aldric, Ugo, the revelation, Phobes, the throne) are fixed the same way.
 - For developers: `node tools/prova_atto3.js` (53 tests).
+- **More Act III and interface fixes:** the fountain rubble stays in place after Aldric’s film. The Formless Man uses his animated model until the reveal. Phobes can be activated from touch controls, floating building signs stay in the foreground, and on mobile the controller opens the quick menu without showing redundant touch controls.
 
 ---
 

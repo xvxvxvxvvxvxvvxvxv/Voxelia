@@ -5,7 +5,6 @@ const os = require('node:os');
 const path = require('node:path');
 const {spawn} = require('node:child_process');
 const {chromium} = require('playwright');
-const {creaMese} = require('../server/tomorrow/stagione');
 
 async function main(){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'voxelia-gelo-'));
@@ -18,7 +17,8 @@ async function main(){
   let ora=Date.UTC(2026,11,30,12);
   const imposta=t=>{ora=t;fs.writeFileSync(orologio,String(t))};
   imposta(ora);
-  const stagioneEsistente=creaMese(ora);
+  const stagioneEsistente={id:'gelo202612',seed:3422590688,tema:'Il Grande Gelo',
+    versioneCarta:1,fine:Date.UTC(2027,0,1),origine:[0,2],obiettivo:60,carovane:[]};
   fs.writeFileSync(dati+'.stagione.indice.json',JSON.stringify([stagioneEsistente.id]));
   fs.writeFileSync(dati+'.stagione.'+stagioneEsistente.id+'.json',JSON.stringify(stagioneEsistente));
   const port=44000+Math.floor(Math.random()*500), url='http://127.0.0.1:'+port;

@@ -6,6 +6,14 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.0.4 — Maintenance: English HUD (December 9, 2026)
+
+- **The difficulty in the HUD is now in English.** Next to the hero's level, the game in English still showed
+  "(Normale)", "(Facile)", "(Difficile)" or "(Incubo)": the brackets kept the word from being translated. Now it reads
+  "(Normal)", "(Easy)", "(Hard)" and "(Nightmare)".
+- **The multiplayer status is now in English.** While connecting to the server, or after losing the connection, the HUD
+  showed "connessione…" and "riconnessione…" even in English: now it reads "connecting…" and "reconnecting…".
+
 ## 10.0.3 — Act III: Malakar's strike, redone (December 6, 2026)
 
 - **A new film, "Malakar's strike".** When his speech is over, the Wanderer collapses to the ground. Malakar crosses the

@@ -1795,6 +1795,8 @@ Object.assign(ENX,{
 "Scambio completato con {0}! Ricevuti {1} oggetti e {2} oro":"Trade completed with {0}! Received {1} items and {2} gold",
 "Scambio con {0}: ricevuti {1} oggetti e {2} oro":"Trade with {0}: received {1} items and {2} gold",
 "errore di connessione":"connection error",
+"connessione…":"connecting…",
+"riconnessione…":"reconnecting…",
 "Questo dungeon è a un ciclo diverso per la tua stanza: uscendo e rientrando ti unirai ai compagni.":"This dungeon is at a different cycle for your room: leave and come back in to join your companions.",
 "Vittoria nella fossa!":"Victory in the pit!",
 "Sconfitta":"Defeat",

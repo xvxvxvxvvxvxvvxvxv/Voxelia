@@ -5,6 +5,14 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.0.4 — Manutenzione: l'HUD in inglese (9 dicembre 2026)
+
+- **La difficoltà nell'HUD ora è tradotta.** Accanto al livello dell'eroe, il gioco in inglese mostrava ancora
+  «(Normale)», «(Facile)», «(Difficile)» o «(Incubo)»: le parentesi impedivano la traduzione della parola. Ora si legge
+  «(Normal)», «(Easy)», «(Hard)» e «(Nightmare)».
+- **Lo stato del multigiocatore ora è tradotto.** Mentre si collega al server, o dopo aver perso la connessione, l'HUD
+  mostrava «connessione…» e «riconnessione…» anche in inglese: ora si legge «connecting…» e «reconnecting…».
+
 ## 10.0.3 — Atto III: il colpo di Malakar, rifatto (6 dicembre 2026)
 
 - **Un filmato nuovo, «Il colpo di Malakar».** Finito il suo discorso, il Viandante crolla a terra. Malakar attraversa il

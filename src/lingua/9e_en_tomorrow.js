@@ -1695,3 +1695,76 @@ Object.assign(ENX,{"l'Astrolabio":"the Astrolabe","l'Archivista":"the Archivist"
   // chi offre il contratto («la Sorella Ettore», «La Sorella Ettore» nell'elenco)
   for(const f in OWF)for(const p of OWF[f].pat||[]){const e=T(p);if(!e)continue;put(p+' {0}',e+' {0}');put(up(p)+' {0}',up(e)+' {0}')}}
 I18.ok=0;
+// 10.0.4: l'acqua del borgo, le azioni rapide (pulsante «Tomorrow») e il mondo stagionale di Tomorrow (10.0.3) restavano in
+// italiano anche nel gioco in inglese: registro della cisterna, chiusa, carovane, scorte, avvisi della mappa, menu e archivio
+// del mondo stagionale. I nomi dei temi stagionali arrivano dal server (server.js) e si traducono qui quando si mostrano.
+Object.assign(ENX,{
+  "Esplora le terre procedurali di Tomorrow, accetta contratti nei borghi e scopri come cambiano con le tue scelte.":"Explore the procedural lands of Tomorrow, take contracts in the towns and see how they change with your choices.",
+  "Multigiocatore: usa lo stesso codice dei tuoi amici per entrare nella loro stanza sul server Voxelia.":"Multiplayer: use the same code as your friends to join their room on the Voxelia server.",
+  // l'acqua del borgo (8zzzs_acqua.js)
+  "L’acqua di {0}":"The water of {0}",
+  "La cisterna è a secco. Riapri la chiusa a nord della piazza per avere acqua ogni giorno, oppure incarica il mercante di portare due giorni di scorte. Il borgo paga il viaggio.":"The cistern is dry. Reopen the sluice north of the square to have water every day, or hire the merchant to bring two days of supplies. The town pays for the trip.",
+  "Ripara l’acquedotto":"Repair the aqueduct","Manda la carovana":"Send the caravan",
+  "Hai preso in carico l’acquedotto. Segui la strada che sale dalla piazza e aziona la chiusa accanto ai campi.":"You took charge of the aqueduct. Follow the road that climbs from the square and work the sluice next to the fields.",
+  "Il mercante è in viaggio. Arrivo previsto fra {0} s. La cisterna è ancora vuota.":"The merchant is on the way. Expected arrival in {0} s. The cistern is still empty.",
+  "Il mercante è in viaggio. Il carro è in arrivo. La cisterna è ancora vuota.":"The merchant is on the way. The cart is arriving. The cistern is still empty.",
+  "La chiusa è aperta dal giorno {0}. L’acquedotto porta 12 misure al giorno. Il borgo ne consuma 6. Riserva: {1}/{2}.":"The sluice has been open since day {0}. The aqueduct brings 12 measures a day. The town uses 6. Reserve: {1}/{2}.",
+  "Il giorno {0} il mercante ha scaricato le botti. La condotta è ancora lesionata. Restano {1} misure, sufficienti per {2} giorni.":"On day {0} the merchant unloaded the barrels. The pipe is still damaged. {1} measures are left, enough for {2} days.",
+  "Il giorno {0} il mercante ha scaricato le botti. La condotta è ancora lesionata. Restano {1} misure, sufficienti per 1 giorni.":"On day {0} the merchant unloaded the barrels. The pipe is still damaged. {1} measures are left, enough for 1 day.",
+  "Il giorno {0} il mercante ha scaricato le botti. La condotta è ancora lesionata. Le scorte sono esaurite.":"On day {0} the merchant unloaded the barrels. The pipe is still damaged. The supplies have run out.",
+  "Riapri la chiusa a nord della piazza di {0}.":"Reopen the sluice north of the square of {0}.",
+  "Una carovana sta portando acqua a {0}.":"A caravan is bringing water to {0}.",
+  "La chiusa si trova sulla strada a nord della piazza.":"The sluice is on the road north of the square.",
+  "La carovana è partita. Torna alla cisterna dopo il suo arrivo.":"The caravan has left. Come back to the cistern after it arrives.",
+  "Il mercante ha scaricato le botti al villaggio di partenza.":"The merchant unloaded the barrels at the starting village.",
+  "Hai riaperto la chiusa. L’acqua scorre fino alla piazza!":"You reopened the sluice. Water flows all the way to the square!",
+  "L’acqua scorre verso la cisterna.":"Water is flowing toward the cistern.",
+  "La chiusa è bloccata. Consulta il registro in piazza.":"The sluice is stuck. Check the register in the square.",
+  "Cisterna del borgo":"Town cistern","Chiusa dell’acquedotto":"Aqueduct sluice",
+  // le azioni rapide e le scorte (8zzzu_azioni.js) e gli avvisi sulla mappa (8zq_mappa.js)
+  "Registro":"Register","Contratti":"Contracts","Carovane":"Caravans","Domani":"Tomorrow",
+  "Nessun contratto ordinario in corso.":"No ordinary contract in progress.","Bacheca locale":"Local board",
+  "Nuova carovana":"New caravan","Gestisci il borgo":"Manage the town",
+  "{0} al giorno":"{0} a day","{0} giorni di scorta al ritmo previsto":"{0} days of supplies at the expected rate",
+  "1 giorni di scorta al ritmo previsto":"1 day of supplies at the expected rate","{0} · 1 giorni di scorta al ritmo previsto":"{0} · 1 day of supplies at the expected rate",
+  "scorta insufficiente per domani":"not enough supplies for tomorrow",
+  "Puoi ampliare la cisterna dal registro.":"You can enlarge the cistern from the register.",
+  "Porta del cibo o invia rifornimenti da un’altra tua città.":"Bring food or send supplies from another of your cities.",
+  "{0} giorni di scorta":"{0} days of supplies","1 giorni di scorta":"1 day of supplies","{0} · 1 giorni di scorta":"{0} · 1 day of supplies","0 giorni di scorta":"0 days of supplies",
+  "L’acqua del borgo":"The town's water","Cisterna asciutta":"Dry cistern","Carovana d’acqua in arrivo":"Water caravan on its way",
+  "{0} carovane stagionali in arrivo":"{0} seasonal caravans on their way","1 carovane stagionali in arrivo":"1 seasonal caravan on its way",
+  "Carovana per {0}":"Caravan to {0}","assalita":"under attack","posizione stimata":"estimated position",
+  "Scorte critiche":"Critical supplies","Carovana":"Caravan","Acqua per il borgo":"Water for the town",
+  // il mondo stagionale (8zzzt_stagione.js)
+  "❄ Mondo stagionale e archivio":"❄ Seasonal world and archive","Gioca il mese attivo o consulta quelli conclusi.":"Play the current month or browse the finished ones.",
+  "Caricamento del mondo stagionale…":"Loading the seasonal world…","Il mondo stagionale è disponibile dal server di gioco.":"The seasonal world is available from the game server.",
+  "Entra nel mese {0}":"Enter month {0}","Archivio {0}":"Archive {0}",
+  "{0}. Consulta la bacheca per trovare {1}.":"{0}. Check the board to find {1}.",
+  "Archivio in sola lettura":"Read-only archive","Archivio in sola lettura · {0}/{1} misure consegnate":"Read-only archive · {0}/{1} measures delivered","{0}/{1} misure consegnate":"{0}/{1} measures delivered",
+  "Carta della stagione":"Season map","Via della carovana":"Caravan route","{0} misure di {1}":"{0} measures of {1}",
+  "{0} carovane in viaggio":"{0} caravans on the road","1 carovane in viaggio":"1 caravan on the road",
+  "{0} · 1 carovane in viaggio":"{0} · 1 caravan on the road",
+  "Il mercante fornisce il carico. Tempo di viaggio {0}.":"The merchant provides the load. Travel time {0}.",
+  "Segna il borgo sulla mappa":"Mark the town on the map","Spedisci {0} misure di {1}":"Ship {0} measures of {1}",
+  "L’eroe di un mese stagionale appartiene a quel mondo.":"The hero of a seasonal month belongs to that world.",
+  "La neve rallenta i carri. Porta grano e legna al deposito.":"Snow slows the carts. Bring wheat and wood to the depot.",
+  "I carri seguono le strade alte lungo il fiume. Porta legna e pietra al cantiere.":"The carts follow the high roads along the river. Bring wood and stone to the yard.",
+  "La cenere rallenta i rifornimenti. Porta grano e ferro al rifugio.":"Ash slows the supplies. Bring wheat and iron to the refuge.",
+  "L’oasi ha bisogno di nuove cisterne. Spedisci argilla per rivestirle e rame per le condotte.":"The oasis needs new cisterns. Ship clay to line them and copper for the pipes.",
+  "I borghi preparano la semina. Porta grano per le sementi e legna per riparare i granai.":"The towns are getting ready to sow. Bring wheat for the seed and wood to repair the granaries.",
+  "La torre prepara le lanterne dei sentieri. Porta ferro per le intelaiature e carbone per la fucina.":"The tower is preparing the trail lanterns. Bring iron for the frames and coal for the forge."});
+{const put=(k,v)=>{if(v&&ENX[k]==null)ENX[k]=v};
+  // i nomi dei sei temi stagionali: temi, passi, borghi e premi; i borghi e i biomi anche nei suggerimenti della carta («Deposito invernale (0, 0)»)
+  const N=[["Il Grande Gelo","The Great Frost"],["Passi innevati","Snowy passes"],["Custode del Grande Gelo","Keeper of the Great Frost"],["Lanterna del deposito","Depot lantern"],["Stemma del fiocco","Snowflake crest"],
+    ["I Ponti della Piena","The Flood Bridges"],["Boschi lungo il fiume","Woods along the river"],["Maestro dei Guadi","Master of the Fords"],["Chiave del ponte","Bridge key"],["Stemma dell’onda","Wave crest"],
+    ["Le Strade di Cenere","The Ash Roads"],["Lande di cenere","Ash wastes"],["Custode delle Braci","Keeper of the Embers"],["Braciere del rifugio","Refuge brazier"],["Stemma della fiamma","Flame crest"],
+    ["Le Cisterne delle Dune","The Dune Cisterns"],["Dune","Dunes"],["Custode dell’Oasi","Keeper of the Oasis"],["Brocca delle Dune","Dune jug"],["Stemma del sole","Sun crest"],
+    ["La Semina dei Prati","The Meadow Sowing"],["Prati coltivabili","Arable meadows"],["Custode delle Sementi","Keeper of the Seeds"],["Falce dei Prati","Meadow scythe"],["Stemma della spiga","Wheat-ear crest"],
+    ["I Fuochi della Selva","The Forest Lights"],["Sentieri della selva","Forest trails"],["Guardiano delle Lanterne","Lantern Warden"],["Lanterna della Selva","Forest lantern"],["Stemma della lanterna","Lantern crest"]];
+  const B=[["Deposito invernale","Winter depot"],["Borgo dei rifornimenti","Supply village"],["Cantiere dei ponti","Bridge yard"],["Cava del Guado","Ford quarry"],["Rifugio delle Braci","Embers refuge"],["Mercato delle Torce","Torch market"],
+    ["Oasi delle Cisterne","Cistern oasis"],["Fornaci della Duna","Dune kilns"],["Granai della Semina","Sowing granaries"],["Mercato dei Campi","Field market"],["Torre delle Lanterne","Lantern tower"],["Fucina della Selva","Forest forge"],
+    ["neve","snow"],["bosco","forest"],["cenere","ash"],["deserto","desert"],["prato","meadow"]];
+  for(const[a,b]of N)put(a,b);for(const[a,b]of B){put(a,b);put(a+' ({0}, {1})',b+' ({0}, {1})')}
+  // le merci del mondo stagionale, in minuscolo («Spedisci 10 misure di grano»)
+  put("pietra","stone");for(const r of['Grano','Legna','Pietra','Ferro','Argilla','Rame','Carbone']){const e=ENX[r]!=null?ENX[r]:EN[r];if(e)put(r.toLowerCase(),e.toLowerCase())}}
+I18.ok=0;

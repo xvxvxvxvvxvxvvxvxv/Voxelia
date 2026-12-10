@@ -6,13 +6,22 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-## 10.0.4 — Maintenance: English HUD (December 9, 2026)
+## 10.0.4 — Maintenance: English HUD and Tomorrow (December 10, 2026)
 
 - **The difficulty in the HUD is now in English.** Next to the hero's level, the game in English still showed
   "(Normale)", "(Facile)", "(Difficile)" or "(Incubo)": the brackets kept the word from being translated. Now it reads
   "(Normal)", "(Easy)", "(Hard)" and "(Nightmare)".
 - **The multiplayer status is now in English.** While connecting to the server, or after losing the connection, the HUD
   showed "connessione…" and "riconnessione…" even in English: now it reads "connecting…" and "reconnecting…".
+- **What's new in Tomorrow is now in English.** The town's water, the "Tomorrow" quick-actions button and the seasonal
+  world (added in 10.0.3) were still in Italian in the English game: the cistern register, the sluice, the water caravan,
+  the town's supplies, the map alerts, the seasonal world's menu and archive, the six monthly themes with their towns and
+  rewards, and the server messages for water and seasonal caravans. Now they're all in English (singular too: "1 day of
+  supplies", "1 caravan on the road").
+- **The seasonal world test no longer fails at random.** `tools/prova_stagione.js` moves the server's clock by writing a
+  file: if the server read it halfway through (empty), it thought it was 1970 and kicked a player ("La stagione si è
+  conclusa"). Now the file is written aside and then renamed. The Tomorrow tests look for buttons by their Italian text,
+  so they now play in Italian.
 
 ## 10.0.3 — Act III: Malakar's strike, redone (December 6, 2026)
 

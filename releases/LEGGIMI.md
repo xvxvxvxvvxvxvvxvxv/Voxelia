@@ -21,7 +21,7 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
-| [10.0.4](voxelia_v10.0.4.html) | December 9, 2026 | Maintenance: the difficulty and the multiplayer status translated in the English HUD | 4,884 KB |
+| [10.0.4](voxelia_v10.0.4.html) | December 10, 2026 | Maintenance: the English HUD and the new Tomorrow features translated | 4,897 KB |
 | [10.0.3](voxelia_v10.0.3.html) | December 6, 2026 | Act III: Malakar's strike redone, and his oath to the last survivors | 4,854 KB |
 | [10.0.2](voxelia_v10.0.2.html) | December 5, 2026 | Act III fixes: enemies come out of the fountain, the lost Aldoria in ruins, Malakar's strike | 4,841 KB |
 | [10.0.1](voxelia_v10.0.1.html) | December 5, 2026 | The developer panel can unlock the Voxeliaverse right away | 4,835 KB |

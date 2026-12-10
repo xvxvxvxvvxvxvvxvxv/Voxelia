@@ -15,7 +15,9 @@ async function main(){
   fs.writeFileSync(dati+'.acqua.prova.json',JSON.stringify({esito:'aperta',rev:2,giorno:1}));
   const orologio=path.join(dir,'ora');
   let ora=Date.UTC(2026,11,30,12);
-  const imposta=t=>{ora=t;fs.writeFileSync(orologio,String(t))};
+  // 10.0.4: si scrive in un file a parte e poi lo si rinomina: il server legge l'orologio di continuo e, se trovava il
+  // file a metà scrittura (vuoto), credeva di essere nel 1970 e cacciava un giocatore («La stagione si è conclusa»)
+  const imposta=t=>{ora=t;fs.writeFileSync(orologio+'.tmp',String(t));fs.renameSync(orologio+'.tmp',orologio)};
   imposta(ora);
   const stagioneEsistente={id:'gelo202612',seed:3422590688,tema:'Il Grande Gelo',
     versioneCarta:1,fine:Date.UTC(2027,0,1),origine:[0,2],obiettivo:60,carovane:[]};
@@ -48,7 +50,7 @@ async function main(){
       const p=await browser.newPage({locale:'it-IT',viewport:{width:1280,height:800}});
       p.on('pageerror',e=>errors.push(e.message));
       await p.goto(url);
-      await p.evaluate(()=>{LS.set('voxelia_unl55',{ow:1});mode('ow')});
+      await p.evaluate(()=>{SET.lang='it';LS.set('voxelia_unl55',{ow:1});mode('ow')}); // i pulsanti si cercano con il testo italiano
       assert.equal(await p.locator('#owdifficulty .dcard').count(),4);
       assert.deepEqual(await p.locator('#owdifficulty .dcard small').allTextContents(),
         await p.locator('#mstory .dcard small').allTextContents());

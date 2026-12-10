@@ -1040,3 +1040,15 @@ Object.assign(ENX,{
 "dell'Archivio dei Nomi":"of the Archive of Names",
 "del Palazzo Sepolto":"of the Buried Palace"
 });
+// 10.0.4: i messaggi dei servizi di Tomorrow nel server (l'acqua del borgo e il mondo stagionale), che restavano in italiano
+Object.assign(ENX,{
+"Torna al villaggio per agire sul contratto.":"Go back to the village to act on the contract.",
+"Il borgo ha già aggiornato il contratto. Controlla il registro.":"The town has already updated the contract. Check the register.",
+"Salvataggio del borgo fallito. Riprova.":"Saving the town failed. Try again.",
+"Incarica il mercante a {0}.":"Hire the merchant at {0}.",
+"La carovana arriverebbe dopo la chiusura del mese.":"The caravan would arrive after the month closes.",
+"La stagione ha raggiunto l’obiettivo.":"The season has reached its goal.",
+"Hai già un carico in viaggio.":"You already have a load on the road.",
+"Accedi al mese attivo dal menu del mondo stagionale.":"Join the current month from the seasonal world menu.",
+"La stagione si è conclusa. Consulta l’archivio dal menu.":"The season is over. Check the archive from the menu."
+});

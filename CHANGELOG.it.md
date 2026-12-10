@@ -5,13 +5,22 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-## 10.0.4 — Manutenzione: l'HUD in inglese (9 dicembre 2026)
+## 10.0.4 — Manutenzione: l'HUD e Tomorrow in inglese (10 dicembre 2026)
 
 - **La difficoltà nell'HUD ora è tradotta.** Accanto al livello dell'eroe, il gioco in inglese mostrava ancora
   «(Normale)», «(Facile)», «(Difficile)» o «(Incubo)»: le parentesi impedivano la traduzione della parola. Ora si legge
   «(Normal)», «(Easy)», «(Hard)» e «(Nightmare)».
 - **Lo stato del multigiocatore ora è tradotto.** Mentre si collega al server, o dopo aver perso la connessione, l'HUD
   mostrava «connessione…» e «riconnessione…» anche in inglese: ora si legge «connecting…» e «reconnecting…».
+- **Le novità di Tomorrow ora sono tradotte.** L'acqua del borgo, il pulsante «Tomorrow» delle azioni rapide e il mondo
+  stagionale (arrivati con la 10.0.3) restavano in italiano anche nel gioco in inglese: il registro della cisterna, la
+  chiusa, la carovana d'acqua, le scorte del borgo, gli avvisi della mappa, il menu e l'archivio del mondo stagionale, i
+  sei temi del mese con i loro borghi e premi, e i messaggi del server per l'acqua e le carovane stagionali. Ora sono
+  tutti in inglese (anche al singolare: «1 day of supplies», «1 caravan on the road»).
+- **La prova del mondo stagionale non fallisce più a caso.** `tools/prova_stagione.js` sposta l'orologio del server
+  scrivendo un file: se il server lo leggeva a metà scrittura (vuoto) credeva di essere nel 1970 e cacciava un giocatore
+  («La stagione si è conclusa»). Ora il file si scrive a parte e poi si rinomina. Le prove di Tomorrow cercano i pulsanti
+  con il testo italiano, quindi giocano in italiano.
 
 ## 10.0.3 — Atto III: il colpo di Malakar, rifatto (6 dicembre 2026)
 

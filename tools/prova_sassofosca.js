@@ -20,7 +20,7 @@ async function main(){
     const resume=async(saved,room='')=>{
       await page.reload();
       await page.evaluate(({saved,room})=>{
-        SET.film=0;SET.cine=0;
+        SET.film=0;SET.cine=0;SET.lang='it';
         const s=saved||LS.get(OWK,null);
         owMenu();($('owrc')||$('rc')).value=room;owGo(s.df,s);cl();
       },{saved,room});

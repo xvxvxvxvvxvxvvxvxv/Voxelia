@@ -5,7 +5,7 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-## 10.0.4 — Manutenzione: l'HUD e Tomorrow in inglese (10 dicembre 2026)
+## 10.0.4 — Manutenzione: l'HUD e Tomorrow in inglese, niente insegne fantasma nei dungeon (16 dicembre 2026)
 
 - **La difficoltà nell'HUD ora è tradotta.** Accanto al livello dell'eroe, il gioco in inglese mostrava ancora
   «(Normale)», «(Facile)», «(Difficile)» o «(Incubo)»: le parentesi impedivano la traduzione della parola. Ora si legge
@@ -21,6 +21,16 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
   scrivendo un file: se il server lo leggeva a metà scrittura (vuoto) credeva di essere nel 1970 e cacciava un giocatore
   («La stagione si è conclusa»). Ora il file si scrive a parte e poi si rinomina. Le prove di Tomorrow cercano i pulsanti
   con il testo italiano, quindi giocano in italiano.
+- **Niente più insegne del casinò e del motel nei dungeon.** Entrando in un dungeon dalla città, le insegne luminose del
+  casinò e del motel di Aldoria restavano «appese» nel dungeon, nello stesso punto in cui stavano in città (si vedevano
+  per esempio nella Fucina Infernale e nelle Caverne di Cristallo). Il gioco teneva l'elenco degli edifici della zona di
+  prima: ora ogni zona riparte con il suo. Per lo stesso motivo, dopo l'Atto III, nelle zone senza case non si
+  calcola più il fumo sopra case che non ci sono.
+- **«📖 Nuovo luogo» ora è tradotto.** Il testo che vola sopra l'eroe quando scopre un posto nuovo, e gli altri testi
+  volanti con un'icona dentro, restavano in italiano nel gioco in inglese: ora si legge «📖 New place».
+- **I nomi delle stanze dei dungeon ora sono tradotti.** Entrando in una stanza («✦ La sala delle catene») il nome
+  restava in italiano nel gioco in inglese, perché la maiuscola iniziale impediva di trovarne la traduzione; mancava
+  anche quella dell'ossario. Ora si legge «✦ The hall of chains», «✦ The ossuary».
 
 ## 10.0.3 — Atto III: il colpo di Malakar, rifatto (6 dicembre 2026)
 

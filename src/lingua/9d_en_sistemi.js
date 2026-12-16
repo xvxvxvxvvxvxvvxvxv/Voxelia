@@ -1353,6 +1353,7 @@ Object.assign(ENX,{
 "la tana dei ratti":"the rat den",
 "la vecchia miniera":"the old mine",
 "la cappella sconsacrata":"the desecrated chapel",
+"l'ossario":"the ossuary",
 "la sala dei sarcofagi":"the sarcophagus hall",
 "la biblioteca":"the library",
 "le prigioni":"the dungeons",

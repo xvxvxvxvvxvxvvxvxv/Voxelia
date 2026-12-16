@@ -6,7 +6,7 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-## 10.0.4 — Maintenance: English HUD and Tomorrow (December 10, 2026)
+## 10.0.4 — Maintenance: English HUD and Tomorrow, no ghost signs in the dungeons (December 16, 2026)
 
 - **The difficulty in the HUD is now in English.** Next to the hero's level, the game in English still showed
   "(Normale)", "(Facile)", "(Difficile)" or "(Incubo)": the brackets kept the word from being translated. Now it reads
@@ -22,6 +22,16 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
   file: if the server read it halfway through (empty), it thought it was 1970 and kicked a player ("La stagione si è
   conclusa"). Now the file is written aside and then renamed. The Tomorrow tests look for buttons by their Italian text,
   so they now play in Italian.
+- **No more casino and motel signs in the dungeons.** Entering a dungeon from the town, the glowing signs of Aldoria's
+  casino and motel stayed "hanging" in the dungeon, in the same spot they had in town (you could see them in the
+  Infernal Forge and the Crystal Caverns, for example). The game kept the list of buildings of the previous area: now
+  every area starts with its own. For the same reason, after Act III, areas without houses no longer work out the smoke
+  above houses that aren't there.
+- **"📖 New place" is now in English.** The text that floats above the hero on discovering a new place, and the other
+  floating texts with an icon inside, stayed in Italian in the English game.
+- **Dungeon room names are now in English.** Entering a room ("✦ La sala delle catene") the name stayed in Italian in
+  the English game, because the capital first letter kept its translation from being found; the ossuary's was missing
+  too. Now it reads "✦ The hall of chains", "✦ The ossuary".
 
 ## 10.0.3 — Act III: Malakar's strike, redone (December 6, 2026)
 

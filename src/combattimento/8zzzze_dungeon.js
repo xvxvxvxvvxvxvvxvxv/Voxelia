@@ -222,5 +222,5 @@ const PR55={
 // entrando in una stanza speciale, il suo nome
 let RS55='';
 {const u0=upd;upd=function(dt){u0(dt);if(!started||!P||!ZZ||!ZZ.dg||!RM55.length)return;const x=P.px|0,y=P.py|0,r=RM55.find(q=>x>=q.x&&y>=q.y&&x<q.x+q.w&&y<q.y+q.h),k=r?Zk+'|'+r.x+'|'+r.y:'';
-  if(k&&k!==RS55){RS55=k;if(r.ty!=='ingresso'&&RN55[r.ty]&&!(ZZ.boss&&r.ty==='santuario55')){const n=RN55[r.ty];if(typeof flt==='function')flt(P,'✦ '+n.charAt(0).toUpperCase()+n.slice(1),'#e8d8ff')}}else if(!k)RS55=''}}
+  if(k&&k!==RS55){RS55=k;if(r.ty!=='ingresso'&&RN55[r.ty]&&!(ZZ.boss&&r.ty==='santuario55')){const n=SET.lang!=='it'&&typeof trText==='function'?trText(RN55[r.ty]):RN55[r.ty];if(typeof flt==='function')flt(P,'✦ '+n.charAt(0).toUpperCase()+n.slice(1),'#e8d8ff')}}else if(!k)RS55=''}}
 {const l0=loadPost;loadPost=function(k){if(!(ZZ&&ZZ.dg)){RT55=null;RM55=[];LT55=[]}RS55='';l0(k)}}

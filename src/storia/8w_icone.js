@@ -76,7 +76,10 @@ EDEMR=new RegExp('('+Object.keys(EDEM).sort((a,b)=>b.length-a.length).map(k=>k.r
 // testi disegnati sul canvas (numeri che volano, scritte sopra i personaggi): emoji → icona
 const VIQ=new Map();
 function vxSeg(s){let r=VIQ.get(s);if(r)return r;r=[];EDEMR.lastIndex=0;let last=0;String(s).replace(EDEMR,(m,k,off)=>{if(off>last)r.push(s.slice(last,off));r.push({i:EDEM[k]});if(/\s$/.test(m))r.push(' ');last=off+m.length;return m});if(last<s.length)r.push(s.slice(last));if(VIQ.size>400)VIQ.clear();VIQ.set(s,r);return r}
-function vxText(s,x,y,fill,stroke){const sg=vxSeg(s);if(sg.length===1&&typeof sg[0]==='string'){if(stroke)g.strokeText(s,x,y);g.fillText(s,x,y);return}
+function vxText(s,x,y,fill,stroke){let sg=vxSeg(s);
+  // 10.0.4: con un'icona dentro il testo si traduceva un pezzo alla volta e «📖 Nuovo luogo» restava in italiano: ora si traduce prima tutta la frase
+  if(sg.length>1&&SET.lang!=='it'&&typeof trText==='function'){const s2=trText(s);if(s2!==s){s=s2;sg=vxSeg(s)}}
+  if(sg.length===1&&typeof sg[0]==='string'){if(stroke)g.strokeText(s,x,y);g.fillText(s,x,y);return}
   const fs=parseFloat(/(\d+(\.\d+)?)px/.exec(g.font)?.[1]||12),is=Math.round(fs*1.15),al=g.textAlign;let w=0;for(const p of sg)w+=typeof p==='string'?g.measureText(p).width:is+1;
   let cx=al==='center'?x-w/2:al==='right'||al==='end'?x-w:x;g.textAlign='left';
   for(const p of sg){if(typeof p==='string'){if(stroke)g.strokeText(p,cx,y);g.fillText(p,cx,y);cx+=g.measureText(p).width}else{const c=edIcoC(p.i);if(c)g.drawImage(c,cx,y-is*.86,is,is);cx+=is+1}}g.textAlign=al}

@@ -6,6 +6,12 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.1.1 — Christmas theme updates without reloading (December 17, 2026)
+
+- Changing the Christmas theme now adds or removes seasonal objects immediately. When the theme ends on January 1, Aldoria clears the festive objects and the tree no longer blocks its tile. Earned titles and the day’s gift stay saved.
+
+---
+
 ## 10.1.0 — Christmas in Voxelia, Santa hat, veteran and holiday titles (December 17, 2026)
 
 - **All of December, Voxelia celebrates, by itself.** It follows the date on the computer or phone you play on. On January 1

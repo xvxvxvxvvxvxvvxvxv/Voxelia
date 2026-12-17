@@ -1857,6 +1857,7 @@ Object.assign(ENX,{
 "Pantaloni":"Pants",
 "Mantello":"Cloak",
 "Corporatura":"Build",
+"Cappellino di Natale":"Santa hat","Sì 🎅":"Yes 🎅",
 "Minuta":"Slim",
 "Robusta":"Sturdy",
 "Visibile":"Visible",

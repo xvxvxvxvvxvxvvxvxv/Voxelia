@@ -6,6 +6,42 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.1.0 — Christmas in Voxelia, Santa hat, veteran and holiday titles (December 17, 2026)
+
+- **All of December, Voxelia celebrates, by itself.** It follows the date on the computer or phone you play on. On January 1
+  everything goes back to normal without touching anything, and it comes back the next December. It's built into the game,
+  not a plugin, so menu and interface celebrate too. In December, Settings → General → Christmas can switch it off.
+- **Snow everywhere outdoors.** Aldoria, the Forest, the Frozen Peaks, the North, the Fields, the Harbour, Montalbo and Old
+  Aldoria: it snows and the ground is white. There's snow on the roofs, and Christmas lights run along the eaves of the
+  houses, lighting the street at night.
+- **The Christmas tree in the Aldoria square,** with baubles and a golden star, two reindeer that graze and jingle their bells,
+  and the gifts underneath: **one gift a day for every hero** (gold and experience). In the other areas there are snowmen.
+  Now and then Santa's sleigh crosses the sky.
+- **Santa hats.** The townsfolk wear one (not those who already have a hat, helmet, crown or hood, and not the animals).
+  Your hero can wear one too: in **Hero appearance** there's the new **Santa hat** option. The button exists only in December:
+  afterwards it disappears, the hat stays saved but isn't drawn, and both come back the next December. Other players see it.
+- **Christmas music.** Real Christmas songs, arranged with sleigh bells, chimes, plucked strings and brass in the choruses:
+  Deck the Halls and We Wish You a Merry Christmas in the menu, Jingle Bells (verse and chorus) in Aldoria by day, Joy to the
+  World in the other snowy areas, God Rest Ye Merry, Gentlemen on the Frozen Peaks and Silent Night at night in town.
+  They are traditional, public-domain tunes rewritten for the game's synthesizer. The game's other tracks stay as they are.
+- **Festive menu and interface, in voxel style like the game:** a garland of cube bulbs lighting up in turn, snow falling as
+  little cubes, a Santa hat and two Christmas trees made of cubes on the title (drawn by the same engine as the world),
+  square red and green frames and a greeting with everything there is to discover.
+- **Veteran titles.** They count the years since you started playing Voxelia in this browser: «Hero since 2026», «Veteran · 1
+  year», «Veteran · 2 years» and so on. There are no accounts, so it's the browser that counts. Those who already played get
+  the date of the oldest version they saw.
+- **Holiday titles,** by year: «Christmas 2026» (playing in December), «Christmas Eve», «Christmas Day», «Boxing Day», «New
+  Year's Eve», «New Year's Day», «Epiphany», «Christmas veteran» (two Decembers), «Christmas legend» (five), «Christmas Elf»
+  (10 gifts opened in one December) and «Reindeer friend». They belong to your profile, so every one of your heroes gets them.
+  You choose them in the Chronicle (Journal, K): a new title, of any kind, is never worn by itself, it shows above your hero
+  only after you pick it.
+- For developers: the theme lives in `src/natale/8zzzzzzzz_natale.js`. `?natale=1` in the address turns it on in any month.
+  New `tools/prova_natale.js` stops the clock on 7 dates: in and out of December, Christmas Eve, New Year's Day, veterans,
+  a second December. `tools/prova_modelli.js` also checks the hats, the tree, the gifts, the reindeer and the snowman
+  against the exact drawing.
+
+---
+
 ## 10.0.3 — Act III: Malakar's strike, redone (December 6, 2026)
 
 - **A new film, "Malakar's strike".** When his speech is over, the Wanderer collapses to the ground. Malakar crosses the

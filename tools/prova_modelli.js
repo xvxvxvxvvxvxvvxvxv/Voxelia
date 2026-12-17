@@ -8,7 +8,7 @@
 const path=require('path');
 let chromium;try{({chromium}=require('playwright'))}catch(e){console.error('✗ manca Playwright: npm i -D playwright && npx playwright install chromium');process.exit(2)}
 const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html'),SOGLIA=25;
-const PARTI={npc:'npc',nemici:'enemy',eroe:'hero'},SCELTA=process.argv[2]?[process.argv[2]]:Object.keys(PARTI);
+const PARTI={npc:'npc',nemici:'enemy',eroe:'hero',natale:'natale'},SCELTA=process.argv[2]?[process.argv[2]]:Object.keys(PARTI);
 (async()=>{const b=await chromium.launch();let ko=0;
   for(const n of SCELTA){const which=PARTI[n];if(!which){console.error('✗ parte sconosciuta: '+n);process.exit(1)}
     const p=await b.newPage({viewport:{width:1280,height:800}});const err=[];p.on('pageerror',e=>err.push(e.message));await p.goto(FILE);await p.waitForTimeout(1200);
@@ -36,10 +36,13 @@ const PARTI={npc:'npc',nemici:'enemy',eroe:'hero'},SCELTA=process.argv[2]?[proce
   return{bad,tot,ex}}
  const out=[];const pose=e=>{const L=e.m;return L.rg&&L.g?npcPose(L,e):L};const MODE=which;
  const run=(name,L,rots)=>{for(const r of rots){let R2;try{R2=r==null?L:rotL(L,r)}catch(_){continue}const res=check(R2,0);if(res&&res.bad)out.push([name+' r'+r,res.bad,res.tot,JSON.stringify(res.ex)])}};
- if(MODE==='npc'){const ids=[...new Set([...Object.keys(NPS),...Object.keys(NPCS)])];for(const id of ids){let e;try{e=mkNpc(id,5,5,{})}catch(_){continue}if(e&&e.m&&e.m.length>1)run(id,pose(e),[0,1,2,3])}}
+ if(MODE==='npc'){const ids=[...new Set([...Object.keys(NPS),...Object.keys(NPCS)])];for(const id of ids){let e;try{e=mkNpc(id,5,5,{})}catch(_){continue}if(e&&e.m&&e.m.length>1){run(id,pose(e),[0,1,2,3]);if(typeof xmHat==='function'&&e.m.rg)run(id+' cappellino',xmHat(pose(e)),[0])}}}
+ if(MODE==='natale'&&typeof XTREE!=='undefined')for(const[n,L]of[['albero',XTREE],['regali',XGIFT],['renna',XRENNA],['pupazzo',XPUPAZZO]])run(n,L,[0,1,2,3]);
  if(MODE==='enemy'){for(const k in E){const m=E[k]&&E[k].m;if(!m||!Array.isArray(m)||m.length<2)continue;let L=m;try{if(m.rg&&typeof rigPose==='function')L=rigPose(m,{id:1,nph:0,px:0,py:0,path:[],mvT:-9,atkT:-9,cdt:1,sp:1})}catch(_){L=m}run('E:'+k,L,[0,1,2,3])}}
  if(MODE==='hero'){const ap=apFix(APD);const tys=['','swd.helm.plate.kite','axe.hood.robe.buck','spr.crn.mail.pav','kat.hgua.cgua.tor','sci.hgil.cgil.rot','mzc.hcol.ccol.chi'];
-   for(const ty of tys)for(const r of[-1,1,3])run('hero '+ty+' '+r,heroL(ap,r,r,Math.max(0,r),12,r,0,ty),[0,1,2,3])}
+   for(const ty of tys)for(const r of[-1,1,3])run('hero '+ty+' '+r,heroL(ap,r,r,Math.max(0,r),12,r,0,ty),[0,1,2,3]);
+   // 10.1: il cappellino di Natale, sulla testa nuda e sopra gli elmi
+   if(typeof xmHat==='function')for(const ty of tys)run('hero cappellino '+ty,xmHat(heroL(ap,1,1,1,12,1,0,ty)),[0,1,2,3])}
  return out},which)}catch(e){err.push(e.message.split('\n')[0])}
     const bad=R.filter(r=>r[1]>SOGLIA).sort((a,c)=>c[1]-a[1]);
     if(err.length||bad.length){ko=1;console.log('✗ '+n+(err.length?' — '+err.join(' | '):''));for(const r of bad.slice(0,12))console.log('   '+r[0]+': '+r[1]+' pixel sbagliati su '+r[2])}

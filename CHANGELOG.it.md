@@ -5,8 +5,11 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
-## 10.0.4 — Manutenzione: l'HUD e Tomorrow in inglese, niente insegne fantasma nei dungeon (16 dicembre 2026)
+## 10.1.1 — Manutenzione: un regalo di Natale al giorno davvero, l'HUD e Tomorrow in inglese, niente insegne fantasma nei dungeon (17 dicembre 2026)
 
+- **Il regalo sotto l'albero di Aldoria ora è davvero uno al giorno.** Il giorno dell'ultimo regalo aperto non finiva nel
+  salvataggio dell'eroe: ricaricando la pagina e riprendendo la partita, sotto l'albero c'era di nuovo il regalo di oggi,
+  con altro oro, altra esperienza e un passo in più verso il titolo «Elfo di Natale». Ora il giorno si salva con l'eroe.
 - **La difficoltà nell'HUD ora è tradotta.** Accanto al livello dell'eroe, il gioco in inglese mostrava ancora
   «(Normale)», «(Facile)», «(Difficile)» o «(Incubo)»: le parentesi impedivano la traduzione della parola. Ora si legge
   «(Normal)», «(Easy)», «(Hard)» e «(Nightmare)».
@@ -31,6 +34,7 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **I nomi delle stanze dei dungeon ora sono tradotti.** Entrando in una stanza («✦ La sala delle catene») il nome
   restava in italiano nel gioco in inglese, perché la maiuscola iniziale impediva di trovarne la traduzione; mancava
   anche quella dell'ossario. Ora si legge «✦ The hall of chains», «✦ The ossuary».
+
 ## 10.1.0 — Natale a Voxelia, il cappellino, i titoli dei veterani e delle feste (17 dicembre 2026)
 
 - **Per tutto dicembre Voxelia è in festa, da sola.** Segue la data del computer o del telefono su cui giochi. Il primo gennaio

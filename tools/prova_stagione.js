@@ -15,7 +15,7 @@ async function main(){
   fs.writeFileSync(dati+'.acqua.prova.json',JSON.stringify({esito:'aperta',rev:2,giorno:1}));
   const orologio=path.join(dir,'ora');
   let ora=Date.UTC(2026,11,30,12);
-  // 10.0.4: si scrive in un file a parte e poi lo si rinomina: il server legge l'orologio di continuo e, se trovava il
+  // 10.1.1: si scrive in un file a parte e poi lo si rinomina: il server legge l'orologio di continuo e, se trovava il
   // file a metà scrittura (vuoto), credeva di essere nel 1970 e cacciava un giocatore («La stagione si è conclusa»)
   const imposta=t=>{ora=t;fs.writeFileSync(orologio+'.tmp',String(t));fs.renameSync(orologio+'.tmp',orologio)};
   imposta(ora);

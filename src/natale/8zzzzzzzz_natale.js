@@ -152,6 +152,8 @@ function xmPlace(){if(ents.some(e=>e.k&&e.k.startsWith('xm')))return;
 /* ---------------- i regali: uno al giorno ---------------- */
 const xmF=()=>{const f=LS.get('voxelia_feste',{});f.y=f.y||[];f.g=f.g||{};f.d=f.d||{};return f};
 const xmGiftKey=()=>'xmgift_'+xmDay();
+// 10.1.1: il giorno dell'ultimo regalo aperto va nel salvataggio dell'eroe, se no ricaricando la partita il regalo tornava sotto l'albero
+XSV.add('xmg');
 function xmGiftOk(){return!!(P&&!(P.xmg===xmDay()))}
 function xmGift(){if(!P)return;if(!xmGiftOk()){PA={ti:XL('Regali','Gifts'),sub:'',tx:XL('Il tuo regalo di oggi l\'hai già aperto. Domani sotto l\'albero ce ne sarà un altro.','You already opened today\'s gift. Tomorrow there will be another one under the tree.')};pn('txt');return}
   P.xmg=xmDay();const g=40+(P.lv|0)*12,x=25+(P.lv|0)*6;P.g+=g;gainXP(x);jingle([76,79,84,88,91,96],.08,'sine');

@@ -1695,7 +1695,7 @@ Object.assign(ENX,{"l'Astrolabio":"the Astrolabe","l'Archivista":"the Archivist"
   // chi offre il contratto («la Sorella Ettore», «La Sorella Ettore» nell'elenco)
   for(const f in OWF)for(const p of OWF[f].pat||[]){const e=T(p);if(!e)continue;put(p+' {0}',e+' {0}');put(up(p)+' {0}',up(e)+' {0}')}}
 I18.ok=0;
-// 10.0.4: l'acqua del borgo, le azioni rapide (pulsante «Tomorrow») e il mondo stagionale di Tomorrow (10.0.3) restavano in
+// 10.1.1: l'acqua del borgo, le azioni rapide (pulsante «Tomorrow») e il mondo stagionale di Tomorrow (10.0.3) restavano in
 // italiano anche nel gioco in inglese: registro della cisterna, chiusa, carovane, scorte, avvisi della mappa, menu e archivio
 // del mondo stagionale. I nomi dei temi stagionali arrivano dal server (server.js) e si traducono qui quando si mostrano.
 Object.assign(ENX,{

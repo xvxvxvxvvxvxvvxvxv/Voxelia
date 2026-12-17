@@ -23,7 +23,7 @@ function load(k,from){LFROM=from;if(from==='arrembaggio'||from==='mare'||from===
 function load0(k,from){if(PM&&PM!=='trade')cl();if(!P)return;const REL=[P.px/(N||1),P.py/(N||1)];const z=zd(k);Zk=k;ZZ=z;N=z.N;
   R=(NET.code||z.dg||!z.th)?sd(hs((NET.code||'solo')+k+(z.dg?'#'+z.run:''))):Math.random;eid=0;
   M=grid(0);DEC=grid('');BM=null;TB=[];FC=null;RDF=new Set();ents=[];fx=[];pop=[];PJ=[];let sp;LFP=0;
-  // 10.0.4: anche l'elenco degli edifici (TB) riparte vuoto: dungeon, interni e zone selvagge non lo rifanno, e quello della
+  // 10.1.1: anche l'elenco degli edifici (TB) riparte vuoto: dungeon, interni e zone selvagge non lo rifanno, e quello della
   // zona di prima faceva nascere nei dungeon le insegne del casinò e del motel della città (e il fumo dell'Atto III)
   if(z.ed)sp=edGen(z);else if(k==='town')sp=genTown();else if(k==='arena')sp=genArena();else if(z.lay)sp=genInterior(z);else if(z.dg)sp=genDungeon(z);else if(z.gen)sp=genDist(z);else sp=genWild(z);
   if(from){const ps=ents.filter(e=>e.k==='po'&&e.to===from);let p=ps[0];if(ps.length>1)p=ps.reduce((a,b)=>Math.hypot(b.px/N-REL[0],b.py/N-REL[1])<Math.hypot(a.px/N-REL[0],a.py/N-REL[1])?b:a);if(p){sp=nearFree(p.px|0,p.py|0);LFP=1}}

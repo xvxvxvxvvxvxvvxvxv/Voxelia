@@ -6,8 +6,11 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
-## 10.0.4 — Maintenance: English HUD and Tomorrow, no ghost signs in the dungeons (December 16, 2026)
+## 10.1.1 — Maintenance: really one Christmas gift a day, English HUD and Tomorrow, no ghost signs in the dungeons (December 17, 2026)
 
+- **The gift under the Aldoria tree is now really one a day.** The day of the last gift opened was not stored in the
+  hero's save: reloading the page and continuing the game, today's gift was back under the tree, with more gold, more
+  experience and one step closer to the "Christmas Elf" title. Now the day is saved with the hero.
 - **The difficulty in the HUD is now in English.** Next to the hero's level, the game in English still showed
   "(Normale)", "(Facile)", "(Difficile)" or "(Incubo)": the brackets kept the word from being translated. Now it reads
   "(Normal)", "(Easy)", "(Hard)" and "(Nightmare)".
@@ -32,6 +35,7 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **Dungeon room names are now in English.** Entering a room ("✦ La sala delle catene") the name stayed in Italian in
   the English game, because the capital first letter kept its translation from being found; the ossuary's was missing
   too. Now it reads "✦ The hall of chains", "✦ The ossuary".
+
 ## 10.1.0 — Christmas in Voxelia, Santa hat, veteran and holiday titles (December 17, 2026)
 
 - **All of December, Voxelia celebrates, by itself.** It follows the date on the computer or phone you play on. On January 1

@@ -1040,7 +1040,7 @@ Object.assign(ENX,{
 "dell'Archivio dei Nomi":"of the Archive of Names",
 "del Palazzo Sepolto":"of the Buried Palace"
 });
-// 10.0.4: i messaggi dei servizi di Tomorrow nel server (l'acqua del borgo e il mondo stagionale), che restavano in italiano
+// 10.1.1: i messaggi dei servizi di Tomorrow nel server (l'acqua del borgo e il mondo stagionale), che restavano in italiano
 Object.assign(ENX,{
 "Torna al villaggio per agire sul contratto.":"Go back to the village to act on the contract.",
 "Il borgo ha già aggiornato il contratto. Controlla il registro.":"The town has already updated the contract. Check the register.",

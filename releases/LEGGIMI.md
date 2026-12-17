@@ -22,6 +22,7 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 | Version | Date | What's new | Size |
 |---|---|---|---|
 | [10.0.4](voxelia_v10.0.4.html) | December 16, 2026 | Maintenance: the English HUD and the new Tomorrow features translated, no ghost signs in the dungeons | 4,900 KB |
+| [10.1.0](voxelia_v10.1.0.html) | December 17, 2026 | Christmas in Voxelia all December (snow, lights, tree, reindeer, gifts, Christmas songs with jingles, voxel-style festive menu), Santa hat in the appearance, veteran and holiday titles | 4,920 KB |
 | [10.0.3](voxelia_v10.0.3.html) | December 6, 2026 | Act III: Malakar's strike redone, and his oath to the last survivors | 4,854 KB |
 | [10.0.2](voxelia_v10.0.2.html) | December 5, 2026 | Act III fixes: enemies come out of the fountain, the lost Aldoria in ruins, Malakar's strike | 4,841 KB |
 | [10.0.1](voxelia_v10.0.1.html) | December 5, 2026 | The developer panel can unlock the Voxeliaverse right away | 4,835 KB |

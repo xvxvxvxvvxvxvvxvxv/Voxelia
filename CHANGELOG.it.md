@@ -31,6 +31,42 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 - **I nomi delle stanze dei dungeon ora sono tradotti.** Entrando in una stanza («✦ La sala delle catene») il nome
   restava in italiano nel gioco in inglese, perché la maiuscola iniziale impediva di trovarne la traduzione; mancava
   anche quella dell'ossario. Ora si legge «✦ The hall of chains», «✦ The ossuary».
+## 10.1.0 — Natale a Voxelia, il cappellino, i titoli dei veterani e delle feste (17 dicembre 2026)
+
+- **Per tutto dicembre Voxelia è in festa, da sola.** Segue la data del computer o del telefono su cui giochi. Il primo gennaio
+  torna tutto come prima senza toccare niente, e il dicembre dopo ricomincia. È dentro il gioco, non un plugin, così sono in
+  festa anche il menu e l'interfaccia. In dicembre, Impostazioni → Generale → Natale lo spegne.
+- **Neve ovunque all'aperto.** Aldoria, il Bosco, i Picchi Gelidi, il Nord, i Campi, il Porto, Montalbo e Aldoria Vecchia:
+  nevica e il terreno è bianco. C'è la neve sui tetti, e lungo le grondaie delle case corrono le luci di Natale, che di notte
+  illuminano la strada.
+- **L'albero di Natale in piazza ad Aldoria,** con le palline e la stella d'oro, due renne che brucano e fanno suonare il
+  campanello, e i regali sotto: **un regalo al giorno per ogni eroe** (oro ed esperienza). Nelle altre zone ci sono i pupazzi
+  di neve. Ogni tanto la slitta di Babbo Natale attraversa il cielo.
+- **I cappellini di Natale.** Li hanno gli abitanti (non chi ha già un cappello, un elmo, una corona o un cappuccio, e non gli
+  animali). Ce l'ha anche il tuo eroe, se vuoi: nell'**Aspetto dell'eroe** c'è la voce nuova **Cappellino di Natale**. Il pulsante
+  c'è solo in dicembre: dopo sparisce, il cappellino resta salvato ma non si vede, e tornano tutti e due il dicembre dopo.
+  Gli altri giocatori lo vedono.
+- **Le musiche di Natale.** Canzoni di Natale vere, arrangiate con sonagli, campanelli, archi pizzicati e ottoni nei ritornelli:
+  Deck the Halls e We Wish You a Merry Christmas nel menu, Jingle Bells (strofa e ritornello) ad Aldoria di giorno, Joy to the
+  World nelle altre zone innevate, God Rest Ye Merry, Gentlemen sui Picchi Gelidi e Astro del ciel di notte in città. Sono
+  melodie tradizionali di pubblico dominio, riscritte per il sintetizzatore del gioco. Gli altri brani del gioco restano com'erano.
+- **Menu e interfaccia in festa, in stile voxel come il gioco:** una ghirlanda di lampadine a cubetto che si accendono a turno, la
+  neve che cade a cubetti, un cappello di Natale e due alberi fatti di cubetti sul titolo (disegnati dallo stesso motore del
+  mondo), cornici squadrate rosse e verdi e un saluto con tutto quello che c'è da scoprire.
+- **I titoli dei veterani.** Contano gli anni da quando giochi a Voxelia in questo browser: «Eroe dal 2026», «Veterano · 1 anno»,
+  «Veterano · 2 anni» e così via. Non ci sono account, quindi conta il browser. Chi giocava già parte dalla data della versione più
+  vecchia che ha visto.
+- **I titoli delle feste,** anno per anno: «Natale 2026» (giocando in dicembre), «Vigilia di Natale», «Giorno di Natale»,
+  «Santo Stefano», «Notte di San Silvestro», «Capodanno», «La Befana», «Veterano del Natale» (due dicembri), «Leggenda del
+  Natale» (cinque), «Elfo di Natale» (10 regali aperti in un dicembre) e «Amico delle renne». Sono del tuo profilo, quindi li
+  ricevono tutti i tuoi eroi. Si scelgono nella Cronaca (Diario, K): un titolo nuovo, di qualsiasi tipo, non si indossa da solo,
+  va sopra l'eroe solo dopo che lo scegli.
+- Per gli sviluppatori: il tema sta in `src/natale/8zzzzzzzz_natale.js`. `?natale=1` nell'indirizzo lo accende in qualsiasi
+  mese. Il nuovo `tools/prova_natale.js` ferma l'orologio su 7 date: dentro e fuori da dicembre, la Vigilia, Capodanno, i
+  veterani, un secondo dicembre. `tools/prova_modelli.js` confronta con il disegno esatto anche i cappellini, l'albero, i
+  regali, la renna e il pupazzo di neve.
+
+---
 
 ## 10.0.3 — Atto III: il colpo di Malakar, rifatto (6 dicembre 2026)
 

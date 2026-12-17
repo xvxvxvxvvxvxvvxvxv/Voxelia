@@ -6,7 +6,7 @@ Tomorrow si fonda un regno proprio, e con l'editor **Voxelia Studio** si costrui
 
 🇬🇧 **[English](README.md)** · 🇮🇹 Italiano
 
-**Versione attuale: 10.0.4** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
+**Versione attuale: 10.1.0** · [📖 Guida](#la-guida-completa) · [🎮 Come iniziare](#come-iniziare) ·
 [⌨️ Comandi](#comandi) · [🖥 Server](#il-server-multigiocatore) · [🛠 Sviluppo](#sviluppo) ·
 [📝 Novità (CHANGELOG)](CHANGELOG.it.md)
 
@@ -1044,6 +1044,7 @@ node tools/prova.js     # le modalità, i salvataggi dopo un riavvio e due gioca
 node tools/prova_atto1.js  # tutto l'Atto I (8.18): capitoli, dungeon chiusi, culto, Tolomino, fase segreta, Gazzetta
 node tools/prova_armeria.js  # l'armeria (8.19): tipi, modelli, icone, mosse, bottino, nomi in inglese
 node tools/prova_modelli.js  # ogni personaggio, nemico ed equipaggiamento dell'eroe confrontato con un disegno esatto (9.0.3)
+node tools/prova_natale.js   # il tema natalizio solo a dicembre, il cappellino, i titoli delle feste e dei veterani, un regalo al giorno (10.1)
 node tools/prova_voxeliaverse.js  # il Voxeliaverse (9.1): mappe vecchie, Riva secca, le quattro Aldorie, il finale
 node tools/prova_tasti.js          # le scritte dei tasti col controller e con la tastiera (9.2.1)
 node tools/prova_atto3.js          # l'Atto III (10.0): passi, compagni, nemici, zone, Aldoria dopo, musiche, filmati, Phobes, il giro completo

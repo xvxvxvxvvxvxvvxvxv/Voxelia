@@ -6,7 +6,7 @@ Tomorrow you found a kingdom of your own, and with the **Voxelia Studio** editor
 
 🇬🇧 English · 🇮🇹 **[Italiano](README.it.md)**
 
-**Current version: 10.0.4** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
+**Current version: 10.1.0** · [📖 Guide](#the-complete-guide) · [🎮 Getting started](#getting-started) ·
 [⌨️ Controls](#controls) · [🖥 Server](#the-multiplayer-server) · [🛠 Development](#development) ·
 [📝 What's new (CHANGELOG)](CHANGELOG.md)
 
@@ -1057,6 +1057,7 @@ node tools/prova.js     # the modes, the saves after a restart and two players o
 node tools/prova_atto1.js  # every step of Act I (8.18): chapters, locked dungeons, cult, Tolomino, secret phase, Gazette
 node tools/prova_armeria.js  # the armoury (8.19): types, models, icons, moves, loot, English names
 node tools/prova_modelli.js  # every character, enemy and hero outfit drawn against an exact ray-traced reference (9.0.3)
+node tools/prova_natale.js   # the Christmas theme only in December, the Santa hat, holiday and veteran titles, one gift a day (10.1)
 node tools/prova_voxeliaverse.js  # the Voxeliaverse (9.1): old maps, Dry Bank, the four Aldorias, the ending
 node tools/prova_tasti.js          # key prompts for the controller and the keyboard (9.2.1)
 node tools/prova_atto3.js          # Act III (10.0): steps, companions, enemies, zones, Aldoria afterwards, music, films, Phobes, the full run

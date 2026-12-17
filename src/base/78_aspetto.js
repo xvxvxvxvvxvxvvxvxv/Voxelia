@@ -1,7 +1,7 @@
 /* ================= aspetto dell'eroe ================= */
 // Pelle, capelli, occhi, barba, tunica, pantaloni, mantello, corporatura; l'elmo si può nascondere.
 // L'aspetto si salva con l'eroe, è la scelta predefinita per le partite nuove e lo vedono anche gli altri giocatori.
-const APK=['sk','hs','hc','ec','bd','tu','pa','ca','sz','hh'];
+const APK=['sk','hs','hc','ec','bd','tu','pa','ca','sz','hh','xh'];
 const APO={
   sk:{n:'Pelle',c:['#ffdfc0','#f1c27d','#d9a066','#b07a4a','#8d5524','#5c3a1e']},
   hs:{n:'Capelli',o:['Rasati','Corti','Lunghi','Coda','Cresta','Ricci']},
@@ -12,8 +12,10 @@ const APO={
   pa:{n:'Pantaloni',c:['#333344','#5a3a1e','#2a3a5a','#4a4a4a','#6a2a2a','#3a5a3a']},
   ca:{n:'Mantello',c:[null,'#a8303a','#2a4a8a','#2a6a3a','#5a2a7a','#1a1a22','#d4af37']},
   sz:{n:'Corporatura',o:['Minuta','Normale','Robusta']},
-  hh:{n:'Elmo',o:['Visibile','Nascosto']}};
-const APD={sk:1,hs:1,hc:1,ec:0,bd:0,tu:0,pa:0,ca:0,sz:1,hh:0};
+  hh:{n:'Elmo',o:['Visibile','Nascosto']},
+  // 10.1: il cappellino di Natale. Il pulsante c'è solo in dicembre (xmDec, in natale/8zzzzzzzz_natale.js); fuori da dicembre non si vede
+  xh:{n:'Cappellino di Natale',o:['No','Sì 🎅']}};
+const APD={sk:1,hs:1,hc:1,ec:0,bd:0,tu:0,pa:0,ca:0,sz:1,hh:0,xh:0};
 function apFix(a){const o=Object.assign({},APD);if(Array.isArray(a))a.forEach((v,i)=>{if(APK[i])o[APK[i]]=v});else if(a&&typeof a==='object')Object.assign(o,a);
   for(const k of APK){const n=(APO[k].c||APO[k].o).length;o[k]=clamp(Math.floor(+o[k]||0),0,n-1)}return o}
 const apPack=a=>APK.map(k=>a[k]|0);
@@ -108,7 +110,7 @@ function lookHTML(){const row=k=>{const o=APO[k];let h=`<div class="lkr"><span>$
     if(o.c)h+=o.c.map((c,i)=>`<button class="sw${LKA[k]===i?' on':''}" style="background:${c||'repeating-linear-gradient(45deg,#555 0 4px,#333 4px 8px)'}" title="${c?o.n+' '+(i+1):'Nessuno'}" aria-label="${o.n} ${c?i+1:'nessuno'}" onclick="LKA.${k}=${i};lookHTML()"></button>`).join('');
     else h+=`<span class="seg">${o.o.map((n,i)=>`<button class="${LKA[k]===i?'on':''}" onclick="LKA.${k}=${i};lookHTML()">${n}</button>`).join('')}</span>`;return h+'</span></div>'};
   $('look').innerHTML=`<h3>${ico('pennello',24)} Aspetto dell'eroe</h3><div class="lkg"><div class="lkp"><canvas id="lkc" width="180" height="230"></canvas><div><button onclick="LKR=(LKR+7)%8" aria-label="Ruota a sinistra">⟲</button><button onclick="LKR=(LKR+1)%8" aria-label="Ruota a destra">⟳</button></div></div>
-  <div class="lko">${APK.map(row).join('')}</div></div><p class="mu">${started?'Gli altri giocatori ti vedono così.':'Vale per le partite nuove e per il tuo eroe salvato.'}</p>
+  <div class="lko">${APK.filter(k=>k!=='xh'||(typeof xmDec==='function'&&xmDec())).map(row).join('')}</div></div><p class="mu">${started?'Gli altri giocatori ti vedono così.':'Vale per le partite nuove e per il tuo eroe salvato.'}</p>
   <button onclick="lookRandom()">🎲 Casuale</button><button onclick="LKA=Object.assign({},APD);lookHTML()">Ripristina</button><button class="gold" onclick="lookSave()">Salva</button><button onclick="closeLook()">Annulla</button>`}
 function lookAnim(n){LKT=requestAnimationFrame(lookAnim);const c=$('lkc');if(c&&LKA)paintHero(c,LKA,started?myEq():{c:-1,h:-1,w:0,wv:12,s:-1},LKR,Math.abs(Math.sin(n/300))*1.5)}
 function lookRandom(){for(const k of APK){if(k==='hh')continue;const n=(APO[k].c||APO[k].o).length;LKA[k]=Math.floor(Math.random()*n)}lookHTML()}

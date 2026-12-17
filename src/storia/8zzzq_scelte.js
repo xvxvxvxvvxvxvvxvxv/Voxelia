@@ -18,9 +18,10 @@ const stPath=()=>{if(!P||!P.st48)return'equi';const k=karma();return k>=3?'pace'
 function stCheck(){const p=stPath();if(ST48.path&&ST48.path!==p){const S=STP[p];banner(S.i+' '+S.n,S.d,'libro')}ST48.path=p;recalc();hud()}
 // i titoli (anche quelli delle classifiche): uno alla volta, sopra l'eroe
 function titFix(){P.tit48=P.tit48||{own:{},on:''};P.tit48.own=P.tit48.own||{};return P.tit48}
-function titAdd(id,n){const T=titFix();if(T.own[id])return false;T.own[id]=String(n).slice(0,40);if(!T.on)T.on=id;setTimeout(()=>banner('Nuovo titolo: '+n,'Si sceglie nella Cronaca (Diario, K)','corona'),900);save();return true}
+// 10.1.0: un titolo nuovo non si indossa da solo: va sopra l'eroe solo quando il giocatore lo sceglie nella Cronaca
+function titAdd(id,n){const T=titFix();if(T.own[id])return false;T.own[id]=String(n).slice(0,40);setTimeout(()=>banner('Nuovo titolo: '+n,'Si sceglie nella Cronaca (Diario, K)','corona'),900);save();return true}
 const titNow=()=>{const T=P&&P.tit48;return T&&T.on&&T.own&&T.own[T.on]||''};
-function titSet(id){const T=titFix();T.on=T.on===id?'':id;save();pn('cro48')}
+function titSet(id){const T=titFix();T.on=T.on===id?'':id;T.pk=1;save();pn('cro48')}
 {const sp0=syncPack;syncPack=function(){const o=sp0()||{};const tt=titNow();if(tt)o.tt=tt;return o}}
 // gli effetti della via: i prezzi e la vita massima
 {const pm0=priceMul;priceMul=function(){const p=stPath();return pm0()*(p==='pace'?.9:p==='spada'?1.1:1)}}

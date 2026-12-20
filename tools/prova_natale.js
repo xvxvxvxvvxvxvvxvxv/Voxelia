@@ -6,6 +6,8 @@ const path=require('path');
 let chromium;try{({chromium}=require('playwright'))}catch(e){console.error('✗ manca Playwright: npm i -D playwright && npx playwright install chromium');process.exit(2)}
 const FILE='file://'+path.join(path.resolve(__dirname,'..'),'voxelia.html');
 const CASI=[
+  ['prima dell’anniversario dopo il 29 febbraio','2024-12-19T23:59:00','',{on:1,no:['vet1']},{voxelia_dal:'"2023-12-20"'}],
+  ['anniversario a mezzanotte','2026-12-20T00:00:00','',{on:1,tit:['vet1']},{voxelia_dal:'"2025-12-20"'}],
   // [nome, data, indirizzo, cosa ci si aspetta, localStorage iniziale]
   ['17 dicembre','2026-12-17T10:00:00','',{on:1,tit:['dal2026','xm2026']}],
   ['vigilia','2026-12-24T21:00:00','',{on:1,tit:['xm2026','vig2026']}],

@@ -42,7 +42,9 @@ function insCasino(e){const b=e.b,cx=b.dx+.5,yf=b.y+b.h,y=yf-.3,z0=b.ht,n=insNig
   const a=t*2.2,cw=Math.abs(Math.cos(a))*.34+.04;box(cx-cw/2,y+.01,z0+29,cw,.08,9,'#d4af37',glow?1.4:1.05);box(cx-cw/2*.6,y-.0,z0+31,cw*.6,.09,5,'#ffe27a',glow?1.5:1.05);box(cx-.03,y+.02,z0+27,.06,.06,2.2,'#8a6a2a');
   if(glow&&typeof nlight==='function')nlight(cx,yf+.3,z0+16,160,'255,200,90',.9*n)}
 // le insegne nascono con la zona: una per ogni motel e per ogni casinò dei quartieri
-function insPlace(){if(typeof TB==='undefined'||!Array.isArray(TB)||!ZZ||ZZ.int)return;for(let i=ents.length-1;i>=0;i--)if(ents[i].k==='ins50')ents.splice(i,1);
+// 10.1.2: gli edifici (TB) valgono solo se la zona ha la mappa degli edifici (BM): load() la azzera e i dungeon non la
+// rifanno, così TB restava quello di Aldoria e l'insegna del casinò compariva sospesa nel buio dei dungeon
+function insPlace(){if(typeof TB==='undefined'||!Array.isArray(TB)||!BM||!ZZ||ZZ.int)return;for(let i=ents.length-1;i>=0;i--)if(ents[i].k==='ins50')ents.splice(i,1);
   for(const b of TB){if(!b||b.dx==null)continue;const ty=b.st==='motel'?'motel':b.to==='in_casino'||b.st==='casino'?'casino':null;if(!ty)continue;
     // l'entità sta all'angolo destro della facciata: così si disegna dopo tutte le caselle dell'edificio
     ents.push({k:'ins50',ty,b,px:b.x+b.w-.5,py:b.y+b.h+.02})}}

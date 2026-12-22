@@ -1,4 +1,4 @@
-// Server di Voxelia 10.1.0: serve il gioco e fa da ponte WebSocket tra i giocatori.
+// Server di Voxelia 10.1.2: serve il gioco e fa da ponte WebSocket tra i giocatori.
 // Gestisce anche: arena PvP (vittorie verificate), punti arena e negozio, classifica, scambi,
 // rigenerazione condivisa dei dungeon, il PANNELLO ADMIN (http://localhost:3000/admin)
 // i PLUGIN: all'avvio carica i moduli della cartella plugins/ (la crea se manca; istruzioni in plugins/LEGGIMI.md)
@@ -9,7 +9,7 @@
 // All'avvio chiede la password del pannello admin (oppure la legge da ADMIN_PASSWORD).
 // I dati (classifica, punti arena, cicli dei dungeon, impostazioni, ban) vengono salvati in voxelia-data.json.
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os'), zlib = require('zlib');
-const VER = '10.1.0';
+const VER = '10.1.2';
 const PORT = process.env.PORT || 3000;
 // certificato e chiave in formato PEM: se ci sono entrambi il server parla solo https/wss
 const TLS = (() => {
@@ -567,6 +567,8 @@ function parse(c) {
 
 const inArena = c => typeof c.p.rm === 'string' && c.p.rm.endsWith('-arena');
 const cool = {}; // coppie vincitore>sconfitto premiate di recente (anti-farm)
+// 10.1.2: ogni ora si tolgono le coppie scadute e le sessioni admin scadute, che prima restavano in memoria per sempre
+setInterval(() => { const now = Date.now(); for (const k in cool) if (!(cool[k] > now)) delete cool[k]; for (const [t, e] of SESS) if (e < now) SESS.delete(t); }, 3600e3);
 const pubCfg = () => ({ pvp: CFG.pvp, trade: CFG.trade, chat: CFG.chat, xpm: CFG.xpm, gm: CFG.gm });
 function applyCfg(c) {
   if (!c || typeof c !== 'object') return;

@@ -19,6 +19,11 @@ uniform vec3 tint : source_color = vec3(1.0);
 uniform float saturation = 1.0;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 
+// Il suolo di una zona cambia tinta da casella a casella (muschio, prato fiorito): una mappa grande quanto la zona, che sfuma da sola.
+uniform sampler2D soil_tint : hint_default_white, filter_linear, repeat_disable;
+// Il lato della zona in metri. Zero: niente tinte.
+uniform float soil_extent = 0.0;
+
 varying vec3 v_world;
 
 void vertex() {
@@ -55,6 +60,9 @@ void fragment() {
 	float grain = hash31(cell + v_seed) - 0.5;
 	float patch_tone = hash31(floor(cell / 5.0) + v_seed + 7.0) - 0.5;
 	vec3 color = (cut ? cut_color : COLOR.rgb) * tint;
+	if (v_material == 10 && soil_extent > 0.0) {
+		color *= texture(soil_tint, v_world.xz / soil_extent).rgb;
+	}
 	if (cut && cut_grain > 0.0) {
 		// Venature lunghe, larghe un voxel: il taglio sembra un pezzo di legno.
 		vec2 p = floor(v_world.xz * 20.0);

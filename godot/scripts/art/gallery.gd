@@ -21,7 +21,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
 		if key.keycode == KEY_T:
-			place = ArtStage.DUNGEON if place == ArtStage.TOWN else ArtStage.TOWN
+			var places: Array[StringName] = [ArtStage.TOWN, ArtStage.DUNGEON, ArtStage.FOREST]
+			place = places[(places.find(place) + 1) % places.size()]
 			_open_place()
 	var motion := event as InputEventMouseMotion
 	if motion != null and motion.button_mask & MOUSE_BUTTON_MASK_RIGHT:

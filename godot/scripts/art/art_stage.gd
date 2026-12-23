@@ -4,6 +4,7 @@ extends Node3D
 
 const TOWN: StringName = &"town"
 const DUNGEON: StringName = &"dungeon"
+const FOREST: StringName = &"forest"
 ## Il giro della Tana che ha l'accampamento più ricco: scelto guardando i primi sessanta.
 const DUNGEON_RUN: int = 6
 
@@ -34,22 +35,45 @@ func _ready() -> void:
 	add_child(sun)
 	add_child(air)
 	add_child(camera)
-	if place == TOWN:
-		_build_town()
-	else:
-		_build_dungeon()
+	VoxelLook.tint_soil(null, 0.0)
+	match place:
+		TOWN:
+			_build_town()
+		FOREST:
+			_build_forest()
+		_:
+			_build_dungeon()
 	camera.focus = focus
 
 
 func _build_town() -> void:
 	var zone: ZoneData = ZoneData.from_file("town")
-	var builder := ZoneBuilder.new(zone)
+	var builder: ZoneBuilder = ZoneBuilder.of(zone)
 	builder.build(world)
 	_lights = builder.lights
 	extent = zone.grid.size * VoxelModel.TILE
 	focus = _tile(36.0, 38.4)
 	goal = _tile(8.5, 12.5)
 	_add_hero(_tile(37.4, 42.3), 0.45)
+
+
+func _build_forest() -> void:
+	var zone: ZoneData = ZoneData.from_file("forest")
+	var builder: ZoneBuilder = ZoneBuilder.of(zone)
+	builder.build(world)
+	_lights = builder.lights
+	extent = zone.grid.size * VoxelModel.TILE
+	VoxelLook.tint_soil(builder.soil_tint(), extent)
+	for who: ZoneData.Entity in zone.entities:
+		if who.kind == ZoneData.ENEMY:
+			var enemy := VoxelFigure.new(VoxelModel.named(who.model), hash(who.at))
+			enemy.position = _tile(who.at.x, who.at.y)
+			enemy.rotation.y = hash(who.at) % 628 * 0.01
+			world.add_child(enemy)
+	var line := CommandLine.of_game()
+	focus = _tile(line.integer("x", 34), line.integer("y", 15))
+	goal = _tile(54.5, 52.5)
+	_add_hero(focus + _tile(0.5, 0.5), 0.45)
 
 
 func _build_dungeon() -> void:

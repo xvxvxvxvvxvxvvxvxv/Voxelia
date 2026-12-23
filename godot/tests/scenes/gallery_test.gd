@@ -49,9 +49,11 @@ func test_i_tasti_cambiano_luogo_e_zaino() -> void:
 	await _key(KEY_I)
 	await _key(KEY_ESCAPE)
 	assert_false(gallery.interface.bag_open, "Esc lo richiude")
-	await _key(KEY_T)
-	assert_eq(gallery.place, ArtStage.TOWN)
-	assert_false(gallery.interface.bag_open, "nel luogo nuovo si arriva con lo zaino chiuso")
+	await _key(KEY_I)
+	for next: StringName in [ArtStage.FOREST, ArtStage.TOWN, ArtStage.DUNGEON]:
+		await _key(KEY_T)
+		assert_eq(gallery.place, next, "T gira fra i luoghi")
+		assert_false(gallery.interface.bag_open, "nel luogo nuovo si arriva con lo zaino chiuso")
 
 
 ## La croce a sinistra apre lo zaino, ma dentro serve a muoversi: arrivati al bordo non deve richiuderlo.

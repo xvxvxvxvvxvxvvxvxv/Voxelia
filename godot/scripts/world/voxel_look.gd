@@ -34,6 +34,12 @@ static var clear_material: ShaderMaterial = preload("res://resources/voxel/mater
 @export var clear: Dictionary[StringName, Variant] = {}
 
 
+## Dà al suolo le tinte di una zona larga [param extent] metri. Senza immagine il suolo torna di un colore solo.
+static func tint_soil(image: Image, extent: float) -> void:
+	solid_material.set_shader_parameter(&"soil_extent", 0.0 if image == null else extent)
+	solid_material.set_shader_parameter(&"soil_tint", null if image == null else ImageTexture.create_from_image(image))
+
+
 ## Tutti i modelli usano gli stessi due materiali: cambiandoli cambia tutto il mondo.
 func apply() -> void:
 	solid_material.shader = shader

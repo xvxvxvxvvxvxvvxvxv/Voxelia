@@ -3,6 +3,9 @@ extends Resource
 ## Una zona del mondo com'è nei dati estratti: terreno, edifici, decorazioni e chi ci sta.
 
 const FOLDER: String = "res://data/world/zones"
+## Dove finiscono i modelli di ogni raccolta dell'originale.
+const MODEL_FOLDERS: Dictionary[String, String] = {"personaggio": "personaggi/", "nemico": "nemici/"}
+const ENEMY: String = "en"
 
 
 ## Un edificio: la pianta in caselle e dove porta la sua porta.
@@ -73,7 +76,7 @@ static func _entity(entry: Dictionary) -> Entity:
 	if look.has("$model"):
 		var model_id: String = look["$model"]
 		# I nomi dei file non possono avere «@» e «.»: li cambia anche tools/voxel/catalogo.mjs.
-		entity.model = "personaggi/" + model_id.get_slice("/", 1).replace("@", "_").replace(".", "_")
+		entity.model = MODEL_FOLDERS.get(model_id.get_slice("/", 0), "personaggi/") + model_id.get_slice("/", 1).replace("@", "_").replace(".", "_")
 	return entity
 
 

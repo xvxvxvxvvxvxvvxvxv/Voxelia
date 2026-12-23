@@ -1,0 +1,61 @@
+{
+	"key": "in_castle",
+	"name": "Castello di Aldoria",
+	"size": 16,
+	"spawn": [
+		6,
+		14
+	],
+	"definition": {
+		"lv": 0,
+		"N": 16,
+		"bg": "#141820",
+		"mus": "castello",
+		"int": 1,
+		"n": "Castello di Aldoria",
+		"fl": "#8a8a94",
+		"fl2": "#80808a",
+		"wall": "#9a9aa6",
+		"np": [["re",7,2],["guardia",4,2],["guardia2",11,2],["ciambellano",12,13]],
+		"lay": ["################","#SS....KK....SS#","#..............#","#p...======...p#","#....======....#","#T...======...T#","#....======....#","#p...======...p#","#....======....#","#T...======...T#","#....======....#","#p...======...p#","#.............V#","#..............#","#......==......#","#######D########"],
+		"po": [[1,8,"cas_galleria","Galleria dei Ritratti"],[14,8,"cas_consiglio","Sala del Consiglio"],[1,13,"cas_cucine","Cucine"],[14,13,"cas_appartamenti","Scala · appartamenti reali",{"st":"up"}]]
+	},
+	"terrain": [
+		"1111111111111111",
+		"1660000660000661",
+		"1000000000000001",
+		"1600088888800061",
+		"1000088888800001",
+		"1600088888800061",
+		"1000088888800001",
+		"1600088888800061",
+		"1000088888800001",
+		"1600088888800061",
+		"1000088888800001",
+		"1600088888800061",
+		"1000000000000001",
+		"1000000000000001",
+		"1000000880000001",
+		"1111111011111111"
+	],
+	"decor": {
+		"S": [17,18,29,30],
+		"K": [23,24],
+		"p": [49,62,113,126,177,190],
+		"T": [81,94,145,158]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":7.5,"py":15.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"re","n":"Re Aldric","px":7.5,"py":2.5,"role":"king","m":{"$model":"personaggio/re@in_castle"}},
+		{"k":"npc","nid":"guardia","n":"Guardia Reale","px":4.5,"py":2.5,"role":"","m":{"$model":"personaggio/guardia@in_castle"}},
+		{"k":"npc","nid":"guardia2","n":"Guardia Reale","px":11.5,"py":2.5,"role":"","m":{"$model":"personaggio/guardia2@in_castle"}},
+		{"k":"npc","nid":"ciambellano","n":"Ciambellano Orsino","px":12.5,"py":13.5,"role":"","m":{"$model":"personaggio/ciambellano@in_castle"}},
+		{"k":"po","px":1.5,"py":8.5,"to":"cas_galleria","st":"door","n":"Galleria dei Ritratti","col":"#5fe0ff","face":"w"},
+		{"k":"po","px":14.5,"py":8.5,"to":"cas_consiglio","st":"door","n":"Sala del Consiglio","col":"#5fe0ff","face":"e"},
+		{"k":"po","px":1.5,"py":13.5,"to":"cas_cucine","st":"door","n":"Cucine","col":"#5fe0ff","face":"w"},
+		{"k":"po","px":14.5,"py":13.5,"to":"cas_appartamenti","st":"up","n":"Scala · appartamenti reali","col":"#5fe0ff","face":"e"}
+	]
+}

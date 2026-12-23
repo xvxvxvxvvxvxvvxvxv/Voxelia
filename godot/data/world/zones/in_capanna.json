@@ -1,0 +1,51 @@
+{
+	"key": "in_capanna",
+	"name": "Capanna del cacciatore",
+	"size": 9,
+	"spawn": [
+		4,
+		7
+	],
+	"definition": {
+		"lv": 0,
+		"N": 9,
+		"bg": "#141820",
+		"mus": "inter",
+		"int": 1,
+		"n": "Capanna del cacciatore",
+		"out": "forest",
+		"fl": "#8a6a42",
+		"fl2": "#82643e",
+		"wall": "#a07a50",
+		"np": [["cacciatore",5,5]],
+		"lay": ["#########","#F.ww.SB#","#......B#","#.TT....#","#.TT..k.#","#.......#","#b..==.c#","#...==..#","####D####"]
+	},
+	"terrain": [
+		"111111111",
+		"160660661",
+		"100000061",
+		"106600001",
+		"106600601",
+		"100000001",
+		"160088001",
+		"100088001",
+		"111101111"
+	],
+	"decor": {
+		"F": [10],
+		"w": [12,13],
+		"S": [15],
+		"B": [16,25],
+		"T": [29,30,38,39],
+		"k": [42],
+		"b": [55]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":7.5,"py":6.5,"hc":"in_capanna"},
+		{"k":"po","px":4.5,"py":8.5,"to":"forest","st":"exit","n":"Esci: Foresta di Elmwood","col":"#5fe0ff"},
+		{"k":"npc","nid":"cacciatore","n":"Cacciatore Ulrico","px":5.5,"py":5.5,"role":"buyer","m":{"$model":"personaggio/cacciatore"}}
+	]
+}

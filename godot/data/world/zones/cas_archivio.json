@@ -1,0 +1,51 @@
+{
+	"key": "cas_archivio",
+	"name": "Castello · Archivio Reale",
+	"size": 12,
+	"spawn": [
+		1,
+		2
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Archivio Reale",
+		"fl": "#7a5a3a",
+		"fl2": "#725436",
+		"wall": "#c8b89a",
+		"np": [["archivista",3,8]],
+		"po": [[10,2,"cas_consiglio","Sala del Consiglio"]],
+		"lay": ["############","#SSSS..SSSS#","#..........#","#SS.SS.SS..#","#..........#","#SS.SS.SS..#","#..........#","#.H...ŝ..H.#","#..........#","#SS.SS.SS..#","#..........#","############"],
+		"mus": "castello"
+	},
+	"terrain": [
+		"111111111111",
+		"166660066661",
+		"100000000001",
+		"166066066001",
+		"100000000001",
+		"166066066001",
+		"100000000001",
+		"106000600601",
+		"100000000001",
+		"166066066001",
+		"100000000001",
+		"111111111111"
+	],
+	"decor": {
+		"S": [13,14,15,16,19,20,21,22,37,38,40,41,43,44,61,62,64,65,67,68,109,110,112,113,115,116],
+		"H": [86,93],
+		"ŝ": [90]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"archivista","n":"Archivista Oreste","px":3.5,"py":8.5,"role":"","m":{"$model":"personaggio/archivista@cas_archivio"}},
+		{"k":"po","px":10.5,"py":2.5,"to":"cas_consiglio","st":"door","n":"Sala del Consiglio","col":"#5fe0ff","face":"e"},
+		{"k":"secret","sid":"c10","n":"","px":6.5,"py":8.5,"look":"book"},
+		{"k":"secret","sid":"c11","n":"","px":3.5,"py":6.5,"look":"book"}
+	]
+}

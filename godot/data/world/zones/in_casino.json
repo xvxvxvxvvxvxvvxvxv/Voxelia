@@ -1,0 +1,59 @@
+{
+	"key": "in_casino",
+	"name": "Casinò Fortuna d'Oro",
+	"size": 16,
+	"spawn": [
+		6,
+		14
+	],
+	"definition": {
+		"lv": 0,
+		"N": 16,
+		"bg": "#141820",
+		"mus": "b_casino",
+		"int": 1,
+		"n": "Casinò Fortuna d'Oro",
+		"fl": "#6a1a2a",
+		"fl2": "#601626",
+		"wall": "#2a1a2a",
+		"np": [["croupier",7,3],["scommettitore",4,7],["scommettitrice",11,9]],
+		"lay": ["################","#MMMM..CC..MMMM#","#..............#","#..RR......QQ..#","#..RR......QQ..#","#......==......#","#.Z.Z..==..Z.Z.#","#......==......#","#.p....==....p.#","#......==......#","#..RR..==..QQ..#","#..RR..==..QQ..#","#......==......#","#.p....==....p.#","#..............#","#######D########"],
+		"po": [[14,2,"casino_vip","Sala privata"]]
+	},
+	"terrain": [
+		"1111111111111111",
+		"1666600660066661",
+		"1000000000000001",
+		"1006600000066001",
+		"1006600000066001",
+		"1000000880000001",
+		"1060600880060601",
+		"1000000880000001",
+		"1060000880000601",
+		"1000000880000001",
+		"1006600880066001",
+		"1006600880066001",
+		"1000000880000001",
+		"1060000880000601",
+		"1000000000000001",
+		"1111111011111111"
+	],
+	"decor": {
+		"M": [17,18,19,20,27,28,29,30],
+		"C": [23,24],
+		"R": [51,52,67,68,163,164,179,180],
+		"Q": [59,60,75,76,171,172,187,188],
+		"Z": [98,100,107,109],
+		"p": [130,141,210,221]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":7.5,"py":15.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"croupier","n":"Croupier Lucien","px":7.5,"py":3.5,"role":"casino","m":{"$model":"personaggio/croupier@in_casino"}},
+		{"k":"npc","nid":"scommettitore","n":"Giocatore incallito","px":4.5,"py":7.5,"role":"","m":{"$model":"personaggio/scommettitore@in_casino"}},
+		{"k":"npc","nid":"scommettitrice","n":"Dama fortunata","px":11.5,"py":9.5,"role":"","m":{"$model":"personaggio/scommettitrice"}},
+		{"k":"po","px":14.5,"py":2.5,"to":"casino_vip","st":"door","n":"Sala privata","col":"#5fe0ff","face":"e"}
+	]
+}

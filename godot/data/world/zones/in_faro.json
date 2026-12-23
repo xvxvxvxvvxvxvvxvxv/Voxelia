@@ -1,0 +1,50 @@
+{
+	"key": "in_faro",
+	"name": "Faro di Aldoria",
+	"size": 10,
+	"spawn": [
+		4,
+		8
+	],
+	"definition": {
+		"lv": 0,
+		"N": 10,
+		"bg": "#141820",
+		"mus": "b_faro",
+		"int": 1,
+		"n": "Faro di Aldoria",
+		"out": "porto",
+		"lay": ["##########","#S..XX..S#","#........#","#.k....c.#","#........#","#..====..#","#..====..#","#b......T#","#........#","####D#####"],
+		"np": [["anselmo",4,2]],
+		"fl": "#8a8a8a",
+		"fl2": "#808080",
+		"wall": "#f0ece4"
+	},
+	"terrain": [
+		"1111111111",
+		"1600660061",
+		"1000000001",
+		"1060000001",
+		"1000000001",
+		"1008888001",
+		"1008888001",
+		"1600000061",
+		"1000000001",
+		"1111011111"
+	],
+	"decor": {
+		"S": [11,18],
+		"X": [14,15],
+		"k": [32],
+		"b": [71],
+		"T": [78]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":7.5,"py":3.5,"hc":"in_faro"},
+		{"k":"po","px":4.5,"py":9.5,"to":"porto","st":"exit","n":"Esci: Porto di Aldoria","col":"#5fe0ff"},
+		{"k":"npc","nid":"anselmo","n":"Guardiano del Faro Anselmo","px":4.5,"py":2.5,"role":"","m":{"$model":"personaggio/anselmo@in_faro"}}
+	]
+}

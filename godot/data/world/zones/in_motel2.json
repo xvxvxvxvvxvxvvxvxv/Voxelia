@@ -1,0 +1,58 @@
+{
+	"key": "in_motel2",
+	"name": "Motel · primo piano",
+	"size": 18,
+	"spawn": [
+		1,
+		14
+	],
+	"definition": {
+		"lv": 0,
+		"N": 18,
+		"bg": "#141820",
+		"mus": "motel",
+		"int": 1,
+		"n": "Motel · primo piano",
+		"fl": "#7a4a3a",
+		"fl2": "#704436",
+		"wall": "#e8d8b0",
+		"np": [["cameriera",7,14,{"n":"Cameriera Rina"}]],
+		"po": [[1,15,"in_motel","Scale (sinistra) · piano terra",{"st":"down"}],[16,15,"in_motel","Scale (destra) · piano terra",{"st":"down"}],[4,14,"in_stanza1","Stanza 1",{"lock":"room1","lockMsg":"La stanza 1 non è tua: affitta una stanza alla reception, al piano terra."}],[9,14,"in_stanza2","Stanza 2",{"lock":"room2","lockMsg":"La stanza 2 non è tua: affitta una stanza alla reception, al piano terra."}],[14,14,"in_stanza3","Stanza 3",{"lock":"room3","lockMsg":"La stanza 3 non è tua: affitta una stanza alla reception, al piano terra."}],[4,16,"in_stanza4","Stanza 4",{"lock":"room4","lockMsg":"La stanza 4 non è tua: affitta una stanza alla reception, al piano terra."}],[9,16,"in_stanza5","Stanza 5",{"lock":"room5","lockMsg":"La stanza 5 non è tua: affitta una stanza alla reception, al piano terra."}],[14,16,"in_stanza6","Stanza 6",{"lock":"room6","lockMsg":"La stanza 6 non è tua: affitta una stanza alla reception, al piano terra."}]],
+		"lay": ["                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","                  ","##################","#................#","#.==============.#","#................#","##################"]
+	},
+	"terrain": [
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"999999999999999999",
+		"111111111111111111",
+		"100000000000000001",
+		"108888888888888801",
+		"100000000000000001",
+		"111111111111111111"
+	],
+	"decor": {},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"cameriera","n":"Cameriera Rina","px":7.5,"py":14.5,"role":"","m":{"$model":"personaggio/cameriera"}},
+		{"k":"po","px":1.5,"py":15.5,"to":"in_motel","st":"down","n":"Scale (sinistra) · piano terra","col":"#5fe0ff","face":"w"},
+		{"k":"po","px":16.5,"py":15.5,"to":"in_motel","st":"down","n":"Scale (destra) · piano terra","col":"#5fe0ff","face":"e"},
+		{"k":"po","px":4.5,"py":14.5,"to":"in_stanza1","st":"door","n":"Stanza 1","col":"#5fe0ff","face":"n","lock":"room1","lockMsg":"La stanza 1 non è tua: affitta una stanza alla reception, al piano terra.","locked":true},
+		{"k":"po","px":9.5,"py":14.5,"to":"in_stanza2","st":"door","n":"Stanza 2","col":"#5fe0ff","face":"n","lock":"room2","lockMsg":"La stanza 2 non è tua: affitta una stanza alla reception, al piano terra.","locked":true},
+		{"k":"po","px":14.5,"py":14.5,"to":"in_stanza3","st":"door","n":"Stanza 3","col":"#5fe0ff","face":"n","lock":"room3","lockMsg":"La stanza 3 non è tua: affitta una stanza alla reception, al piano terra.","locked":true},
+		{"k":"po","px":4.5,"py":16.5,"to":"in_stanza4","st":"door","n":"Stanza 4","col":"#5fe0ff","face":"s","lock":"room4","lockMsg":"La stanza 4 non è tua: affitta una stanza alla reception, al piano terra.","locked":true},
+		{"k":"po","px":9.5,"py":16.5,"to":"in_stanza5","st":"door","n":"Stanza 5","col":"#5fe0ff","face":"s","lock":"room5","lockMsg":"La stanza 5 non è tua: affitta una stanza alla reception, al piano terra.","locked":true},
+		{"k":"po","px":14.5,"py":16.5,"to":"in_stanza6","st":"door","n":"Stanza 6","col":"#5fe0ff","face":"s","lock":"room6","lockMsg":"La stanza 6 non è tua: affitta una stanza alla reception, al piano terra.","locked":true}
+	]
+}

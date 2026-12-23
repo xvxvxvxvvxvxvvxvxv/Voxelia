@@ -1,0 +1,56 @@
+{
+	"key": "in_pal48",
+	"name": "Palazzo di Thalassa · la sala del trono",
+	"size": 16,
+	"spawn": [
+		7,
+		10
+	],
+	"definition": {
+		"n": "Palazzo di Thalassa · la sala del trono",
+		"out": "thal48",
+		"lay": ["################","#pp...pKKp...pp#","#..............#","#n.....==.....n#","#n.....==.....n#","#p.....==.....p#","#......==......#","#T.....==.....T#","#......==......#","#p.....==.....p#","#......==......#","#######D########"],
+		"np": [["oreste48",5,3],["guardia48",3,9],["guardia48",12,9]],
+		"fl": "#e8e0d0",
+		"fl2": "#ddd4c4",
+		"wall": "#f4f0e8",
+		"int": 1,
+		"lv": 0,
+		"N": 16,
+		"bg": "#141820",
+		"mus": "inter"
+	},
+	"terrain": [
+		"1111111111111111",
+		"1660006666000661",
+		"1000000000000001",
+		"1600000880000061",
+		"1600000880000061",
+		"1600000880000061",
+		"1000000880000001",
+		"1600000880000061",
+		"1000000880000001",
+		"1600000880000061",
+		"1000000880000001",
+		"1111111011111111",
+		"9999999999999999",
+		"9999999999999999",
+		"9999999999999999",
+		"9999999999999999"
+	],
+	"decor": {
+		"p": [17,18,22,25,29,30,81,94,145,158],
+		"K": [23,24],
+		"n": [49,62,65,78],
+		"T": [113,126]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":7.5,"py":11.5,"to":"thal48","st":"exit","n":"Esci: Thalassa · il regno oltre il mare","col":"#5fe0ff"},
+		{"k":"npc","nid":"oreste48","n":"Cancelliere Oreste","px":5.5,"py":3.5,"role":"","m":{"$model":"personaggio/oreste48"}},
+		{"k":"npc","nid":"guardia48","n":"Guardia del Palazzo","px":3.5,"py":9.5,"role":"","m":{"$model":"personaggio/guardia48@in_pal48"}},
+		{"k":"npc","nid":"guardia48","n":"Guardia del Palazzo","px":12.5,"py":9.5,"role":"","m":{"$model":"personaggio/guardia48@in_pal48"}}
+	]
+}

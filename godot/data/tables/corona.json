@@ -1,0 +1,101 @@
+{
+	"AME9": {
+		"stones": [[3,0],[4,0],[4,1],[4,2],[4,4],[5,4],[6,4],[7,4],[9,4],[10,4],[10,3],[10,2],[11,2],[3,-3],[4,-3],[5,-3],[6,-3],[7,-3],[9,-3],[10,-3],[6,0],[7,0],[7,-1],[9,1],[9,0]],
+		"sol": [[2,0],[4,3],[8,4]]
+	},
+	"C9": 32,
+	"C9R": [
+		[32,11,0,-1,1,0],
+		[50,21,1,0,0,1],
+		[50,43,1,0,0,1],
+		[32,53,0,1,-1,0],
+		[14,43,-1,0,0,-1],
+		[14,21,-1,0,0,-1]
+	],
+	"CRGEM": [
+		{"k":"story","g":"Rubino","c":[230,40,58],"m":"Modalità Storia","s":"Il Regno Perduto","d":"Crea il tuo eroe, scegli la difficoltà, rivivi il prologo e riunisci la Corona di Voxel.","go":{"$code":"CRGEM[0].go"}},
+		{"k":"ow","g":"Smeraldo","c":[40,214,110],"m":"Tomorrow","s":"Un mondo senza confini","d":"Fonda la tua città, allarga il regno, stringi alleanze con altre fazioni e conquista il mondo, da solo o con gli amici.","go":{"$code":"CRGEM[1].go"},"lock":{"$code":"CRGEM[1].lock"},"lk":"🔒 Tomorrow si apre a chi ha finito la Storia: sconfiggi il Re Lich Malakar nella Cittadella del Vuoto."},
+		{"k":"rotta","g":"Zaffiro infranto","c":[38,62,120],"broken":1,"m":"La gemma spezzata","s":"In attesa","d":"","go":{"$code":"CRGEM[2].go"},"lock":{"$code":"CRGEM[2].lock"},"lk":"Lo Zaffiro si è spezzato quando una città è stata dimenticata. Si dice che tornerà intero il giorno in cui qualcuno la ricorderà."},
+		{"k":"parco","g":"Ametista","c":[170,70,235],"m":"Parco giochi","s":"Voxelia Studio","d":"Costruisci i tuoi mondi con mappe, personaggi, dialoghi, missioni, armi, musiche e cinematiche, e giocali.","go":{"$code":"CRGEM[3].go"}},
+		{"k":"mondi","g":"Topazio","c":[255,170,30],"m":"Mondi della community","s":"Gioca e pubblica","d":"Gioca ai mondi creati dagli altri giocatori, dai le stelle, commenta e pubblica i tuoi.","go":{"$code":"CRGEM[4].go"}},
+		{"k":"film","g":"Diamante","c":[200,240,255],"m":"Prologo e filmati","s":"La storia della Corona","d":"Il prologo raccontato dall'inizio e le scene della storia che hai già sbloccato.","go":{"$code":"CRGEM[5].go"},"alt":[["▶ Prologo",{"$code":"CRGEM[5].alt[0][1]"}],["🎞 Scene della storia",{"$code":"CRGEM[5].alt[1][1]"}]]}
+	],
+	"CRGY": 6,
+	"CRR": 20.5,
+	"CU9G": [
+		"Rubino",
+		"Diamante",
+		"Smeraldo",
+		"Ametista",
+		"Topazio",
+		"Zaffiro"
+	],
+	"CU9K": [
+		"rubino",
+		"diamante",
+		"smeraldo",
+		"ametista",
+		"topazio",
+		"zaffiro88"
+	],
+	"CU9N": [
+		"il fuoco",
+		"la verità",
+		"il tempo",
+		"costruire",
+		"il viaggio",
+		"la memoria"
+	],
+	"DIA9": {
+		"lanes": [[2,4],[6,8],[10,12]],
+		"w": [-3,0,3],
+		"ok": [2,0,1]
+	},
+	"ECO9": {
+		"ent": ["L'Eco della Corona","Il Cuore della Corona","Le sei schegge si accendono tutte insieme e la Corona ti risucchia dentro. Sotto i tuoi piedi c'è un piazzale d'oro sospeso nel vuoto; intorno, sei passerelle verso sei stanze.\n\nDavanti a te c'è una figura fatta di tutte le epoche che la Corona ha visto. Non alza le armi.\n\n«Per mille anni ho creduto di dover difendere questo posto. Ho combattuto chiunque arrivasse fin qui, e ho sempre vinto, perché nessuno arrivava con tutte e sei le luci. Tu sì.\n\nIo sono l'Eco della Corona: tutto quello che la Corona ha visto. E la Corona ha visto chi l'ha fatta. Non il Primo Re: lui l'ha soltanto trovata. L'hanno fatta i Fondatori, quelli che hanno fatto il mondo, e tutti gli altri mondi.\n\nOgni scheggia apre una stanza, e ogni stanza chiede alla sua scheggia di fare quello che sa fare. Risolvile tutte e sei, e al centro troverai quello che i Fondatori hanno lasciato. Il settimo frammento. Quello senza colore.»"],
+		"room": ["«Il fuoco è stato il primo dono dei Fondatori. Ma un fuoco acceso da solo si spegne: questi bracieri si accendono solo insieme.»","«La verità non resta accesa a lungo. Il Diamante te la mostra una volta: il resto devi ricordarlo tu.»","«I Fondatori potevano camminare nel tempo come tu cammini in una stanza. Lo Smeraldo ricorda com'era questo ponte. Ma il tempo non aspetta.»","«Tutto quello che vedi l'hanno costruito i Fondatori, un cubo alla volta. Ti restano tre cubi. Non uno di più.»","«I Fondatori viaggiavano da un mondo all'altro attraverso porte come queste. Non tutte portano dove credi.»","«Un mondo esiste finché qualcuno lo ricorda. Lo sapevano a Eldora, e lo sapevano i Fondatori. Ricorda quello che ti mostro.»"],
+		"hint": ["«Guarda il braciere che brilla: comincia da lì. Poi un altro, sempre quello che brilla.»","«Ti lascio un po' della sua luce: i ponti veri ora brillano appena. Guarda bene.»","«Ti presto un po' del mio tempo: il ponte ora resiste più a lungo. Ma non fermarti.»","«Il posto dove va il prossimo cubo brilla. Fidati.»","«Il portale giusto, su ogni isola, adesso brilla un po' di più.»","«Se esiti, la colonna giusta si accende piano. E le sequenze saranno più lente.»"],
+		"done": ["«Sette fuochi, una sola fiamma. Il Rubino è tornato a casa.»","«Hai ricordato la verità anche quando non la vedevi più. Il Diamante è contento.»","«Più veloce del tempo. Lo Smeraldo non lo dimenticherà.»","«Tre cubi, e un mondo intero dall'altra parte. È così che costruivano i Fondatori.»","«Hai trovato la strada tra le porte. Il Topazio ti seguirà ovunque.»","«Hai ricordato. Ed è per questo che esisti anche tu.»"],
+		"f7": ["Il settimo frammento","L'Eco della Corona","Al centro del piazzale le sei colonne si piegano verso il piedistallo, e la luce delle sei schegge si unisce in una sola. Dove si incontrano non c'è nessun colore: c'è un frammento trasparente, che sembra pesare più di tutta la Corona.\n\n«Eccolo. Il frammento dei Fondatori. Le leggende di Eldora lo chiamavano la settima luce, quella che non ha colore e non ha padrone.\n\nLe sei schegge tengono insieme il mondo che conosci. Il settimo tiene insieme tutti gli altri. Con questo in mano non sei più qualcuno che vive in una realtà: sei qualcuno che può sceglierla.\n\nI Fondatori ne hanno fatte tante che nessuno le ha mai contate davvero. Il Voxeliaverse, le chiamavano. Prendilo, eroe. È tuo.»"],
+		"wait": "«Il settimo frammento si apre solo quando tutte e sei le stanze sono risolte.»"
+	},
+	"GEM80": [
+		{"k":"rubino","n":"Rubino","c":"#e6283a","m":"story","mn":"Storia","how":"Sconfiggi il Re Lich Malakar nella Cittadella del Vuoto."},
+		{"k":"diamante","n":"Diamante","c":"#c8f0ff","m":"film","mn":"Storia · il vero finale","how":"Dopo il Re Lich, arriva al vero finale della Storia: chiudi l'Occhio."},
+		{"k":"smeraldo","n":"Smeraldo","c":"#28d66e","m":"ow","mn":"Tomorrow","how":"Vinci il boss di un dungeon di Tomorrow di livello 20 o più: i più profondi, lontano dal villaggio."},
+		{"k":"ametista","n":"Ametista","c":"#aa46eb","m":"parco","mn":"Parco giochi","how":"Arriva alla fine di un mondo giocato in Voxelia Studio."},
+		{"k":"topazio","n":"Topazio","c":"#ffaa1e","m":"mondi","mn":"Mondi della community","how":"Arriva alla fine di un mondo scaricato dai Mondi della community."},
+		{"k":"zaffiro88","n":"Zaffiro","c":"#2a5ac8","m":"rotta","mn":"Storia · l'Atto II","how":"Finisci l'Atto II della Storia: la città sepolta, sotto il pozzo di Aldoria Vecchia."}
+	],
+	"NG80": 6,
+	"RUB9S": [
+		1,
+		0,
+		0,
+		1,
+		0,
+		1,
+		0
+	],
+	"TOP9": {
+		"isl": {"A":[0,-2],"I1":[4,-5],"I2":[4,4],"I3":[8,-5],"I4":[8,4],"I5":[8,-1],"T":[13,-2]},
+		"pt": {"A":[[[1,-2],"I1"],[[1,2],"I2"]],"I1":[[[4,-5],"A"],[[5,-4],"I3"]],"I2":[[[4,4],"I4"],[[5,5],"A"]],"I3":[[[8,-5],"I2"],[[9,-4],"I5"]],"I4":[[[8,4],"I1"],[[9,5],"A"]],"I5":[[[8,-1],"T"],[[9,0],"A"]]},
+		"land": {"A":[0,0],"I1":[5,-5],"I2":[4,5],"I3":[9,-5],"I4":[8,5],"I5":[9,-1],"T":[13,0]},
+		"good": {"A":0,"I1":1,"I3":1,"I5":0}
+	},
+	"UNL55T": {
+		"ow": "Tomorrow si apre a chi ha finito la Storia: sconfiggi il Re Lich Malakar nella Cittadella del Vuoto."
+	},
+	"W80": [
+		{"n":"Il passato","s":"I cavalieri del regno di Aldoria","e":["cavaliere","cavaliere_ossa","guardia_reale","mago","golem_cr"],"c":"#e6283a"},
+		{"n":"Le epoche","s":"Banditi, teppisti, granatieri e soldati, strappati alla storia","e":["bandito_w","teppista","granatiere","soldato"],"c":"#c8f0ff"},
+		{"n":"L'Oltremare","s":"I guerrieri, le serpi e le sacerdotesse di Thalassa","e":["guerriero48","serpe48","sacerdotessa48","pantera48"],"c":"#2ac8a0"},
+		{"n":"Il mondo senza confini","s":"Le chimere di Tomorrow, mai viste due volte","e":["lupo_cristallo","salamandra","pantera48","scimmia48","scorpione_reale","anubi"],"c":"#28d66e","chim":1},
+		{"n":"Tutto insieme","s":"Tutto quello che la Corona ha visto, nella stessa arena","e":["cavaliere_vuoto","soldato","guerriero48","spettro","golem_magma","granatiere"],"c":"#ffaa1e"}
+	],
+	"ZAF9": [
+		4,
+		6,
+		8
+	]
+}

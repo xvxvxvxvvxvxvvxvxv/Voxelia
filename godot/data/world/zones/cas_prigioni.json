@@ -1,0 +1,53 @@
+{
+	"key": "cas_prigioni",
+	"name": "Castello · Prigioni",
+	"size": 13,
+	"spawn": [
+		2,
+		1
+	],
+	"definition": {
+		"lv": 0,
+		"N": 13,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Prigioni",
+		"fl": "#4a4a52",
+		"fl2": "#44444c",
+		"wall": "#5a5a64",
+		"np": [["prigioniero",2,2],["carceriere",11,6]],
+		"po": [[1,6,"cas_armeria","Scala · armeria",{"st":"up"}]],
+		"lay": ["#############","#ǁ..#ǁ..#ǁ..#","#...#...#...#","#ǂ.ǂ#ǂǂǂ#ǂǂǂ#","#...........#","#.,.......,.#","#...........#","#...........#","#ǂǂǂ#ǂǂǂ#ǂ.ǂ#","#...#...#...#","#ǁ..#ǁ..#..ǁ#","#...#...#...#","#############"],
+		"mus": "dungeon"
+	},
+	"terrain": [
+		"1111111111111",
+		"1600160016001",
+		"1000100010001",
+		"1606166616661",
+		"1000000000001",
+		"1060000000601",
+		"1000000000001",
+		"1000000000001",
+		"1666166616061",
+		"1000100010001",
+		"1600160010061",
+		"1000100010001",
+		"1111111111111"
+	],
+	"decor": {
+		"ǁ": [14,18,22,131,135,141],
+		"ǂ": [40,42,44,45,46,48,49,50,105,106,107,109,110,111,113,115],
+		",": [67,75]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"prigioniero","n":"Il prigioniero senza nome","px":2.5,"py":2.5,"role":"","m":{"$model":"personaggio/prigioniero@cas_prigioni"}},
+		{"k":"npc","nid":"carceriere","n":"Carceriere Ugolino","px":11.5,"py":6.5,"role":"","m":{"$model":"personaggio/carceriere@cas_prigioni"}},
+		{"k":"po","px":1.5,"py":6.5,"to":"cas_armeria","st":"up","n":"Scala · armeria","col":"#5fe0ff","face":"w"},
+		{"k":"secret","sid":"c4","n":"","px":9.5,"py":10.5,"look":""},
+		{"k":"secret","sid":"v5","n":"","px":3.5,"py":1.5,"look":"note"}
+	]
+}

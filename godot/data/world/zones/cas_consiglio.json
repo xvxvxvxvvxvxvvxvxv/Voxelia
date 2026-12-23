@@ -1,0 +1,58 @@
+{
+	"key": "cas_consiglio",
+	"name": "Castello · Sala del Consiglio",
+	"size": 14,
+	"spawn": [
+		2,
+		1
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Sala del Consiglio",
+		"fl": "#8a8a94",
+		"fl2": "#80808a",
+		"wall": "#9a9aa6",
+		"np": [["consigliere",2,7]],
+		"po": [[1,7,"in_castle","Sala del trono"],[12,2,"cas_archivio","Archivio Reale"]],
+		"lay": ["##############","#S..F....F..S#","#............#","#..nnnnnnnn..#","#..TTTTTTTT..#","#..TTTTTTTT..#","#..nnnnnnnn..#","#............#","#p..........p#","#....ʘʘ......#","#............#","#Y..........Y#","#............#","##############"],
+		"mus": "castello"
+	},
+	"terrain": [
+		"11111111111111",
+		"16006000060061",
+		"10000000000001",
+		"10066666666001",
+		"10066666666001",
+		"10066666666001",
+		"10066666666001",
+		"10000000000001",
+		"16000000000061",
+		"10000660000001",
+		"10000000000001",
+		"16000000000061",
+		"10000000000001",
+		"11111111111111"
+	],
+	"decor": {
+		"S": [15,26],
+		"F": [18,23],
+		"n": [45,46,47,48,49,50,51,52,87,88,89,90,91,92,93,94],
+		"T": [59,60,61,62,63,64,65,66,73,74,75,76,77,78,79,80],
+		"p": [113,124],
+		"ʘ": [131,132],
+		"Y": [155,166]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"consigliere","n":"Consigliere Ottone","px":2.5,"py":7.5,"role":"","m":{"$model":"personaggio/consigliere@cas_consiglio"}},
+		{"k":"po","px":1.5,"py":7.5,"to":"in_castle","st":"door","n":"Sala del trono","col":"#5fe0ff","face":"w"},
+		{"k":"po","px":12.5,"py":2.5,"to":"cas_archivio","st":"door","n":"Archivio Reale","col":"#5fe0ff","face":"e"},
+		{"k":"secret","sid":"c8","n":"","px":8.5,"py":7.5,"look":"note"},
+		{"k":"secret","sid":"c9","n":"","px":7.5,"py":9.5,"look":""}
+	]
+}

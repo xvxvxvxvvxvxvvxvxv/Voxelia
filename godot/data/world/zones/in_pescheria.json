@@ -1,0 +1,54 @@
+{
+	"key": "in_pescheria",
+	"name": "Pescheria del Porto",
+	"size": 14,
+	"spawn": [
+		6,
+		12
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#141820",
+		"mus": "b_pescheria",
+		"int": 1,
+		"n": "Pescheria del Porto",
+		"out": "porto",
+		"lay": ["##############","#CCCC....CCCC#","#............#","#.HH......HH.#","#.HH......HH.#","#............#","#....====....#","#.HH.====.HH.#","#....====....#","#............#","#bb........bb#","#k..........k#","#............#","######D#######"],
+		"np": [["ida",3,2],["pescatore",10,2,{"n":"Pescatore Saverio"}],["nobile",6,9,{"n":"Cuoca del Conte","c":"#e8e0d0","hat":"#ffffff"}]],
+		"fl": "#a8b0b4",
+		"fl2": "#9ea6aa",
+		"wall": "#d8d4c8"
+	},
+	"terrain": [
+		"11111111111111",
+		"16666000066661",
+		"10000000000001",
+		"10660000006601",
+		"10660000006601",
+		"10000000000001",
+		"10000888800001",
+		"10660888806601",
+		"10000888800001",
+		"10000000000001",
+		"16600000000661",
+		"16000000000061",
+		"10000000000001",
+		"11111101111111"
+	],
+	"decor": {
+		"C": [15,16,17,18,23,24,25,26],
+		"H": [44,45,52,53,58,59,66,67,100,101,108,109],
+		"b": [141,142,151,152],
+		"k": [155,166]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":6.5,"py":13.5,"to":"porto","st":"exit","n":"Esci: Porto di Aldoria","col":"#5fe0ff"},
+		{"k":"npc","nid":"ida","n":"Pescivendola Ida","px":3.5,"py":2.5,"role":"buyer","m":{"$model":"personaggio/ida"}},
+		{"k":"npc","nid":"pescatore","n":"Pescatore Saverio","px":10.5,"py":2.5,"role":"","m":{"$model":"personaggio/pescatore@in_pescheria"}},
+		{"k":"npc","nid":"nobile","n":"Cuoca del Conte","px":6.5,"py":9.5,"role":"","m":{"$model":"personaggio/nobile@in_pescheria"}}
+	]
+}

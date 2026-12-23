@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, REPO, engineProblems, godot, run } from './comune/ambiente.mjs';
+import { PROJECT, REPO, engineProblems, godot, run, testGroups } from './comune/ambiente.mjs';
 
 const args = process.argv.slice(2);
 const only = (args.find(a => a.startsWith('--solo=')) || '').slice(7);
@@ -86,7 +86,7 @@ async function cleanCopy() {
 const started = Date.now();
 try {
   await importProject();
-  const groups = readdirSync(join(PROJECT, 'tests'), { withFileTypes: true }).filter(e => e.isDirectory() && e.name !== 'support').map(e => e.name);
+  const groups = testGroups(join(PROJECT, 'tests'));
   await Promise.all([...groups.map(group), ...(only ? [] : [nodeTests(), boots(), ...(fast ? [] : [cleanCopy()])])]);
 } catch (e) {
   report(e.message, false, Date.now() - started);

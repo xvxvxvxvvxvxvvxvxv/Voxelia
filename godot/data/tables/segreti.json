@@ -1,0 +1,80 @@
+{
+	"A502": [
+		{"ti":"Dimensione A502","tx":"Questo libro non viene da qui. Le pagine sono asciutte, anche se è rimasto nel fango per chissà quanto. Sulla prima c'è scritto: «Dimensione A502. In questa dimensione la storia di Aldoria è andata in un altro modo. Chi legge ricordi: ogni pagina è vera, da qualche parte.»"},
+		{"ti":"E se Malakar non avesse spezzato la Corona?","tx":"Nella A502 Malakar esitò. La notte della nebbia guardò la Corona e non ebbe il coraggio. L'Occhio si aprì del tutto, e al mattino nessuno ad Aldoria ricordava più il proprio nome. Oggi la chiamano la città degli occhi chiusi: la gente cammina con le palpebre cucite, per non vederlo guardare. Re Aldric siede ancora sul trono, e sorride. Sempre."},
+		{"ti":"E se Aldric avesse ascoltato il fratello?","tx":"Nella A502 il Re credette a Malakar. Aldoria Vecchia fu svuotata in una notte, e nessuno morì. Ma l'Occhio, trovando le case vuote, cercò un'altra porta, e la trovò oltre il mare, sotto il Tempio di Giada. Thalassa affondò in una sola notte e Quetzal non si svegliò più. I due fratelli regnarono insieme per trent'anni, senza mai parlarne."},
+		{"ti":"E se Elara non fosse scesa nella nebbia?","tx":"Nella A502 la Regina restò al castello. I bambini di Aldoria Vecchia non tornarono, e Nella non è mai esistita. Elara non perdonò né il marito né il cognato: li mandò in esilio tutti e due e governò da sola. La chiamano la Regina di Pietra. Ha fatto murare ogni pozzo del regno."},
+		{"ti":"E se l'eroe non fosse mai arrivato?","tx":"Nella A502 nessuno arrivò dalla strada del sud. Le schegge restarono ai sei mostri e la Corona non fu mai riforgiata. Il Ciambellano Orsino aspettò, paziente, finché il Re non si ammalò. Il giorno dell'incoronazione indossava una veste nera e, sotto il cappuccio, aveva un occhio solo. Il culto non si nasconde più: ha il suo tempio nella piazza della fontana."},
+		{"ti":"Futuri sconosciuti","tx":"Le ultime pagine non raccontano il passato. Raccontano cose che non sono ancora successe, in nessuna dimensione: una settima luce senza colore, portata in mano da qualcuno che non dovrebbe; una Tomorrow che non comincia, perché i cubi non ricadono; un eroe che parla, e con una parola sola chiude una porta. Accanto a ognuna, a margine, la stessa domanda: «Anche qui?»"},
+		{"ti":"L'ultima pagina","tx":"La scrittura cambia: è storta, come se chi scriveva non avesse sempre la stessa mano. «Ho visto mille Aldorie. In alcune il fiume era di sangue, in altre di vetro, in una non c'era mai stato. Questa è l'unica in cui si è seccato. Vuol dire che sto arrivando.» Firmato: un viandante senza forma."}
+	],
+	"ALLIB": [
+		30,
+		68
+	],
+	"DIGP": [
+		30,
+		60,
+		90
+	],
+	"SECC": [
+		"c1",
+		"c2",
+		"c3",
+		"c4",
+		"c5",
+		"c6",
+		"c7",
+		"c8",
+		"c9",
+		"c10",
+		"c11",
+		"c12",
+		"c13",
+		"c14"
+	],
+	"SECD": {
+		"c1": ["cas_galleria",7,2,"","Il ritratto coperto","Sotto il drappo nero c'è il ritratto di un giovane principe dagli occhi chiarissimi. La targa d'ottone è stata raschiata via, ma si leggono ancora tre lettere: «...KAR».\n\nMalakar. Il fratello del Re, prima di diventare il Re Lich."],
+		"c2": ["cas_galleria",1,10,"","L'arazzo che si muove","Dietro l'arazzo della caccia reale l'aria è fredda. C'è un passaggio stretto, che scende nel buio."],
+		"c3": ["cas_armeria",6,5,"book","Il registro dell'armeria","«Notte della nebbia: consegnate alla Guardia quaranta lance e venti torce, \"per contenere\". Restituite: nessuna.»\n\nAccanto, a margine, un'altra mano ha scritto: «Non chiedere.»"],
+		"c4": ["cas_prigioni",9,10,"","Graffi sul muro","Il muro della cella è coperto di segni incisi con le unghie. Sempre le stesse tre parole, centinaia di volte:\n\n«turmsi lahig uoi»"],
+		"c5": ["cas_passaggio",6,10,"note","Un foglio strappato","«Fratello, tu la chiami leggenda. Io l'ho vista. Sotto Aldoria Vecchia qualcosa si nutre delle nostre vite, e la Corona intera gli apre la strada. Svuota il quartiere, ti prego. Se non mi ascolterai, la spezzerò io stesso.»\n\n— M."],
+		"c6": ["cas_cripta",6,10,"","Il sarcofago di Aldric il Primo","«Qui riposa Aldric il Primo, che chiuse l'Occhio nella pietra con sette cuori: sei nella Corona, uno nella serratura. Che nessuno del suo sangue lo riapra, né per amore né per potere.»"],
+		"c7": ["cas_cripta",7,1.5,"door","La porta dell'Occhio","Una porta di pietra nera, identica a quella sotto Aldoria Vecchia. Lo stesso occhio scolpito, le stesse parole:\n\n«La verità sarà nei tuoi occhi, a tempo debito.»\n\nLe due porte sono collegate. Ne sei certo."],
+		"c8": ["cas_consiglio",8,7,"note","Il verbale del Consiglio","«Il Consiglio approva all'unanimità: le cantine di Aldoria Vecchia saranno murate. Nessun documento dovrà più nominare ciò che dorme. Chi ne parla sarà trattato da traditore.»\n\nFirmato: Re Aldric."],
+		"c9": ["cas_consiglio",7,9,"","La mappa del regno","Sulla grande mappa del tavolo qualcuno ha tracciato un cerchio rosso intorno ad Aldoria Vecchia. Dentro il cerchio, una sola parola in eldoriano: «turmsi»."],
+		"c10": ["cas_archivio",6,8,"book","Il registro bruciato","Un registro degli abitanti di Aldoria Vecchia, mezzo bruciato. Trecentododici nomi sono segnati «trasferiti». Gli altri, più di mille, «non ritrovati»."],
+		"c11": ["cas_archivio",3,6,"book","Una lettera dentro un libro","«Aldric, tuo fratello dice che l'Occhio lo chiama, la notte. Non vuoi ascoltarmi, ma io l'ho sentito anch'io. Se mi succede qualcosa, cerca sotto la cappella.»\n\n— Elara"],
+		"c12": ["cas_cucine",6,9,"note","Un biglietto unto","«Il Re vuole che ogni notte qualcuno porti un vassoio giù nelle prigioni, al terzo piano sotterraneo. Ma le prigioni hanno un piano solo... Io non ci vado più.»\n\n— Pippo"],
+		"c13": ["cas_appartamenti",3,4,"book","Il diario del Re","«Ho mentito al mio popolo. Ho detto che Aldoria Vecchia è bruciata per un incendio. È stato mio fratello, ne sono certo: quella notte era laggiù, sotto le cantine. Quando la Corona sarà di nuovo intera, i mostri spariranno e nessuno ricorderà più.»"],
+		"c14": ["cas_appartamenti",5,9,"box","Il carillon della Regina","Il carillon suona ancora. Le ancelle raccontano che la Regina Elara lo apriva ogni sera.\n\nDopo la notte della nebbia nessuno l'ha più vista."],
+		"e1": ["lib_archivio",3,9,"book","Grammatica eldoriana","Un vecchio manuale della lingua dei primi re. Qualcuno ha sottolineato tre parole:\n\n«turmsi» — il re\n«lahig» — nasconde\n«uoi» — ciò che sta sotto"],
+		"e2": ["tav_cantina",6,8,"note","La nota dei contrabbandieri","«Consegna in cantina, come sempre. Il carico per la casa del fabbricante di candele va lasciato davanti alla grata. Non aprite le casse: c'è qualcosa che si muove.»"],
+		"e3": ["tem_cripta",5,7,"note","La confessione","«Io, sacerdote della Luce, confesso: la notte della nebbia ho visto il Ciambellano entrare nel tempio con una lanterna spenta, e uscirne con la lanterna accesa di una luce rossa.»"],
+		"e4": ["mun_piano",7,4,"note","La mappa delle fogne","Il catasto delle fogne di Aldoria. Sotto Aldoria Vecchia le gallerie scendono per tre livelli, poi la mappa si interrompe. Al margine, in rosso: «NON SCAVARE OLTRE»."],
+		"e5": ["bar_dorm",8,9,"book","Il diario di una guardia","«Ci hanno mandati con le lance contro la nebbia. Nella nebbia non c'era nessuno da colpire. Solo voci, che chiamavano i nostri nomi. Siamo tornati in dodici su quaranta.»"],
+		"e6": ["casino_vip",5,9,"note","Una lettera sigillata","«Duecento monete d'oro a testa, ogni mese, a chi era di guardia quella notte. In cambio, silenzio.»\n\n— Il Ciambellano"],
+		"e7": ["oss_cupola",6,9,"note","La mappa del cielo","Una carta delle stelle annotata a mano: «La costellazione dell'Occhio sorge una volta ogni cento anni. L'ultima volta: la notte della nebbia. La prossima...»\n\nIl resto è cancellato."],
+		"v1": ["vecchia",47,40,"staff","Il bastone spezzato","Un bastone da mago spezzato in due, con le rune di Malakar. Intorno la terra è fusa come vetro: qui qualcuno ha combattuto contro qualcosa che saliva da sotto."],
+		"v2": ["vecchia",22,60,"note","La lettera di una sopravvissuta","«Non è stato il principe! Il principe Malakar ci ha svegliati in piena notte e ci ha detto di correre verso la città. Poi è sceso nella nebbia, da solo. Quando siamo arrivati ai cancelli, erano già chiusi.»"],
+		"v3": ["in_cappella",3,10,"book","La preghiera di Fratel Tobia","«All'alba il principe mago è passato dalla cappella, ferito, con la pelle che diventava grigia. Mi ha chiesto di pregare per lui e di non dire a nessuno che era stato lui a fermarla. Ho mantenuto la promessa fino a oggi.»"],
+		"v4": ["culto",11,14,"note","La tavoletta dell'altare","«Sette cuori chiudono l'Occhio: sei nella Corona, uno nella serratura. Chi porta la Corona intera beve dal suo potere. E il suo potere beve noi.»"],
+		"v5": ["cas_prigioni",3,1,"note","La confessione del prigioniero","«Ero capitano della Guardia. Quella notte il Re ci ordinò di chiudere i cancelli di Aldoria Vecchia, per contenere la nebbia. Dentro c'era ancora gente. Bussavano. Noi abbiamo tenuto chiuso. Il Re mi ha rinchiuso qui perché non lo raccontassi.»"],
+		"v6": ["vecchia",70,70,"note","L'ultima lettera di Malakar","«Se qualcuno legge queste righe, sappia che non ho tradito Aldoria. Ho spezzato la Corona perché intera nutre l'Occhio. Il settimo cuore, quello della serratura, l'ho nascosto dove la vecchia piazza beveva. Non darlo mai a mio fratello.»"]
+	},
+	"SECL": {
+		"book": {"$model":"tabella/SECL.book"},
+		"note": {"$model":"tabella/SECL.note"},
+		"box": {"$model":"tabella/SECL.box"},
+		"staff": {"$model":"tabella/SECL.staff"}
+	},
+	"SECN": 27,
+	"VNOTES": [
+		"Lettera mai spedita: «Cara Elsa, stanotte la nebbia è salita dal pozzo della piazza. Ha un odore dolciastro. Il campanaro dice che è solo umidità.»",
+		"Pagina di un registro: «Ordine del Re: chiudere tutte le cantine del quartiere. Nessuno deve scendere sotto il livello della strada.»",
+		"Il disegno di un bambino: una città con le sue case, e sotto la città un grande occhio aperto.",
+		"Un diario strappato: «Hanno cominciato a riunirsi di notte, con le candele. Parlano una lingua che non conosco. Turmsi... turmsi...»",
+		"Una ricevuta della Fucina: «Dieci catene di ferro, consegnate di notte alla casa del fabbricante di candele. Pagato in oro antico.»",
+		"Un biglietto infilato in una crepa: «Se leggi questo, non guardare la nebbia negli occhi.»"
+	]
+}

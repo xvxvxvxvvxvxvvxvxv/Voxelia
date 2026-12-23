@@ -1,0 +1,27 @@
+{
+	"OLS": [
+		"Al Porto di Aldoria la Capitana Marina cerca chi la accompagni a Thalassa (dal livello 10).",
+		"A Thalassa, parla con il Cancelliere Oreste nel palazzo.",
+		"Trova i tre Sigilli di Giada nei santuari della Giungla di Smeraldo",
+		"Entra nel Tempio di Giada e affronta Quetzal, il Serpente di Giada.",
+		"Torna a Thalassa: la Regina Nerea ti aspetta.",
+		"Capitolo completato: sei l'Eroe di Thalassa."
+	],
+	"PERS": [
+		"",
+		"Chiedi in città chi ha visto qualcosa la notte del furto (i pescatori al molo).",
+		"Cerca la barca dalla vela arancione sugli scogli a ovest della spiaggia di Thalassa.",
+		"Segui la mappa del relitto: una capanna nella giungla, a nord-ovest.",
+		"Riporta la Perla di Giada sull'altare davanti al Tempio.",
+		"Torna dalla Regina Nerea.",
+		"Il mistero della Perla è risolto."
+	],
+	"TAV48": [
+		{"z":"thal48","n":"Il primo approdo","tx":"Mille anni fa i primi navigatori arrivarono su questa spiaggia, perduti in una tempesta. Li guidò una luce verde che brillava sopra la giungla: la chiamarono la Stella di Giada, e dove la luce toccava il mare fondarono Thalassa."},
+		{"z":"thal48","n":"Il patto della prima Regina","tx":"La prima Regina, Nerea I, risalì il fiume fino al tempio e incontrò Quetzal, il Serpente piumato. Strinsero un patto: lui avrebbe protetto la giungla e le acque, e il popolo avrebbe custodito la Perla di Giada, il suo cuore."},
+		{"z":"thal48","n":"La festa delle lanterne","tx":"Ogni anno, la notte più lunga, Thalassa accende mille lanterne lungo il viale e le lascia andare sul mare. Si dice che Quetzal le guardi dall'alto del tempio, e che finché le lanterne brillano il patto resti vivo."},
+		{"z":"giungla48","n":"I re di pietra","tx":"Prima delle regine Thalassa ebbe dei re. Vollero il tempio per sé e sfidarono il Serpente. Di loro restano soltanto le teste di pietra, nella giungla, rivolte per sempre verso il tempio che non riuscirono a prendere."},
+		{"z":"giungla48","n":"Il cuore del Serpente","tx":"La Perla riposa sull'altare davanti al tempio. Finché è lì, il cuore di Quetzal è calmo e la giungla è in pace. Se la Perla si allontana, il Serpente si sveglia, e il suo dolore diventa furia."},
+		{"z":"giungla48","n":"La notte senza luna","tx":"«…in una notte senza luna una barca dalla vela arancione risalì il fiume. Al mattino l'altare era vuoto…» Il resto della tavoletta è spezzato. Qualcuno l'ha incisa in fretta, poco tempo fa."}
+	]
+}

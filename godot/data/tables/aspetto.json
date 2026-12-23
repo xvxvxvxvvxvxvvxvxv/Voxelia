@@ -1,0 +1,74 @@
+{
+	"APD": {
+		"sk": 1,
+		"hs": 1,
+		"hc": 1,
+		"ec": 0,
+		"bd": 0,
+		"tu": 0,
+		"pa": 0,
+		"ca": 0,
+		"sz": 1,
+		"hh": 0,
+		"xh": 0
+	},
+	"APK": [
+		"sk",
+		"hs",
+		"hc",
+		"ec",
+		"bd",
+		"tu",
+		"pa",
+		"ca",
+		"sz",
+		"hh",
+		"xh"
+	],
+	"APO": {
+		"sk": {"n":"Pelle","c":["#ffdfc0","#f1c27d","#d9a066","#b07a4a","#8d5524","#5c3a1e"]},
+		"hs": {"n":"Capelli","o":["Rasati","Corti","Lunghi","Coda","Cresta","Ricci"]},
+		"hc": {"n":"Colore dei capelli","c":["#2a1b10","#5a3a1e","#9a6430","#e0c070","#c0502a","#e8e8e8","#3a3a3a","#2a6ab8","#8a3ac8"]},
+		"ec": {"n":"Occhi","c":["#2a2a32","#3a6aa8","#3a8a4a","#7a4a2a","#8a2a8a","#c8a020"]},
+		"bd": {"n":"Barba","o":["Nessuna","Corta","Lunga","Baffi"]},
+		"tu": {"n":"Tunica","c":["#3a6ea5","#a83a3a","#3a8a4a","#6a3a8a","#c8a040","#3a3a42","#e8e4d8","#d86a2a"]},
+		"pa": {"n":"Pantaloni","c":["#333344","#5a3a1e","#2a3a5a","#4a4a4a","#6a2a2a","#3a5a3a"]},
+		"ca": {"n":"Mantello","c":[null,"#a8303a","#2a4a8a","#2a6a3a","#5a2a7a","#1a1a22","#d4af37","#3ae8e8","#ff8a1a","#7a4aff","#f4f0ff"]},
+		"sz": {"n":"Corporatura","o":["Minuta","Normale","Robusta"]},
+		"hh": {"n":"Elmo","o":["Visibile","Nascosto"]},
+		"xh": {"n":"Cappellino di Natale","o":["No","Sì 🎅"]}
+	},
+	"EQD": {
+		"w": "swd",
+		"h": "helm",
+		"c": "plate",
+		"s": "kite"
+	},
+	"EQFACE": {
+		"$set": ["mask","htem"]
+	},
+	"EQG": "#d4af37",
+	"EQHAT": {
+		"$set": ["crn","hgil","hcol","hcam","hpor"]
+	},
+	"EQK": "#3a3a42",
+	"EQN": "#1d1d24",
+	"EQT": {
+		"w": ["swd","dag","axe","ham","spr","tri","stf","scy","kat","sci","mzc","fla","hal","gsw","stc","bip","wrh","run","drl","gla"],
+		"h": ["helm","crn","hood","mask","hgua","hgil","hcol","htem","hcam","hpor","hocc","hleg"],
+		"c": ["plate","mail","robe","cgua","cgil","ccol","ctem","ccam","cpor","cocc","cleg"],
+		"s": ["kite","buck","pav","tor","rot","chi","ara","dra","cri"]
+	},
+	"EQTU": {
+		"cgua": "#a8b0bc",
+		"cgil": "#7a2a3a",
+		"ccol": "#5a2a7a",
+		"ctem": "#f4ecd0",
+		"ccam": "#d8c8a0",
+		"cpor": "#1a3a5a",
+		"cocc": "#1a1a22",
+		"cleg": "#3a1a4a"
+	},
+	"EQW": "#6b4a2b",
+	"SKIN": "#f1c27d"
+}

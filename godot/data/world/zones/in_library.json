@@ -1,0 +1,50 @@
+{
+	"key": "in_library",
+	"name": "Biblioteca Arcana",
+	"size": 12,
+	"spawn": [
+		4,
+		10
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#141820",
+		"mus": "b_biblioteca",
+		"int": 1,
+		"n": "Biblioteca Arcana",
+		"fl": "#7a5a3a",
+		"fl2": "#725436",
+		"wall": "#c8b89a",
+		"np": [["saggio",5,3]],
+		"lay": ["############","#SSSS..SSSS#","#..........#","#.TT....TT.#","#..........#","#S...==...S#","#S...==...S#","#S........S#","#..p....p..#","#..........#","#..........#","#####D######"],
+		"po": [[10,9,"lib_archivio","Scala · archivio sotterraneo",{"st":"down"}]]
+	},
+	"terrain": [
+		"111111111111",
+		"166660066661",
+		"100000000001",
+		"106600006601",
+		"100000000001",
+		"160008800061",
+		"160008800061",
+		"160000000061",
+		"100600006001",
+		"100000000001",
+		"100000000001",
+		"111110111111"
+	],
+	"decor": {
+		"S": [13,14,15,16,19,20,21,22,61,70,73,82,85,94],
+		"T": [38,39,44,45],
+		"p": [99,104]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":5.5,"py":11.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"saggio","n":"Saggio Elandor","px":5.5,"py":3.5,"role":"sage","m":{"$model":"personaggio/saggio"}},
+		{"k":"po","px":10.5,"py":9.5,"to":"lib_archivio","st":"down","n":"Scala · archivio sotterraneo","col":"#5fe0ff","face":"e"}
+	]
+}

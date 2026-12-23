@@ -1,0 +1,145 @@
+{
+	"A3CADUTI": [
+		["Ugo","il mercante. C'era dal primo giorno, e fino all'ultimo."],
+		["Aldric","fratello del Re. Morì da fratello, non da re."],
+		["Tommaso","che voleva essere un eroe. Lo è stato."]
+	],
+	"A3COMP": [
+		{"id":"malakar_re","da":4,"rng":4.2,"c":"#c46bff"},
+		{"id":"aldric_p","da":5,"rng":1.5},
+		{"id":"lia","da":7,"rng":1.4},
+		{"id":"ugo","da":8,"rng":1.4}
+	],
+	"A3CR": "#c8a8ff",
+	"A3FASI": {
+		"2": ["L'occhio si apre","Dall'ombra, uno sguardo rosso: vede tutto quello che hai fatto."],
+		"3": ["L'ombra si sfalda","Pezzi di realtà le cadono di dosso. Adesso corre."]
+	},
+	"A3FF": [
+		[32.5,39.5],
+		[40.5,39.5],
+		[33.5,43.5],
+		[39.5,44.5],
+		[30.5,36.5],
+		[42.5,35.5]
+	],
+	"A3FILM": [
+		"a3_crepa",
+		"a3_raduno",
+		"a3_tommaso",
+		"a3_aldric",
+		"a3_ponti",
+		"a3_ugo",
+		"a3_vuoto",
+		"a3_rivela",
+		"a3_malakar",
+		"a3_giuramento",
+		"a3_phobes",
+		"a3_dopo",
+		"a3_trono"
+	],
+	"A3GRIDO": {
+		"malakar_re": "«Resta vicino, Campione!»",
+		"aldric_p": "«Per Aldoria! Per mio fratello!»",
+		"lia": "«Sono qui dietro di te!»",
+		"ugo": "«Questi non pagano mai, eh?»"
+	},
+	"A3NOALD": {
+		"$set": ["in_pal48","in_tem48","in_sir48","in_mar48","in_capanna","in_tenda","in_rifugio"]
+	},
+	"A3PHCD": 30,
+	"A3PHR": 6,
+	"A3PORTA": [
+		36,
+		36
+	],
+	"A3ROSA": [
+		"Avevo detto a Tommaso di restare al castello. Gli eroi non restano mai a casa, mi ha risposto. L'aveva sentito dire da te.",
+		"Tengo la spada di legno di Tommaso sul tavolo. Ogni tanto la sposto, perché sembri che qualcuno ci giochi ancora."
+	],
+	"A3S": [
+		{"t":"film","z":"town","film":"a3_crepa","ob":"Torna in piazza, ad Aldoria"},
+		{"t":"talk","z":"town","who":"senzaforma","at":[36,40],"ob":"Parla con l'uomo senza forma, alla crepa","ti":"Raduna tutti","tx":"«L'hai visto anche tu, nel prologo. Le isole che si spengono. L'ombra che si allunga. Adesso è qui.\n\nQuesta crepa è una porta. Di là ci sono le realtà che l'ombra ha già preso: non hanno più un nome, solo fame. Entreranno tutte da qui, dalla fontana.\n\nTi avevo detto che per te era presto. Non lo è più. Raduna tutti: il Re, suo fratello, la Regina, la guaritrice, il mercante. Chiunque sappia tenere un'arma.\n\nPrima, però, tieni la piazza. Stanno già arrivando.»"},
+		{"t":"kill","z":"town","e":["a3_cav","a3_sold","a3_spet"],"n":12,"w":5,"sp":[[36,36]],"ob":"Tieni la piazza: le prime realtà escono dalla crepa"},
+		{"t":"talk","z":"in_castle","who":"malakar_re","ob":"Parla con Re Malakar, al castello","ti":"Il Re","tx":"«Ho sentito la fontana cadere dalla sala del trono. Mille anni di pietra, giù in un respiro.\n\nHo passato vent'anni a chiudere una bocca sola. Adesso me ne parli di centinaia.\n\nVa bene. Aldoria combatterà. Ma non con un re soltanto: scendi alle prigioni e porta su mio fratello. Gli darò io la sua spada.»"},
+		{"t":"talk","z":"cas_prigioni","who":"aldric_p","ob":"Libera Aldric, nelle prigioni del castello","ti":"Il fratello","tx":"«Mio fratello mi manda una spada? Dopo tutto quello che gli ho fatto?\n\nAlla fine della cella, la porta si apre. Malakar è lì, con la spada di Aldric in mano. Non dice niente: gliela porge dall'impugnatura.\n\n«Combatti con me, fratello.»\n\nAldric la prende. Per un momento sembra di nuovo un re. «Una volta ho riso di te davanti a tutti. Non riderò più.»"},
+		{"t":"talk","z":"in_castle","who":"elara","at":[10,4],"ob":"Parla con la Regina Elara, al castello","ti":"La Regina","tx":"«L'Abominio mi ha tenuta al buio per vent'anni. So che cosa vuol dire essere presi da una cosa che ha fame.\n\nNon so tenere una spada. So tenere la gente insieme. Porterò le famiglie al castello, dietro le mura alte, e terrò le porte aperte per i feriti.\n\nE quando sarà finita, voglio esserci per contare chi torna.»"},
+		{"t":"talk","z":"in_temple","who":"lia","ob":"Parla con la guaritrice Lia, al Tempio della Luce","ti":"La guaritrice","tx":"«Il primo giorno sei entrato qui con un graffio sul braccio e una spada di legno. Ti ho detto: torna quando vuoi.\n\nOggi torno io da te. Porto le bende, le pozioni e le mani.\n\nResto dietro di te. Se cadi, ti rialzo. È l'unica magia che ho, ed è sempre bastata.»"},
+		{"t":"talk","z":"town","who":"ugo","ob":"Parla con il mercante Ugo, alla sua bottega","ti":"Il mercante","tx":"«Ah, eccoti. Sai che cosa ho pensato, quando è crollata la fontana? Ho pensato: chissà se il ragazzo ha comprato abbastanza pozioni.\n\nTi ho venduto la prima spada. Te la ricordi? Era storta, e tu eri contento lo stesso.\n\nTi vendo anche l'ultima. Anzi no: questa te la regalo. E io vengo con te. Non ho mai lasciato un cliente da solo, figurati un amico.»"},
+		{"t":"talk","z":"town","who":"tommaso","ob":"Parla con il piccolo Tommaso","ti":"Il bambino","tx":"«Vengo anch'io! Ho la spada di legno, guarda. Ho fatto pratica tutti i giorni contro il pagliaio!\n\nL'eroe si inginocchia e gli mette una mano sulla spalla: «No, Tommaso. Tu resti con la tua mamma, al castello. È un ordine del Campione di Aldoria.»\n\n«Ma gli eroi non restano mai a casa...»\n\nTommaso abbassa la spada. Annuisce. Non ti guarda negli occhi."},
+		{"t":"film","z":"town","film":"a3_raduno","ob":"Il raduno: torna in piazza, davanti alla crepa"},
+		{"t":"kill","z":"town","e":["a3_cav","a3_sold","a3_mago","a3_spet"],"n":20,"w":6,"sp":[[36,36]],"ob":"Le mura di Aldoria: difendi la città"},
+		{"t":"film","z":"town","film":"a3_tommaso","dead":"tommaso","ob":"Torna in piazza"},
+		{"t":"kill","z":"a3rovine","e":["a3_mago","a3_spet","a3_corr","a3_cav","a3_corr","a3_corr_a"],"n":18,"w":6,"sp":[[36,36]],"ob":"L'Aldoria perduta: entra nella crepa e respingi le realtà"},
+		{"t":"film","z":"a3rovine","film":"a3_aldric","dead":"aldric","ob":"Torna nell'Aldoria perduta"},
+		{"t":"film","z":"a3ponti","film":"a3_ponti","ob":"I ponti fra le realtà: passa dalla crepa dell'Aldoria perduta"},
+		{"t":"kill","z":"a3ponti","e":["a3_corr","a3_mago","a3_spet","a3_sold","a3_cav","a3_corr_r","a3_corr_a"],"n":24,"w":7,"sp":[[6,6],[38,8],[8,36],[36,36]],"ob":"Attraversa i ponti fra le realtà"},
+		{"t":"film","z":"a3ponti","film":"a3_ugo","dead":"ugo","ob":"Torna sui ponti","tx":"«Ehi... non fare quella faccia. Avevi detto che ero troppo vecchio per le avventure, ricordi?\n\nIl primo giorno sei entrato nella mia bottega senza una moneta. Ti ho fatto credito. È stato il miglior affare della mia vita.\n\nNon ti ho mai detto che ero orgoglioso di te. Lo sono. Lo sono stato ogni giorno.\n\nAdesso vai. Chiudi la bottega per me... no, lasciala aperta. Che qualcuno abbia sempre un posto dove comprare la prima spada.»\n\nUgo sorride. Poi non sorride più."},
+		{"t":"film","z":"a3vuoto","film":"a3_vuoto","ob":"Il vuoto: in fondo ai ponti c'è l'ultima crepa"},
+		{"t":"boss","z":"a3vuoto","e":"a3_ombra","at":[16,9],"ob":"Sconfiggi l'ombra"},
+		{"t":"film","z":"a3vuoto","film":"a3_rivela","ob":"La rivelazione"},
+		{"t":"film","z":"a3vuoto","film":"a3_malakar","ob":"Il colpo di Malakar"},
+		{"t":"film","z":"a3vuoto","film":"a3_giuramento","ob":"Il giuramento"},
+		{"t":"film","z":"a3vuoto","film":"a3_phobes","end":1,"ob":"Le sette gemme"}
+	],
+	"A3SP": 2.7,
+	"A3VOCI": [
+		"Abbiamo vinto. Allora perché nessuno festeggia?",
+		"Mia sorella ha perso la casa. Dorme da noi. Dice che va bene così: almeno ha un posto dove dormire.",
+		"Ricostruiremo. Aldoria si è sempre rialzata. Ma stavolta ci vorrà tempo.",
+		"Il cielo è diventato grigio il giorno della crepa, e non è più tornato azzurro.",
+		"Il vecchio Ugo mi dava sempre una mela in più. Adesso la bottega la tiene la ragazza. Brava, eh. Ma non è la stessa cosa.",
+		"Hai visto il memoriale? Ci vado ogni mattina. Non so bene perché."
+	],
+	"A3W1": [
+		"a3_cav",
+		"a3_sold",
+		"a3_spet"
+	],
+	"A3W2": [
+		"a3_cav",
+		"a3_sold",
+		"a3_mago",
+		"a3_spet"
+	],
+	"A3W3": [
+		"a3_mago",
+		"a3_spet",
+		"a3_corr",
+		"a3_cav",
+		"a3_corr",
+		"a3_corr_a"
+	],
+	"A3W4": [
+		"a3_corr",
+		"a3_mago",
+		"a3_spet",
+		"a3_sold",
+		"a3_cav",
+		"a3_corr_r",
+		"a3_corr_a"
+	],
+	"A3WHO": {
+		"sf": "L'uomo senza forma",
+		"mal": "Re Malakar",
+		"ald": "Aldric",
+		"ugo": "Il mercante Ugo",
+		"rosa": "Mamma Rosa",
+		"via": "Il Viandante",
+		"nina": "Nina"
+	},
+	"A3Z": [
+		"a3rovine",
+		"a3ponti",
+		"a3vuoto"
+	],
+	"A3ZN": {
+		"town": "Aldoria",
+		"in_castle": "il castello",
+		"cas_prigioni": "le prigioni",
+		"in_temple": "il Tempio della Luce",
+		"a3rovine": "l'Aldoria perduta",
+		"a3ponti": "i ponti fra le realtà",
+		"a3vuoto": "il vuoto"
+	}
+}

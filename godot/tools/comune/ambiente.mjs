@@ -1,6 +1,6 @@
 // Quello che serve a tutti gli strumenti: dove sta il progetto, dov'è Godot, come si lancia e come si legge il suo output.
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
@@ -54,3 +54,8 @@ export function run(command, args, { cwd = PROJECT, timeout = 180000, env = {} }
 }
 
 export const godot = (args, options) => run(godotBin(), args, options);
+
+// I gruppi di prove: le cartelle di tests/ che Godot vede. Una con .gdignore contiene solo dati di confronto.
+export const testGroups = dir => readdirSync(dir, { withFileTypes: true })
+  .filter(e => e.isDirectory() && e.name !== 'support' && !existsSync(join(dir, e.name, '.gdignore')))
+  .map(e => e.name).sort();

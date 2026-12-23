@@ -1,0 +1,25 @@
+{
+	"zone": "in_castle",
+	"states": [
+		{
+			"first": "st-3-corona-riforgiata",
+			"entities": {"added":[{"k":"po","px":14.5,"py":12.5,"to":"cittadella@1","st":"void","n":"Cittadella del Vuoto","col":"#c46bff"}]},
+			"geometry": {"palette":["#2a1a3a","#c46bff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[0]}
+		},
+		{
+			"first": "st-4-malakar-caduto",
+			"entities": {"added":[{"k":"po","px":14.5,"py":12.5,"to":"cittadella@1","st":"void","n":"Cittadella del Vuoto · ciclo 2","col":"#c46bff"}]},
+			"geometry": {"palette":["#2a1a3a","#c46bff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[0]}
+		},
+		{
+			"first": "vero-finale",
+			"entities": {"removed":[1,4],"added":[{"k":"po","px":14.5,"py":12.5,"to":"cittadella@1","st":"void","n":"Cittadella del Vuoto · ciclo 2","col":"#c46bff"},{"k":"npc","nid":"malakar_re","n":"Re Malakar","px":7.5,"py":2.5,"role":"king","m":{"$model":"personaggio/malakar_re"}}]},
+			"geometry": {"palette":["#2a1a3a","#c46bff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[0,-1]}
+		},
+		{
+			"first": "atto3-passo-05",
+			"entities": {"removed":[1,4],"added":[{"k":"po","px":14.5,"py":12.5,"to":"cittadella@1","st":"void","n":"Cittadella del Vuoto · ciclo 2","col":"#c46bff"},{"k":"npc","nid":"malakar_re","n":"Re Malakar","px":7.5,"py":2.5,"role":"king","m":{"$model":"personaggio/malakar_re"}},{"k":"npc","nid":"elara","n":"Regina Elara","px":10.5,"py":4.5,"role":"","m":{"$model":"personaggio/elara"},"a3x":1}]},
+			"geometry": {"palette":["#2a1a3a","#c46bff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[0,-1,-1]}
+		}
+	]
+}

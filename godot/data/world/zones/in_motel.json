@@ -1,0 +1,60 @@
+{
+	"key": "in_motel",
+	"name": "Motel della Rosa dei Venti",
+	"size": 16,
+	"spawn": [
+		6,
+		14
+	],
+	"definition": {
+		"lv": 0,
+		"N": 16,
+		"bg": "#141820",
+		"mus": "motel",
+		"int": 1,
+		"n": "Motel della Rosa dei Venti",
+		"out": "town",
+		"fl": "#8a5a4a",
+		"fl2": "#805244",
+		"wall": "#e8d8b0",
+		"np": [["portiere",7,2],["ospite",3,10]],
+		"po": [[1,7,"in_motel2","Scale (sinistra) · primo piano",{"st":"up"}],[14,7,"in_motel2","Scale (destra) · primo piano",{"st":"up"}]],
+		"lay": ["################","#p...CCCCCC...p#","#..............#","#..............#","#.nn...TT...nn.#","#.nn........nn.#","#..............#","#..............#","#....======....#","#....======....#","#..............#","#k............b#","#..............#","#p............p#","#..............#","#######D########"]
+	},
+	"terrain": [
+		"1111111111111111",
+		"1600066666600061",
+		"1000000000000001",
+		"1000000000000001",
+		"1066000660006601",
+		"1066000000006601",
+		"1000000000000001",
+		"1000000000000001",
+		"1000088888800001",
+		"1000088888800001",
+		"1000000000000001",
+		"1600000000000061",
+		"1000000000000001",
+		"1600000000000061",
+		"1000000000000001",
+		"1111111011111111"
+	],
+	"decor": {
+		"p": [17,30,209,222],
+		"C": [21,22,23,24,25,26],
+		"n": [66,67,76,77,82,83,92,93],
+		"T": [71,72],
+		"k": [177],
+		"b": [190]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":7.5,"py":15.5,"to":"town","st":"exit","n":"Esci: Aldoria, la Città","col":"#ffd84a"},
+		{"k":"npc","nid":"portiere","n":"Portiera Rosalba","px":7.5,"py":2.5,"role":"motel","m":{"$model":"personaggio/portiere"}},
+		{"k":"npc","nid":"ospite","n":"Viaggiatore stanco","px":3.5,"py":10.5,"role":"","m":{"$model":"personaggio/ospite@in_motel"}},
+		{"k":"po","px":1.5,"py":7.5,"to":"in_motel2","st":"up","n":"Scale (sinistra) · primo piano","col":"#5fe0ff","face":"w"},
+		{"k":"po","px":14.5,"py":7.5,"to":"in_motel2","st":"up","n":"Scale (destra) · primo piano","col":"#5fe0ff","face":"e"}
+	]
+}

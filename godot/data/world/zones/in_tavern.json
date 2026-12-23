@@ -1,0 +1,60 @@
+{
+	"key": "in_tavern",
+	"name": "Taverna del Drago Ubriaco",
+	"size": 14,
+	"spawn": [
+		5,
+		12
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#141820",
+		"mus": "b_taverna",
+		"int": 1,
+		"n": "Taverna del Drago Ubriaco",
+		"fl": "#8a6a42",
+		"fl2": "#82643e",
+		"wall": "#d8c8a8",
+		"np": [["gilda",7,2],["lino",11,9],["avventore",4,4],["avventore2",9,6],["manuel",8,10]],
+		"lay": ["##############","#bbb.CCCCC..F#","#............#","#.TT..TT..TT.#","#............#","#.TT..TT..TT.#","#............#","#k..........k#","#bb........bb#","#............#","#.TT..TT.....#","#............#","#............#","######D#######"],
+		"po": [[12,11,"tav_camere","Scala · camere",{"st":"up"}],[1,11,"tav_cantina","Scala · cantina",{"st":"down"}]]
+	},
+	"terrain": [
+		"11111111111111",
+		"16660666660061",
+		"10000000000001",
+		"10660066006601",
+		"10000000000001",
+		"10660066006601",
+		"10000000000001",
+		"16000000000061",
+		"16600000000661",
+		"10000000000001",
+		"10660066000001",
+		"10000000000001",
+		"10000000000001",
+		"11111101111111"
+	],
+	"decor": {
+		"b": [15,16,17,113,114,123,124],
+		"C": [19,20,21,22,23],
+		"F": [26],
+		"T": [44,45,48,49,52,53,72,73,76,77,80,81,142,143,146,147],
+		"k": [99,110]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":6.5,"py":13.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"gilda","n":"Oste Gilda","px":7.5,"py":2.5,"role":"inn","m":{"$model":"personaggio/gilda"}},
+		{"k":"npc","nid":"lino","n":"Bardo Lino","px":11.5,"py":9.5,"role":"bard","m":{"$model":"personaggio/lino@in_tavern"}},
+		{"k":"npc","nid":"avventore","n":"Avventore","px":4.5,"py":4.5,"role":"","m":{"$model":"personaggio/avventore@in_tavern"}},
+		{"k":"npc","nid":"avventore2","n":"Mercenaria Vera","px":9.5,"py":6.5,"role":"","m":{"$model":"personaggio/avventore2"}},
+		{"k":"npc","nid":"manuel","n":"Manuel","px":8.5,"py":10.5,"role":"","m":{"$model":"personaggio/manuel@in_tavern"}},
+		{"k":"po","px":12.5,"py":11.5,"to":"tav_camere","st":"up","n":"Scala · camere","col":"#5fe0ff","face":"e"},
+		{"k":"po","px":1.5,"py":11.5,"to":"tav_cantina","st":"down","n":"Scala · cantina","col":"#5fe0ff","face":"w"},
+		{"k":"carte47","px":10.5,"py":11.5,"n":"Tavolo delle carte"}
+	]
+}

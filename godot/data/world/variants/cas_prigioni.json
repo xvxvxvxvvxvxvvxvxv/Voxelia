@@ -1,0 +1,23 @@
+{
+	"zone": "cas_prigioni",
+	"states": [
+		{
+			"first": "arresto-cella",
+			"entities": {"added":[{"k":"npc","nid":"malakar_g","n":"Fantasma di Malakar","px":6.5,"py":5.5,"role":"","m":{"$model":"personaggio/malakar_g@cas_prigioni"},"ghost":1}]}
+		},
+		{
+			"first": "vero-finale",
+			"entities": {"removed":[0],"added":[{"k":"npc","nid":"aldric_p","n":"Aldric, il Re deposto","px":2.5,"py":2.5,"role":"","m":{"$model":"personaggio/aldric_p@cas_prigioni"}}]}
+		},
+		{
+			"first": "atto2-passo-3",
+			"entities": {"removed":[0],"added":[{"k":"npc","nid":"aldric_p","n":"Aldric, il Re deposto","px":2.5,"py":2.5,"role":"","m":{"$model":"personaggio/aldric_p@cas_prigioni"}},{"k":"po","px":8.5,"py":6.5,"to":"eldora88","st":"void","n":"Il passaggio dei re · Eldora","col":"#9ab8ff"}]},
+			"geometry": {"palette":["#2a1a3a","#9ab8ff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[-1,0]}
+		},
+		{
+			"first": "atto3-passo-05",
+			"entities": {"removed":[0],"added":[{"k":"po","px":8.5,"py":6.5,"to":"eldora88","st":"void","n":"Il passaggio dei re · Eldora","col":"#9ab8ff"}]},
+			"geometry": {"palette":["#2a1a3a","#9ab8ff","#ffffff"],"pieces":[[[-0.45,-0.1,0,0.12,0.2,40,0],[-0.33,-0.05,4,0.66,0.1,32,1],[-0.05,0.05,14,0.1,0.01,8,2],[0.33,-0.1,0,0.12,0.2,40,0]]],"added":[0]}
+		}
+	]
+}

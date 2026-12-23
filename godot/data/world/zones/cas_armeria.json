@@ -1,0 +1,54 @@
+{
+	"key": "cas_armeria",
+	"name": "Castello · Armeria Reale",
+	"size": 12,
+	"spawn": [
+		1,
+		2
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Armeria Reale",
+		"fl": "#8a8a94",
+		"fl2": "#80808a",
+		"wall": "#9a9aa6",
+		"np": [["maestro_armi",7,7]],
+		"po": [[10,4,"cas_galleria","Galleria dei Ritratti"],[1,9,"cas_prigioni","Scala · prigioni",{"st":"down"}]],
+		"lay": ["############","#ww.ww.ww.A#","#..........#","#ŧ.kk..kk.ŧ#","#..........#","#ŧ..TT....b#","#...TT....b#","#..........#","#k.......ŧ.#","#..........#","#bb....w...#","############"],
+		"mus": "castello"
+	},
+	"terrain": [
+		"111111111111",
+		"166066066061",
+		"100000000001",
+		"160660066061",
+		"100000000001",
+		"160066000061",
+		"100066000061",
+		"100000000001",
+		"160000000601",
+		"100000000001",
+		"166000060001",
+		"111111111111"
+	],
+	"decor": {
+		"w": [13,14,16,17,19,20,127],
+		"A": [22],
+		"ŧ": [37,46,61,105],
+		"k": [39,40,43,44,97],
+		"T": [64,65,76,77],
+		"b": [70,82,121,122]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"maestro_armi","n":"Maestro d'armi Corrado","px":7.5,"py":7.5,"role":"","m":{"$model":"personaggio/maestro_armi@cas_armeria"}},
+		{"k":"po","px":10.5,"py":4.5,"to":"cas_galleria","st":"door","n":"Galleria dei Ritratti","col":"#5fe0ff","face":"e"},
+		{"k":"po","px":1.5,"py":9.5,"to":"cas_prigioni","st":"down","n":"Scala · prigioni","col":"#5fe0ff","face":"w"},
+		{"k":"secret","sid":"c3","n":"","px":6.5,"py":5.5,"look":"book"}
+	]
+}

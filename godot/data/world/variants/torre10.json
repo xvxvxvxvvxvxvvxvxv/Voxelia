@@ -1,0 +1,37 @@
+{
+	"zone": "torre10",
+	"states": [
+		{
+			"first": "livello-5",
+			"definition": {"lv":18}
+		},
+		{
+			"first": "livello-10",
+			"definition": {"lv":23}
+		},
+		{
+			"first": "livello-15",
+			"definition": {"lv":28}
+		},
+		{
+			"first": "livello-20",
+			"definition": {"lv":33}
+		},
+		{
+			"first": "livello-30",
+			"definition": {"lv":43}
+		},
+		{
+			"first": "livello-40",
+			"definition": {"lv":53}
+		},
+		{
+			"first": "livello-50",
+			"definition": {"lv":63}
+		},
+		{
+			"first": "dimension-passo-0",
+			"definition": {"lv":21}
+		}
+	]
+}

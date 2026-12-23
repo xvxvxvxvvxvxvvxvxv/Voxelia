@@ -1,0 +1,49 @@
+{
+	"key": "in_tenda",
+	"name": "Tenda del mercante",
+	"size": 9,
+	"spawn": [
+		4,
+		7
+	],
+	"definition": {
+		"lv": 0,
+		"N": 9,
+		"bg": "#141820",
+		"mus": "inter",
+		"int": 1,
+		"n": "Tenda del mercante",
+		"out": "desert",
+		"fl": "#c8a070",
+		"fl2": "#c09868",
+		"wall": "#c0392b",
+		"np": [["amir",4,2]],
+		"lay": ["#########","#SS.C.kk#","#.......#","#.====..#","#.====.b#","#.====..#","#p.....p#","#b.....c#","####D####"]
+	},
+	"terrain": [
+		"111111111",
+		"166060661",
+		"100000001",
+		"108888001",
+		"108888061",
+		"108888001",
+		"160000061",
+		"160000001",
+		"111101111"
+	],
+	"decor": {
+		"S": [10,11],
+		"C": [13],
+		"k": [15,16],
+		"b": [43,64],
+		"p": [55,61]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":7.5,"py":7.5,"hc":"in_tenda"},
+		{"k":"po","px":4.5,"py":8.5,"to":"desert","st":"exit","n":"Esci: Deserto di Khem","col":"#5fe0ff"},
+		{"k":"npc","nid":"amir","n":"Mercante Amir","px":4.5,"py":2.5,"role":"buyer","m":{"$model":"personaggio/amir"}}
+	]
+}

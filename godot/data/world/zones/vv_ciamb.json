@@ -1,0 +1,76 @@
+{
+	"key": "vv_ciamb",
+	"name": "Il trono del Ciambellano",
+	"size": 24,
+	"spawn": [
+		11,
+		15
+	],
+	"definition": {
+		"n": "Il trono del Ciambellano",
+		"lv": 22,
+		"N": 24,
+		"a": "#8d9a6b",
+		"b": "#82906a",
+		"o": "#8b8f99",
+		"bg": "#3a2a3a",
+		"wl": "#8b8f99",
+		"wh": 30,
+		"rd": ["#a89a84","#9e917c"],
+		"gen": {"$code":"Z.vv_ciamb.gen"},
+		"dist": 1,
+		"nolamp": 1,
+		"mus": "vv_ciamb",
+		"vvz": 1,
+		"vvr": "ciamb",
+		"lv0": 20
+	},
+	"terrain": [
+		"111111111111111111111111",
+		"100000000000000000000001",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000002200000000001",
+		"100000000002200000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"103333300000000003333301",
+		"100000000000000000000001",
+		"100000000000000000000001",
+		"111111111111111111111111"
+	],
+	"decor": {},
+	"path_under_decor": [],
+	"buildings": [
+		{"x":2,"y":2,"w":5,"h":4,"wall":"#c8b89a","roof":"#8a3a2a","ht":26,"dx":4},
+		{"x":17,"y":2,"w":5,"h":4,"wall":"#d8c8a0","roof":"#3a5a8a","ht":26,"dx":19},
+		{"x":2,"y":17,"w":5,"h":4,"wall":"#b8a890","roof":"#5a3a6a","ht":26,"dx":4},
+		{"x":17,"y":17,"w":5,"h":4,"wall":"#e0d0b0","roof":"#2a6a4a","ht":26,"dx":19}
+	],
+	"building_cells": {
+		"0": [50,51,52,53,54,74,75,76,77,78,98,99,100,101,102,122,123,124,125,126],
+		"1": [65,66,67,68,69,89,90,91,92,93,113,114,115,116,117,137,138,139,140,141],
+		"2": [410,411,412,413,414,434,435,436,437,438,458,459,460,461,462,482,483,484,485,486],
+		"3": [425,426,427,428,429,449,450,451,452,453,473,474,475,476,477,497,498,499,500,501]
+	},
+	"entities": [
+		{"k":"po","px":12.5,"py":2.5,"to":"vvmuro","st":"","n":"","col":"#5fe0ff","lock":"vvmai","lockMsg":"In questa realtà la porta è murata. Dall'altra parte non c'è niente: solo il rumore del fiume che non c'è.","locked":true},
+		{"k":"po","px":21.5,"py":12.5,"to":"vvmuro","st":"","n":"","col":"#5fe0ff","lock":"vvmai","lockMsg":"In questa realtà la porta è murata. Dall'altra parte non c'è niente: solo il rumore del fiume che non c'è.","locked":true},
+		{"k":"po","px":12.5,"py":21.5,"to":"vvmuro","st":"","n":"","col":"#5fe0ff","lock":"vvmai","lockMsg":"In questa realtà la porta è murata. Dall'altra parte non c'è niente: solo il rumore del fiume che non c'è.","locked":true},
+		{"k":"po","px":12.5,"py":15.5,"to":"vvriva","st":"door","n":"La porta viola","col":"#5fe0ff"},
+		{"k":"npc","nid":"ugo","n":"Mercante Ugo","px":8.5,"py":9.5,"role":"shop","m":{"$model":"personaggio/ugo@vv_ciamb"}},
+		{"k":"npc","nid":"lia","n":"Sacerdotessa Lia","px":15.5,"py":9.5,"role":"heal","m":{"$model":"personaggio/lia"}}
+	]
+}

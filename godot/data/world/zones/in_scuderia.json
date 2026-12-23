@@ -1,0 +1,55 @@
+{
+	"key": "in_scuderia",
+	"name": "Scuderia di Aldoria",
+	"size": 14,
+	"spawn": [
+		5,
+		12
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#141820",
+		"mus": "b_scuderia",
+		"int": 1,
+		"lay": ["##############","#..9..9..9..y#","#..9..9..9..y#","#:.9:.9:.9:..#","#............#","#............#","#yy........dd#","#y..........d#","#.....==.....#","#.....==...b.#","#..9..9..9...#","#..9..9..9..y#","#............#","######D#######"],
+		"n": "Scuderia di Aldoria",
+		"fl": "#8a6a42",
+		"fl2": "#80623e",
+		"wall": "#a87a4a",
+		"np": [["scudiero",6,5],["cavallo",1,1],["cavallo2",4,2],["cavallo3",7,1]]
+	},
+	"terrain": [
+		"11111111111111",
+		"10060060060061",
+		"10060060060061",
+		"16066066066001",
+		"10000000000001",
+		"10000000000001",
+		"16600000000661",
+		"16000000000061",
+		"10000088000001",
+		"10000088000601",
+		"10060060060001",
+		"10060060060061",
+		"10000000000001",
+		"11111101111111"
+	],
+	"decor": {
+		"9": [17,20,23,31,34,37,45,48,51,143,146,149,157,160,163],
+		"y": [26,40,85,86,99,166],
+		":": [43,46,49,52],
+		"d": [95,96,110],
+		"b": [137]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":6.5,"py":13.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"scudiero","n":"Scudiero Aldo","px":6.5,"py":5.5,"role":"","m":{"$model":"personaggio/scudiero@in_scuderia"}},
+		{"k":"npc","nid":"cavallo","n":"Saetta","px":1.5,"py":1.5,"role":"","m":{"$model":"personaggio/cavallo"}},
+		{"k":"npc","nid":"cavallo2","n":"Biscotto","px":4.5,"py":2.5,"role":"","m":{"$model":"personaggio/cavallo2"}},
+		{"k":"npc","nid":"cavallo3","n":"Tempesta","px":7.5,"py":1.5,"role":"","m":{"$model":"personaggio/cavallo3"}}
+	]
+}

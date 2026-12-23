@@ -1,0 +1,48 @@
+{
+	"key": "in_alch",
+	"name": "Bottega dell'Erborista",
+	"size": 10,
+	"spawn": [
+		3,
+		8
+	],
+	"definition": {
+		"lv": 0,
+		"N": 10,
+		"bg": "#141820",
+		"mus": "b_erbe",
+		"int": 1,
+		"n": "Bottega dell'Erborista",
+		"fl": "#6a7a5a",
+		"fl2": "#647456",
+		"wall": "#c8d8b0",
+		"np": [["mira",5,3]],
+		"lay": ["##########","#SSS..SSS#","#........#","#..P.....#","#........#","#p..CC..p#","#........#","#........#","#k.......#","####D#####"]
+	},
+	"terrain": [
+		"1111111111",
+		"1666006661",
+		"1000000001",
+		"1006000001",
+		"1000000001",
+		"1600660061",
+		"1000000001",
+		"1000000001",
+		"1600000001",
+		"1111011111"
+	],
+	"decor": {
+		"S": [11,12,13,16,17,18],
+		"P": [33],
+		"p": [51,58],
+		"C": [54,55],
+		"k": [81]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":4.5,"py":9.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"mira","n":"Erborista Mira","px":5.5,"py":3.5,"role":"alch","m":{"$model":"personaggio/mira"}}
+	]
+}

@@ -1,0 +1,56 @@
+{
+	"key": "in_fienile",
+	"name": "Fienile",
+	"size": 14,
+	"spawn": [
+		6,
+		12
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#141820",
+		"mus": "b_fienile",
+		"int": 1,
+		"n": "Fienile",
+		"out": "campi",
+		"lay": ["##############","#yyy..yy..yyy#","#yy........yy#","#............#","#.ff.ff.ff.f.#","#............#","#..x......x..#","#............#","#yy..====..yy#","#....====....#","#.b........b.#","#k..........k#","#............#","######D#######"],
+		"np": [["stalliere",6,3],["mucca",3,5],["mucca",10,5],["pecora",4,9]],
+		"fl": "#8a6a42",
+		"fl2": "#80623e",
+		"wall": "#a83a2a"
+	},
+	"terrain": [
+		"11111111111111",
+		"16660066006661",
+		"16600000000661",
+		"10000000000001",
+		"10660660660601",
+		"10000000000001",
+		"10060000006001",
+		"10000000000001",
+		"16600888800661",
+		"10000888800001",
+		"10600000000601",
+		"16000000000061",
+		"10000000000001",
+		"11111101111111"
+	],
+	"decor": {
+		"y": [15,16,17,20,21,24,25,26,29,30,39,40,113,114,123,124],
+		"f": [58,59,61,62,64,65,67],
+		"x": [87,94],
+		"b": [142,151],
+		"k": [155,166]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":6.5,"py":13.5,"to":"campi","st":"exit","n":"Esci: Aldoria Est · Campi e Mestieri","col":"#5fe0ff"},
+		{"k":"npc","nid":"stalliere","n":"Stalliere Beppe","px":6.5,"py":3.5,"role":"","m":{"$model":"personaggio/stalliere"}},
+		{"k":"npc","nid":"mucca","n":"Mucca","px":3.5,"py":5.5,"role":"","m":{"$model":"personaggio/mucca"}},
+		{"k":"npc","nid":"mucca","n":"Mucca","px":10.5,"py":5.5,"role":"","m":{"$model":"personaggio/mucca"}},
+		{"k":"npc","nid":"pecora","n":"Pecora","px":4.5,"py":9.5,"role":"","m":{"$model":"personaggio/pecora"}}
+	]
+}

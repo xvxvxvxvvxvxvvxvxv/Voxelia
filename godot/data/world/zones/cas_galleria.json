@@ -1,0 +1,55 @@
+{
+	"key": "cas_galleria",
+	"name": "Castello · Galleria dei Ritratti",
+	"size": 14,
+	"spawn": [
+		2,
+		1
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Galleria dei Ritratti",
+		"fl": "#8a8a94",
+		"fl2": "#80808a",
+		"wall": "#9a9aa6",
+		"np": [["guardia",11,5,{"n":"Guardia della Galleria"}]],
+		"po": [[12,7,"in_castle","Sala del trono"],[1,6,"cas_armeria","Armeria Reale"]],
+		"lay": ["##############","#ŧ.ƥ.ƥ.ƪ.ƥ.ŧ.#","#............#","#..========..#","#..========..#","#p..........p#","#..========..#","#..========..#","#ŧ..........ŧ#","#..========..#","#..========..#","#ƥ..........ƥ#","#.....p......#","##############"],
+		"mus": "castello"
+	},
+	"terrain": [
+		"11111111111111",
+		"16060606060601",
+		"10000000000001",
+		"10088888888001",
+		"10088888888001",
+		"16000000000061",
+		"10088888888001",
+		"10088888888001",
+		"16000000000061",
+		"10088888888001",
+		"10088888888001",
+		"16000000000061",
+		"10000060000001",
+		"11111111111111"
+	],
+	"decor": {
+		"ŧ": [15,25,113,124],
+		"ƥ": [17,19,23,155,166],
+		"ƪ": [21],
+		"p": [71,82,174]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"guardia","n":"Guardia della Galleria","px":11.5,"py":5.5,"role":"","m":{"$model":"personaggio/guardia@cas_galleria"}},
+		{"k":"po","px":12.5,"py":7.5,"to":"in_castle","st":"door","n":"Sala del trono","col":"#5fe0ff","face":"e"},
+		{"k":"po","px":1.5,"py":6.5,"to":"cas_armeria","st":"door","n":"Armeria Reale","col":"#5fe0ff","face":"w"},
+		{"k":"secret","sid":"c1","n":"","px":7.5,"py":2.5,"look":""},
+		{"k":"po","px":1.25,"py":10.5,"to":"cas_passaggio","st":"tap","n":"???","col":"#5fe0ff","face":"w"}
+	]
+}

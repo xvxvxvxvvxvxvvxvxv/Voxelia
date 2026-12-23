@@ -1,0 +1,9 @@
+{
+	"zone": "in_caserma",
+	"states": [
+		{
+			"first": "forzieri-aperti",
+			"entities": {"removed":[0]}
+		}
+	]
+}

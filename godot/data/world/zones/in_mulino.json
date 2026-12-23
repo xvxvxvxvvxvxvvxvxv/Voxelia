@@ -1,0 +1,53 @@
+{
+	"key": "in_mulino",
+	"name": "Mulino di Pietro",
+	"size": 14,
+	"spawn": [
+		6,
+		12
+	],
+	"definition": {
+		"lv": 0,
+		"N": 14,
+		"bg": "#141820",
+		"mus": "b_mulino",
+		"int": 1,
+		"n": "Mulino di Pietro",
+		"out": "campi",
+		"lay": ["##############","#iii..zz..iii#","#i....zz....i#","#............#","#..k......k..#","#............#","#.iii....iii.#","#............#","#..====......#","#..====...kk.#","#..........k.#","#b..........b#","#............#","######D#######"],
+		"np": [["garzone",5,3],["contadino",9,7,{"n":"Mugnaia Agnese","c":"#a85a5a"}]],
+		"fl": "#9a8a6a",
+		"fl2": "#908062",
+		"wall": "#e8e0d0"
+	},
+	"terrain": [
+		"11111111111111",
+		"16660066006661",
+		"16000066000061",
+		"10000000000001",
+		"10060000006001",
+		"10000000000001",
+		"10666000066601",
+		"10000000000001",
+		"10088880000001",
+		"10088880006601",
+		"10000000000601",
+		"16000000000061",
+		"10000000000001",
+		"11111101111111"
+	],
+	"decor": {
+		"i": [15,16,17,24,25,26,29,40,86,87,88,93,94,95],
+		"z": [20,21,34,35],
+		"k": [59,66,136,137,151],
+		"b": [155,166]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":6.5,"py":13.5,"to":"campi","st":"exit","n":"Esci: Aldoria Est · Campi e Mestieri","col":"#5fe0ff"},
+		{"k":"npc","nid":"garzone","n":"Garzone Tonio","px":5.5,"py":3.5,"role":"","m":{"$model":"personaggio/garzone@in_mulino"}},
+		{"k":"npc","nid":"contadino","n":"Mugnaia Agnese","px":9.5,"py":7.5,"role":"","m":{"$model":"personaggio/contadino@in_mulino"}}
+	]
+}

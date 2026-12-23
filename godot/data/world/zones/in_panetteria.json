@@ -1,0 +1,54 @@
+{
+	"key": "in_panetteria",
+	"name": "Panetteria di Gemma",
+	"size": 12,
+	"spawn": [
+		4,
+		10
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#141820",
+		"mus": "b_panetteria",
+		"int": 1,
+		"lay": ["############","#1.1..22.22#","#..........#","#ii........#","#i..TT.....#","#...TT...CC#","#..........#","#CCC.....2.#","#..........#","#m.m.....b.#","#o........o#","#####D######"],
+		"n": "Panetteria di Gemma",
+		"fl": "#c8a878",
+		"fl2": "#be9e70",
+		"wall": "#f0e4cc",
+		"np": [["gemma",5,2],["fornaio",2,6]]
+	},
+	"terrain": [
+		"111111111111",
+		"160600660661",
+		"100000000001",
+		"166000000001",
+		"160066000001",
+		"100066000661",
+		"100000000001",
+		"166600000601",
+		"100000000001",
+		"160600000601",
+		"160000000061",
+		"111110111111"
+	],
+	"decor": {
+		"1": [13,15],
+		"2": [18,19,21,22,93],
+		"i": [37,38,49],
+		"T": [52,53,64,65],
+		"C": [69,70,85,86,87],
+		"m": [109,111],
+		"b": [117],
+		"o": [121,130]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":5.5,"py":11.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"gemma","n":"Fornaia Gemma","px":5.5,"py":2.5,"role":"","m":{"$model":"personaggio/gemma"}},
+		{"k":"npc","nid":"fornaio","n":"Garzone Lillo","px":2.5,"py":6.5,"role":"","m":{"$model":"personaggio/fornaio@in_panetteria"}}
+	]
+}

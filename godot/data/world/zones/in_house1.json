@@ -1,0 +1,47 @@
+{
+	"key": "in_house1",
+	"name": "Casa di Rosa",
+	"size": 8,
+	"spawn": [
+		2,
+		6
+	],
+	"definition": {
+		"lv": 0,
+		"N": 8,
+		"bg": "#141820",
+		"mus": "b_rosa",
+		"int": 1,
+		"n": "Casa di Rosa",
+		"fl": "#9a7a52",
+		"fl2": "#92744e",
+		"wall": "#e0d0b0",
+		"np": [["rosa",4,2]],
+		"lay": ["########","#BB..Sp#","#......#","#.TT...#","#.TT..c#","#......#","#b.....#","###D####"]
+	},
+	"terrain": [
+		"11111111",
+		"16600661",
+		"10000001",
+		"10660001",
+		"10660001",
+		"10000001",
+		"16000001",
+		"11101111"
+	],
+	"decor": {
+		"B": [9,10],
+		"S": [13],
+		"p": [14],
+		"T": [26,27,34,35],
+		"b": [49]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":6.5,"py":4.5,"hc":"in_house1"},
+		{"k":"po","px":3.5,"py":7.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"rosa","n":"Mamma Rosa","px":4.5,"py":2.5,"role":"","m":{"$model":"personaggio/rosa"}}
+	]
+}

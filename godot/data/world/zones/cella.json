@@ -1,0 +1,45 @@
+{
+	"key": "cella",
+	"name": "Prigioni del castello · una cella",
+	"size": 9,
+	"spawn": [
+		4,
+		5
+	],
+	"definition": {
+		"n": "Prigioni del castello · una cella",
+		"lv": 3,
+		"N": 9,
+		"a": "#4a4a52",
+		"b": "#44444c",
+		"bg": "#050508",
+		"mus": "dungeon",
+		"gen": {"$code":"Z.cella.gen"},
+		"dist": 1,
+		"wl": "#3a3a42",
+		"wh": 34,
+		"nolamp": 1,
+		"rd": ["#4a4a52","#44444c"],
+		"lv0": 1
+	},
+	"terrain": [
+		"111111111",
+		"160000061",
+		"100000001",
+		"100000001",
+		"100000001",
+		"100000001",
+		"100000001",
+		"166666661",
+		"111111111"
+	],
+	"decor": {
+		"ǁ": [10],
+		"ɯ": [16],
+		"ǂ": [64,65,66,67,68,69,70]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": []
+}

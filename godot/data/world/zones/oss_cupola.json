@@ -1,0 +1,53 @@
+{
+	"key": "oss_cupola",
+	"name": "Osservatorio · cupola",
+	"size": 12,
+	"spawn": [
+		2,
+		1
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Osservatorio · cupola",
+		"fl": "#2a3048",
+		"fl2": "#262c42",
+		"wall": "#d8d4c8",
+		"np": [["allieva",3,7]],
+		"po": [[10,10,"in_osservatorio","Scala · osservatorio",{"st":"down"}]],
+		"lay": ["############","#*..5..5..*#","#..........#","#....66....#","#....66....#","#..........#","#S..H...H.S#","#..........#","#*........*#","#....ŝ.....#","#..........#","############"],
+		"mus": "b_osservatorio"
+	},
+	"terrain": [
+		"111111111111",
+		"160060060061",
+		"100000000001",
+		"100006600001",
+		"100006600001",
+		"100000000001",
+		"160060006061",
+		"100000000001",
+		"160000000061",
+		"100006000001",
+		"100000000001",
+		"111111111111"
+	],
+	"decor": {
+		"5": [16,19],
+		"6": [41,42,53,54],
+		"*": [13,22,97,106],
+		"S": [73,82],
+		"H": [76,80],
+		"ŝ": [113]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"allieva","n":"Allieva Stella","px":3.5,"py":7.5,"role":"","m":{"$model":"personaggio/allieva"}},
+		{"k":"po","px":10.5,"py":10.5,"to":"in_osservatorio","st":"down","n":"Scala · osservatorio","col":"#5fe0ff","face":"s"},
+		{"k":"secret","sid":"e7","n":"","px":6.5,"py":9.5,"look":"note"}
+	]
+}

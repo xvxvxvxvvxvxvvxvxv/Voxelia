@@ -1,0 +1,101 @@
+{
+	"zone": "rovine",
+	"states": [
+		{
+			"first": "atto1-passo-10",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":77,"mx":77,"at":12.7304370375,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":1,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":207,"mx":207,"at":28.006961482500003,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":1,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "atto1-passo-22",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":78,"mx":78,"at":12.918571575000001,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":2,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":210,"mx":210,"at":28.420857465000005,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":2,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "st-2-sei-schegge",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":84,"mx":84,"at":13.533741650000003,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":2,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":224,"mx":224,"at":29.774231630000003,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":2,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "st-3-corona-riforgiata",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":92,"mx":92,"at":14.354963837499996,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":3,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":243,"mx":243,"at":31.580920442500002,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":3,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "st-4-malakar-caduto",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":96,"mx":96,"at":14.979092699999997,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":3,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":258,"mx":258,"at":32.95400394,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":3,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "st-5-campione",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":103,"mx":103,"at":15.827191249999998,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.72128,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":4,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":276,"mx":276,"at":34.81982075,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9917600000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":4,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "vero-finale",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore","px":32.5,"py":9.5,"hp":95,"mx":95,"at":15.026618749999997,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7065600000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":5,"zn":1,"af86":["esplosivo","evocatore"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo","px":10.5,"py":35.5,"hp":256,"mx":256,"at":33.058561250000004,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9715200000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":5,"zn":1,"af86":["evocatore","esplosivo"]}]}
+		},
+		{
+			"first": "atto2-passo-6",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore","px":32.5,"py":9.5,"hp":97,"mx":97,"at":15.236292500000001,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.69184,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":6,"zn":1,"af86":["esplosivo","evocatore"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo","px":10.5,"py":35.5,"hp":261,"mx":261,"at":33.51984350000001,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9512800000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":6,"zn":1,"af86":["evocatore","esplosivo"]}]}
+		},
+		{
+			"first": "livello-10",
+			"definition": {"lv":9},
+			"entities": {"removed":[28],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":91,"mx":91,"at":14.202499999999999,"xp":46.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-15",
+			"definition": {"lv":12},
+			"entities": {"removed":[28],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":108,"mx":108,"at":16.445,"xp":57.5,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-20",
+			"definition": {"lv":15},
+			"entities": {"removed":[23,28],"added":[{"k":"en","id":3,"t":"ratto","n":"Campione · Ratto Gigante","px":36.5,"py":53.5,"hp":129,"mx":129,"at":18.6875,"xp":68.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":129,"mx":129,"at":18.6875,"xp":68.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-30",
+			"definition": {"lv":21},
+			"entities": {"removed":[23,28,32,52],"added":[{"k":"en","id":3,"t":"ratto","n":"Campione · Ratto Gigante","px":36.5,"py":53.5,"hp":163,"mx":163,"at":23.1725,"xp":91.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":163,"mx":163,"at":23.1725,"xp":91.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":12,"t":"ratto","n":"Campione · Ratto Gigante","px":6.5,"py":49.5,"hp":163,"mx":163,"at":23.1725,"xp":91.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":32,"t":"ghoul","n":"Campione · Ghoul","px":7.5,"py":24.5,"hp":637,"mx":637,"at":64.883,"xp":365,"sp":1.7600000000000002,"r":1.2,"cd":1.288,"ag":6.48,"m":{"$model":"nemico/ghoul@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-40",
+			"definition": {"lv":27},
+			"entities": {"removed":[23,27,28,32,35,38,52],"added":[{"k":"en","id":3,"t":"ratto","n":"Campione · Ratto Gigante","px":36.5,"py":53.5,"hp":200,"mx":200,"at":27.6575,"xp":113.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":7,"t":"ratto","n":"Campione · Ratto Gigante","px":47.5,"py":18.5,"hp":200,"mx":200,"at":27.6575,"xp":113.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":200,"mx":200,"at":27.6575,"xp":113.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":12,"t":"ratto","n":"Campione · Ratto Gigante","px":6.5,"py":49.5,"hp":200,"mx":200,"at":27.6575,"xp":113.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":15,"t":"bandito","n":"Campione · Bandito","px":32.5,"py":10.5,"hp":528,"mx":528,"at":60.8465,"xp":318.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"zn":1},{"k":"en","id":18,"t":"bandito","n":"Campione · Bandito","px":34.5,"py":6.5,"hp":528,"mx":528,"at":60.8465,"xp":318.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"zn":1},{"k":"en","id":32,"t":"ghoul","n":"Campione · Ghoul","px":7.5,"py":24.5,"hp":773,"mx":773,"at":77.441,"xp":455,"sp":1.7600000000000002,"r":1.2,"cd":1.288,"ag":6.48,"m":{"$model":"nemico/ghoul@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-50",
+			"definition": {"lv":33},
+			"entities": {"removed":[23,27,28,32,35,38,52],"added":[{"k":"en","id":3,"t":"ratto","n":"Campione · Ratto Gigante","px":36.5,"py":53.5,"hp":234,"mx":234,"at":32.142500000000005,"xp":136.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":7,"t":"ratto","n":"Campione · Ratto Gigante","px":47.5,"py":18.5,"hp":234,"mx":234,"at":32.142500000000005,"xp":136.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante","px":32.5,"py":9.5,"hp":234,"mx":234,"at":32.142500000000005,"xp":136.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":12,"t":"ratto","n":"Campione · Ratto Gigante","px":6.5,"py":49.5,"hp":234,"mx":234,"at":32.142500000000005,"xp":136.25,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"zn":1},{"k":"en","id":15,"t":"bandito","n":"Campione · Bandito","px":32.5,"py":10.5,"hp":625,"mx":625,"at":70.71350000000001,"xp":381.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"zn":1},{"k":"en","id":18,"t":"bandito","n":"Campione · Bandito","px":34.5,"py":6.5,"hp":625,"mx":625,"at":70.71350000000001,"xp":381.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"zn":1},{"k":"en","id":32,"t":"ghoul","n":"Campione · Ghoul","px":7.5,"py":24.5,"hp":912,"mx":912,"at":89.99900000000001,"xp":545,"sp":1.7600000000000002,"r":1.2,"cd":1.288,"ag":6.48,"m":{"$model":"nemico/ghoul@rovine"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "minaccia-1",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":74,"mx":74,"at":12.124225749999995,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7360000000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":1,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":193,"mx":193,"at":26.67329665,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":1.0120000000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":1,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "minaccia-4",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo","px":32.5,"py":9.5,"hp":78,"mx":78,"at":12.661753,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.72128,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":4,"zn":1,"af86":["esplosivo"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore","px":10.5,"py":35.5,"hp":204,"mx":204,"at":27.855856600000006,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9917600000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":4,"zn":1,"af86":["evocatore"]}]}
+		},
+		{
+			"first": "minaccia-5",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore","px":32.5,"py":9.5,"hp":72,"mx":72,"at":12.021294999999999,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.7065600000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":5,"zn":1,"af86":["esplosivo","evocatore"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo","px":10.5,"py":35.5,"hp":190,"mx":190,"at":26.446849000000004,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9715200000000002,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":5,"zn":1,"af86":["evocatore","esplosivo"]}]}
+		},
+		{
+			"first": "minaccia-6",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore","px":32.5,"py":9.5,"hp":74,"mx":74,"at":12.189033999999998,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.69184,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":6,"zn":1,"af86":["esplosivo","evocatore"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo","px":10.5,"py":35.5,"hp":193,"mx":193,"at":26.815874800000007,"xp":108.5,"sp":2.3100000000000005,"r":1.2,"cd":0.9512800000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":6,"zn":1,"af86":["evocatore","esplosivo"]}]}
+		},
+		{
+			"first": "minaccia-9",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore, Vampiro","px":32.5,"py":9.5,"hp":78,"mx":78,"at":12.692250999999997,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.6476800000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":9,"zn":1,"af86":["esplosivo","evocatore","vampiro"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo, Veloce","px":10.5,"py":35.5,"hp":203,"mx":203,"at":27.922952200000008,"xp":108.5,"sp":2.8875000000000006,"r":1.2,"cd":0.7302592000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":9,"zn":1,"af86":["evocatore","esplosivo","veloce"]}]}
+		},
+		{
+			"first": "minaccia-10",
+			"entities": {"removed":[28,40],"added":[{"k":"en","id":8,"t":"ratto","n":"Campione · Ratto Gigante · Esplosivo, Evocatore, Vampiro","px":32.5,"py":9.5,"hp":78,"mx":78,"at":12.859989999999998,"xp":38.75,"sp":3.5200000000000005,"r":1,"cd":0.6476800000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/ratto@rovine"},"elite":1,"th86":10,"zn":1,"af86":["esplosivo","evocatore","vampiro"]},{"k":"en","id":20,"t":"bandito","n":"Campione · Bandito · Evocatore, Esplosivo, Veloce","px":10.5,"py":35.5,"hp":206,"mx":206,"at":28.291978000000004,"xp":108.5,"sp":2.8875000000000006,"r":1.2,"cd":0.7302592000000001,"ag":7.5600000000000005,"m":{"$model":"nemico/bandito@rovine"},"elite":1,"th86":10,"zn":1,"af86":["evocatore","esplosivo","veloce"]}]}
+		},
+		{
+			"first": "compagno-domato",
+			"entities": {"added":[{"k":"pet","id":900000,"t":"lupo","n":"Lupo","px":53.5,"py":26.5,"m":{"$model":"nemico/lupo"},"hp":34,"mx":34,"at":5.8,"sp":3.2199999999999998,"cd":1,"r":1.15,"p":{"id":"prova","t":"lupo","n":"Lupo","lv":1,"xp":0,"hp":34,"bd":1},"spT":4}]},
+			"geometry": {"palette":["#8a8a92","#6a6a72","#7a7a82","#ffd040","#111111","#7aff8a"],"pieces":[[[-0.0233,-0.46,9,0.08,0.16,3,0],[-0.15,-0.28,0,0.09,0.09,6,1],[0.06,-0.28,0,0.09,0.09,6,1],[-0.15,0.14,0,0.09,0.09,6,1],[0.06,0.14,0,0.09,0.09,6,1],[-0.16,-0.32,6.097,0.32,0.58,2,0],[-0.16,-0.32,8.097,0.32,0.36,6,0],[-0.18,0.04,8.097,0.36,0.2,11,2],[-0.16,0.24,8.097,0.32,0.02,6,0],[-0.1217,0.24,14.097,0.26,0.02,4,0],[-0.1217,0.26,9.097,0.26,0.18,9,0],[-0.1117,0.24,18.097,0.07,0.06,3.5,0],[0.0583,0.24,18.097,0.07,0.06,3.5,0],[-0.0917,0.44,15.097,0.05,0.01,1.6,3],[-0.0717,0.44,9.097,0.16,0.1,4.5,1],[0.0583,0.44,15.097,0.05,0.01,1.6,3],[-0.0217,0.54,12.097,0.06,0.01,1.5,4],[0.39,-0.03,0.3,0.06,0.06,0.3,5,1.2],[0.3098,0.2169,0.3,0.06,0.06,0.3,5,1.2],[0.0998,0.3694,0.3,0.06,0.06,0.3,5,1.2],[-0.1598,0.3695,0.3,0.06,0.06,0.3,5,1.2],[-0.3698,0.2169,0.3,0.06,0.06,0.3,5,1.2],[-0.45,-0.03,0.3,0.06,0.06,0.3,5,1.2],[-0.3698,-0.2768,0.3,0.06,0.06,0.3,5,1.2],[-0.1598,-0.4294,0.3,0.06,0.06,0.3,5,1.2],[0.0997,-0.4295,0.3,0.06,0.06,0.3,5,1.2],[0.3097,-0.2769,0.3,0.06,0.06,0.3,5,1.2]]],"added":[0]}
+		},
+		{
+			"first": "dimension-passo-0",
+			"definition": {"lv":5},
+			"entities": {"removed":[40],"added":[{"k":"en","id":20,"t":"bandito","n":"Bandito","px":10.5,"py":35.5,"hp":84,"mx":84,"at":16.5,"xp":35,"sp":2.1,"r":1.2,"cd":1.1,"ag":7,"m":{"$model":"nemico/bandito"},"zn":1}]}
+		}
+	]
+}

@@ -1,0 +1,60 @@
+{
+	"DOMEV": [
+		"",
+		"Grande ",
+		"Antico "
+	],
+	"DOMF": {
+		"bes": {"n":"Belva","sp":"Morso feroce","d":"fa sanguinare"},
+		"gue": {"n":"Guerriero","sp":"Colpo tremendo","d":"stordisce"},
+		"art": {"n":"Artropode","sp":"Veleno","d":"rallenta e logora"},
+		"mag": {"n":"Creatura magica","sp":"Dardo arcano","d":"colpisce da lontano"},
+		"mel": {"n":"Melma","sp":"Cura","d":"ti cura"},
+		"vol": {"n":"Volante","sp":"Picchiata","d":"colpo rapido e preciso"}
+	},
+	"DOMSEAL": 60,
+	"EGG55C": 1200,
+	"EGG55T": 90000,
+	"EGGT": 180000,
+	"PVR": {
+		"cromatica": {"n":"Cromatica","r":0,"w":26,"i":"🎨","d":"colori stravolti, ogni cromatica a modo suo","f":{"$code":"PVR.cromatica.f"}},
+		"perla": {"n":"Perla","r":0,"w":12,"i":"⚪","d":"bianco perla, quasi senza colore","f":{"$code":"PVR.perla.f"}},
+		"corallo": {"n":"Corallo","r":0,"w":10,"i":"🪸","d":"rosa e arancio come il corallo","f":{"$code":"PVR.corallo.f"}},
+		"smeraldo": {"n":"Smeraldo","r":1,"w":8,"i":"💚","d":"verde gemma","f":{"$code":"PVR.smeraldo.f"},"fx":["#7affb0","#d8ffe8"]},
+		"ghiaccio": {"n":"Ghiaccio","r":1,"w":8,"i":"❄","d":"bianco e azzurro, lascia cadere fiocchi di neve","f":{"$code":"PVR.ghiaccio.f"},"fx":["#ffffff","#cfefff"]},
+		"ombra": {"n":"Ombra","r":1,"w":7,"i":"🌑","d":"quasi nero, con un fumo viola","f":{"$code":"PVR.ombra.f"},"fx":["#6a3a9a","#2a1a3a"]},
+		"neon": {"n":"Neon","r":1,"w":6,"i":"💡","d":"colori accesi e un alone luminoso","f":{"$code":"PVR.neon.f"},"ring":1},
+		"tempesta": {"n":"Tempesta","r":2,"w":5,"i":"⚡","d":"grigio temporale, con i lampi","f":{"$code":"PVR.tempesta.f"},"fx":["#fff36a","#ffffff"],"zap":1},
+		"magma": {"n":"Magma","r":2,"w":5,"i":"🌋","d":"roccia scura con le crepe di lava","f":{"$code":"PVR.magma.f"},"fx":["#ff7a2a","#ffd84a"],"ring":1},
+		"spettro": {"n":"Spettro","r":2,"w":4,"i":"👻","d":"trasparente come un fantasma","f":{"$code":"PVR.spettro.f"},"a":0.55,"fx":["#bffaff","#ffffff"]},
+		"oro": {"n":"Oro","r":3,"w":3.4,"i":"🪙","d":"tutto d'oro, con le scintille","f":{"$code":"PVR.oro.f"},"fx":["#ffd84a","#fff2a0"],"ring":1},
+		"stellare": {"n":"Stellare","r":3,"w":2.6,"i":"🌌","d":"blu notte con le stelle che brillano","f":{"$code":"PVR.stellare.f"},"fx":["#ffffff","#9ad8ff","#ffe9a0"],"ring":1},
+		"diamante": {"n":"Diamante","r":4,"w":1.2,"i":"💎","d":"trasparente e lucente, manda lampi di luce","f":{"$code":"PVR.diamante.f"},"fx":["#ffffff","#bff4ff"],"ring":1},
+		"rgb": {"n":"RGB","r":4,"w":0.8,"i":"🌈","d":"cambia colore di continuo, come un arcobaleno","f":{"$code":"PVR.rgb.f"},"fx":["#ff5a5a","#5aff7a","#5a9aff"],"ring":1,"rgb":1}
+	},
+	"PVT": [
+		{"n":"Comune","c":"#c8ccd4","b":0.05},
+		{"n":"Non comune","c":"#5ad65a","b":0.08},
+		{"n":"Rara","c":"#4aa3ff","b":0.12},
+		{"n":"Epica","c":"#b866ff","b":0.18},
+		{"n":"Leggendaria","c":"#ffae2b","b":0.25}
+	],
+	"SRMAX": 30,
+	"SRPEN": [
+		[2,4,6,8],
+		[11,4,15,8]
+	],
+	"SZ55": [
+		[0.8,"Piccolo"],
+		[0.9,"Minuto"],
+		[1,"Normale"],
+		[1.12,"Robusto"],
+		[1.25,"Grande"],
+		[1.35,"Enorme"]
+	],
+	"UP55": {
+		"a": {"n":"Forza","i":"⚔","mx":10,"k":0.07,"d":"attacco"},
+		"v": {"n":"Vita","i":"❤","mx":10,"k":0.07,"d":"punti vita"},
+		"s": {"n":"Rapidità","i":"💨","mx":5,"k":0.05,"d":"tempo fra un attacco e l'altro"}
+	}
+}

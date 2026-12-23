@@ -1,0 +1,9 @@
+{
+	"zone": "in_pal48",
+	"states": [
+		{
+			"first": "thalassa-passo-4",
+			"entities": {"added":[{"k":"npc","nid":"nerea48","n":"Regina Nerea","px":7.5,"py":2.5,"role":"","m":{"$model":"personaggio/nerea48"}}]}
+		}
+	]
+}

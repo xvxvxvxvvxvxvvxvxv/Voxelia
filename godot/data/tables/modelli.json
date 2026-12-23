@@ -1,0 +1,112 @@
+{
+	"AM718": {
+		"mucca": {"$code":"AM718.mucca"},
+		"pecora": {"$code":"AM718.pecora"},
+		"maiale": {"$code":"AM718.maiale"},
+		"gatto": {"$code":"AM718.gatto"},
+		"cavallo": {"$code":"AM718.cavallo"},
+		"gallina": {"$code":"AM718.gallina"},
+		"gabbiano": {"$code":"AM718.gabbiano","$result":{"$model":"personaggio/gabbiano"}}
+	},
+	"ANM": {
+		"mucca": {"$code":"ANM.mucca","$result":{"$model":"personaggio/mucca"}},
+		"pecora": {"$code":"ANM.pecora","$result":{"$model":"personaggio/pecora"}},
+		"maiale": {"$code":"ANM.maiale","$result":{"$model":"personaggio/maiale"}},
+		"gabbiano": {"$code":"ANM.gabbiano","$result":{"$model":"personaggio/gabbiano"}},
+		"cavallo": {"$code":"ANM.cavallo","$result":{"$model":"personaggio/cavallo"}},
+		"cavallo2": {"$code":"ANM.cavallo2","$result":{"$model":"personaggio/cavallo2"}},
+		"cavallo3": {"$code":"ANM.cavallo3","$result":{"$model":"personaggio/cavallo3"}},
+		"gallina": {"$code":"ANM.gallina","$result":{"$model":"tabella/ANM.gallina()"}}
+	},
+	"ARM8": {
+		"w": {"kat":{"$code":"ARM8.w.kat"},"sci":{"$code":"ARM8.w.sci"},"mzc":{"$code":"ARM8.w.mzc"},"fla":{"$code":"ARM8.w.fla"},"hal":{"$code":"ARM8.w.hal"},"gsw":{"$code":"ARM8.w.gsw"},"stc":{"$code":"ARM8.w.stc"},"bip":{"$code":"ARM8.w.bip"},"wrh":{"$code":"ARM8.w.wrh"},"run":{"$code":"ARM8.w.run"},"drl":{"$code":"ARM8.w.drl"},"gla":{"$code":"ARM8.w.gla"}},
+		"c": {"cgua":{"$code":"ARM8.c.cgua"},"cgil":{"$code":"ARM8.c.cgil"},"ccol":{"$code":"ARM8.c.ccol"},"ctem":{"$code":"ARM8.c.ctem"},"ccam":{"$code":"ARM8.c.ccam"},"cpor":{"$code":"ARM8.c.cpor"},"cocc":{"$code":"ARM8.c.cocc"},"cleg":{"$code":"ARM8.c.cleg"}},
+		"h": {"hgua":{"$code":"ARM8.h.hgua"},"hgil":{"$code":"ARM8.h.hgil"},"hcol":{"$code":"ARM8.h.hcol"},"htem":{"$code":"ARM8.h.htem"},"hcam":{"$code":"ARM8.h.hcam"},"hpor":{"$code":"ARM8.h.hpor"},"hocc":{"$code":"ARM8.h.hocc"},"hleg":{"$code":"ARM8.h.hleg"}},
+		"s": {"tor":{"$code":"ARM8.s.tor"},"rot":{"$code":"ARM8.s.rot"},"chi":{"$code":"ARM8.s.chi"},"ara":{"$code":"ARM8.s.ara"},"dra":{"$code":"ARM8.s.dra"},"cri":{"$code":"ARM8.s.cri"}}
+	},
+	"HT": {
+		"crown": {"$code":"HT.crown","$result":[["hd",-0.15,-0.12,28.5,0.3,0.25,3,"#d4af37"],["hd",-0.15,0.1,31,0.05,0.03,3,"#d4af37"],["hd",-0.025,0.1,31,0.05,0.03,4,"#d4af37"],["hd",0.1,0.1,31,0.05,0.03,3,"#e0302a"]]},
+		"hood": {"$code":"HT.hood"},
+		"horns": {"$code":"HT.horns","$result":[["hd",-0.15,-0.02,28,0.06,0.06,5,"#e8e0c8"],["hd",0.09,-0.02,28,0.06,0.06,5,"#e8e0c8"]]},
+		"ears": {"$code":"HT.ears"},
+		"tricorn": {"$code":"HT.tricorn","$result":[["hd",-0.22,-0.18,28,0.44,0.38,2,"#2a1a14"],["hd",-0.14,-0.1,29,0.28,0.22,4,"#2a1a14"],["hd",-0.02,0.18,28.5,0.04,0.04,2,"#d4af37"]]},
+		"cowboy": {"$code":"HT.cowboy","$result":[["hd",-0.24,-0.2,28,0.48,0.42,1.5,"#6a4a2a"],["hd",-0.14,-0.1,29,0.28,0.22,5,"#6a4a2a"],["hd",-0.14,-0.1,29,0.28,0.22,1.2,"#2a1a10"]]},
+		"bowler": {"$code":"HT.bowler","$result":[["hd",-0.19,-0.16,28,0.38,0.32,1.2,"#1a1a1a"],["hd",-0.13,-0.1,29,0.26,0.22,4,"#1a1a1a"]]},
+		"bearskin": {"$code":"HT.bearskin","$result":[["hd",-0.15,-0.12,28,0.3,0.25,12,"#1a1a1a"]]},
+		"helmet": {"$code":"HT.helmet","$result":[["hd",-0.17,-0.14,19,0.34,0.29,12,"#7a7f8a"],["hd",-0.11,0.15,24,0.22,0.012,1.2,"#0a0a10"]]},
+		"bandana": {"$code":"HT.bandana","$result":[["hd",-0.16,-0.13,26,0.32,0.27,3,"#c0302a"],["hd",-0.04,-0.2,24,0.08,0.08,3,"#c0302a"]]},
+		"mask": {"$code":"HT.mask","$result":[["hd",-0.15,0.12,20,0.3,0.02,4,"#3a3a3a"]]},
+		"nemes": {"$code":"HT.nemes","$result":[["hd",-0.18,-0.14,21,0.36,0.29,10,"#d4af37"],["hd",-0.18,-0.14,23,0.36,0.29,1,"#2a4a9a"],["hd",-0.18,-0.14,26,0.36,0.29,1,"#2a4a9a"],["hd",-0.18,-0.16,10,0.08,0.12,11,"#d4af37"],["hd",0.1,-0.16,10,0.08,0.12,11,"#d4af37"]]}
+	},
+	"RESM": {
+		"grano": {"$code":"RESM.grano","$result":{"$model":"tabella/RESM.grano()"}},
+		"legna": {"$code":"RESM.legna","$result":{"$model":"entita-extra/risorsa_legna"}},
+		"mela": {"$code":"RESM.mela","$result":{"$model":"entita-extra/risorsa_mela"}},
+		"uova": {"$code":"RESM.uova","$result":{"$model":"entita-extra/risorsa_uova"}},
+		"rosa": {"$code":"RESM.rosa","$result":{"$model":"entita-extra/risorsa_rosa"}},
+		"cimelio": {"$code":"RESM.cimelio","$result":{"$model":"entita-extra/risorsa_cimelio"}},
+		"conchiglia": {"$code":"RESM.conchiglia","$result":{"$model":"entita-extra/risorsa_conchiglia"}},
+		"lunare": {"$code":"RESM.lunare","$result":{"$model":"tabella/RESM.lunare()"}},
+		"scarab": {"$code":"RESM.scarab","$result":{"$model":"tabella/RESM.scarab()"}},
+		"ghiaccio": {"$code":"RESM.ghiaccio","$result":{"$model":"tabella/RESM.ghiaccio()"}},
+		"pietra": {"$code":"RESM.pietra","$result":{"$model":"tabella/RESM.pietra()"}},
+		"argilla": {"$code":"RESM.argilla","$result":{"$model":"tabella/RESM.argilla()"}},
+		"ferro": {"$code":"RESM.ferro","$result":{"$model":"tabella/RESM.ferro()"}}
+	},
+	"SFORMA": [
+		{"$model":"personaggio/senzaforma"},
+		{"$model":"personaggio-fase/senzaforma_1"},
+		{"$model":"personaggio-fase/senzaforma_2"},
+		{"$model":"personaggio-fase/senzaforma_3"},
+		{"$model":"personaggio-fase/senzaforma_4"},
+		{"$model":"personaggio-fase/senzaforma_5"},
+		{"$model":"personaggio-fase/senzaforma_6"},
+		{"$model":"personaggio-fase/senzaforma_7"},
+		{"$model":"personaggio-fase/senzaforma_8"},
+		{"$model":"personaggio-fase/senzaforma_9"},
+		{"$model":"personaggio-fase/senzaforma_10"},
+		{"$model":"personaggio-fase/senzaforma_11"}
+	],
+	"SHK": {
+		"galeone": {"l":12,"w":3,"m":[0.22,0.5,0.78],"mh":62,"h":"#5a3a22","h2":"#3a2414","dk":"#a07a4a","sl":"#f2ede0","fl":"#c0392b"},
+		"caravella": {"l":8,"w":2.6,"m":[0.35,0.7],"mh":46,"h":"#6a4a2a","h2":"#4a2a1a","dk":"#b08a5a","sl":"#ecdcc0","fl":"#2a6aa8"},
+		"barca": {"l":3.2,"w":1.3,"m":[0.5],"mh":22,"h":"#7a5a3a","h2":"#5a3a22","dk":"#b08a5a","sl":"#d8c8a8","fl":""},
+		"gozzo": {"l":2,"w":0.9,"m":[],"mh":0,"h":"#2a6a8a","h2":"#e8e0d0","dk":"#8a6a42","sl":"","fl":""},
+		"pirata": {"l":12,"w":3,"m":[0.22,0.5,0.78],"mh":62,"h":"#2a2222","h2":"#1a1414","dk":"#5a4a3a","sl":"#3a3636","fl":"#111111"},
+		"sfida": {"l":9,"w":2.6,"m":[0.3,0.68],"mh":50,"h":"#5a3a22","h2":"#3a2414","dk":"#a07a4a","sl":"#f2ede0","fl":"#2a6aa8"}
+	},
+	"WP": {
+		"club": {"$code":"WP.club","$result":[["ar",0.24,0.02,5,0.08,0.08,15,"#6a4a2a"],["ar",0.21,-0.01,17,0.14,0.14,7,"#5a3a1a"]]},
+		"sword": {"$code":"WP.sword","$result":[["ar",0.26,0.03,9,0.04,0.07,21,"#c8ccd6"],["ar",0.2,-0.02,8,0.16,0.13,1.6,"#8a6a2a"],["ar",0.26,0.03,4,0.04,0.07,4,"#4a3020"]]},
+		"big": {"$code":"WP.big","$result":[["ar",0.25,0.02,7,0.07,0.1,28,"#9aa0aa"],["ar",0.18,-0.03,6,0.2,0.16,2,"#5a4a3a"],["ar",0.26,0.03,1,0.05,0.07,5,"#3a2a1a"]]},
+		"spear": {"$code":"WP.spear","$result":[["ar",0.27,0.03,0,0.04,0.04,36,"#7a5a3a"],["ar",0.25,0.01,36,0.08,0.08,7,"#c8ccd6"]]},
+		"trident": {"$code":"WP.trident","$result":[["ar",0.27,0.03,0,0.04,0.04,34,"#5a6a6a"],["ar",0.2,0.01,34,0.18,0.06,2,"#d4af37"],["ar",0.2,0.01,34,0.04,0.06,7,"#d4af37"],["ar",0.27,0.01,34,0.04,0.06,9,"#d4af37"],["ar",0.34,0.01,34,0.04,0.06,7,"#d4af37"]]},
+		"staff": {"$code":"WP.staff","$result":[["ar",0.27,0.03,0,0.05,0.05,34,"#5a3a2a"],["ar",0.23,-0.01,34,0.13,0.13,6,"#c46bff"]]},
+		"bow": {"$code":"WP.bow","$result":[["al",-0.42,0.06,5,0.03,0.06,24,"#7a4a2a"],["al",-0.39,0.08,6,0.01,0.01,22,"#e8e0d0"],["bd",-0.08,-0.2,13,0.08,0.08,12,"#6a3a1a"],["bd",-0.06,-0.19,25,0.04,0.04,3,"#e8e0d0"]]},
+		"shield": {"$code":"WP.shield","$result":[["al",-0.43,-0.1,8,0.06,0.3,14,"#7a7f8a"],["al",-0.45,0,13,0.03,0.09,4,"#d4af37"]]},
+		"dagger": {"$code":"WP.dagger","$result":[["ar",0.27,0.05,6,0.03,0.05,9,"#c8ccd6"],["ar",0.25,0.03,5,0.07,0.09,1.5,"#6a4a2a"]]},
+		"pistol": {"$code":"WP.pistol","$result":[["ar",0.25,0.02,13,0.06,0.24,4,"#3a3a3a"],["ar",0.26,0,10,0.04,0.06,4,"#5a3a1a"]]},
+		"rifle": {"$code":"WP.rifle","$result":[["ar",0.24,-0.06,13,0.06,0.46,3.5,"#4a3a2a"],["ar",0.25,0.32,14,0.04,0.12,2,"#2a2a2a"]]},
+		"hammer": {"$code":"WP.hammer","$result":[["ar",0.27,0.03,3,0.05,0.05,20,"#6a4a2a"],["ar",0.19,-0.05,21,0.21,0.21,8,"#6a6a72"]]},
+		"axe": {"$code":"WP.axe","$result":[["ar",0.27,0.03,4,0.05,0.05,20,"#6a4a2a"],["ar",0.3,-0.04,18,0.04,0.22,8,"#b8bcc6"]]},
+		"cleaver": {"$code":"WP.cleaver","$result":[["ar",0.26,0.03,5,0.05,0.06,6,"#5a3a1a"],["ar",0.24,-0.02,11,0.06,0.2,14,"#a8acb6"]]},
+		"scythe": {"$code":"WP.scythe","$result":[["ar",0.27,0.03,0,0.04,0.04,34,"#3a2a2a"],["ar",0.27,-0.3,30,0.04,0.34,4,"#c8ccd6"]]},
+		"cutlass": {"$code":"WP.cutlass","$result":[["ar",0.26,0.04,9,0.04,0.09,16,"#d8dce6"],["ar",0.22,0,7,0.12,0.16,3,"#d4af37"]]},
+		"claws": {"$code":"WP.claws","$result":[["al",-0.33,0.06,7,0.03,0.08,3,"#e8e0c8"],["al",-0.27,0.06,7,0.03,0.08,3,"#e8e0c8"],["ar",0.25,0.06,7,0.03,0.08,3,"#e8e0c8"],["ar",0.31,0.06,7,0.03,0.08,3,"#e8e0c8"]]}
+	},
+	"XGIFT": {
+		"$model": "tabella/XGIFT"
+	},
+	"XHATL": {
+		"$model": "eroe-pezzo/cappellino_natale"
+	},
+	"XPUPAZZO": {
+		"$model": "tabella/XPUPAZZO"
+	},
+	"XRENNA": {
+		"$model": "tabella/XRENNA"
+	},
+	"XTREE": {
+		"$model": "tabella/XTREE"
+	}
+}

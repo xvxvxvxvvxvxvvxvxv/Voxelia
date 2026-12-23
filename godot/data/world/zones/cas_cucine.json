@@ -1,0 +1,55 @@
+{
+	"key": "cas_cucine",
+	"name": "Castello · Cucine",
+	"size": 12,
+	"spawn": [
+		1,
+		2
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Castello · Cucine",
+		"fl": "#8a7a62",
+		"fl2": "#82725c",
+		"wall": "#d8c8a8",
+		"np": [["cuoca",4,2],["sguattero",7,8]],
+		"po": [[10,5,"in_castle","Sala del trono"]],
+		"lay": ["############","#ȼȼ.CCCC.bb#","#..........#","#.TT....TT.#","#.TT....TT.#","#..........#","#k........k#","#bb..CC..bb#","#..........#","#k.p....p.k#","#..........#","############"],
+		"mus": "castello"
+	},
+	"terrain": [
+		"111111111111",
+		"166066660661",
+		"100000000001",
+		"106600006601",
+		"106600006601",
+		"100000000001",
+		"160000000061",
+		"166006600661",
+		"100000000001",
+		"160600006061",
+		"100000000001",
+		"111111111111"
+	],
+	"decor": {
+		"ȼ": [13,14],
+		"C": [16,17,18,19,89,90],
+		"b": [21,22,85,86,93,94],
+		"T": [38,39,44,45,50,51,56,57],
+		"k": [73,82,109,118],
+		"p": [111,116]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"cuoca","n":"Cuoca Berta","px":4.5,"py":2.5,"role":"","m":{"$model":"personaggio/cuoca"}},
+		{"k":"npc","nid":"sguattero","n":"Sguattero Pippo","px":7.5,"py":8.5,"role":"","m":{"$model":"personaggio/sguattero@cas_cucine"}},
+		{"k":"po","px":10.5,"py":5.5,"to":"in_castle","st":"door","n":"Sala del trono","col":"#5fe0ff","face":"e"},
+		{"k":"secret","sid":"c12","n":"","px":6.5,"py":9.5,"look":"note"},
+		{"k":"mest47","px":6.5,"py":5.5,"n":"Bottega dei mestieri"}
+	]
+}

@@ -1,0 +1,65 @@
+{
+	"zone": "eldora88",
+	"states": [
+		{
+			"first": "st-5-campione",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro","px":43.5,"py":24.5,"hp":1328,"mx":1328,"at":143.003328,"xp":950,"sp":2.53,"r":1.1,"cd":0.9016000000000001,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":4,"zn":1,"af86":["vampiro"]}]}
+		},
+		{
+			"first": "vero-finale",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore","px":43.5,"py":24.5,"hp":1230,"mx":1230,"at":135.76991999999998,"xp":950,"sp":2.53,"r":1.1,"cd":0.8832,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":5,"zn":1,"af86":["vampiro","evocatore"]}]}
+		},
+		{
+			"first": "atto2-passo-6",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore","px":43.5,"py":24.5,"hp":1252,"mx":1252,"at":137.66438400000004,"xp":950,"sp":2.53,"r":1.1,"cd":0.8648,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":6,"zn":1,"af86":["vampiro","evocatore"]}],"changed":[[17,{"lock":null,"lockMsg":null,"locked":null}]]}
+		},
+		{
+			"first": "livello-10",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome","px":43.5,"py":24.5,"hp":1034,"mx":1034,"at":114.81600000000002,"xp":950,"sp":2.53,"r":1.1,"cd":0.92,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-30",
+			"definition": {"lv":27},
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome","px":43.5,"py":24.5,"hp":1214,"mx":1214,"at":132.756,"xp":1137.5,"sp":2.53,"r":1.1,"cd":0.92,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-40",
+			"definition": {"lv":33},
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome","px":43.5,"py":24.5,"hp":1431,"mx":1431,"at":154.28400000000002,"xp":1362.5,"sp":2.53,"r":1.1,"cd":0.92,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "livello-50",
+			"definition": {"lv":39},
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome","px":43.5,"py":24.5,"hp":1647,"mx":1647,"at":175.812,"xp":1587.5,"sp":2.53,"r":1.1,"cd":0.92,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"zn":1}]}
+		},
+		{
+			"first": "minaccia-4",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro","px":43.5,"py":24.5,"hp":983,"mx":983,"at":114.40266240000003,"xp":950,"sp":2.53,"r":1.1,"cd":0.9016000000000001,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":4,"zn":1,"af86":["vampiro"]}]}
+		},
+		{
+			"first": "minaccia-5",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore","px":43.5,"py":24.5,"hp":910,"mx":910,"at":108.61593600000002,"xp":950,"sp":2.53,"r":1.1,"cd":0.8832,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":5,"zn":1,"af86":["vampiro","evocatore"]}]}
+		},
+		{
+			"first": "minaccia-6",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore","px":43.5,"py":24.5,"hp":926,"mx":926,"at":110.13150720000003,"xp":950,"sp":2.53,"r":1.1,"cd":0.8648,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":6,"zn":1,"af86":["vampiro","evocatore"]}]}
+		},
+		{
+			"first": "minaccia-9",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore, Scudo","px":43.5,"py":24.5,"hp":976,"mx":976,"at":114.67822080000002,"xp":950,"sp":2.53,"r":1.1,"cd":0.8096,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":9,"zn":1,"af86":["vampiro","evocatore","scudo"],"bmx86":195,"bar86":195,"bt86":0,"brf86":1}]}
+		},
+		{
+			"first": "minaccia-10",
+			"entities": {"removed":[34],"added":[{"k":"en","id":14,"t":"sepolto88","n":"Campione · Sepolto senza nome · Vampiro, Evocatore, Scudo","px":43.5,"py":24.5,"hp":993,"mx":993,"at":116.193792,"xp":950,"sp":2.53,"r":1.1,"cd":0.8096,"ag":9.72,"m":{"$model":"nemico/sepolto88@eldora88"},"elite":1,"th86":10,"zn":1,"af86":["vampiro","evocatore","scudo"],"bmx86":199,"bar86":199,"bt86":0,"brf86":1}]}
+		},
+		{
+			"first": "compagno-domato",
+			"entities": {"added":[{"k":"pet","id":900000,"t":"lupo","n":"Lupo","px":30.5,"py":53.5,"m":{"$model":"nemico/lupo"},"hp":34,"mx":34,"at":5.8,"sp":3.2199999999999998,"cd":1,"r":1.15,"p":{"id":"prova","t":"lupo","n":"Lupo","lv":1,"xp":0,"hp":34,"bd":1},"spT":4}]},
+			"geometry": {"palette":["#8a8a92","#6a6a72","#7a7a82","#ffd040","#111111","#7aff8a"],"pieces":[[[-0.0233,-0.46,9,0.08,0.16,3,0],[-0.15,-0.28,0,0.09,0.09,6,1],[0.06,-0.28,0,0.09,0.09,6,1],[-0.15,0.14,0,0.09,0.09,6,1],[0.06,0.14,0,0.09,0.09,6,1],[-0.16,-0.32,6.097,0.32,0.58,2,0],[-0.16,-0.32,8.097,0.32,0.36,6,0],[-0.18,0.04,8.097,0.36,0.2,11,2],[-0.16,0.24,8.097,0.32,0.02,6,0],[-0.1217,0.24,14.097,0.26,0.02,4,0],[-0.1217,0.26,9.097,0.26,0.18,9,0],[-0.1117,0.24,18.097,0.07,0.06,3.5,0],[0.0583,0.24,18.097,0.07,0.06,3.5,0],[-0.0917,0.44,15.097,0.05,0.01,1.6,3],[-0.0717,0.44,9.097,0.16,0.1,4.5,1],[0.0583,0.44,15.097,0.05,0.01,1.6,3],[-0.0217,0.54,12.097,0.06,0.01,1.5,4],[0.39,-0.03,0.3,0.06,0.06,0.3,5,1.2],[0.3098,0.2169,0.3,0.06,0.06,0.3,5,1.2],[0.0998,0.3694,0.3,0.06,0.06,0.3,5,1.2],[-0.1598,0.3695,0.3,0.06,0.06,0.3,5,1.2],[-0.3698,0.2169,0.3,0.06,0.06,0.3,5,1.2],[-0.45,-0.03,0.3,0.06,0.06,0.3,5,1.2],[-0.3698,-0.2768,0.3,0.06,0.06,0.3,5,1.2],[-0.1598,-0.4294,0.3,0.06,0.06,0.3,5,1.2],[0.0997,-0.4295,0.3,0.06,0.06,0.3,5,1.2],[0.3097,-0.2769,0.3,0.06,0.06,0.3,5,1.2]]],"added":[0]}
+		},
+		{
+			"first": "dimension-passo-0",
+			"definition": {"lv":20}
+		}
+	]
+}

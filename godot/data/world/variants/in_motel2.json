@@ -1,0 +1,9 @@
+{
+	"zone": "in_motel2",
+	"states": [
+		{
+			"first": "stanza-affittata",
+			"entities": {"changed":[[5,{"locked":false}]]}
+		}
+	]
+}

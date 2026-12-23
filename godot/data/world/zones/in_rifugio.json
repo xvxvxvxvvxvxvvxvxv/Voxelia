@@ -1,0 +1,51 @@
+{
+	"key": "in_rifugio",
+	"name": "Rifugio degli esploratori",
+	"size": 9,
+	"spawn": [
+		4,
+		7
+	],
+	"definition": {
+		"lv": 0,
+		"N": 9,
+		"bg": "#141820",
+		"mus": "inter",
+		"int": 1,
+		"n": "Rifugio degli esploratori",
+		"out": "peaks",
+		"fl": "#7a6a5a",
+		"fl2": "#726454",
+		"wall": "#9a8a7a",
+		"np": [["ilva",5,4]],
+		"lay": ["#########","#BB.F.SS#","#.......#","#.TT..w.#","#.TT....#","#......k#","#b..=..c#","#...=...#","####D####"]
+	},
+	"terrain": [
+		"111111111",
+		"166060661",
+		"100000001",
+		"106600601",
+		"106600001",
+		"100000061",
+		"160080001",
+		"100080001",
+		"111101111"
+	],
+	"decor": {
+		"B": [10,11],
+		"F": [13],
+		"S": [15,16],
+		"T": [29,30,38,39],
+		"w": [33],
+		"k": [52],
+		"b": [55]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":7.5,"py":6.5,"hc":"in_rifugio"},
+		{"k":"po","px":4.5,"py":8.5,"to":"peaks","st":"exit","n":"Esci: Picchi Gelidi","col":"#5fe0ff"},
+		{"k":"npc","nid":"ilva","n":"Esploratrice Ilva","px":5.5,"py":4.5,"role":"","m":{"$model":"personaggio/ilva"}}
+	]
+}

@@ -1,0 +1,351 @@
+{
+	"AR": [
+		{"s":"w","n":"Lama del Gladiatore","c":40,"m":3.2,"cr":8},
+		{"s":"h","n":"Elmo del Campione","c":25,"m":3.2,"hp":30},
+		{"s":"c","n":"Corazza del Colosseo","c":35,"m":3.2,"hp":50},
+		{"s":"s","n":"Scudo dell'Arena","c":25,"m":3.2,"hp":30},
+		{"s":"w","n":"Tridente dei Mille Duelli","c":120,"m":3.9,"cr":15},
+		{"s":"c","n":"Armatura del Gran Campione","c":150,"m":3.9,"hp":120},
+		{"s":"h","n":"Corona del Vincitore","c":90,"m":3.9,"hp":80},
+		{"s":"s","n":"Egida Insanguinata","c":90,"m":3.9,"hp":80}
+	],
+	"ARM8F": {
+		"$set": ["Tabarro della Guardia","Giubba della Gilda","Toga del Collegio","Sopravveste del Tempio","Gilet dei Campi","Giacca del Porto","Saio dell'Occhio","Usbergo della Legione","Barbuta della Guardia","Cappello della Gilda","Cappello a punta del Collegio","Elmo del Tempio","Cappello di paglia","Tricorno del Porto","Cappuccio dell'Occhio","Elmo cornuto della Legione"]
+	},
+	"ARM8N": {
+		"w": [["Katana","kat"],["Scimitarra","sci"],["Mazza chiodata","mzc"],["Flagello","fla"],["Alabarda","hal"],["Spadone","gsw"],["Stocco","stc"],["Ascia bipenne","bip"],["Martello da guerra","wrh"],["Bastone runico","run"],["Lancia draconica","drl"],["Falcione","gla"]],
+		"c": [["Tabarro della Guardia","cgua"],["Giubba della Gilda","cgil"],["Toga del Collegio","ccol"],["Sopravveste del Tempio","ctem"],["Gilet dei Campi","ccam"],["Giacca del Porto","cpor"],["Saio dell'Occhio","cocc"],["Usbergo della Legione","cleg"]],
+		"h": [["Barbuta della Guardia","hgua"],["Cappello della Gilda","hgil"],["Cappello a punta del Collegio","hcol"],["Elmo del Tempio","htem"],["Cappello di paglia","hcam"],["Tricorno del Porto","hpor"],["Cappuccio dell'Occhio","hocc"],["Elmo cornuto della Legione","hleg"]],
+		"s": [["Scudo torre","tor"],["Scudo rotondo","rot"],["Scudo chiodato","chi"],["Scudo araldico","ara"],["Scudo draconico","dra"],["Scudo di cristallo","cri"]]
+	},
+	"BAGS": [
+		{"n":"Zaino di tela","s":0,"p":0},
+		{"n":"Zaino da viaggio","s":8,"p":1500},
+		{"n":"Zaino da esploratore","s":16,"p":5000},
+		{"n":"Zaino del Mercante Reale","s":24,"p":15000}
+	],
+	"MX55C": [
+		"#2a2a32",
+		"#d4af37",
+		"#8a5a2a",
+		"#c0c8d8",
+		"#6a3a9a",
+		"#2a8a6a"
+	],
+	"MX55E": [
+		"della Chimera",
+		"dei Due Mondi",
+		"dell'Innesto",
+		"della Fusione",
+		"del Mastro Pazzo",
+		"dell'Altra Dimensione",
+		"di Nessuna Forgia",
+		"del Gemello Storto"
+	],
+	"MX55N": {
+		"swd": "Spada",
+		"dag": "Pugnale",
+		"axe": "Ascia",
+		"ham": "Martello",
+		"spr": "Lancia",
+		"tri": "Tridente",
+		"stf": "Bastone",
+		"scy": "Falce",
+		"helm": "Elmo",
+		"crn": "Corona",
+		"hood": "Cappuccio",
+		"mask": "Maschera",
+		"plate": "Corazza",
+		"mail": "Cotta di maglia",
+		"robe": "Tunica",
+		"kite": "Scudo",
+		"buck": "Brocchiere",
+		"pav": "Pavese"
+	},
+	"MX55T": {
+		"w": ["swd","dag","axe","ham","spr","tri","stf","scy"],
+		"h": ["helm","crn","hood","mask"],
+		"c": ["plate","mail","robe"],
+		"s": ["kite","buck","pav"]
+	},
+	"MX55Z": {
+		"swd": 14.5,
+		"dag": 13.4,
+		"axe": 21.6,
+		"ham": 27,
+		"spr": 38,
+		"tri": 36.2,
+		"stf": 36.4,
+		"scy": 38.4
+	},
+	"RC": [
+		"#c8ccd4",
+		"#4aa3ff",
+		"#b866ff",
+		"#ffae2b",
+		"#ff4d6d"
+	],
+	"RESN": {
+		"grano": "Grano",
+		"legna": "Legna",
+		"mela": "Mele",
+		"uova": "Uova",
+		"rosa": "Rose",
+		"cimelio": "Cimeli antichi",
+		"conchiglia": "Conchiglie",
+		"lunare": "Erba Lunare",
+		"scarab": "Scarabei dorati",
+		"ghiaccio": "Fiori di ghiaccio",
+		"pietra": "Pietra",
+		"argilla": "Argilla",
+		"ferro": "Ferro",
+		"carbone": "Carbone",
+		"rame": "Rame",
+		"marmo": "Marmo",
+		"pepita": "Pepite d'oro",
+		"gemma": "Gemme"
+	},
+	"RESP": {
+		"grano": 4,
+		"legna": 6,
+		"mela": 5,
+		"uova": 7,
+		"rosa": 9,
+		"cimelio": 40,
+		"conchiglia": 12,
+		"lunare": 14,
+		"scarab": 16,
+		"ghiaccio": 18,
+		"pietra": 5,
+		"argilla": 5,
+		"ferro": 12,
+		"carbone": 6,
+		"rame": 10,
+		"marmo": 14,
+		"pepita": 40,
+		"gemma": 70
+	},
+	"RM": [
+		1,
+		1.4,
+		1.9,
+		2.8,
+		3.3
+	],
+	"RMP": [
+		1,
+		1.15,
+		1.45,
+		1.9,
+		2.4
+	],
+	"RN": [
+		"Comune",
+		"Raro",
+		"Epico",
+		"Leggendario",
+		"Arena"
+	],
+	"RNU": [
+		"Unico comune",
+		"Unico raro",
+		"Unico epico",
+		"Unico leggendario"
+	],
+	"RS": [
+		"",
+		" d'Acciaio",
+		" delle Rune",
+		" del Drago"
+	],
+	"SETN": [
+		"del Lupo",
+		"del Grifone",
+		"della Fenice",
+		"del Leone",
+		"dell'Aquila",
+		"del Drago",
+		"della Tempesta",
+		"del Corvo",
+		"dell'Orso"
+	],
+	"SL": {
+		"w": ["Pugnale","Spada","Ascia","Martello","Lancia","Bastone","Falce","Stocco","Katana","Scimitarra","Mazza chiodata","Flagello","Alabarda","Spadone","Ascia bipenne","Martello da guerra","Bastone runico","Lancia draconica","Falcione"],
+		"h": ["Elmo","Cappuccio","Corona","Celata","Barbuta della Guardia","Cappello della Gilda","Cappello a punta del Collegio","Elmo del Tempio","Cappello di paglia","Tricorno del Porto","Cappuccio dell'Occhio","Elmo cornuto della Legione"],
+		"c": ["Corazza","Giaco","Tunica","Cotta di maglia","Tabarro della Guardia","Giubba della Gilda","Toga del Collegio","Sopravveste del Tempio","Gilet dei Campi","Giacca del Porto","Saio dell'Occhio","Usbergo della Legione"],
+		"s": ["Scudo","Brocchiere","Pavese","Scudo torre","Scudo rotondo","Scudo chiodato","Scudo araldico","Scudo draconico","Scudo di cristallo"]
+	},
+	"SLOTN": {
+		"w": "Spada",
+		"h": "Elmo",
+		"c": "Corazza",
+		"s": "Scudo"
+	},
+	"SN": {
+		"w": "Arma",
+		"h": "Elmo",
+		"c": "Corazza",
+		"s": "Scudo"
+	},
+	"UQ": {
+		"troll": ["w","Clava del Troll",4,0],
+		"faraone": ["h","Maschera del Faraone",0,60],
+		"drago_brina": ["s","Scudo di Brina",0,90],
+		"re_goblin": ["w","Mannaia di Grugnak",6,0],
+		"necromante": ["c","Veste di Velka",0,60],
+		"sfinge": ["h","Diadema della Sfinge",8,0],
+		"regina": ["w","Pungiglione Regale",12,0],
+		"ignis": ["c","Corazza Ardente",0,120],
+		"leviatano": ["s","Scaglia del Leviatano",0,150],
+		"lich": ["w","Falce di Malakar",20,0],
+		"quetzal48": ["w","Zanna di Quetzal",14,0],
+		"brunilde88": ["w","Martello delle Campane",24,0],
+		"ysolde88": ["h","Diadema della Luna Nera",0,140],
+		"orsolo88": ["c","Mantello d'Inchiostro",0,150],
+		"aldric88": ["s","Scudo di Eldora",0,190]
+	},
+	"UQA": {
+		"fuoco": {"s":"w","lo":12,"hi":24,"a":["Ardente","Ardente"],"e":"delle Braci","i":"🔥","d":{"$code":"UQA.fuoco.d"}},
+		"gelo": {"s":"w","lo":12,"hi":24,"a":["Gelido","Gelida"],"e":"dell'Inverno","i":"❄","d":{"$code":"UQA.gelo.d"}},
+		"fulmine": {"s":"w","lo":10,"hi":20,"a":["Folgorante","Folgorante"],"e":"della Tempesta","i":"⚡","d":{"$code":"UQA.fulmine.d"}},
+		"veleno": {"s":"w","lo":14,"hi":28,"a":["Velenoso","Velenosa"],"e":"della Vipera","i":"☠","d":{"$code":"UQA.veleno.d"}},
+		"vampiro": {"s":"w","lo":3,"hi":8,"a":["Sanguinario","Sanguinaria"],"e":"del Vampiro","i":"🩸","d":{"$code":"UQA.vampiro.d"}},
+		"feroce": {"s":"w","lo":15,"hi":40,"a":["Feroce","Feroce"],"e":"della Belva","i":"💥","d":{"$code":"UQA.feroce.d"}},
+		"precisa": {"s":"w","lo":3,"hi":8,"a":["Preciso","Precisa"],"e":"del Falco","i":"🎯","d":{"$code":"UQA.precisa.d"}},
+		"caccia": {"s":"w","lo":12,"hi":30,"a":["Implacabile","Implacabile"],"e":"del Cacciatore","i":"🏹","d":{"$code":"UQA.caccia.d"}},
+		"rapida": {"s":"w","lo":8,"hi":20,"a":["Rapido","Rapida"],"e":"del Vento","i":"💨","d":{"$code":"UQA.rapida.d"}},
+		"mietitura": {"s":"w","lo":3,"hi":7,"lv":1,"a":["Funesto","Funesta"],"e":"del Mietitore","i":"🌾","d":{"$code":"UQA.mietitura.d"}},
+		"saggia": {"s":"whcs","lo":5,"hi":12,"a":["Saggio","Saggia"],"e":"del Sapiente","i":"📖","d":{"$code":"UQA.saggia.d"}},
+		"avida": {"s":"whcs","lo":8,"hi":20,"a":["Dorato","Dorata"],"e":"del Mercante","i":"💰","d":{"$code":"UQA.avida.d"}},
+		"robusta": {"s":"hcs","lo":5,"hi":12,"lv":1,"a":["Robusto","Robusta"],"e":"della Quercia","i":"❤","d":{"$code":"UQA.robusta.d"}},
+		"spine": {"s":"hcs","lo":10,"hi":26,"a":["Spinoso","Spinosa"],"e":"dei Rovi","i":"🌵","d":{"$code":"UQA.spine.d"}},
+		"agile": {"s":"hcs","lo":3,"hi":7,"a":["Leggero","Leggera"],"e":"del Gatto","i":"🐈","d":{"$code":"UQA.agile.d"}},
+		"rigen": {"s":"hcs","lo":1,"hi":3,"lv":1,"a":["Vivo","Viva"],"e":"della Fonte","i":"🌿","d":{"$code":"UQA.rigen.d"}},
+		"alchimia": {"s":"hcs","lo":10,"hi":28,"a":["Alchemico","Alchemica"],"e":"dell'Alchimista","i":"🧪","d":{"$code":"UQA.alchimia.d"}},
+		"guardia": {"s":"hcs","lo":3,"hi":7,"a":["Saldo","Salda"],"e":"del Bastione","i":"🛡","d":{"$code":"UQA.guardia.d"}},
+		"fortuna": {"s":"hcs","lo":4,"hi":10,"a":["Fortunato","Fortunata"],"e":"della Buona Stella","i":"🍀","d":{"$code":"UQA.fortuna.d"}}
+	},
+	"UQB": {
+		"w": [["Spada",1],["Ascia",1],["Martello",0],["Lancia",1],["Pugnale",0],["Stocco",0],["Bastone",0],["Falce",1],["Mazza",1],["Daga",1],["Alabarda",1],["Tridente",0],["Scettro",0],["Mannaia",1],["Clava",1]],
+		"h": [["Elmo",0],["Celata",1],["Cappuccio",0],["Corona",1],["Maschera",1],["Diadema",0]],
+		"c": [["Corazza",1],["Giaco",0],["Tunica",1],["Cotta di maglia",1],["Veste",1],["Usbergo",0]],
+		"s": [["Scudo",0],["Brocchiere",0],["Pavese",0],["Rotella",1],["Targa",1]]
+	},
+	"UQCAP": {
+		"agile": 30,
+		"guardia": 35,
+		"vampiro": 15,
+		"precisa": 40,
+		"rapida": 45,
+		"fortuna": 40,
+		"spine": 60
+	},
+	"UQL1": [
+		["nelle fucine dei Picchi Gelidi"],
+		["da un fabbro senza nome del Porto"],
+		["nelle sale del Collegio Arcano"],
+		["sotto le dune di Khem"],
+		["tra le rovine di Aldoria Vecchia"],
+		["nella bottega di un mastro della Gilda"],
+		["in una caverna di cristallo"],
+		["sul fondo dell'Abisso Sommerso"],
+		["in un villaggio che oggi non esiste più"],
+		["nella Fucina Infernale"]
+	],
+	"UQL2": [
+		"prima che la Corona andasse in pezzi",
+		"in una notte di luna nera",
+		"durante il lungo assedio di Aldoria",
+		"quando il Re Aldric era ancora un ragazzo",
+		"nell'anno della grande siccità",
+		"il giorno in cui cadde Malakar",
+		"in un inverno che non finiva mai"
+	],
+	"UQL3": [
+		"Sul manico qualcuno ha inciso un nome, poi l'ha raschiato via.",
+		"Si racconta che non abbia mai mancato un colpo.",
+		"Odora ancora di fumo e di pioggia.",
+		"Chi lo porta sogna mari che non ha mai visto.",
+		"Pesa meno di quanto sembri, e più di quanto dovrebbe.",
+		"Due mercanti si sono rovinati per averlo.",
+		"Di notte manda un riflesso che non viene da nessuna luce.",
+		"Ha cambiato padrone sette volte, e nessuno è morto di vecchiaia.",
+		"Il fabbro che l'ha fatto non ne ha mai fatto un altro.",
+		"Un cantastorie del Porto giura di averlo visto in sogno."
+	],
+	"UQMAT": [
+		["Runico","Runica"],
+		["Cinereo","Cinerea"],
+		["Antico","Antica"],
+		["Spettrale","Spettrale"],
+		["Lunare","Lunare"],
+		["Stellato","Stellata"],
+		["Crepuscolare","Crepuscolare"],
+		["Brunito","Brunita"],
+		["Istoriato","Istoriata"],
+		["Ramato","Ramata"],
+		["Abissale","Abissale"],
+		["Solenne","Solenne"]
+	],
+	"UQP1": [
+		"Vel",
+		"Mor",
+		"Ast",
+		"Kael",
+		"Ith",
+		"Sar",
+		"Or",
+		"Lum",
+		"Drav",
+		"Nyx",
+		"Thal",
+		"Er",
+		"Zan",
+		"Cor",
+		"Vey",
+		"Aur",
+		"Gal",
+		"Sil"
+	],
+	"UQP2": [
+		"a",
+		"e",
+		"i",
+		"o",
+		"ae",
+		"ia",
+		"u",
+		""
+	],
+	"UQP3": [
+		"ris",
+		"dan",
+		"thil",
+		"gor",
+		"wyn",
+		"mir",
+		"vane",
+		"nar",
+		"kesh",
+		"lith",
+		"dor",
+		"rax",
+		"mund",
+		"sel"
+	],
+	"UQRP": [
+		0.5,
+		0.32,
+		0.14,
+		0.04
+	],
+	"UQSG": {
+		"eco": {"s":"w","n":"Eco","d":"ogni 5 colpi un'onda d'urto colpisce tutti i nemici vicini (60% dell'attacco)"},
+		"sete": {"s":"w","n":"Sete di sangue","d":"ogni nemico vinto ti restituisce l'8% della vita"},
+		"tempesta": {"s":"w","n":"Tempesta","d":"i colpi critici scatenano fulmini su due nemici vicini"},
+		"baluardo": {"s":"hcs","n":"Baluardo","d":"una volta ogni 90 s un colpo mortale ti lascia a 1 PV, e per 2 s non ti tocca niente"},
+		"pelle": {"s":"hcs","n":"Seconda pelle","d":"ogni 10 s il primo colpo che ricevi non ti fa niente"},
+		"fenice": {"s":"hcs","n":"Fenice","d":"sotto il 30% della vita ti curi di un quarto (una volta ogni 60 s)"}
+	},
+	"UQ_GV": 1
+}

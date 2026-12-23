@@ -1,0 +1,96 @@
+{
+	"A88C": [
+		"brunilde88",
+		"ysolde88",
+		"orsolo88"
+	],
+	"A88D": [
+		"fonderia88",
+		"giardini88",
+		"archivio88"
+	],
+	"A88P": {
+		"ent": [30,56],
+		"camp": [26,50],
+		"plaza": [30,30],
+		"vael": [30,23],
+		"fond": [7,31],
+		"giar": [52,31],
+		"arch": [19,14],
+		"pal": [39,14],
+		"re": [37,55]
+	},
+	"A88PR": {
+		"Ꞩ": {"$code":"A88PR.Ꞩ","$result":{"$model":"tabella/A88PR.Ꞩ"}},
+		"Ꞓ": {"$code":"A88PR.Ꞓ","$result":{"$model":"tabella/A88PR.Ꞓ"}},
+		"Ꞷ": {"$code":"A88PR.Ꞷ","$result":{"$model":"tabella/A88PR.Ꞷ"}},
+		"Ꞹ": {"$code":"A88PR.Ꞹ","$result":{"$model":"tabella/A88PR.Ꞹ"}},
+		"Ꞻ": {"$code":"A88PR.Ꞻ","$result":{"$model":"tabella/A88PR.Ꞻ"}},
+		"Ꞿ": {"$code":"A88PR.Ꞿ","$result":{"$model":"tabella/A88PR.Ꞿ"}},
+		"Ꞔ": {"$code":"A88PR.Ꞔ","$result":{"$model":"tabella/A88PR.Ꞔ"}},
+		"Ꞗ": {"$code":"A88PR.Ꞗ","$result":{"$model":"tabella/A88PR.Ꞗ"}},
+		"Ꟁ": {"$code":"A88PR.Ꟁ","$result":{"$model":"tabella/A88PR.Ꟁ"}},
+		"Ꟃ": {"$code":"A88PR.Ꟃ","$result":{"$model":"tabella/A88PR.Ꟃ"}},
+		"Ꞽ": {"$code":"A88PR.Ꞽ","$result":{"$model":"tabella/A88PR.Ꞽ"}},
+		"Ꞛ": {"$code":"A88PR.Ꞛ","$result":{"$model":"tabella/A88PR.Ꞛ"}},
+		"Ꞝ": {"$code":"A88PR.Ꞝ","$result":{"$model":"tabella/A88PR.Ꞝ"}},
+		"Ꞟ": {"$code":"A88PR.Ꞟ","$result":{"$model":"tabella/A88PR.Ꞟ"}}
+	},
+	"A88S": [
+		"Parla con Re Malakar nel castello",
+		"Scendi nelle prigioni del castello e parla con Aldric, il Re deposto",
+		"Scendi la scala nel pozzo della vecchia piazza, ad Aldoria Vecchia",
+		"Trova chi ha acceso il fuoco nella città sepolta",
+		"Cerca lo scriba che si sente di notte, nella piazza grande di Eldora",
+		"Libera i tre Custodi di Eldora",
+		"Entra nel Palazzo Sepolto e affronta Aldric il Primo",
+		"Torna da Re Malakar nel castello",
+		"Atto II completato: sei il Custode della Memoria"
+	],
+	"A88T": {
+		"0": ["Atto II · La città sepolta","Re Malakar","Campione, l'hai sentito anche tu, stanotte? La terra ha tremato tre volte, sempre alla stessa ora, ogni volta più forte. Nelle cantine del castello si sono aperte crepe che ieri non c'erano.\n\nStamattina mi hanno portato una notizia da Aldoria Vecchia: il pozzo prosciugato della vecchia piazza è crollato. Sotto, dove ci dovrebbe essere solo terra, c'è una scala. Gradini di pietra lavorata, consumati da passi di mille anni fa.\n\nCon il tuo aiuto ho chiuso l'Occhio, e pensavo che sotto Aldoria non ci fosse più niente da temere. Ma i re della mia famiglia hanno sempre saputo più di quello che dicevano. E uno di loro è ancora vivo, in fondo a queste prigioni.\n\nVa' da mio fratello Aldric. A me non parla da quando gli ho tolto la Corona. Forse a te risponderà."],
+		"1": ["Il Canto dei Re","Aldric, il Re deposto","Mi hai portato la luce del giorno sulla faccia, eroe. Non ci sono più abituato.\n\nVuoi sapere cosa c'è sotto il pozzo? Quando ero bambino mia madre mi cantava una ninna nanna che si tramanda ai figli dei re, e soltanto a loro. Nessuno ci ha mai fatto caso: sembrava una filastrocca.\n\n«Dorme sotto Aldoria Eldora la bella, / la città che il Primo Re chiuse con la sua stella. / Sei luci sul capo del re, sei luci sul trono, / la settima non ha colore e non ha padrone.»\n\nEldora. Non l'ho mai letta in nessun libro, in nessuna mappa. Il Primo Re ha fatto sparire il suo nome dal mondo, e il mondo l'ha dimenticata. Ma se la terra trema, forse Eldora si sta svegliando.\n\nScendi nel pozzo. E se laggiù trovi qualcosa del mio antenato... non perdonarlo troppo in fretta. Io non l'ho fatto con me stesso."],
+		"3": ["Una cartografa sotto terra","Oriana, la cartografa","Ehi! Non calpestare la mappa! ...Scusa. È che ci ho messo tre giorni a disegnarla. Sono Oriana, cartografa della Biblioteca di Aldoria. Quando il pozzo è crollato sono scesa per prima: qualcuno doveva pur misurarla, questa città.\n\nGuarda: strade, piazze, una fonderia a ovest, dei giardini pensili a est, un archivio enorme a nord-ovest, e a nord un palazzo con le porte sigillate. È grande quanto Aldoria. Forse di più. E nessuno sapeva che esistesse.\n\nMa c'è una cosa che non riesco a disegnare: quaggiù le statue hanno tutte il viso cancellato, e sulle lapidi mancano i nomi. Come se qualcuno li avesse raschiati via, uno per uno.\n\nE poi, di notte (be', quaggiù è sempre notte) sento qualcuno che scrive. Nella piazza grande, davanti alla scalinata dell'Archivio. Ci vai tu a vedere? Io ti tengo acceso il fuoco."],
+		"4": ["L'ultimo scriba","Vael, l'ultimo scriba","Tu... mi vedi. Sono mille anni che nessuno mi vede.\n\nMi chiamo Vael. Ero l'allievo del Custode dei Nomi, nell'Archivio di Eldora. Questa era la nostra città, la città degli scribi e dei costruttori. Noi credevamo che una cosa esista finché il suo nome resta scritto, e così scrivevamo tutto: ogni pietra, ogni bambino, ogni stella.\n\nUn giorno, nel Pozzo dei Nomi, in fondo all'Archivio, qualcuno scrisse un nome che non apparteneva al nostro mondo. E dal pozzo si aprì un occhio. Aveva fame di nomi: chi veniva guardato veniva dimenticato, e chi veniva dimenticato spariva.\n\nIl Prefetto della Guardia era un soldato venuto da fuori. Si chiamava Aldric. Fu lui a chiudere l'Occhio, con sette cuori di metallo e di luce. Ma perché il sigillo tenesse gli serviva qualcosa che l'Occhio non potesse trovare: una città senza nomi. Così cancellò i nostri, e ci seppellì. Poi costruì Aldoria sopra di noi, e si fece chiamare il Primo Re.\n\nTre di noi lo servirono fino alla fine, e sono ancora qui, legati al sigillo: Brunilde la Fonditrice, Ysolde, la Regina che nessuno ricorda, e il mio maestro Orsolo, il Custode dei Nomi. Da quando hai chiuso l'Occhio il sigillo si sta slegando, e loro si sono svegliati. È la loro rabbia che fa tremare Aldoria.\n\nLiberali, eroe. Non con l'odio: ricordando chi erano. Poi le porte del Palazzo si apriranno. E là dentro c'è lui."],
+		"7": ["Eldora ricordata","Re Malakar","Ho sentito le campane, Campione. Tutta Aldoria le ha sentite: venivano da sotto i nostri piedi, e non facevano paura.\n\nOriana mi ha portato il Registro di Eldora, intero. Centomila nomi. Domani in piazza cominceremo a inciderli sulle mura della città, e ogni famiglia di Aldoria ne adotterà uno. Mio fratello ha chiesto di essere il primo a lavorare la pietra. Gliel'ho concesso.\n\nIl Primo Re credeva che dimenticare proteggesse. Io credevo che proteggesse la paura, e Aldric il silenzio. Tu ci hai fatto vedere che l'unica cosa che protegge davvero è ricordare.\n\nPrendi questi doni. Da oggi il regno ti chiamerà Custode della Memoria. E guarda la tua Corona: lo Zaffiro è tornato intero."]
+	},
+	"A88WHO": [
+		"malakar_re",
+		"aldric_p",
+		null,
+		"oriana88",
+		"vael88",
+		null,
+		null,
+		"malakar_re"
+	],
+	"B88": {
+		"brunilde88": {"hi":"«Chi suona alla mia porta? Nessuno suona più, da mille anni.»","ph":"«Sei cuori per la sua corona e uno per la serratura. Li ho fusi con queste mani, e lui ha fuso me con la città!»","end":["Brunilde ricorda","Il martello mi cade di mano. Che strano: è la prima volta in mille anni che sento il silenzio, e non mi fa paura.\n\nAldric mi aveva promesso che la Fonderia sarebbe rimasta in piedi, che i miei apprendisti avrebbero rivisto il sole. Ho forgiato i sette cuori del sigillo credendogli. Poi le campane hanno suonato tutte insieme per l'ultima volta, e il cielo di pietra ci è caduto addosso.\n\nIl mio nome è Brunilde. Ricordalo tu, adesso. Io posso finalmente dormire."]},
+		"ysolde88": {"hi":"«Sei venuto a guardarmi? Tutti guardano. Nessuno ricorda.»","ph":"«Quale di noi è la Regina? Nemmeno io lo so più.»","ph2":"«Le radici mi tengono qui. Le radici sono l'unica cosa che non mi ha mai lasciata.»","end":["Ysolde ricorda","Ero del Consiglio di Eldora, la giardiniera della luna. Ho sposato il Prefetto perché la città e i suoi soldati smettessero di odiarsi. Lui mi amava, credo. Ma ha amato di più la sua paura.\n\nQuando ha deciso di seppellire Eldora gli ho chiesto di lasciarmi restare con la mia gente. Mi ha accontentata. È l'unica promessa che abbia mantenuto.\n\nAnche lassù, mi dicono, una regina è sparita in una notte di nebbia. Di' al re di sopra di ricordarla. Nessuna regina dovrebbe essere dimenticata due volte.\n\nIl mio nome è Ysolde."]},
+		"orsolo88": {"hi":"«Un nome! Sento un nome che cammina! Va cancellato, va cancellato...»","ph":"«Ogni nome che ho raschiato me lo porto dentro. Sono tutti qui, e urlano!»","end":["Orsolo ricorda","Fermo. Lasciami... lasciami cercare. Ce l'avevo, un nome. Il Prefetto mi ordinò di cancellare tutti quelli della città, uno per uno, perché l'Occhio non ci trovasse. Ho obbedito per anni. Alla fine ho cancellato anche il mio, per sbaglio, e non sono più riuscito a ritrovarlo.\n\nMa non li ho distrutti, sai. Li ho copiati tutti, di nascosto, nel Registro di Eldora: centomila nomi su pagine di zaffiro. Il Prefetto lo scoprì e spezzò il Registro in due. Metà è qui, nell'Archivio. L'altra metà la porta sulla fronte, nella sua corona di pietra.\n\nVael... il mio allievo. Digli che non l'ho dimenticato. Era l'unico nome che non sono mai riuscito a cancellare. E io... io ero Orsolo. Sì. Orsolo."]},
+		"aldric88": {"pre":["Il Re di Pietra","Aldric il Primo","Sei arrivato fin qui. Hai liberato la Fonditrice, la mia Regina e il vecchio scriba. E adesso vuoi riportare su i loro nomi, tutti, come si riporta su un secchio dal pozzo.\n\nTu non sai cosa ho visto. Ho visto un occhio grande come il cielo guardare una madre, e la madre dimenticare il nome di suo figlio, e il figlio sparire. Ho chiuso quell'occhio. Ho pagato con una città intera, e l'ho pagato io, ogni giorno, per mille anni, seduto su questa pietra.\n\nSe i nomi tornano, qualcosa là fuori li sentirà. Ci sono sempre altri occhi.\n\nIo sono il sigillo. E il sigillo non si apre."],"hi":"«Il sigillo non si apre.»","ph":"«La corona di pietra pesa. Ma l'ho portata da solo, per tutti voi!»","ph2":"«Chi mi tiene? Lasciatemi! Siete... siete i miei sudditi...»","help":"Vael: «Eroe, adesso! Lo tengono loro!»"}
+	},
+	"BOSS88": {
+		"$set": ["brunilde88","ysolde88","orsolo88","aldric88"]
+	},
+	"INS88": [
+		[30,45,"La pietra della fondazione","«Qui Eldora, città degli scribi e dei costruttori, fu fondata sopra la roccia viva. Ciò che è scritto resta.»"],
+		[13,35,"La pietra delle campane","«Una campana per ogni nato. Che la città sappia il tuo nome il giorno in cui arrivi.»"],
+		[24,30,"La pietra del Consiglio","«Tre siedono al Consiglio: chi fonde, chi coltiva, chi ricorda. Nessuno di loro è re. Eldora non ha re.»"],
+		[16,19,"La pietra del Pozzo","«È vietato scrivere nel Pozzo dei Nomi ciò che non si conosce. Una parola sconosciuta è una porta aperta.»"],
+		[36,38,"La pietra del Prefetto","«Al Prefetto Aldric e ai suoi soldati, venuti da oltre le montagne, Eldora concede pane, tetto e un nome.»\n\nSotto, graffiato con un chiodo: «E lui ce li ha tolti tutti.»"],
+		[20,43,"La pietra raschiata","«Qui riposano ———, ———, ——— e i loro figli ———.»\n\nI nomi sono stati raschiati via con cura, lettera per lettera. Chi l'ha fatto ha lasciato intatte solo le parole «qui riposano»."],
+		[44,44,"La pietra delle sette luci","«Sei luci per i sei regni del mondo, dicevano i padri. La settima non ha colore e non ha regno: chi la trova non la porta, ne è portato. Apre la porta di una realtà che gli occhi non sanno ancora guardare.»\n\nLa pietra è più antica delle altre, e la scritta è in una lingua che nemmeno gli scribi di Eldora usavano più."],
+		[47,24,"La pietra del giardino","«Ysolde del Consiglio piantò qui i fiori della luna, che si aprono solo al buio. \"Anche nel buio qualcosa cresce\", diceva.»"],
+		[8,25,"La pietra dell'ultimo giorno","«Le campane hanno suonato tutte insieme. Il Prefetto dice che è per salvarci. Mia figlia mi chiede perché il cielo di pietra scende. Non so cosa risponderle.»"],
+		[25,17,"La pietra dell'Archivio","«Centomila nomi in un solo libro. Se un giorno tutto sarà dimenticato, che resti almeno questo.» Firmato con una sola lettera: O."],
+		[35,18,"La pietra del Primo Re","«Aldric, Primo Re di Aldoria, chiuse l'Occhio e salvò il mondo.»\n\nSotto, più piccolo, con un'altra mano: «Il mondo, sì. Non noi.»"],
+		[33,26,"La pietra di Vael","«Ho scritto questa pietra mille volte. Ogni volta la polvere la cancella. Ogni volta la riscrivo. Mi chiamo Vael, e io esisto.»"]
+	],
+	"QA88": {
+		"malakar_re": [["Che cosa sai del Primo Re?","Quello che sanno tutti: fondò Aldoria, forgiò la Corona e chiuse l'Occhio. A scuola ci facevano imparare a memoria il suo nome. Strano, a pensarci adesso: è l'unico nome di quei tempi che ci sia rimasto.",0],["Perché la terra trema proprio adesso?","Il sigillo del Primo Re era fatto di due cose: i sette cuori e la città sepolta. Tu hai chiuso l'Occhio per sempre, e il sigillo non serve più. Quello che era legato si sta slegando. Non so se esserne felice o spaventato.",5],["Cosa farete di Eldora?","La terremo aperta. Oriana vuole fare una biblioteca nell'Archivio, e i fabbri di Aldoria vogliono riaccendere la Fonderia. Una città non muore finché qualcuno la abita.",8],["E vostro fratello?","Incide nomi dall'alba al tramonto. Ieri mi ha detto che ha cominciato da quelli dei bambini. Credo che sia il suo modo di bussare a una porta che una volta non ha aperto.",8]],
+		"aldric_p": [["Cosa vuol dire la ninna nanna?","Sei luci sul capo del re: i sei frammenti della Corona, è ovvio. Ma la settima... la settima non ha colore. Mia madre diceva che era una leggenda più vecchia del regno: una gemma che nessun re ha mai portato. Chi la trova vede quello che c'è dietro il mondo. Era una favola per farmi dormire. Credo.",1],["Sapevi di Eldora?","No. Lo giuro sulla mia vergogna, che è l'unica cosa che mi sia rimasta. Il Primo Re ha cancellato bene. Ha cancellato così bene che i suoi stessi figli hanno cantato il nome di Eldora per mille anni senza sapere cosa fosse.",2],["Il Primo Re era un uomo malvagio?","Era un uomo spaventato con un esercito in mano. È peggio, sai. Un malvagio sa quello che fa. Uno spaventato crede sempre di salvare qualcuno.",5],["Cosa farai adesso?","Incido nomi sulle mura. Uno per volta, lettera per lettera. La prima volta che ho sentito bussare non ho aperto. Adesso apro, ogni giorno, centomila volte.",8]],
+		"oriana88": [["Come sei arrivata quaggiù?","Con una corda, una lanterna e pochissimo buon senso. La bibliotecaria mi ha detto di aspettare la Guardia. La Guardia ha paura del buio. Io no: io ho paura delle mappe sbagliate.",3],["Cosa hai scoperto finora?","Che le strade di Eldora sono larghe il doppio delle nostre, che le case non hanno serrature e che in giro per la città ci sono dodici pietre con delle scritte. Le chiamo le Pietre della Memoria. Se le leggi tutte, raccontami cosa dicono: io l'eldoriano antico lo leggo a fatica.",3],["Le case non hanno serrature?","Nessuna. Neanche una. Ho controllato cento porte. A Eldora non si chiudeva niente a chiave: credo che ognuno sapesse il nome di tutti, e non si ruba a qualcuno di cui sai il nome.",4],["Hai paura del fantasma?","Di Vael? No. L'altra notte mi ha corretto un errore sulla mappa: avevo messo la Fonderia due strade troppo a sud. Ha una calligrafia bellissima. Per essere morto da mille anni, è molto preciso.",5],["Cosa farai quando sarà finita?","Disegnerò la mappa di Eldora com'era, con tutti i nomi delle strade. Vael me li sta dettando. Una città dimenticata è una mappa bianca, sai? E io odio le mappe bianche.",6],["Ho letto tutte le Pietre della Memoria","Davvero? Allora sei la prima persona in mille anni che conosce tutta la storia di Eldora. Le scrivo sul bordo della mappa, una per una. Così chi la guarderà saprà che qui non c'era una città vuota: c'era gente.",3,{"$code":"QA88.oriana88[5][3]"}]],
+		"vael88": [["Chi eri, prima?","Un ragazzo che copiava i nomi delle stelle. Avevo quindici anni quando la volta di pietra ci cadde addosso. Da allora scrivo, perché è l'unica cosa che so fare. Scrivo sulla polvere, e la polvere si cancella.",4],["Che cos'era l'Occhio, davvero?","Una fame che veniva da fuori dal mondo. Noi scrivevamo i nomi per tenere le cose al loro posto; lui li mangiava per farle sparire. Forse era soltanto un altro scriba, uno che cancellava invece di scrivere. Non l'abbiamo mai capito. Forse non c'era niente da capire.",4],["Che cos'è la gemma senza colore?","Ah, l'hai sentita anche tu, quella storia. Nell'Archivio c'era un rotolo più vecchio della città: diceva che sei luci tengono insieme il mondo, e che la settima apre la porta di una realtà che gli occhi non sanno ancora guardare. Più grande, più vera, dove le cose hanno ombra e peso. Il mio maestro diceva che è una leggenda. Ma il mio maestro diceva anche che i nomi non si perdono mai.",5],["Chi era Brunilde?","La donna più forte di Eldora. Suonava le campane per annunciare le nascite: una per ogni bambino, e la città rispondeva con il nome. Dopo aver fuso i sette cuori del Primo Re non le ha suonate più.",5,{"$code":"QA88.vael88[3][3]"}],["Chi era Ysolde?","La Regina che nessuno ricorda. Il Prefetto la amava, e proprio per questo non le ha mai chiesto cosa ne pensasse. Lei piantava fiori che si aprono solo al buio. Adesso capisco perché.",5,{"$code":"QA88.vael88[4][3]"}],["Il tuo maestro mi ha parlato di te","...Ha detto che non mi ha dimenticato? (Per la prima volta, Vael smette di scrivere.) Allora non ero io a tenerlo a mente, in tutti questi anni. Era lui a tenere a mente me.",5,{"$code":"QA88.vael88[5][3]"}],["E adesso, Vael?","Adesso detto a Oriana i nomi delle strade. Quando avrà finito la mappa credo che andrò a dormire anch'io. Non è triste: è come chiudere un libro che ha una bella fine.",8]]
+	}
+}

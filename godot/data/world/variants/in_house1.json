@@ -1,0 +1,9 @@
+{
+	"zone": "in_house1",
+	"states": [
+		{
+			"first": "forzieri-aperti",
+			"entities": {"removed":[0]}
+		}
+	]
+}

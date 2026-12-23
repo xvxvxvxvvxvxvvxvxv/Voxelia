@@ -1,0 +1,51 @@
+{
+	"key": "in_mar48",
+	"name": "Casa della Nonna Marea",
+	"size": 10,
+	"spawn": [
+		4,
+		5
+	],
+	"definition": {
+		"n": "Casa della Nonna Marea",
+		"out": "thal48",
+		"lay": ["##########","#B.S..pkk#","#........#","#.TT..n..#","#........#","#p......F#","####D#####"],
+		"np": [["marea48",6,3]],
+		"fl": "#9a7a5a",
+		"fl2": "#927254",
+		"wall": "#e8dcc4",
+		"int": 1,
+		"lv": 0,
+		"N": 10,
+		"bg": "#141820",
+		"mus": "inter"
+	},
+	"terrain": [
+		"1111111111",
+		"1606006661",
+		"1000000001",
+		"1066006001",
+		"1000000001",
+		"1600000061",
+		"1111011111",
+		"9999999999",
+		"9999999999",
+		"9999999999"
+	],
+	"decor": {
+		"B": [11],
+		"S": [13],
+		"p": [16,51],
+		"k": [17,18],
+		"T": [32,33],
+		"n": [36],
+		"F": [58]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":4.5,"py":6.5,"to":"thal48","st":"exit","n":"Esci: Thalassa · il regno oltre il mare","col":"#5fe0ff"},
+		{"k":"npc","nid":"marea48","n":"Nonna Marea","px":5.5,"py":2.5,"role":"","m":{"$model":"personaggio/marea48"}}
+	]
+}

@@ -17,3 +17,15 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Direct3D 12 su Windows**, come nei progetti nuovi di Godot 4.8.
 - **Il plugin Godot AI sta nel repository**: `project.godot` ne registra l'autoload, e senza la cartella una copia pulita si aprirebbe con un errore.
 - **Foto con la finestra fuori dallo schermo**: Godot disegna lo stesso e chi lavora al PC non viene disturbato.
+
+## Tappa 1 · Dati
+- **Si estrae dal gioco in esecuzione**, non dai sorgenti: molte tabelle vengono corrette all'avvio e da file successivi, e il valore giusto è quello che il giocatore vede.
+- **Data ferma (15 giugno 2026, ore 10), caso con seme fisso, niente Natale**: l'estrazione lanciata due volte dà gli stessi file, quindi una differenza è sempre un cambiamento vero.
+- **I JSON stanno in una cartella con `.gdignore`**: 17 MB che Godot non deve importare. Il gioco userà le risorse in `resources/`.
+- **I contenuti scritti dentro le funzioni non spariscono**: il campo resta con un segno (`$code`) e una riga nel rapporto. Se manca la spiegazione l'estrazione si ferma.
+- **Dungeon: algoritmo portato identico**, compreso l'ordine dei numeri casuali. Così lo stesso seme dà la stessa mappa dell'originale e le stanze a codice restano condivisibili. Una prova confronta 36 piani casella per casella e altri 180 con un'impronta.
+- **La generazione usa numeri a 64 bit**, mai `Vector2`: i 32 bit di `Vector2` bastano a cambiare un piano.
+- **Il generatore di riserva dell'originale non è stato portato**: in 8.640 piani provati non è mai entrato in funzione.
+- **I piani dei dungeon non cambiano più quando si torna indietro**: nell'originale falò e arredi dipendevano dalla scala da cui si arriva; qui vale sempre l'arrivo dall'alto.
+- **Le chiavi delle traduzioni dell'originale sono le frasi italiane** (`i18n/game.en.po`), quelle nuove hanno un nome: ricopiare 14.835 chiavi inventate non aggiungerebbe niente.
+- **Il lanciatore salta le cartelle di `tests/` con `.gdignore`**: contengono dati di confronto, non prove.

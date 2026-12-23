@@ -1,0 +1,19 @@
+{
+	"zones": 138,
+	"dungeons": 12,
+	"characters": 216,
+	"enemies": 113,
+	"bosses": 25,
+	"quests": 130,
+	"films": 55,
+	"scenes": 192,
+	"tracks": 112,
+	"weapons": 20,
+	"texts": 14835,
+	"tables": 602,
+	"models": 2314,
+	"blocks": 42869,
+	"entities": 1808,
+	"variants": 134,
+	"variant_states": 627
+}

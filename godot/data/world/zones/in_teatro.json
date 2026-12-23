@@ -1,0 +1,57 @@
+{
+	"key": "in_teatro",
+	"name": "Teatro dell'Opera",
+	"size": 16,
+	"spawn": [
+		7,
+		14
+	],
+	"definition": {
+		"lv": 0,
+		"N": 16,
+		"bg": "#141820",
+		"mus": "b_teatro",
+		"int": 1,
+		"n": "Teatro dell'Opera",
+		"out": "nord",
+		"lay": ["################","#SSSS......SSSS#","#..............#","#CCCCCC..CCCCCC#","#..............#","#.nnnn....nnnn.#","#..............#","#.nnnn....nnnn.#","#..............#","#.nnnn....nnnn.#","#..............#","#.nnnn....nnnn.#","#..............#","#p............p#","#..............#","#######D########"],
+		"np": [["impresario",7,4],["attore",6,2],["attrice",9,2],["nobile",3,6,{"n":"Spettatore annoiato"}]],
+		"fl": "#7a2a2a",
+		"fl2": "#702424",
+		"wall": "#e8dcc4"
+	},
+	"terrain": [
+		"1111111111111111",
+		"1666600000066661",
+		"1000000000000001",
+		"1666666006666661",
+		"1000000000000001",
+		"1066660000666601",
+		"1000000000000001",
+		"1066660000666601",
+		"1000000000000001",
+		"1066660000666601",
+		"1000000000000001",
+		"1066660000666601",
+		"1000000000000001",
+		"1600000000000061",
+		"1000000000000001",
+		"1111111011111111"
+	],
+	"decor": {
+		"S": [17,18,19,20,27,28,29,30],
+		"C": [49,50,51,52,53,54,57,58,59,60,61,62],
+		"n": [82,83,84,85,90,91,92,93,114,115,116,117,122,123,124,125,146,147,148,149,154,155,156,157,178,179,180,181,186,187,188,189],
+		"p": [209,222]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"po","px":7.5,"py":15.5,"to":"nord","st":"exit","n":"Esci: Aldoria Nord · Quartiere Nobile","col":"#5fe0ff"},
+		{"k":"npc","nid":"impresario","n":"Impresario Vittorio","px":7.5,"py":4.5,"role":"","m":{"$model":"personaggio/impresario@in_teatro"}},
+		{"k":"npc","nid":"attore","n":"Attore Fabio","px":6.5,"py":2.5,"role":"","m":{"$model":"personaggio/attore@in_teatro"}},
+		{"k":"npc","nid":"attrice","n":"Attrice Serena","px":9.5,"py":2.5,"role":"","m":{"$model":"personaggio/attrice"}},
+		{"k":"npc","nid":"nobile","n":"Spettatore annoiato","px":3.5,"py":6.5,"role":"","m":{"$model":"personaggio/nobile@in_teatro"}}
+	]
+}

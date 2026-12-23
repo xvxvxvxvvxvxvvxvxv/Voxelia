@@ -1,0 +1,268 @@
+{
+	"ALCAMP": [
+		"Campione! È un onore vederti per strada!",
+		"Guarda, mamma, è il Campione!",
+		"Grazie, Campione. Stanotte si dorme tranquilli.",
+		"Il Campione di Aldoria! Posso offrirti qualcosa?"
+	],
+	"ALDANXY": [
+		[25,26],
+		[20,55],
+		[40,55],
+		[46,55]
+	],
+	"ALLN": {
+		"remo": {"0":["Siediti, ragazzo. Le storie si ascoltano da seduti.","Ne ho viste tante, da questa panchina. Vuoi sentirne una?"],"3":["Ho raccontato bugie per vent'anni, e ci credevo. Lascia che te ne racconti una vera."],"4":["Il fiume se n'è andato e mi ha lasciato una storia nuova. Le storie, a volte, vengono a galla da sole."]},
+		"banditore": {"1":["Udite, udite! La Corona di Voxel è di nuovo intera! Sua Maestà Aldric regnerà per mille anni!","Per ordine del Re: coprifuoco al tramonto, e chi parla di Aldoria Vecchia va in cella!"],"2":["Udite, udite! Il Re Lich è caduto! Gloria al Campione di Aldoria!","Una statua per il Campione! Chi sa scolpire si presenti in piazza!"],"3":["Udite, udite! Aldric è deposto! Re Malakar siede sul trono!","Per ordine del Re: le cantine di Aldoria Vecchia si riaprono. Chi ha perso qualcuno, venga al memoriale."],"4":["Udite, udite! Cercasi muratori, carpentieri e scalpellini! Paga doppia per chi ricostruisce!","Per ordine del Re: i nomi di Eldora si incidono sulle mura. Nessun nome andrà perso, mai più."]},
+		"al_sop1": {"3":["Malakar bussava alle porte e gridava di correre. Io ho corso. Mia sorella no.","Vent'anni a sentirmi dire che era stato un incendio. Ora il mio nome è sul memoriale, accanto al suo."],"4":["Sono tornata a vivere nella mia vecchia via. Le case sono crepate, ma sono nostre."]},
+		"al_sop2": {"3":["Ero una guardia, quella notte. Quaranta lance. Ne siamo tornati dodici. Ho chiuso io il cancello.","Il Ciambellano ci pagava per stare zitti. Duecento monete al mese. Le ho date tutte al memoriale."],"4":["Adesso porto pietre per i muratori. È il lavoro più onesto che abbia mai fatto."]},
+		"al_sop3": {"3":["La Regina mi ha preso per mano nella nebbia e mi ha detto: «Corri verso le campane». Poi è tornata indietro per gli altri.","Avevo sei anni. Per tutti questi anni ho creduto di essermela sognata."],"4":["Ho portato una candela al memoriale ogni sera. Stasera ne porto una anche per Eldora."]},
+		"al_scriba1": {"4":["Mille anni sotto terra, e la prima cosa che vedo di Aldoria è un fiume senza acqua.","Ogni nome inciso su queste mura è una persona che torna. Vael piange ogni volta che ne legge uno."]},
+		"al_scriba2": {"4":["Da voi le case hanno le serrature. Strano. Da noi non servivano.","Il terremoto? Era il sigillo che si slegava. Le vostre case hanno pagato il prezzo della nostra libertà. Per questo aiutiamo a ricostruire."]},
+		"capomastro": {"4":["Quattro case mezze crollate, la torre delle mura rotta, crepe ovunque. Ma Aldoria si è rialzata da cose peggiori.","Calce, pietra e pazienza. In un mese questa via sarà più bella di prima."]},
+		"muratore": {"4":["Pietra su pietra. Non distrarmi, che la calce si asciuga.","Il Capomastro dice che finiamo prima della festa. Il Capomastro dice tante cose.","Sotto le macerie ho trovato un cucchiaio d'argento di Eldora. L'ho dato agli scribi."]},
+		"nino": {"0":["Il fiume è pieno di pesci, oggi. Ma da quando la Corona è rotta l'acqua sa di ferro."],"1":["L'acqua cala ogni giorno. Le barche toccano il fondo. Dicono che al castello abbiano chiuso le chiuse."],"3":["Fango e pesci morti. Trent'anni di pesca, e adesso pesco stivali."],"4":["Il fiume è asciutto. Adesso cerco cose nel fango: monete, cocci, e una volta un libro che nessuno sapeva leggere.","Non sono più un pescatore. Sono un cercatore. Suona meglio, no?"]},
+		"moreau": {"3":["Ora lo sanno tutti, cosa successe quella notte. Vent'anni a sentirmi dire che era stato un incendio.","L'uomo che bussava alle porte era Malakar. L'ho sempre saputo. Ora lo posso dire ad alta voce.","Dietro quel cancello non ci sono più solo i miei ricordi. C'è il memoriale, con il mio nome sopra."],"4":["Gli scribi di Eldora mi hanno chiesto il mio vero nome, per inciderlo sulle mura. Ci sto ancora pensando.","Aldoria Vecchia si sta ripopolando. Stanotte, per la prima volta, ho sentito ridere qualcuno di là dal muro."]}
+	},
+	"ALMANIF": [
+		[31,28],
+		[43,29],
+		[20,51],
+		[58,18]
+	],
+	"ALMOD": {
+		"stA": {"$code":"ALMOD.stA"},
+		"stM": {"$code":"ALMOD.stM"},
+		"stS": {"$code":"ALMOD.stS"},
+		"manifesto": {"$code":"ALMOD.manifesto"},
+		"fiori": {"$code":"ALMOD.fiori"},
+		"oro": {"$code":"ALMOD.oro"},
+		"palco": {"$code":"ALMOD.palco"},
+		"candele": {"$code":"ALMOD.candele"},
+		"occhio": {"$code":"ALMOD.occhio"},
+		"statua": {"$code":"ALMOD.statua"},
+		"memoriale": {"$code":"ALMOD.memoriale"},
+		"nomi": {"$code":"ALMOD.nomi"},
+		"impalcatura": {"$code":"ALMOD.impalcatura"},
+		"maceria": {"$code":"ALMOD.maceria"},
+		"carro": {"$code":"ALMOD.carro"},
+		"torre_rotta": {"$code":"ALMOD.torre_rotta"},
+		"crepa": {"$code":"ALMOD.crepa"},
+		"libro": {"$code":"ALMOD.libro"}
+	},
+	"ALNOMI": [
+		[28,1],
+		[29,1],
+		[31,1],
+		[32,1],
+		[57,1],
+		[58,1]
+	],
+	"ALNPC": [
+		"remo",
+		"banditore",
+		"al_sop1",
+		"al_sop2",
+		"al_sop3",
+		"al_scriba1",
+		"al_scriba2",
+		"capomastro",
+		"muratore",
+		"nino"
+	],
+	"ALORO": [
+		[29,29],
+		[42,29],
+		[29,42],
+		[42,42]
+	],
+	"ALRIF": [
+		{"$model":"tabella/ALRIF[0]"},
+		{"$model":"tabella/ALRIF[1]"},
+		{"$model":"tabella/ALRIF[2]"},
+		{"$model":"tabella/ALRIF[3]"},
+		{"$model":"tabella/ALRIF[4]"}
+	],
+	"ALST": [
+		{"ti":"La notte dell'incendio","tx":"Vent'anni fa il mago Malakar, il fratello del Re, si fece prendere dalla sete di potere. Una notte spezzò la Corona di Voxel per tenerne le gemme, e per coprire il suo delitto diede fuoco ad Aldoria Vecchia.\n\nIl nostro buon Re fece chiudere i cancelli perché il fuoco non arrivasse da noi. Da allora quel quartiere è murato, e il mago è diventato il Re Lich. Così mi hanno raccontato, e così ti racconto."},
+		{"ti":"La Corona di Voxel","tx":"Mille anni fa Aldric il Primo arrivò da oltre le montagne e fondò la nostra città. Fece una corona con sei gemme, una per ogni terra del regno, e la Corona tenne insieme tutto quanto per mille anni.\n\nOra è di nuovo intera, e il Re non se la toglie più, nemmeno per dormire. Dicono che gli occhi gli brillino, la notte. Io dico che è la luce delle gemme. Dev'essere la luce delle gemme."},
+		{"ti":"La caduta del Re Lich","tx":"Il Campione salì alla Cittadella sospesa sul Vuoto e affrontò il Re Lich. Il mago traditore cadde, e il regno fu salvo.\n\nStrano, però. Mia nipote, che fa la lavandaia al castello, dice che il Re non sorride da quel giorno. E che nelle cantine murate qualcosa continua a respirare. Ma la gente parla, parla sempre."},
+		{"ti":"La verità su Aldoria Vecchia","tx":"Ti devo delle scuse. Per vent'anni ho raccontato la storia sbagliata.\n\nNon ci fu nessun incendio. Sotto Aldoria Vecchia dormiva l'Occhio, e la Corona lo teneva chiuso. Malakar lo scoprì, supplicò il fratello di svuotare il quartiere, e fu deriso. La notte della nebbia corse di porta in porta a svegliarci. La Regina Elara scese per i bambini e non tornò. Aldric chiuse i cancelli con la gente dentro.\n\nMalakar spezzò la Corona per chiudere la bocca all'Occhio, e se ne prese la maledizione. Il mostro della storia era l'eroe. E il buon Re era il mostro."},
+		{"ti":"Il fiume che restituisce","tx":"Sotto di noi, per mille anni, c'era un'altra città: Eldora, dove ogni bambino aveva un nome e ogni nome una campana. Il Prefetto la seppellì per nasconderla all'Occhio, e noi le abbiamo camminato sopra senza saperlo.\n\nQuando il sigillo si è slegato la terra ha tremato, e mezza Aldoria si è crepata. E il fiume se n'è andato. Nino giura che nel fango c'è sepolto un libro che non viene da qui. Né da Eldora, né da nessun posto che conosciamo. Io, se fossi giovane, andrei a scavare. Con un piccone, s'intende."}
+	],
+	"ALSTEND": [
+		[33,10],
+		[38,13],
+		[33,25],
+		[38,27],
+		[33,45],
+		[38,47],
+		[33,58],
+		[38,60],
+		[15,33],
+		[19,38],
+		[52,33],
+		[57,38]
+	],
+	"DIL48": [
+		{"q":"Un ragazzino affamato ha rubato una mela al mercato e la fruttivendola lo tiene per un orecchio.","a":["Paga tu la mela e lascialo andare","g",-20],"b":["Consegnalo alle guardie","g",30]},
+		{"q":"Una vedova ti chiede aiuto per riparare il tetto prima della pioggia.","a":["Aiutala senza chiedere niente","p",1],"b":["Aiutala, ma fatti pagare","g",60]},
+		{"q":"Fuori dalle mura un goblin ferito chiede pietà: dice che il suo clan lo ha cacciato.","a":["Curalo e lascialo andare","p",-1],"b":["Finiscilo","x",60]},
+		{"q":"Un mercante ti offre a metà prezzo una spada che, sei quasi sicuro, è stata rubata.","a":["Rifiuta e avvisa il proprietario","g",50],"b":["Comprala per 120 monete","i",-120]},
+		{"q":"Un bambino ha perso il suo cane vicino al porto e piange sulla banchina.","a":["Cercalo insieme a lui","x",50],"b":["Non hai tempo: tira dritto","",0]},
+		{"q":"Due contadini litigano per l'acqua del pozzo e tutti e due ti chiedono di decidere.","a":["Dividi l'acqua in parti uguali","x",30],"b":["Dai ragione a chi ti paga","g",80]},
+		{"q":"Un vecchio soldato ubriaco ha rotto una finestra della taverna e non ha i soldi per ripagarla.","a":["Paga tu la finestra","g",-40],"b":["Lascia che lo arrestino","g",20]}
+	],
+	"DLINES": [
+		"Il re non sempre racconta la verità...",
+		"C'è qualcosa di oscuro sotto la città.",
+		"Qualcosa che voi... ██████... non potete comprendere."
+	],
+	"EPI48": {
+		"pace": "Anni dopo, nelle taverne di Aldoria si racconta di un eroe che vinse ogni battaglia e non uccise mai chi si arrendeva. I nemici di un tempo vivono in città, e i bambini non hanno più paura dei goblin. Il regno ti chiama «il Misericordioso».",
+		"spada": "Anni dopo, i nomi dei mostri che hai abbattuto sono incisi sulle mura della città, e nessun nemico osa più avvicinarsi ai confini. Il regno è sicuro, e un po' ti teme. Ti chiamano «la Spada di Aldoria».",
+		"equi": "Anni dopo, nessuno sa dire se tu fossi più buono o più duro: sapevi quando tendere la mano e quando sguainare la spada. Il regno ti chiama «il Custode dell'Equilibrio»."
+	},
+	"ERA": {
+		"west": {"n":"Selvaggio West","y":"Dusty Creek, 1878","z":"dim_west","w":{"n":"Revolver","mul":1,"cd":0.38,"r":6.5,"c":"#ffd84a"},"st":[{"t":"talk","npc":"sceriffo","ob":"Parla con lo Sceriffo Hank","tx":"Straniero, arrivi nel momento peggiore. La banda di Black Jack si è presa la città. Ripulisci la strada principale, poi affronta Jack davanti al saloon: non ha mai perso un duello.","ok":"Ci penso io"},{"t":"kill","ob":"Elimina i fuorilegge in città","sp":[["bandito_w",8]],"n":8},{"t":"duel","npc":"blackjack","ob":"Sfida Black Jack a duello davanti al saloon"},{"t":"choice","npc":"blackjack","ob":"Decidi il destino di Black Jack","q":"Black Jack è a terra, ferito. «Lasciami andare, straniero... o finisci il lavoro.» Che cosa fai?","o":[["Consegnalo allo Sceriffo","legge","La legge trionfa: la ferrovia arriva a Dusty Creek e la città prospera per un secolo.",1],["Lascialo andare","leggenda","Black Jack diventa una leggenda del West. Le sue storie si raccontano ancora oggi attorno ai fuochi.",0],["Prendi il suo posto alla guida della banda","fuorilegge","Diventi il nuovo capo dei fuorilegge: la ferrovia non arriverà mai e Dusty Creek diventa una città fantasma.",0]]}]},
+		"vit": {"n":"Londra Vittoriana","y":"Londra, 1888","z":"dim_vit","w":{"n":"Pistola a tamburo","mul":0.95,"cd":0.32,"r":6,"c":"#ffe8a0"},"st":[{"t":"talk","npc":"ispettore","ob":"Parla con l'Ispettore Graves","tx":"Qualcuno ha rubato l'Orologio del Tempo dal museo, e da quella notte la nebbia non si alza più. Cerca indizi nei vicoli: almeno cinque. Poi dimmi chi è il colpevole.","ok":"Comincio a indagare"},{"t":"clue","ob":"Trova 5 indizi nella nebbia","n":5,"cl":["Un guanto di gomma da laboratorio, macchiato di verde.","Una boccetta vuota: la sostanza dentro brilla ancora, verde fosforescente.","Un biglietto firmato con una sola lettera: «C.»","Un ingranaggio d'ottone, troppo preciso per un orologio comune.","Un lampionaio giura di aver visto un uomo alto con un cilindro nero e un camice da scienziato."]},{"t":"choice","npc":"ispettore","ob":"Accusa il colpevole davanti all'Ispettore","q":"Hai tre sospettati: il Dottor Corvus, scienziato; Lord Ashby, collezionista di orologi; il piccolo Pip, borseggiatore. Chi ha rubato l'Orologio del Tempo?","o":[["Il Dottor Corvus","giustizia","Avevi ragione: Corvus si smaschera e i suoi scagnozzi escono dalla nebbia!",1],["Lord Ashby","errore","Lord Ashby viene arrestato... ma dalla nebbia ride qualcuno. Il vero ladro è ancora libero, e attacca.",0],["Il borseggiatore Pip","errore","Pip finisce in prigione piangendo. Il vero ladro, intanto, scatena i suoi scagnozzi.",0]]},{"t":"kill","ob":"Sconfiggi il Dottor Corvus e i suoi scagnozzi","sp":[["corvus",1],["teppista",4]],"n":5}]},
+		"riv": {"n":"Rivoluzione","y":"Parigi, 1789","z":"dim_riv","w":{"n":"Moschetto","mul":1.9,"cd":0.95,"r":8,"c":"#ffffff"},"st":[{"t":"talk","npc":"marianne","ob":"Parla con Marianne alla barricata","tx":"Le guardie del re stanno arrivando per sgomberare il quartiere. Tieni la barricata con noi! Usa le casse come copertura: i loro moschetti sono lenti, ma fanno male.","ok":"Tengo la barricata"},{"t":"wave","ob":"Difendi la barricata","w":[[["guardia_reale",5]],[["guardia_reale",6],["granatiere",2]],[["guardia_reale",6],["granatiere",4]]]},{"t":"choice","npc":"valmont","ob":"Decidi la sorte del Conte di Valmont","q":"Il Conte di Valmont, che comandava le guardie, è vostro prigioniero. La folla urla. Marianne ti guarda: «Decidi tu.»","o":[["Risparmialo e fallo processare","clemenza","Il conte viene processato. La rivoluzione sceglie la legge invece della vendetta, e la Repubblica nasce più giusta.",1],["Consegnalo alla folla","terrore","La folla si prende la sua vendetta. Comincia una stagione di paura che segnerà la rivoluzione per sempre.",0]]}]},
+		"war": {"n":"Epoca delle Guerre","y":"Il fronte, 1917","z":"dim_war","w":{"n":"Fucile","mul":0.85,"cd":0.24,"r":8,"c":"#ffcc66"},"st":[{"t":"talk","npc":"sergente","ob":"Parla con il Sergente Rossi in trincea","tx":"Dobbiamo prendere la trincea nemica prima dell'alba. Avanza da una copertura all'altra: sacchi di sabbia, crateri, muri. Se resti allo scoperto sei morto.","ok":"Pronto ad avanzare"},{"t":"kill","ob":"Elimina i soldati nella terra di nessuno","sp":[["soldato",10]],"n":10},{"t":"kill","ob":"Distruggi i 3 nidi di mitragliatrice","sp":[["mitragliatrice",3]],"n":3,"fix":1},{"t":"choice","npc":"ferito","ob":"Decidi che cosa fare del soldato ferito","q":"Nella trincea conquistata trovi un soldato nemico ferito. Ha più o meno la tua età. Ti guarda in silenzio.","o":[["Curalo e portalo nelle retrovie","pietà","Il soldato sopravvive. Anni dopo scriverà un libro sulla pace che verrà letto in tutto il mondo.",1],["Lascialo dov'è e prosegui","ferro","Prosegui senza voltarti. La guerra continua, e nessuno ricorderà il suo nome.",0]]}]}
+	},
+	"ERAK": [
+		"west",
+		"vit",
+		"riv",
+		"war"
+	],
+	"KDBARCHE": [
+		[18,40,"#2a6ad8"],
+		[28,41,"#d8402a"],
+		[31,39,"#f0d040"],
+		[41,40,"#2aa87a"]
+	],
+	"KDEDI": [
+		[20.5,15.1],
+		[25.6,15.1],
+		[6.5,8.1]
+	],
+	"KDI": {
+		"sacco": {"z":"porto","x":24,"y":44,"look":"box","ti":"Il sacco nelle reti","tx":"Un sacco di tela grezza, ancora gonfio d'acqua, tirato su dalle reti dei pescatori. È legato con una cima da nave, stretta con un nodo che i marinai di Aldoria non usano. Dentro c'erano i resti di un uomo: le guardie li hanno già portati via. Era Gaspare, il cambiavalute del porto, quello che prestava soldi a strozzo."},
+		"toppa": {"z":"porto","x":23,"y":40,"look":"note","ti":"La toppa del drago","tx":"Impigliata nella corda c'è una toppa rotonda, rossa, cucita a mano: un drago nero che si arrotola su se stesso. Ad Andorra ne trovavano una in ogni sacco. È la sua firma: per questo Carlo lo chiama il Killer Dragon."},
+		"registro": {"z":"in_capitaneria","x":9,"y":4,"look":"registro","ti":"Il registro della capitaneria","tx":"«Notte del sacco: attracca la Sirena di Montalbo, da Andorra. Carico: ghiaccio e pesce. Riparte all'alba.» Accanto, a matita: «Un passeggero. Giaccone chiaro, toppa rossa sul petto. Non ha voluto dire il nome.»"},
+		"corda": {"z":"montalbo","x":23,"y":41,"look":"box","ti":"Le cime del molo","tx":"Sul molo di Montalbo le cime delle barche sono uguali a quella del sacco: stessa canapa, stesso nodo da marinaio. I pescatori dicono che qualcuno le compra a rotoli interi, e non ha nemmeno una barca."},
+		"fiori": {"z":"montalbo","x":20,"y":35,"look":"note","ti":"I fiori sul molo","tx":"Un mazzo di fiori tropicali legato a un palo, con un biglietto: «Grazie, Drago. Adesso dormiamo tranquilli.» Sotto ce ne sono altri, appassiti. Undici biglietti in tutto, uno per ogni sacco."},
+		"scatola": {"z":"in_teo","x":9,"y":2,"look":"box","ti":"La scatola di latta","tx":"Sotto il letto, una scatola di latta. Dentro ci sono undici toppe rosse con il drago nero, in fila, e un posto vuoto. Su ognuna, a penna, un nome. L'ultimo è Gaspare, il cambiavalute del Porto di Aldoria."},
+		"giacca": {"z":"in_teo","x":3,"y":6,"look":"note","ti":"Il giaccone chiaro","tx":"Appeso dietro la porta, un giaccone imbottito beige. Sul petto, il segno scolorito di una toppa tonda che non c'è più. In tasca, un rotolo di nastro e un biglietto: «la libreria»."},
+		"parete": {"z":"in_stanza","x":6,"y":2,"look":"note","ti":"La parete delle foto","tx":"Teli di plastica dappertutto, sul pavimento e sulle pareti. Un tavolo con le cinghie, un vassoio di strumenti in fila, una lampada bassa. Sulla parete, undici ritratti: l'usuraio, il trafficante, il giudice... Sotto ognuno, la lista dei suoi crimini. Il dodicesimo riquadro è vuoto."}
+	},
+	"KDLOOK": {
+		"registro": {"$model":"tabella/KDLOOK.registro"}
+	},
+	"KDP": {
+		"porto": ["sacco","toppa","registro"],
+		"montalbo": ["corda","fiori","marisol","teo"],
+		"in_teo": ["scatola","giacca"]
+	},
+	"KDPALM": [
+		[3,34],
+		[8,34],
+		[13,34],
+		[18,34],
+		[28,34],
+		[33,34],
+		[38,34],
+		[44,34]
+	],
+	"KDPANNI": [
+		[11.5,9],
+		[13.5,9],
+		[17.5,9],
+		[19.5,9],
+		[27.5,9],
+		[42.5,9],
+		[44.5,9],
+		[3.5,9],
+		[5.5,9],
+		[11.5,19],
+		[16.5,19],
+		[3.5,25.5]
+	],
+	"KDPL": {
+		"$model": "tabella/KDPL"
+	},
+	"KDR": {
+		"tavolo": {"$model":"filmato/attore_kdr0_kd_scoperto0"},
+		"vassoio": {"$model":"filmato/attore_kdr1_kd_scoperto0"},
+		"lampada": {"$model":"tabella/KDR.lampada"},
+		"foto": {"$model":"tabella/KDR.foto"},
+		"telo": {"$model":"tabella/KDR.telo"}
+	},
+	"KDRP": [
+		["tavolo",6,6],
+		["vassoio",8.3,6],
+		["lampada",6,6],
+		["foto",6,1.25],
+		["telo",1.15,3],
+		["telo",1.15,6],
+		["telo",1.15,9],
+		["telo",10.85,3],
+		["telo",10.85,6],
+		["telo",10.85,9]
+	],
+	"KDTEO": {
+		"marisol": "Il giaccone chiaro con la toppa rossa? È Teo, quello della scientifica. Un bravo ragazzo, gentile con tutti. Compra il ghiaccio ogni settimana, e i rotoli di plastica grandi, quelli da imballaggio. Dice che gli servono per il lavoro.",
+		"teo": "Teo Lanza, della scientifica di Andorra. Lavoro con l'Ispettore Carlo: lui cerca il Macellaio, io guardo i sacchi, le corde, i nodi. Sei qui per il caso? Allora ci rivedremo. Abito nella casa blu, in fondo alla via, se ti serve qualcosa."
+	},
+	"KDVOCE": [
+		"Sono vivo. Non so come, ma sono vivo.",
+		"Ad Andorra, a Montalbo, ho seguito le tracce del Killer Dragon fino alla casa blu. Era Teo, l'uomo della scientifica. Quello con la toppa rossa sul giaccone.",
+		"Ho provato a ucciderlo. Mi ha fatto svenire prima che potessi alzare la mia arma.",
+		"Mi sono svegliato legato al suo tavolo, avvolto nella plastica. Mi ha letto i miei crimini, uno per uno, come una sentenza. Poi la lama, e il buio.",
+		"E adesso sono qui, ad Aldoria, come se non fosse successo niente. Ma nella mia tasca c'è una toppa rotonda, rossa, con il drago. Lui sa dove trovarmi.",
+		"Devo dirlo a Carlo. Ma chi mi crederà?"
+	],
+	"LORE": {
+		"tana1": ["Diario di Malakar, I","Oggi mio fratello è stato incoronato. Io resterò il suo mago di corte. Ha giurato sulla Corona davanti al popolo. Non sa cosa c'è dentro."],
+		"tana2": ["Diario di Malakar, II","Nei libri proibiti della Biblioteca ho trovato tre parole in eldoriano: «turmsi lahig uoi». Il re nasconde ciò che sta sotto. Quale re? E che cosa?"],
+		"cripta1": ["Diario di Malakar, III","I morti non mentono. Ho parlato con loro nella Cripta. Mi hanno detto che la Corona non protegge il regno: tiene chiuso qualcosa."],
+		"cripta2": ["Diario di Malakar, IV","Velka è la mia allieva più dotata. Le ho insegnato a risvegliare le ossa: quando verrà il momento, mi serviranno guardiani che non possono morire."],
+		"piramide1": ["Diario di Malakar, V","La Sfinge mi ha posto il suo enigma: «Che cosa cresce quando lo nutri, e muore quando lo dimentichi?». Ho risposto: la paura. Mi ha guardato con pietà, e mi ha lasciato passare."],
+		"piramide2": ["Diario di Malakar, VI","Nei geroglifici di Khem è scritto che chi spezza la corona prende su di sé la sua maledizione. Lo so. Non mi spaventa."],
+		"cristallo1": ["Diario di Malakar, VII","Ho visto l'Occhio. Sotto le cantine di Aldoria Vecchia, oltre una porta di pietra. È fatto di tutti quelli che ha divorato. E ogni volta che Aldric indossa la Corona, si apre un poco."],
+		"cristallo2": ["Diario di Malakar, VIII","Ho supplicato mio fratello di svuotare il quartiere. Ha riso di me davanti al Consiglio. Elara mi ha creduto. Lui no."],
+		"fucina1": ["Diario di Malakar, IX","Ignis mi ha forgiato le catene. Gli ho detto che servivano a ferire un dio. In un certo senso, è vero."],
+		"fucina2": ["Diario di Malakar, X","La notte della nebbia l'Occhio si è svegliato. Sono sceso da solo e ho spezzato la Corona per chiudergli la bocca. Il suono è stato quello di mille vetri. Sopra di me, Aldric gridava il mio nome come quello di un traditore."],
+		"abisso1": ["Diario di Malakar, XI","Ho affidato i frammenti alle creature più terribili del regno, perché nessuno potesse riunirli. L'ultimo l'ho dato al Leviatano. Finché la Corona resta spezzata, l'Occhio dorme."],
+		"abisso2": ["Diario di Malakar, XII","La maledizione dell'Occhio è passata a me. La mia pelle è fredda, il cuore non batte più. Mi chiamano il Re Lich. Che lo facciano: meglio un mostro da odiare che una verità da temere."],
+		"cittadella1": ["Diario di Malakar, XIII","Mi sono chiuso nella Cittadella, sospeso sul Vuoto, lontano da tutti. Ogni giorno la maledizione mi prende un po' di più."],
+		"cittadella2": ["Diario di Malakar, XIV","Se stai leggendo queste pagine, Aldric ti ha mandato a uccidermi. Fallo, se devi. Ma prima cerca la verità ad Aldoria Vecchia. E non dare mai a mio fratello il settimo cuore."]
+	},
+	"SHT": {
+		"tana": "Il primo frammento pulsa di luce verde. Grugnak lo portava al collo come un trofeo, senza capire cosa fosse.",
+		"cripta": "Il frammento era incastonato nel bastone di Velka. Ancora adesso sussurra il nome di Malakar.",
+		"piramide": "La Sfinge lo teneva sotto la zampa. Sulla sua superficie è inciso un enigma che nessuno ha mai risolto.",
+		"cristallo": "Il frammento si è fuso con il cristallo della caverna. Brilla come una stella intrappolata nel ghiaccio.",
+		"fucina": "Ignis cercava di fonderlo per forgiare un'arma. Il frammento è ancora caldo al tatto.",
+		"abisso": "Il Leviatano lo aveva inghiottito. Odora di sale e di secoli."
+	},
+	"STN": [
+		"Deve ancora parlare con il Re",
+		"Cerca i frammenti della Corona",
+		"Ha tutti i frammenti",
+		"Affronta Malakar nella Cittadella",
+		"Ha sconfitto Malakar",
+		"Campione di Aldoria"
+	],
+	"STORY": {
+		"intro": "Eroe, ascoltami. Mio fratello Malakar era il mago di corte: studiava i libri proibiti, parlava con i morti. Una notte di nebbia ha ceduto al lato oscuro: ha infranto la Corona di Voxel, il cuore che tiene unito il regno, per prenderne il potere, e la maledizione lo ha trasformato nel Re Lich. I sei frammenti sono finiti nei luoghi più oscuri: la Tana dei Goblin, la Cripta Dimenticata, la Piramide di Khem, le Caverne di Cristallo, la Fucina Infernale e l'Abisso Sommerso. Dagli la caccia, eroe: fermalo e riportami i frammenti prima che sia troppo tardi. Quando la Corona sarà di nuovo intera, i mostri spariranno, i dungeon si spegneranno e Aldoria tornerà quella di un tempo.",
+		"forge": "I sei frammenti si uniscono tra le mani del Re in un lampo di luce. Aldric posa la Corona sul capo: per un attimo i suoi occhi brillano di una luce rossa, poi sorride. Nella sala del trono si apre un portale violaceo: la via per la Cittadella del Vuoto.",
+		"end": "Malakar è caduto. Il Re Aldric siede sul trono con la Corona intera: la sua voce riempie la sala come un tuono, la sua pelle sembra pietra.\n\n«Grazie a te Aldoria è al sicuro. Nessuno potrà più minacciarla.»\n\nTi nomina Campione di Aldoria e ti colma di doni: oro, armi forgiate per il Re e una scorta di pozioni.\n\nMa i dungeon continuano a rinascere, più oscuri a ogni ciclo. E la notte, sotto la città, qualcosa respira."
+	},
+	"STP": {
+		"pace": {"n":"Via della misericordia","i":"🕊","d":"I mercanti ti stimano: prezzi -10%. Gli alleati ti fanno doni più ricchi.","t":"il Misericordioso","c":"#2a7ab8"},
+		"spada": {"n":"Via della spada","i":"⚔","d":"Temprato dalle battaglie: vita massima +6%. Ma i mercanti ti temono: prezzi +10%.","t":"la Spada di Aldoria","c":"#c0392b"},
+		"equi": {"n":"Via dell'equilibrio","i":"⚖","d":"Né troppo buono né troppo duro: il regno non sa ancora che cosa aspettarsi da te.","t":"il Custode dell'Equilibrio","c":"#a8862a"}
+	},
+	"TRUTHT": "Malakar non ha distrutto Aldoria Vecchia: ha cercato di salvarla.\n\nSotto il quartiere dorme da mille anni l'Abominio, l'Occhio che Aldric il Primo chiuse nella pietra con sette cuori: sei nella Corona, uno nella serratura. La Corona intera nutre l'Occhio, e dà a chi la porta un potere quasi invincibile.\n\nMalakar lo scoprì e avvertì il fratello. Il Re rise di lui. La notte della nebbia l'Occhio si svegliò: Malakar scese da solo, spezzò la Corona per chiudergli la bocca e ne prese su di sé la maledizione. Diventò il Re Lich.\n\nIl Re Aldric, convinto che fosse stato il fratello, fece chiudere i cancelli con la gente ancora dentro, murò il quartiere e comprò il silenzio di chi sapeva.\n\nIl settimo cuore è ancora nascosto ad Aldoria Vecchia, dove la vecchia piazza beveva."
+}

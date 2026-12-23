@@ -1,0 +1,50 @@
+{
+	"key": "tav_camere",
+	"name": "Taverna · camere al piano di sopra",
+	"size": 12,
+	"spawn": [
+		2,
+		1
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Taverna · camere al piano di sopra",
+		"fl": "#8a6a42",
+		"fl2": "#82643e",
+		"wall": "#d8c8a8",
+		"np": [["viandante",2,6]],
+		"po": [[10,5,"in_tavern","Scala · taverna",{"st":"down"}]],
+		"lay": ["############","#B..#B..#B.#","#B..#B..#B.#","#...#...#..#","#..........#","#..........#","#..T....T..#","#..........#","#B.......bb#","#B.........#","#.........p#","############"],
+		"mus": "b_taverna"
+	},
+	"terrain": [
+		"111111111111",
+		"160016001601",
+		"160016001601",
+		"100010001001",
+		"100000000001",
+		"100000000001",
+		"100600006001",
+		"100000000001",
+		"160000000661",
+		"160000000001",
+		"100000000061",
+		"111111111111"
+	],
+	"decor": {
+		"B": [13,17,21,25,29,33,97,109],
+		"T": [75,80],
+		"b": [105,106],
+		"p": [130]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"viandante","n":"Viandante Osvaldo","px":2.5,"py":6.5,"role":"","m":{"$model":"entita/dil48@town"}},
+		{"k":"po","px":10.5,"py":5.5,"to":"in_tavern","st":"down","n":"Scala · taverna","col":"#5fe0ff","face":"e"}
+	]
+}

@@ -1,0 +1,46 @@
+{
+	"key": "in_house3",
+	"name": "Casa di Gerald",
+	"size": 8,
+	"spawn": [
+		2,
+		6
+	],
+	"definition": {
+		"lv": 0,
+		"N": 8,
+		"bg": "#141820",
+		"mus": "b_gerald",
+		"int": 1,
+		"n": "Casa di Gerald",
+		"fl": "#8a7252",
+		"fl2": "#826c4e",
+		"wall": "#d8c8a0",
+		"np": [["gerald",4,3]],
+		"lay": ["########","#SS..BB#","#......#","#.T....#","#......#","#k....c#","#......#","###D####"]
+	},
+	"terrain": [
+		"11111111",
+		"16600661",
+		"10000001",
+		"10600001",
+		"10000001",
+		"16000001",
+		"10000001",
+		"11101111"
+	],
+	"decor": {
+		"S": [9,10],
+		"B": [13,14],
+		"T": [26],
+		"k": [41]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":6.5,"py":5.5,"hc":"in_house3"},
+		{"k":"po","px":3.5,"py":7.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"gerald","n":"Vecchio Gerald","px":4.5,"py":3.5,"role":"","m":{"$model":"personaggio/gerald"}}
+	]
+}

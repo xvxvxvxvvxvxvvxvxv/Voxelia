@@ -1,0 +1,46 @@
+{
+	"key": "in_house2",
+	"name": "Casa abbandonata",
+	"size": 8,
+	"spawn": [
+		3,
+		6
+	],
+	"definition": {
+		"lv": 0,
+		"N": 8,
+		"bg": "#141820",
+		"mus": "b_abbandonata",
+		"int": 1,
+		"n": "Casa abbandonata",
+		"fl": "#7a6a52",
+		"fl2": "#72644e",
+		"wall": "#b8a890",
+		"np": [["gatto",5,5]],
+		"lay": ["########","#B..SSS#","#......#","#..TT..#","#..TT..#","#c.....#","#.....b#","####D###"]
+	},
+	"terrain": [
+		"11111111",
+		"16006661",
+		"10000001",
+		"10066001",
+		"10066001",
+		"10000001",
+		"10000061",
+		"11110111"
+	],
+	"decor": {
+		"B": [9],
+		"S": [12,13,14],
+		"T": [27,28,35,36],
+		"b": [54]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"ch","px":1.5,"py":5.5,"hc":"in_house2"},
+		{"k":"po","px":4.5,"py":7.5,"to":"town","st":"exit","n":"Esci: Aldoria","col":"#ffd84a"},
+		{"k":"npc","nid":"gatto","n":"Briciola","px":5.5,"py":5.5,"role":"cat","m":{"$model":"personaggio/gatto"}}
+	]
+}

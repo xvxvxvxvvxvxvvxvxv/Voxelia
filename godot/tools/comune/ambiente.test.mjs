@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readEnv, engineProblems, stripAnsi } from './ambiente.mjs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readEnv, engineProblems, stripAnsi, testGroups } from './ambiente.mjs';
 
 test('legge GODOT_BIN da un file .env anche con spazi e commenti', () => {
   const env = readEnv('# commento\nGODOT_BIN = C:/Giochi/Godot 4.8/godot.exe\n\nALTRO="x=y"\n');
@@ -22,4 +25,14 @@ test('un output pulito non ha problemi', () => {
 
 test('toglie i colori del terminale', () => {
   assert.equal(stripAnsi('\u001b[92m[ DONE ]\u001b[39m ok'), '[ DONE ] ok');
+});
+
+test('i gruppi di prove sono le cartelle che Godot vede: niente supporto, niente dati di confronto', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'voxelia-gruppi-'));
+  try {
+    for (const name of ['unit', 'scenes', 'support', 'data']) mkdirSync(join(dir, name));
+    writeFileSync(join(dir, 'data', '.gdignore'), '');
+    writeFileSync(join(dir, 'tests.tscn'), '');
+    assert.deepEqual(testGroups(dir), ['scenes', 'unit']);
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 });

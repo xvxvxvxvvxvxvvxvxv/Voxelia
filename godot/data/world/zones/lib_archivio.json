@@ -1,0 +1,52 @@
+{
+	"key": "lib_archivio",
+	"name": "Biblioteca · Archivio sotterraneo",
+	"size": 12,
+	"spawn": [
+		1,
+		2
+	],
+	"definition": {
+		"lv": 0,
+		"N": 12,
+		"bg": "#0e1018",
+		"int": 1,
+		"n": "Biblioteca · Archivio sotterraneo",
+		"fl": "#6a4a2a",
+		"fl2": "#624426",
+		"wall": "#a89a7a",
+		"np": [["nilo",5,8]],
+		"po": [[10,10,"in_library","Scala · biblioteca",{"st":"up"}]],
+		"lay": ["############","#SSS.SS.SSS#","#..........#","#.SS.SS.SS.#","#..........#","#.SS.SS.SS.#","#..........#","#..H....ċ..#","#..........#","#.ŝ......p.#","#..........#","############"],
+		"mus": "b_biblioteca"
+	},
+	"terrain": [
+		"111111111111",
+		"166606606661",
+		"100000000001",
+		"106606606601",
+		"100000000001",
+		"106606606601",
+		"100000000001",
+		"100600006001",
+		"100000000001",
+		"106000000601",
+		"100000000001",
+		"111111111111"
+	],
+	"decor": {
+		"S": [13,14,15,17,18,20,21,22,38,39,41,42,44,45,62,63,65,66,68,69],
+		"H": [87],
+		"ċ": [92],
+		"ŝ": [110],
+		"p": [117]
+	},
+	"path_under_decor": [],
+	"buildings": [],
+	"building_cells": {},
+	"entities": [
+		{"k":"npc","nid":"nilo","n":"Apprendista Nilo","px":5.5,"py":8.5,"role":"","m":{"$model":"personaggio/nilo"}},
+		{"k":"po","px":10.5,"py":10.5,"to":"in_library","st":"up","n":"Scala · biblioteca","col":"#5fe0ff","face":"s"},
+		{"k":"secret","sid":"e1","n":"","px":3.5,"py":9.5,"look":"book"}
+	]
+}

@@ -1,0 +1,446 @@
+{
+	"ABL": {
+		"carica": {"n":"Carica!","ic":"📯","cd":35,"d":"8 secondi: le tue truppe corrono e colpiscono più forte."},
+		"frecce": {"n":"Pioggia di frecce","ic":"🌧","cd":28,"d":"Una raffica di frecce sul gruppo nemico più numeroso nella corsia scelta."},
+		"rinforzi": {"n":"Rinforzi","ic":"🛡","cd":45,"d":"Una squadra di fanti gratis nella corsia scelta."}
+	},
+	"ANI47": {
+		"cane": {"n":"Cane","p":400,"c":["#a8743a","#6a4422","#f4e8d0"],"q":1,"fi":"oro","d":"Trova monete e, a volte, un oggetto"},
+		"gatto": {"n":"Gatto","p":400,"c":["#e0a050","#a86a2a","#ffffff"],"q":1,"fi":"pesce","d":"Ti porta i pesci"},
+		"volpe": {"n":"Volpe","p":700,"c":["#e0702a","#ffffff","#2a1a10"],"q":1,"fi":"ris","d":"Fiuta legna, pietra, ferro e rame"},
+		"coniglio": {"n":"Coniglio","p":500,"c":["#e8e0d8","#c8b8a8","#ff9aa8"],"q":2,"fi":"cibo","d":"Trova mele, grano e uova"},
+		"gufo": {"n":"Gufo","p":900,"c":["#8a6a4a","#d8c8a0","#ffd84a"],"q":3,"fi":"pot","d":"Ti porta pozioni (di più di notte)"},
+		"maialino": {"n":"Maialino","p":900,"c":["#f4a8b8","#e08898","#5a3a3a"],"q":1,"fi":"tartufo","d":"Scava tartufi: valgono tanto oro"},
+		"pinguino": {"n":"Pinguino","p":1100,"c":["#2a2a3a","#ffffff","#ffa82a"],"q":4,"fi":"mare","d":"Conchiglie, ghiaccio e qualche pesce"},
+		"draghetto": {"n":"Draghetto","p":3500,"c":["#4aa86a","#2a6a3a","#ffd84a"],"q":5,"fi":"gemma","d":"Trova gemme e pepite d'oro"}
+	},
+	"BACR": [
+		"legna",
+		"pietra",
+		"ferro",
+		"grano",
+		"mela",
+		"uova",
+		"rame",
+		"carbone",
+		"argilla",
+		"marmo",
+		"conchiglia",
+		"rosa"
+	],
+	"BATS": {
+		"guado": {"n":"Il Guado dei Salici","fac":"banditi","fn":"Banditi del Guado","diff":0.62,"pu":["fanti","arcieri"],"eu":["fanti","arcieri"],"ab":["carica"],"rw":[400,320],"ds":"Banditi che assaltano i carri dei mercanti. La battaglia per imparare."},
+		"ponte": {"n":"Il Ponte di Pietra","fac":"goblin","fn":"Orda dei Goblin","diff":0.8,"pu":["fanti","arcieri","lancieri"],"eu":["fanti","arcieri","lancieri"],"ab":["carica","frecce"],"rw":[700,560],"ds":"Un fiume taglia il campo: si passa solo sui tre ponti."},
+		"colle": {"n":"Il Colle dei Corvi","fac":"ossa","fn":"Legione delle Ossa","diff":0.95,"pu":["fanti","arcieri","lancieri","cavalieri"],"eu":["fanti","arcieri","lancieri","cavalieri"],"ab":["carica","frecce","rinforzi"],"rw":[1100,900],"ds":"I morti si rialzano tra le tombe. Arrivano i tuoi primi cavalieri."},
+		"forte": {"n":"L'assedio del Forte Nero","fac":"nero","fn":"Predoni del Forte Nero","diff":1.1,"tw":1.6,"pu":["fanti","arcieri","lancieri","cavalieri","catapulta"],"eu":["fanti","arcieri","lancieri","cavalieri"],"ab":["carica","frecce","rinforzi"],"rw":[1600,1300],"ds":"Torri robuste e una palizzata. Porta le catapulte!"},
+		"spade": {"n":"La Piana delle Spade","fac":"legione","fn":"Legione Nera","diff":1.2,"pu":["fanti","arcieri","lancieri","cavalieri","catapulta"],"eu":["fanti","arcieri","lancieri","cavalieri","catapulta"],"ab":["carica","frecce","rinforzi"],"rw":[3000,2500],"gen":1,"ds":"La battaglia finale. Il Generale Varg guida la Legione Nera."}
+	},
+	"CARDV": [
+		"A",
+		"2",
+		"3",
+		"4",
+		"5",
+		"6",
+		"7",
+		"8",
+		"9",
+		"10",
+		"J",
+		"Q",
+		"K"
+	],
+	"CAV46": [
+		{"k":"puledro","n":"Puledro","v":1.45,"p":300,"d":"Un cavallino giovane e vivace"},
+		{"k":"destriero","n":"Destriero","v":1.7,"p":1200,"d":"Forte, veloce e coraggioso"},
+		{"k":"corsiero","n":"Corsiero d'oro","v":2,"p":4000,"d":"Il più veloce del regno: corre come il vento"}
+	],
+	"CAVC": {
+		"baio": ["Baio","#8a5a32","#2a1a10"],
+		"morello": ["Morello","#2a2426","#120e0e"],
+		"grigio": ["Grigio","#c8c4c0","#8a8682"],
+		"pezzato": ["Pezzato","#e8e0d0","#4a3a2a"]
+	},
+	"CHOPD": 3,
+	"CHOPN": 5,
+	"CHOPW": 2,
+	"CLSM": {
+		"pesca": ["Mantello del mare","#3ae8e8"],
+		"colosseo": ["Mantello di fiamma","#ff8a1a"],
+		"dungeon": ["Mantello stellato","#7a4aff"],
+		"citta": ["Mantello d'avorio","#f4f0ff"]
+	},
+	"CLSM0": 7,
+	"CLSN": {
+		"pesca": {"i":"🎣","n":"Pesca","u":"kg"},
+		"colosseo": {"i":"⚔","n":"Colosseo","u":"vittorie"},
+		"dungeon": {"i":"🗝","n":"Dungeon","u":"dungeon"},
+		"citta": {"i":"🏰","n":"Città","u":"punti"}
+	},
+	"CLST": {
+		"pesca": ["Re della pesca","Pescatore d'argento","Pescatore di bronzo"],
+		"colosseo": ["Campione del Colosseo","Gladiatore d'argento","Gladiatore di bronzo"],
+		"dungeon": ["Signore dei dungeon","Esploratore d'argento","Esploratore di bronzo"],
+		"citta": ["Grande costruttore","Costruttore d'argento","Costruttore di bronzo"]
+	},
+	"CRTA": [
+		{"id":"lino","n":"Bardo Lino","lv":1,"d":"Gioca a caso, e canta mentre perde","min":0,"ln":["Una mano a carte? Se perdo ti dedico una ballata.","Hai vinto tu, ma la mia canzone sarà più bella!"]},
+		{"id":"gilda","n":"Oste Gilda","lv":2,"d":"Gioca sempre le carte più alte","min":0,"ln":["Al mio tavolo si paga da bere e si gioca sul serio.","Brava gente: chi vince offre il giro!"]},
+		{"id":"moreau","n":"Il Moreau","lv":3,"d":"Conosce gli elementi","min":15,"ln":["Le carte, come le persone, hanno sempre un punto debole.","Interessante. Molto interessante."]},
+		{"id":"lucrezio","n":"Conte Lucrezio","lv":4,"d":"Non sbaglia quasi mai","min":28,"ln":["Il Conte non perde. Il Conte, al massimo, concede.","Una rivincita. Subito. Pretendo una rivincita."]}
+	],
+	"CRTB": [
+		0,
+		50,
+		200,
+		1000
+	],
+	"CRTD": {
+		"f": [["recluta",1],["sguattero",1],["fornaio",2],["stefano",2],["mv_pane",3],["gemma",3],["cuoca",4],["guardia_porta",4],["gilda",5],["ryan",5],["gladiatore",6],["gladiatrice",6],["marcus",7],["ruggero",7],["maestro_armi",8],["kael",8],["borin",9],["generale",9]],
+		"a": [["pippo",1],["ubriaco",1],["rocco",2],["retaio",2],["nella",3],["ida",3],["nino",4],["gino",4],["ernesto",5],["cantastorie",5],["nostromo",6],["doganiere",6],["armatore",7],["anselmo",7],["baldo",8],["ferro",8],["lia",9],["ammiraglio",9]],
+		"n": [["tommaso",1],["lucia",1],["bruno_b",2],["lia_r",2],["marta",3],["elio",3],["mv_fiori",4],["mv_frutta",4],["giacomo",5],["rosa_f",5],["pietro",6],["ettore",6],["astronomo",7],["gerald",7],["mira",8],["giardiniere",8],["cacciatore",9],["ada",9]]
+	},
+	"CRTE": {
+		"f": {"i":"🔥","n":"Fuoco","c":"#e85a2a","bg":"#3a1a10"},
+		"a": {"i":"💧","n":"Acqua","c":"#3a8adc","bg":"#10223a"},
+		"n": {"i":"🌿","n":"Natura","c":"#4aa84a","bg":"#12301a"}
+	},
+	"CRTI": {
+		"recluta": {"e":"f","v":1},
+		"sguattero": {"e":"f","v":1},
+		"fornaio": {"e":"f","v":2},
+		"stefano": {"e":"f","v":2},
+		"mv_pane": {"e":"f","v":3},
+		"gemma": {"e":"f","v":3},
+		"cuoca": {"e":"f","v":4},
+		"guardia_porta": {"e":"f","v":4},
+		"gilda": {"e":"f","v":5},
+		"ryan": {"e":"f","v":5},
+		"gladiatore": {"e":"f","v":6},
+		"gladiatrice": {"e":"f","v":6},
+		"marcus": {"e":"f","v":7},
+		"ruggero": {"e":"f","v":7},
+		"maestro_armi": {"e":"f","v":8},
+		"kael": {"e":"f","v":8},
+		"borin": {"e":"f","v":9},
+		"generale": {"e":"f","v":9},
+		"pippo": {"e":"a","v":1},
+		"ubriaco": {"e":"a","v":1},
+		"rocco": {"e":"a","v":2},
+		"retaio": {"e":"a","v":2},
+		"nella": {"e":"a","v":3},
+		"ida": {"e":"a","v":3},
+		"nino": {"e":"a","v":4},
+		"gino": {"e":"a","v":4},
+		"ernesto": {"e":"a","v":5},
+		"cantastorie": {"e":"a","v":5},
+		"nostromo": {"e":"a","v":6},
+		"doganiere": {"e":"a","v":6},
+		"armatore": {"e":"a","v":7},
+		"anselmo": {"e":"a","v":7},
+		"baldo": {"e":"a","v":8},
+		"ferro": {"e":"a","v":8},
+		"lia": {"e":"a","v":9},
+		"ammiraglio": {"e":"a","v":9},
+		"tommaso": {"e":"n","v":1},
+		"lucia": {"e":"n","v":1},
+		"bruno_b": {"e":"n","v":2},
+		"lia_r": {"e":"n","v":2},
+		"marta": {"e":"n","v":3},
+		"elio": {"e":"n","v":3},
+		"mv_fiori": {"e":"n","v":4},
+		"mv_frutta": {"e":"n","v":4},
+		"giacomo": {"e":"n","v":5},
+		"rosa_f": {"e":"n","v":5},
+		"pietro": {"e":"n","v":6},
+		"ettore": {"e":"n","v":6},
+		"astronomo": {"e":"n","v":7},
+		"gerald": {"e":"n","v":7},
+		"mira": {"e":"n","v":8},
+		"giardiniere": {"e":"n","v":8},
+		"cacciatore": {"e":"n","v":9},
+		"ada": {"e":"n","v":9}
+	},
+	"CRTS": {
+		"re": {"s":"re","v":10,"i":"👑","c":"#d4af37","d":"Batte tutti, tranne il giullare"},
+		"attore": {"s":"giullare","v":1,"i":"🎭","c":"#e8c83a","d":"Il giullare: vince solo contro il 9 e il 10"},
+		"saggio": {"s":"arco","v":6,"i":"🌈","c":"#c83ae8","d":"Ha sempre l'elemento giusto (+3)"}
+	},
+	"EV46": {
+		"sp": {},
+		"ann": 0,
+		"T": {"drago":{"i":"🐉","n":"Un drago attacca"},"meteora":{"i":"☄","n":"Una meteora è caduta su"},"mercante":{"i":"🛒","n":"Un mercante raro è arrivato a"}}
+	},
+	"EV_DUR": 720000,
+	"EV_SLOT": 1800000,
+	"FACC": {
+		"banditi": {"tp":"#7a3a2a","lg":"#3a2a1a","hc":"#a83a1a","hk":"bandana","sk":"#e0ac69"},
+		"goblin": {"tp":"#5a4a2a","lg":"#3a3a1a","hc":"#7a6a3a","hk":"ears","sk":"#6aa04a","s":0.86},
+		"ossa": {"tp":"#d8d0b8","lg":"#c8c0a8","hc":"#6a5a4a","hk":"helmet","sk":"#e8e0c8","ey":"#e03a2a"},
+		"nero": {"tp":"#2a2a30","lg":"#1a1a20","hc":"#1a1a20","hk":"helmet","sk":"#c68642","pl":"#c0392b"},
+		"legione": {"tp":"#3a1a4a","lg":"#1a1020","hc":"#2a1030","hk":"horns","sk":"#d8b090","pl":"#d4af37"},
+		"aldoria": {"tp":"#2a5aa8","lg":"#33343c","hc":"#a8b0bc","hk":"helmet","sk":"#f1c27d","pl":"#2a5aa8"}
+	},
+	"FGR": {
+		"porto": {"n":"Porto di Aldoria"},
+		"mare_scogliera": {"n":"Scogliera dei Gabbiani","t":{"acciuga":25,"merluzzo":20,"dentice":16,"ricciola":12,"orata":10,"sgombro":10,"razza":6,"pesce_spada":3},"leg":"re_spada","q":"ste2"},
+		"mare_banco": {"n":"Banco dei Tonni","t":{"sgombro":20,"ricciola":18,"lampuga":16,"tonno":14,"acciuga":10,"pesce_spada":6,"verdesca":3},"leg":"tonno_rosso","q":"ste3"},
+		"mare_fossa": {"n":"Fossa Profonda","t":{"merluzzo":18,"cernia":18,"murena":16,"razza":12,"polpo":10,"pesce_lanterna":6,"verdesca":5},"leg":"murena_abissi","q":"ste4"},
+		"mare_grotta": {"n":"Grotta Marina","t":{"calamaro":18,"pesce_lanterna":16,"polpo":12,"murena":12,"dentice":10,"acciuga":10},"leg":"luna_argento","q":"ste5"},
+		"mare_naufragio": {"n":"Punta del Naufragio","t":{"cernia":20,"polpo":12,"murena":12,"stivale":10,"verdesca":8,"tonno":8,"merluzzo":10},"leg":"vecchio_testardo","q":"ste6"}
+	},
+	"FISHI": {
+		"sardina": {"id":"sardina","n":"Sardina","w":40,"p":6,"d":0.15,"r":0,"kg":[0.05,0.15],"c":"#9ab4c8","b":"#e8f0f4","l":0.34,"h":3.2},
+		"sgombro": {"id":"sgombro","n":"Sgombro","w":26,"p":10,"d":0.28,"r":0,"kg":[0.2,0.7],"c":"#3a7a8a","b":"#e0ecf0","st":"#1a3a4a","l":0.42,"h":3.6},
+		"orata": {"id":"orata","n":"Orata","w":16,"p":18,"d":0.42,"r":1,"kg":[0.4,1.8],"c":"#b8c0c8","b":"#f0f0f0","st":"#e8c040","l":0.44,"h":5},
+		"branzino": {"id":"branzino","n":"Branzino","w":10,"p":24,"d":0.5,"r":1,"kg":[0.5,3],"c":"#8a98a8","b":"#e8ecf0","l":0.52,"h":4.6},
+		"polpo": {"id":"polpo","n":"Polpo","w":6,"p":35,"d":0.6,"r":2,"kg":[0.8,4],"c":"#c8605a","sh":"octo","l":0.4,"h":5},
+		"calamaro": {"id":"calamaro","n":"Calamaro","w":8,"p":30,"d":0.55,"nt":1,"r":1,"kg":[0.3,1.5],"c":"#e8b0a0","sh":"squid","l":0.5,"h":3.5},
+		"pesce_spada": {"id":"pesce_spada","n":"Pesce spada","w":2.2,"p":95,"d":0.8,"r":3,"kg":[20,80],"c":"#3a5a7a","b":"#c8d4e0","sh":"sword","l":0.9,"h":6},
+		"trota_dorata": {"id":"trota_dorata","n":"Trota dorata","w":2,"p":150,"d":0.85,"nt":1,"r":3,"kg":[1,4],"c":"#e8b040","b":"#fff0c0","st":"#c87a20","l":0.5,"h":4.6,"gl":1},
+		"stivale": {"id":"stivale","n":"Stivale vecchio","w":4,"p":1,"d":0.05,"r":0,"kg":[0.4,0.9],"c":"#5a3a22","sh":"boot","l":0.3,"h":6},
+		"acciuga": {"id":"acciuga","n":"Acciuga","w":0,"p":5,"d":0.12,"sea":1,"r":0,"kg":[0.02,0.06],"c":"#a8c0d0","b":"#f0f6fa","l":0.28,"h":2.6},
+		"merluzzo": {"id":"merluzzo","n":"Merluzzo","w":0,"p":14,"d":0.3,"sea":1,"r":0,"kg":[0.8,4],"c":"#b0a080","b":"#efe8d8","l":0.6,"h":4.6},
+		"dentice": {"id":"dentice","n":"Dentice","w":0,"p":28,"d":0.42,"sea":1,"r":1,"kg":[1,6],"c":"#d08a8a","b":"#f8e0e0","l":0.56,"h":5.4},
+		"ricciola": {"id":"ricciola","n":"Ricciola","w":0,"p":40,"d":0.5,"sea":1,"r":1,"kg":[3,15],"c":"#7a8aa0","b":"#e8ecf0","st":"#e8d040","l":0.75,"h":5},
+		"lampuga": {"id":"lampuga","n":"Lampuga","w":0,"p":60,"d":0.58,"sea":1,"r":2,"kg":[4,18],"c":"#2ab07a","b":"#f0e040","l":0.8,"h":6,"fn":"#2a7ad8"},
+		"razza": {"id":"razza","n":"Razza","w":0,"p":55,"d":0.5,"sea":1,"r":2,"kg":[2,10],"c":"#7a6a5a","sh":"flat","l":0.6,"h":1.6},
+		"cernia": {"id":"cernia","n":"Cernia","w":0,"p":75,"d":0.62,"sea":1,"r":2,"kg":[5,25],"c":"#7a5a3a","b":"#c8a878","sh":"grouper","l":0.8,"h":7},
+		"tonno": {"id":"tonno","n":"Tonno","w":0,"p":90,"d":0.66,"sea":1,"r":2,"kg":[15,90],"c":"#23345e","b":"#d8dce8","fn":"#e8c040","l":1,"h":7.5},
+		"murena": {"id":"murena","n":"Murena","w":0,"p":70,"d":0.6,"sea":1,"r":2,"kg":[1,6],"c":"#6a7a3a","sh":"eel","st":"#e8e080","l":0.9,"h":3},
+		"pesce_lanterna": {"id":"pesce_lanterna","n":"Pesce lanterna","w":0,"p":140,"d":0.7,"sea":1,"r":3,"kg":[0.3,1.2],"c":"#2a3450","sh":"lantern","l":0.42,"h":4.6,"gl":1},
+		"verdesca": {"id":"verdesca","n":"Verdesca","w":0,"p":180,"d":0.8,"sea":1,"r":3,"kg":[20,60],"c":"#3a5a8a","b":"#e8ecf0","sh":"shark","l":1.3,"h":6.5},
+		"re_spada": {"id":"re_spada","n":"Re Spada","w":0,"p":1200,"d":0.92,"sea":1,"r":4,"leg":1,"kg":[120,300],"c":"#c8a440","b":"#fff4c8","sh":"sword","l":1.5,"h":7.5,"gl":1,"fn":"#ffd84a"},
+		"tonno_rosso": {"id":"tonno_rosso","n":"Tonno Rosso Gigante","w":0,"p":1500,"d":0.94,"sea":1,"r":4,"leg":1,"kg":[250,600],"c":"#8a1a2a","b":"#f0d8d8","fn":"#ffd84a","l":1.7,"h":11},
+		"murena_abissi": {"id":"murena_abissi","n":"Murena degli Abissi","w":0,"p":1400,"d":0.95,"sea":1,"r":4,"leg":1,"kg":[30,80],"c":"#2a1a3a","sh":"eel","st":"#c46bff","l":1.6,"h":4.6,"gl":1},
+		"luna_argento": {"id":"luna_argento","n":"Luna d'Argento","w":0,"p":1800,"d":0.95,"sea":1,"r":4,"leg":1,"kg":[200,900],"c":"#d8e4f0","b":"#ffffff","sh":"sun","l":1,"h":7,"gl":1},
+		"vecchio_testardo": {"id":"vecchio_testardo","n":"Il Vecchio Testardo","w":0,"p":3000,"d":0.98,"sea":1,"r":4,"leg":1,"kg":[300,500],"c":"#4a3a2a","b":"#a88a5a","sh":"grouper","l":1.8,"h":13,"old":1}
+	},
+	"FISHT": [
+		{"id":"sardina","n":"Sardina","w":40,"p":6,"d":0.15,"r":0,"kg":[0.05,0.15],"c":"#9ab4c8","b":"#e8f0f4","l":0.34,"h":3.2},
+		{"id":"sgombro","n":"Sgombro","w":26,"p":10,"d":0.28,"r":0,"kg":[0.2,0.7],"c":"#3a7a8a","b":"#e0ecf0","st":"#1a3a4a","l":0.42,"h":3.6},
+		{"id":"orata","n":"Orata","w":16,"p":18,"d":0.42,"r":1,"kg":[0.4,1.8],"c":"#b8c0c8","b":"#f0f0f0","st":"#e8c040","l":0.44,"h":5},
+		{"id":"branzino","n":"Branzino","w":10,"p":24,"d":0.5,"r":1,"kg":[0.5,3],"c":"#8a98a8","b":"#e8ecf0","l":0.52,"h":4.6},
+		{"id":"polpo","n":"Polpo","w":6,"p":35,"d":0.6,"r":2,"kg":[0.8,4],"c":"#c8605a","sh":"octo","l":0.4,"h":5},
+		{"id":"calamaro","n":"Calamaro","w":8,"p":30,"d":0.55,"nt":1,"r":1,"kg":[0.3,1.5],"c":"#e8b0a0","sh":"squid","l":0.5,"h":3.5},
+		{"id":"pesce_spada","n":"Pesce spada","w":2.2,"p":95,"d":0.8,"r":3,"kg":[20,80],"c":"#3a5a7a","b":"#c8d4e0","sh":"sword","l":0.9,"h":6},
+		{"id":"trota_dorata","n":"Trota dorata","w":2,"p":150,"d":0.85,"nt":1,"r":3,"kg":[1,4],"c":"#e8b040","b":"#fff0c0","st":"#c87a20","l":0.5,"h":4.6,"gl":1},
+		{"id":"stivale","n":"Stivale vecchio","w":4,"p":1,"d":0.05,"r":0,"kg":[0.4,0.9],"c":"#5a3a22","sh":"boot","l":0.3,"h":6},
+		{"id":"acciuga","n":"Acciuga","w":0,"p":5,"d":0.12,"sea":1,"r":0,"kg":[0.02,0.06],"c":"#a8c0d0","b":"#f0f6fa","l":0.28,"h":2.6},
+		{"id":"merluzzo","n":"Merluzzo","w":0,"p":14,"d":0.3,"sea":1,"r":0,"kg":[0.8,4],"c":"#b0a080","b":"#efe8d8","l":0.6,"h":4.6},
+		{"id":"dentice","n":"Dentice","w":0,"p":28,"d":0.42,"sea":1,"r":1,"kg":[1,6],"c":"#d08a8a","b":"#f8e0e0","l":0.56,"h":5.4},
+		{"id":"ricciola","n":"Ricciola","w":0,"p":40,"d":0.5,"sea":1,"r":1,"kg":[3,15],"c":"#7a8aa0","b":"#e8ecf0","st":"#e8d040","l":0.75,"h":5},
+		{"id":"lampuga","n":"Lampuga","w":0,"p":60,"d":0.58,"sea":1,"r":2,"kg":[4,18],"c":"#2ab07a","b":"#f0e040","l":0.8,"h":6,"fn":"#2a7ad8"},
+		{"id":"razza","n":"Razza","w":0,"p":55,"d":0.5,"sea":1,"r":2,"kg":[2,10],"c":"#7a6a5a","sh":"flat","l":0.6,"h":1.6},
+		{"id":"cernia","n":"Cernia","w":0,"p":75,"d":0.62,"sea":1,"r":2,"kg":[5,25],"c":"#7a5a3a","b":"#c8a878","sh":"grouper","l":0.8,"h":7},
+		{"id":"tonno","n":"Tonno","w":0,"p":90,"d":0.66,"sea":1,"r":2,"kg":[15,90],"c":"#23345e","b":"#d8dce8","fn":"#e8c040","l":1,"h":7.5},
+		{"id":"murena","n":"Murena","w":0,"p":70,"d":0.6,"sea":1,"r":2,"kg":[1,6],"c":"#6a7a3a","sh":"eel","st":"#e8e080","l":0.9,"h":3},
+		{"id":"pesce_lanterna","n":"Pesce lanterna","w":0,"p":140,"d":0.7,"sea":1,"r":3,"kg":[0.3,1.2],"c":"#2a3450","sh":"lantern","l":0.42,"h":4.6,"gl":1},
+		{"id":"verdesca","n":"Verdesca","w":0,"p":180,"d":0.8,"sea":1,"r":3,"kg":[20,60],"c":"#3a5a8a","b":"#e8ecf0","sh":"shark","l":1.3,"h":6.5},
+		{"id":"re_spada","n":"Re Spada","w":0,"p":1200,"d":0.92,"sea":1,"r":4,"leg":1,"kg":[120,300],"c":"#c8a440","b":"#fff4c8","sh":"sword","l":1.5,"h":7.5,"gl":1,"fn":"#ffd84a"},
+		{"id":"tonno_rosso","n":"Tonno Rosso Gigante","w":0,"p":1500,"d":0.94,"sea":1,"r":4,"leg":1,"kg":[250,600],"c":"#8a1a2a","b":"#f0d8d8","fn":"#ffd84a","l":1.7,"h":11},
+		{"id":"murena_abissi","n":"Murena degli Abissi","w":0,"p":1400,"d":0.95,"sea":1,"r":4,"leg":1,"kg":[30,80],"c":"#2a1a3a","sh":"eel","st":"#c46bff","l":1.6,"h":4.6,"gl":1},
+		{"id":"luna_argento","n":"Luna d'Argento","w":0,"p":1800,"d":0.95,"sea":1,"r":4,"leg":1,"kg":[200,900],"c":"#d8e4f0","b":"#ffffff","sh":"sun","l":1,"h":7,"gl":1},
+		{"id":"vecchio_testardo","n":"Il Vecchio Testardo","w":0,"p":3000,"d":0.98,"sea":1,"r":4,"leg":1,"kg":[300,500],"c":"#4a3a2a","b":"#a88a5a","sh":"grouper","l":1.8,"h":13,"old":1}
+	],
+	"FRC": [
+		"#c8ccd4",
+		"#5ad65a",
+		"#4aa3ff",
+		"#b866ff",
+		"#ffae2b"
+	],
+	"FRN": [
+		"Comune",
+		"Non comune",
+		"Raro",
+		"Epico",
+		"Leggendario"
+	],
+	"FTFIL": {
+		"": ["Naturale",""],
+		"seppia": ["Seppia","sepia(.85) contrast(1.05)"],
+		"bn": ["Bianco e nero","grayscale(1) contrast(1.15)"],
+		"vivido": ["Vivido","saturate(1.6) contrast(1.1)"],
+		"sogno": ["Sogno","saturate(1.3) brightness(1.12) blur(.6px) hue-rotate(-12deg)"],
+		"notte": ["Notte","brightness(.7) saturate(.7) hue-rotate(180deg) sepia(.2) hue-rotate(160deg)"],
+		"tramonto": ["Tramonto","sepia(.35) saturate(1.5) hue-rotate(-18deg) brightness(1.05)"]
+	},
+	"FTPOSE": {
+		"": "Nessuna",
+		"saluto": "👋 Saluto",
+		"vittoria": "🙌 Vittoria",
+		"pensa": "🤔 Pensieroso",
+		"seduto": "🪑 Seduto",
+		"inchino": "🙇 Inchino",
+		"salto": "🤸 Salto"
+	},
+	"FX73": {
+		"sardina": {"r":0,"kg":[0.05,0.15],"c":"#9ab4c8","b":"#e8f0f4","l":0.34,"h":3.2},
+		"sgombro": {"r":0,"kg":[0.2,0.7],"c":"#3a7a8a","b":"#e0ecf0","st":"#1a3a4a","l":0.42,"h":3.6},
+		"orata": {"r":1,"kg":[0.4,1.8],"c":"#b8c0c8","b":"#f0f0f0","st":"#e8c040","l":0.44,"h":5},
+		"branzino": {"r":1,"kg":[0.5,3],"c":"#8a98a8","b":"#e8ecf0","l":0.52,"h":4.6},
+		"polpo": {"r":2,"kg":[0.8,4],"c":"#c8605a","sh":"octo","l":0.4,"h":5},
+		"calamaro": {"r":1,"kg":[0.3,1.5],"c":"#e8b0a0","sh":"squid","l":0.5,"h":3.5},
+		"pesce_spada": {"r":3,"kg":[20,80],"c":"#3a5a7a","b":"#c8d4e0","sh":"sword","l":0.9,"h":6},
+		"trota_dorata": {"r":3,"kg":[1,4],"c":"#e8b040","b":"#fff0c0","st":"#c87a20","l":0.5,"h":4.6,"gl":1},
+		"stivale": {"r":0,"kg":[0.4,0.9],"c":"#5a3a22","sh":"boot","l":0.3,"h":6}
+	},
+	"MSRC47": [
+		{"id":"pane","m":"c","lv":1,"a":"r:grano","b":"r:uova","na":1,"nb":1,"n":"Pane dolce","fx":"vita","d":"Vita massima +15% e cura subito il 30%"},
+		{"id":"torta","m":"c","lv":1,"a":"r:grano","b":"r:mela","na":1,"nb":1,"n":"Torta di mele","fx":"forza","d":"Attacco +25%"},
+		{"id":"zuppa","m":"c","lv":2,"a":"r:grano","b":"f:sardina","na":1,"nb":1,"n":"Zuppa del pescatore","fx":"rigenera","d":"Rigenera l'1,5% della vita al secondo"},
+		{"id":"frittata","m":"c","lv":3,"a":"r:uova","b":"f:polpo","na":2,"nb":1,"n":"Frittata di mare","fx":"difesa","d":"Difesa +25%"},
+		{"id":"orata","m":"c","lv":4,"a":"r:mela","b":"f:orata","na":1,"nb":1,"n":"Orata alle mele","fx":"xp","d":"Esperienza +25%"},
+		{"id":"banchetto","m":"c","lv":6,"a":"r:uova","b":"r:mela","na":2,"nb":2,"n":"Banchetto del cavaliere","fx":"tutto","d":"Attacco e difesa +25%, vita massima +10%"},
+		{"id":"sidro","m":"c","lv":1,"a":"r:lunare","b":"r:mela","na":1,"nb":1,"n":"Sidro di luna","fx":"oro","d":"Oro dai nemici +30%","sec":1},
+		{"id":"pozrosa","m":"a","lv":1,"a":"r:rosa","b":"r:mela","na":1,"nb":1,"n":"Pozioni di rosa","fx":"pozioni","v":3,"d":"Tre pozioni curative"},
+		{"id":"sigillo","m":"a","lv":2,"a":"r:lunare","b":"r:rosa","na":1,"nb":1,"n":"Sigilli di doma","fx":"sigilli","v":2,"d":"Due Sigilli per domare i mostri"},
+		{"id":"vigore","m":"a","lv":3,"a":"r:conchiglia","b":"r:rosa","na":2,"nb":1,"n":"Elisir di vigore","fx":"rigenera","d":"Elisir: rigenera la vita"},
+		{"id":"ritorno","m":"a","lv":4,"a":"r:ghiaccio","b":"r:lunare","na":1,"nb":1,"n":"Pietra del ritorno","fx":"ritorno","d":"Ti riporta subito ad Aldoria (o alla tua città)"},
+		{"id":"fortuna","m":"a","lv":5,"a":"r:scarab","b":"r:rosa","na":2,"nb":1,"n":"Elisir della fortuna","fx":"oro","d":"Elisir: oro dai nemici +30%"},
+		{"id":"saggio","m":"a","lv":7,"a":"r:gemma","b":"r:lunare","na":1,"nb":2,"n":"Essenza del saggio","fx":"xp2","d":"Elisir: esperienza +50%"},
+		{"id":"arcobaleno","m":"a","lv":1,"a":"r:conchiglia","b":"r:scarab","na":1,"nb":1,"n":"Pozione dell'arcobaleno","fx":"pozioni","v":6,"d":"Sei pozioni in un colpo solo","sec":1},
+		{"id":"lama","m":"f","lv":1,"a":"r:ferro","b":"r:carbone","na":3,"nb":2,"n":"Forgia un'arma","s":"w","d":"Un'arma con il tuo nome"},
+		{"id":"scudo","m":"f","lv":2,"a":"r:ferro","b":"r:legna","na":3,"nb":2,"n":"Forgia uno scudo","s":"s","d":"Uno scudo con il tuo nome"},
+		{"id":"elmo","m":"f","lv":3,"a":"r:ferro","b":"r:rame","na":2,"nb":2,"n":"Forgia un elmo","s":"h","d":"Un elmo con il tuo nome"},
+		{"id":"corazza","m":"f","lv":4,"a":"r:ferro","b":"r:rame","na":4,"nb":2,"n":"Forgia una corazza","s":"c","d":"Una corazza con il tuo nome"},
+		{"id":"capo","m":"f","lv":8,"a":"r:gemma","b":"r:ferro","na":1,"nb":4,"n":"Capolavoro","s":null,"d":"Un oggetto epico, di qualunque tipo"},
+		{"id":"drago","m":"f","lv":1,"a":"r:gemma","b":"r:carbone","na":2,"nb":3,"n":"Lama del drago","s":"w","d":"Un'arma epica con il fuoco dentro","sec":1}
+	],
+	"MSTD": 600,
+	"MSTM": [
+		["grano",6],
+		["uova",8],
+		["mela",6],
+		["rosa",10],
+		["ferro",25],
+		["carbone",14],
+		["rame",30],
+		["legna",5]
+	],
+	"MSTN47": {
+		"c": {"i":"🍲","n":"Fornello","m":"Cucina"},
+		"a": {"i":"⚗","n":"Alambicco","m":"Alchimia"},
+		"f": {"i":"⚒","n":"Incudine","m":"Fabbro"}
+	},
+	"MSTP": {
+		"w": "Arma",
+		"h": "Elmo",
+		"c": "Corazza",
+		"s": "Scudo"
+	},
+	"MSTW": {
+		"grano": "Campi di Aldoria (est), o al Mercato del banco",
+		"uova": "le galline dei Campi, o al Mercato",
+		"mela": "Campi e Foresta, o al Mercato",
+		"rosa": "il Roseto del Quartiere Nobile, o al Mercato",
+		"lunare": "il cerchio di pietre nella Foresta",
+		"scarab": "il Deserto di Khem",
+		"ghiaccio": "i Picchi Gelidi",
+		"conchiglia": "la spiaggia del Porto",
+		"legna": "gli alberi, ovunque",
+		"ferro": "fondendo gli oggetti all'Incudine, la meteora degli eventi, o al Mercato",
+		"carbone": "fondendo gli oggetti, le miniere, o al Mercato",
+		"rame": "fondendo oggetti rari, le miniere, o al Mercato",
+		"pietra": "le cave e le miniere di Tomorrow",
+		"marmo": "le miniere di Tomorrow",
+		"pepita": "scavando nei punti che luccicano, le miniere",
+		"gemma": "fondendo oggetti epici, scavando, le miniere",
+		"sardina": "la pesca al Porto",
+		"polpo": "la pesca al Porto",
+		"orata": "la pesca al Porto",
+		"sgombro": "la pesca al Porto"
+	},
+	"MST_MET": [
+		"ferro",
+		"carbone",
+		"rame",
+		"pietra",
+		"marmo",
+		"pepita",
+		"gemma",
+		"argilla"
+	],
+	"REDS": [
+		1,
+		3,
+		5,
+		7,
+		9,
+		12,
+		14,
+		16,
+		18,
+		19,
+		21,
+		23,
+		25,
+		27,
+		30,
+		32,
+		34,
+		36
+	],
+	"ROD": [
+		"Nessuna canna",
+		"Canna da pesca",
+		"Canna di quercia",
+		"Canna del Cavallo Pazzo"
+	],
+	"SEAG": [
+		["mare_scogliera","Scogliera dei Gabbiani","Scogli, gabbiani e acqua limpida. Il Re Spada caccia qui.",null],
+		["mare_banco","Banco dei Tonni","Mare aperto, tonni che saltano. Il Tonno Rosso Gigante.","ste2"],
+		["mare_fossa","Fossa Profonda","Acqua nera e fredda. La Murena degli Abissi.","ste3"],
+		["mare_grotta","Grotta Marina","Una grotta che brilla nel buio. La Luna d'Argento.","ste4"],
+		["mare_naufragio","Punta del Naufragio","Relitti e tempesta. Il Vecchio Testardo.","ste5"]
+	],
+	"SEAZ": {
+		"scogliera": {"n":"In barca · Scogliera dei Gabbiani","pool":"#2f86c4","bg":"#62a8de","sky":["#3f84d4","#86bce8","#d9eef9"]},
+		"banco": {"n":"In barca · Banco dei Tonni","pool":"#2a6ca8","bg":"#4a88c8","sky":["#3a78c8","#7ab2e4","#cfe6f6"]},
+		"fossa": {"n":"In barca · Fossa Profonda","pool":"#163e66","bg":"#20384e","sky":["#3a4a64","#6a7a90","#a8b4c0"]},
+		"grotta": {"n":"In barca · Grotta Marina","pool":"#0f5a66","bg":"#04080c","cave":1},
+		"naufragio": {"n":"In barca · Punta del Naufragio","pool":"#24486a","bg":"#2a3440","sky":["#2a3240","#4a5464","#7a8494"]}
+	},
+	"SLS": [
+		["🍒",30,5],
+		["🍋",25,8],
+		["🔔",20,12],
+		["⭐",13,20],
+		["7️⃣",8,50],
+		["💎",4,100]
+	],
+	"SUITS": [
+		"♠",
+		"♥",
+		"♦",
+		"♣"
+	],
+	"TRE": {
+		"forest": "OPBU",
+		"desert": "QJX",
+		"peaks": "FY"
+	},
+	"UT": {
+		"fanti": {"n":"Fanteria","ic":"⚔","c":25,"hp":110,"at":12,"r":1.1,"sp":2,"cd":1,"sq":3,"vs":{"lancieri":1.5},"d":"Robusti, forti contro i lancieri."},
+		"lancieri": {"n":"Lancieri","ic":"🔱","c":35,"hp":120,"at":11,"r":1.55,"sp":1.8,"cd":1.1,"sq":3,"vs":{"cavalieri":2.2,"gen":1.8},"d":"Fermano le cariche: fortissimi contro i cavalieri."},
+		"arcieri": {"n":"Arcieri","ic":"🏹","c":40,"hp":70,"at":10,"r":5,"sp":1.9,"cd":1.4,"sq":3,"rng":1,"vs":{"fanti":1.5},"d":"Tirano da lontano, forti contro la fanteria."},
+		"cavalieri": {"n":"Cavalieri","ic":"🐎","c":65,"hp":200,"at":19,"r":1.25,"sp":3.3,"cd":1.2,"sq":2,"vs":{"arcieri":2.2},"d":"Veloci e potenti, travolgono gli arcieri."},
+		"catapulta": {"n":"Catapulta","ic":"🪨","c":100,"hp":160,"at":42,"r":7,"sp":1,"cd":3.6,"sq":1,"rng":1,"cat":1,"vs":{},"d":"Lenta, colpisce da lontanissimo: tre volte il danno sulle torri."}
+	},
+	"UTK": [
+		"fanti",
+		"lancieri",
+		"arcieri",
+		"cavalieri",
+		"catapulta"
+	],
+	"WA": [
+		6.5,
+		35.5
+	],
+	"WE": [
+		35.5,
+		6.5
+	]
+}

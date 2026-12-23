@@ -1,0 +1,79 @@
+class_name WorkshopDirection
+extends ArtDirection
+## La Bottega: il mondo è un plastico su un banco da lavoro. Obiettivo lungo, fuoco corto, luce di finestra.
+
+
+func title() -> String:
+	return "art.workshop"
+
+
+func dress(stage: ArtStage) -> void:
+	var is_town: bool = stage.place == ArtStage.TOWN
+	var look := VoxelLook.new()
+	look.solid = {&"occlusion": 0.7, &"saturation": 1.04, &"tint": Color(1.0, 0.985, 0.95), &"wetness": 0.0, &"glow": 1.0 if is_town else 1.5, &"wind": 0.6, &"cut_color": Color("c39a68"), &"cut_grain": 0.4, &"cut_light": 0.0 if is_town else 0.16}
+	look.clear = {&"clarity": 0.5, &"flow": 0.7, &"deep": Color("1c5a73"), &"foam": Color("eef6f2")}
+	look.apply()
+
+	var air := Environment.new()
+	air.background_mode = Environment.BG_COLOR
+	air.background_color = Color("2a1f18")
+	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	air.ambient_light_color = Color("b9c4d8") if is_town else Color("8d8aa0")
+	air.ambient_light_energy = 0.62 if is_town else 0.5
+	air.tonemap_mode = Environment.TONE_MAPPER_AGX
+	air.tonemap_exposure = 1.18
+	air.ssao_enabled = true
+	air.ssao_radius = 0.9
+	air.ssao_intensity = 3.0
+	air.ssil_enabled = not is_light_renderer()
+	air.ssil_intensity = 0.8
+	air.glow_enabled = true
+	air.glow_intensity = 0.35
+	air.glow_bloom = 0.0
+	air.glow_hdr_threshold = 1.3
+	air.adjustment_enabled = true
+	air.adjustment_contrast = 1.06
+	air.adjustment_saturation = 1.14
+	stage.air.environment = air
+
+	stage.sun.light_color = Color("ffe2b8")
+	stage.sun.light_energy = 2.5 if is_town else 0.55
+	stage.sun.rotation_degrees = Vector3(-46.0, -38.0, 0.0)
+	stage.sun.light_angular_distance = 2.2
+	stage.sun.shadow_blur = 1.4
+	stage.sun.directional_shadow_max_distance = 260.0
+
+	stage.camera.frame(17.0, 28.0, 41.0, 27.0 if is_town else 21.0)
+	stage.camera.near = 5.0
+	stage.camera.far = 900.0
+	stage.sun.directional_shadow_max_distance = stage.camera.distance() + 70.0
+	if not is_light_renderer():
+		var lens := CameraAttributesPractical.new()
+		lens.dof_blur_far_enabled = true
+		lens.dof_blur_far_distance = stage.camera.distance() + 5.0
+		lens.dof_blur_far_transition = 14.0
+		lens.dof_blur_near_enabled = true
+		lens.dof_blur_near_distance = stage.camera.distance() - 4.5
+		lens.dof_blur_near_transition = 9.0
+		lens.dof_blur_amount = 0.16
+		stage.air.camera_attributes = lens
+	_put_on_the_bench(stage)
+	if not is_town:
+		stage.light_lamps(30, 2.6, 1.15, 4)
+
+
+## Il plastico poggia su una base di legno, la base sul banco.
+func _put_on_the_bench(stage: ArtStage) -> void:
+	var middle: float = stage.extent * 0.5
+	var wood := ShaderMaterial.new()
+	wood.shader = load("res://shaders/bench_wood.gdshader")
+	var plinth := ShaderMaterial.new()
+	plinth.shader = wood.shader
+	plinth.set_shader_parameter(&"light_tone", Color("c79a63"))
+	plinth.set_shader_parameter(&"dark_tone", Color("9c7040"))
+	plinth.set_shader_parameter(&"plank", 400.0)
+	var is_town: bool = stage.place == ArtStage.TOWN
+	var top: float = -1.05 if is_town else -0.42
+	if is_town:
+		stage.extras.add_child(box(Vector3(stage.extent + 3.0, 1.6, stage.extent + 3.0), Vector3(middle, top - 0.8, middle), plinth))
+	stage.extras.add_child(box(Vector3(700.0, 2.0, 700.0), Vector3(middle, top - (2.6 if is_town else 1.0), middle), wood))

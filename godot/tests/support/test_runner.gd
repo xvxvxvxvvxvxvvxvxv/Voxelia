@@ -2,7 +2,7 @@ class_name TestRunner
 extends Node
 ## Corridore delle prove. Si lancia da «node godot/tools/prova.mjs», oppure a mano:
 ## [codeblock]
-## godot --headless --path godot res://tests/tests.tscn -- --gruppo=unit --solo=parola
+## godot --headless --path godot res://tests/tests.tscn -- --gruppo=unit --solo=parola,altra
 ## [/codeblock]
 ## Esce con 0 se tutte le prove passano, con 1 altrimenti.
 
@@ -52,9 +52,19 @@ func _run_file(path: String, only: String) -> void:
 		if not method_name.begins_with("test_"):
 			continue
 		var label: String = "%s · %s" % [path.get_file().trim_suffix("_test.gd"), method_name.trim_prefix("test_").replace("_", " ")]
-		if not only.is_empty() and not only.to_lower() in (path + method_name + label).to_lower():
+		if not is_wanted(path + method_name + label, only):
 			continue
 		await _run_test(script, method_name, label)
+
+
+## Vero se la prova contiene almeno una delle parole chieste, divise da virgole. Senza parole vanno bene tutte.
+static func is_wanted(label: String, only: String) -> bool:
+	if only.is_empty():
+		return true
+	for word: String in only.split(",", false):
+		if word.to_lower() in label.to_lower():
+			return true
+	return false
 
 
 func _run_test(script: GDScript, method_name: String, label: String) -> void:

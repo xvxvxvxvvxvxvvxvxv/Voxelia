@@ -54,3 +54,9 @@ func test_un_errore_dichiarato_che_non_arriva_viene_segnalato() -> void:
 
 func test_trova_i_file_di_prova() -> void:
 	assert_true("res://tests/unit/test_runner_test.gd" in TestRunner.find_tests("res://tests"))
+
+
+func test_il_filtro_accetta_piu_parole() -> void:
+	assert_true(TestRunner.is_wanted("res://tests/unit/fonts_test.gd · licenza", ""))
+	assert_true(TestRunner.is_wanted("res://tests/unit/fonts_test.gd · licenza", "zaino,Fonts"))
+	assert_false(TestRunner.is_wanted("res://tests/unit/fonts_test.gd · licenza", "zaino,mappa"))

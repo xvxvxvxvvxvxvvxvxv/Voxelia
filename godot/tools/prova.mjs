@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Tutte le prove del remake con un comando solo:
 //   node godot/tools/prova.mjs                 tutto
-//   node godot/tools/prova.mjs --solo=danni    solo le prove GDScript che contengono «danni»
+//   node godot/tools/prova.mjs --solo=danni    solo le prove GDScript che contengono «danni» (più parole: --solo=danni,zaino)
 //   node godot/tools/prova.mjs --veloce        salta la copia pulita
 // Esce con 0 solo se è tutto a posto. Le parti indipendenti girano insieme.
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
@@ -35,11 +35,12 @@ async function importProject() {
 async function group(name) {
   const r = await godot(['--headless', '--path', PROJECT, 'res://tests/tests.tscn', '--', `--gruppo=${name}`, ...(only ? [`--solo=${only}`] : [])], { timeout: 300000 });
   const lines = r.output.split(/\r?\n/), summary = lines.find(l => l.startsWith('ESITO')) || '';
-  if (only && /nessuna prova trovata/.test(r.output)) return;
+  if (only && /nessuna prova trovata/.test(r.output)) return false;
   const failed = lines.filter((l, i) => /^✗/.test(l) || /^ {4}(•|…)/.test(l) || /^ {8}/.test(l) && /^( {8}| {4}•)/.test(lines[i - 1] || ''));
   const ok = r.code === 0 && !r.expired && /^ESITO [1-9]\d* passate, 0 fallite$/.test(summary);
   if (!ok && !failed.length) failed.push(r.expired ? 'non finisce' : 'si è chiuso senza dire l\'esito', ...lines.slice(-15));
   report(`prove «${name}»: ${summary.slice(6) || 'nessun esito'}`, ok, r.msec, ok ? [] : failed);
+  return true;
 }
 
 // Le prove degli strumenti in Node (*.test.mjs).
@@ -86,7 +87,8 @@ const started = Date.now();
 try {
   await importProject();
   const groups = testGroups(join(PROJECT, 'tests'));
-  await Promise.all([...groups.map(group), ...(only ? [] : [nodeTests(), boots(), ...(fast ? [] : [cleanCopy()])])]);
+  const [found] = await Promise.all([Promise.all(groups.map(group)), ...(only ? [] : [nodeTests(), boots(), ...(fast ? [] : [cleanCopy()])])]);
+  if (only && !found.includes(true)) report(`nessuna prova contiene «${only}»`, false, Date.now() - started);
 } catch (e) {
   report(e.message, false, Date.now() - started);
 }

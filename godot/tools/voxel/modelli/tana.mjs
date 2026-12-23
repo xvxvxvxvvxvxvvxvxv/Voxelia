@@ -115,6 +115,30 @@ export function cage() { const grid = new Grid([-15, 0, -15], [15, 32, 15]); for
 export function log(variant) { const grid = new Grid([-13, 0, -7], [13, 12, 7]); grid.ellipsoid; for (let x = -11; x < 11; x++) for (let y = 0; y < 9; y++) for (let z = -5; z < 5; z++) { const r = Math.hypot(y - 3.6, z + .5); if (r > 4.6 || y < 0) continue; const end = x === -11 || x === 10; grid.set(x, y, z, end ? tones('#c8a070', M.wood)(Math.floor(r) % 2 ? .86 : 1.05) : OLD((.8 + .34 * hash(x >> 3, Math.floor((Math.atan2(y - 3.6, z + .5) + 4) * 3), variant, 2)))) } return { grid } }
 export function chest() { const grid = new Grid([-13, 0, -10], [13, 22, 11]), w = tones('#8a5a2a', M.wood), g = tones('#e8ac3c', M.gold); grid.box([-12, 0, -8], [12, 11, 8], (x, y, z) => Math.abs(x + .5) > 10 || y === 0 || y === 10 ? g(.92) : w(.84 + .24 * hash(Math.floor(y / 4), x >> 4, 0, 1))); for (let y = 11; y < 20; y++) { const d = Math.sqrt(Math.max(0, 1 - ((y - 11) / 9) ** 2)) * 8; grid.box([-12, y, Math.round(-d)], [12, y + 1, Math.round(d)], (x, Y, z) => Math.abs(x + .5) > 10 || y === 11 || (x + 100) % 9 === 0 ? g(1.02) : w(1.02)) } grid.box([-3, 7, 8], [3, 14, 10], g(1.15)); grid.box([-1, 9, 10], [1, 12, 11], ink('#2a1a10', M.wood)); return { grid, lights: [lamp(0, .6, .5, 1.6, '#ffd070', .4)] } }
 export function lever() { const grid = new Grid([-8, 0, -8], [8, 26, 8]); grid.box([-6, 0, -4], [6, 5, 4], (x, y) => PEBBLE(y === 4 ? 1 : .8)); grid.box([-4, 5, -2], [4, 6, 2], IRON(.8)); grid.line([0, 5, 0], [7, 19, 0], 1.2, OLD(1.1)); grid.ellipsoid([7, 20, 0], [2.4, 2.4, 2.4], RAG(1.1)); return { grid } }
+// La colonna che nell'originale fermava il passo senza vedersi: pietre accatastate, legate con la corda, segate in alto come la roccia.
+export function column(variant) {
+  const seed = 340 + variant * 13, grid = new Grid([-13, 0, -13], [13, ROCK_HEIGHT, 13]);
+  for (let y = 0; y < ROCK_HEIGHT; y++) {
+    const row = Math.floor(y / 6), foot = y < 5 ? 2.4 : y >= ROCK_HEIGHT - 5 ? 1.4 : 0, r = 8.2 + foot + 1.3 * (hash(row, 1, 0, seed) - .5), dx = Math.round(1.6 * (hash(row, 2, 0, seed) - .5)), dz = Math.round(1.6 * (hash(row, 3, 0, seed) - .5));
+    grid.box([-13, y, -13], [13, y + 1, 13], (x, Y, z) => {
+      const a = Math.atan2(z + .5 - dz, x + .5 - dx), stone = Math.floor((a / Math.PI + 1) * 3 + (row % 2) * .5), chip = hash(row, stone, 4, seed), d = Math.hypot(x + .5 - dx, z + .5 - dz);
+      if (d > r - (chip > .7 ? 1 : 0)) return undefined;
+      if (y === ROCK_HEIGHT - 1) return CUT;
+      if (y % 6 === 5 && d > r - 1.4) return DEEP(.8);
+      return (chip > .86 ? VEIN : ROCK)(.84 + .3 * chip);
+    });
+  }
+  for (const y of variant ? [13, 14, 31, 32] : [22, 23, 24]) { const inner = grid.copy(); grid.box([-12, y, -12], [12, y + 1, 12], (x, Y, z, old) => !old && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => inner.get(x + a, y, z + b)) ? ROPE(.82 + .24 * ((x + z + y + 60) % 3 === 0)) : old) }
+  if (!variant) for (let k = 0; k < 11; k++) for (let x = -3 + (k > 7 ? k - 7 : 0); x < 3 - (k > 8 ? k - 8 : 0); x++) { let z = 12; while (z > 0 && !grid.get(x, 21 - k, z - 1)) z--; grid.set(x, 21 - k, z, RAG(.88 + .2 * (k % 4 === 0))) }
+  return { grid };
+}
+// L'isolotto che galleggia sopra le teste: nell'originale c'era, ma non si disegnava. Un sasso della tana tenuto su da un cristallo.
+export function islet() {
+  const grid = new Grid([-13, 50, -13], [13, 76, 13]), gem = tones('#ffb04a', M.gem, .3);
+  for (let y = 54; y < 64; y++) { const r = 10.5 * Math.pow((y - 53) / 10, .55); grid.cylinder(0, 0, y, y + 1, r, (x, Y, z) => Math.hypot(x + .5, z + .5) > r - 1.6 * hash(x >> 2, y >> 1, z >> 2, 81) ? undefined : y > 61 ? DIRT(.95 + .2 * hash(x >> 1, y, z >> 1, 82)) : ROCK(.78 + .3 * hash(x >> 2, y >> 2, z >> 2, 83))) }
+  grid.line([0, 62, 0], [1, 71, 0], 2.2, (x, y, z) => gem(.9 + .3 * ((x + y + z + 90) % 4 === 0))); grid.line([4, 62, 3], [6, 67, 4], 1.4, gem(1)); grid.line([-1, 55, 0], [-1, 51, 0], 1.2, gem(.85));
+  return { grid, lights: [lamp(0, 3.4, 0, 3, '#ffb04a', .7)] };
+}
 // La scala: gradini scavati che salgono verso una luce fredda (l'uscita) o che scendono nel buio.
 export function stairs(up) {
   const grid = new Grid([-20, 0, -20], [20, 60, 20]), t = tones('#7a6a5a', M.stone);

@@ -10,11 +10,11 @@ const PROPS: Dictionary[String, Array] = {
 	",": ["campfire"], "m": ["log_", 2], "1": ["totem"], "2": ["mushrooms_3"], "3": ["cage"], "{": ["bones_", 2], "ⓑ": ["wisps"],
 	"ⓒ": ["cerchio"], "ⓔ": ["portale"], "ⓕ": ["brazier"], "ⓖ": ["hut"], "ⓗ": ["spit"], "ⓘ": ["bones_", 2], "ⓙ": ["mushrooms_", 3],
 	"ⓚ": ["minecart"], "ⓛ": ["stalagmite_", 2], "ⓥ": ["goldpile"], "ⓩ": ["crystals"],
+	"ⓐ": ["column_", 2], "ⓓ": ["islet"],
 	"b": ["../arredi/barrel_", 2], "k": ["../arredi/crate_", 3],
 }
-## Nell'originale le colonne ⓐ (che bloccano il passo) e le isole ⓓ non si vedono: per ora neanche qui (vedi docs/PROGRESSO.md).
-const INVISIBLE: String = "ⓐⓓ"
-const ANY_TURN: String = "m2{ⓘⓙⓛⓥⓩbk"
+## Le colonne ⓐ e gli isolotti ⓓ nell'originale ci sono ma non si vedono: qui sì.
+const ANY_TURN: String = "ⓐⓓm2{ⓘⓙⓛⓥⓩbk"
 
 var plan: DungeonFloor
 var lights: Array[Array] = []
@@ -124,7 +124,7 @@ func _place_props() -> void:
 	for y: int in _grid.size:
 		for x: int in _grid.size:
 			var code: String = _grid.decor[y * _grid.size + x]
-			if code == "" or code in INVISIBLE or not PROPS.has(code):
+			if code == "" or not PROPS.has(code):
 				continue
 			var entry: Array = PROPS[code]
 			var piece: String = entry[0]

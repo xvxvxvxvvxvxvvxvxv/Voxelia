@@ -5,13 +5,17 @@ extends ArtDirection
 
 ## Le lane: robbia, guado, reseda e i loro incroci, più lana grezza e noce.
 const DYES: PackedStringArray = [
-	"f0e6cc", "d9c69c", "b89f72", "8c7350", "5d4a36", "33291f", "b5402f", "8a2c28", "d98a5b", "e3b34c", "b98a2f",
-	"8f9a4a", "5f7a45", "3c5a3c", "6f9aa5", "3f6d8c", "2b4766", "7a5570",
+	"f0e6cc", "dccaa2", "bfa67a", "957a55", "6b5238", "3a2c22", "b8402f", "8a2c28", "dd9562", "e6b64e", "bd8a30",
+	"9aac52", "67894a", "3f6340", "74a0ab", "3f6f90", "2b4766", "8a6484",
 ]
 
 
 func title() -> String:
 	return "art.tapestry"
+
+
+func interface(hero: HeroSheet, stage: ArtStage) -> ArtInterface:
+	return TapestryInterface.new(hero, stage)
 
 
 func dress(stage: ArtStage) -> void:
@@ -20,7 +24,7 @@ func dress(stage: ArtStage) -> void:
 	var night := Color("1f2b40")
 	var look := VoxelLook.new()
 	look.shader = load("res://shaders/voxel_woven.gdshader")
-	look.solid = {&"wind": 0.5, &"glow": 0.5, &"dyes": _palette(), &"cut_color": thread("7d2f2a") if is_town else thread("2b3a57")}
+	look.solid = {&"wind": 0.5, &"glow": 0.5, &"dyes": _palette(), &"cut_color": thread("7d2f2a") if is_town else thread("5e2424")}
 	look.clear_shader = load("res://shaders/voxel_woven_water.gdshader")
 	look.clear = {&"clarity": 0.1, &"flow": 0.4, &"deep": Color("33597a"), &"foam": Color("e9dfc4")}
 	look.apply()

@@ -33,15 +33,22 @@ void vertex() {
 	}
 }
 
-// La tinta più vicina, e la seconda: un punto ogni tanto prende la seconda, come quando il tessitore mescola i fili.
-vec3 dyed(vec3 color, float dice) {
+// Due tinte sono vicine se hanno lo stesso tono: la differenza di chiaro e scuro conta meno.
+float unlike(vec3 a, vec3 b) {
+	const vec3 LUMA = vec3(0.3, 0.59, 0.11);
+	float light = dot(a - b, LUMA);
+	vec3 hue = (a - b) - light;
+	return light * light + 2.6 * dot(hue, hue);
+}
+
+// La tinta più vicina e la seconda. Le mezze tinte si fanno a tratteggio, come al telaio: file di fili alternate.
+vec3 dyed(vec3 color, float hatch) {
 	float best = 9.0;
 	float second = 9.0;
 	vec3 a = color;
 	vec3 b = color;
 	for (int i = 0; i < DYES; i++) {
-		vec3 gap = (color - dyes[i]) * vec3(0.9, 1.3, 0.8);
-		float d = dot(gap, gap);
+		float d = unlike(color, dyes[i]);
 		if (d < best) {
 			second = best;
 			b = a;
@@ -53,7 +60,7 @@ vec3 dyed(vec3 color, float dice) {
 		}
 	}
 	float share = sqrt(best) / max(0.0001, sqrt(best) + sqrt(second));
-	return dice < share * 0.8 ? b : a;
+	return share > 0.30 && hatch < (share - 0.22) * 1.7 ? b : a;
 }
 
 void fragment() {
@@ -63,7 +70,12 @@ void fragment() {
 	vec3 cell = floor(v_cell - v_normal * 0.5 + 0.001);
 	float dice = hash31(cell + v_seed);
 	vec3 raw = v_material == 19 ? cut_color : COLOR.rgb;
-	vec3 color = mix(raw, dyed(raw, dice), dye_strength);
+	// I tratti: lunghi cinque o sei punti, solo sulle file pari finché la mezza tinta è chiara.
+	vec2 loom = floor(place + 0.001) + v_seed.xz;
+	float row = loom.y;
+	float stretch = floor((loom.x + hash31(vec3(row, 3.0, v_seed.y)) * 9.0) / 6.0);
+	float hatch = hash31(vec3(stretch, row, v_normal.y + 5.0)) * 0.5 + (mod(row, 2.0) < 0.5 ? 0.0 : 0.5);
+	vec3 color = mix(raw, dyed(raw, hatch), v_material == 19 ? 0.0 : dye_strength);
 	// L'occlusione diventa un filo più scuro negli angoli, non una sfumatura.
 	color = mix(color, shade_dye, (1.0 - step(0.42, COLOR.a + (dice - 0.5) * 0.3)) * 0.42);
 	// Il punto: due fili in diagonale che si toccano, con il solco in mezzo.

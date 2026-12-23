@@ -21,6 +21,9 @@ const PAD_ARROWS: Dictionary[int, Vector2] = {
 		height = value
 		refresh()
 
+## Dove sta il centro del tasto. I tasti hanno larghezze diverse: senza, cambiando dispositivo si sposterebbero.
+var _middle := Vector2.INF
+
 
 func _init(for_action: StringName = &"attack", tall: float = 34.0) -> void:
 	action = for_action
@@ -33,12 +36,20 @@ func _ready() -> void:
 	refresh()
 
 
+## Tiene il tasto centrato lì, qualunque cosa ci sia scritto.
+func center_on(point: Vector2) -> void:
+	_middle = point
+	refresh()
+
+
 func refresh() -> void:
 	var wide: float = height
 	var label: String = label_of(action, InputDevice.current)
 	if label.length() > 1:
 		wide = maxf(height, _font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _letter_size()).x + height * 0.6)
 	custom_minimum_size = Vector2(wide, height)
+	if _middle.is_finite():
+		position = _middle - custom_minimum_size * 0.5
 	visible = InputDevice.current != InputDevice.Kind.TOUCH
 	queue_redraw()
 

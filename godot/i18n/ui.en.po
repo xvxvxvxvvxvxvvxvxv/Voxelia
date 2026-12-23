@@ -11,3 +11,75 @@ msgstr "Voxelia"
 
 msgid "foundation.version"
 msgstr "Godot remake · foundations {0}"
+
+msgid "bag.count"
+msgstr "{0} of {1}"
+
+msgid "bag.order"
+msgstr "Sort: {0}"
+
+msgid "bag.wear_best"
+msgstr "Equip the best"
+
+msgid "bag.empty_slot"
+msgstr "Empty"
+
+msgid "bag.nothing_here"
+msgstr "No items of this kind in the backpack."
+
+msgid "bag.arena"
+msgstr "Bound to the arena"
+
+msgid "bag.sells"
+msgstr "Sells for {0}"
+
+msgid "bag.is_locked"
+msgstr "Locked"
+
+msgid "bag.lock"
+msgstr "Lock"
+
+msgid "bag.unlock"
+msgstr "Unlock"
+
+msgid "bag.filter.all"
+msgstr "All"
+
+msgid "bag.filter.weapons"
+msgstr "Weapons"
+
+msgid "bag.filter.helmets"
+msgstr "Helmets"
+
+msgid "bag.filter.armors"
+msgstr "Armor"
+
+msgid "bag.filter.shields"
+msgstr "Shields"
+
+msgid "compass.north"
+msgstr "N"
+
+msgid "compass.south"
+msgstr "S"
+
+msgid "compass.east"
+msgstr "E"
+
+msgid "compass.west"
+msgstr "W"
+
+msgid "art.workshop"
+msgstr "The Workshop"
+
+msgid "art.glass"
+msgstr "The Stained Glass"
+
+msgid "art.tapestry"
+msgstr "The Tapestry"
+
+msgid "Critico"
+msgstr "Critical"
+
+msgid "Atto I"
+msgstr "Act I"

@@ -38,3 +38,21 @@ func test_il_dispositivo_si_capisce_da_quello_che_si_tocca() -> void:
 	var drift := InputEventJoypadMotion.new()
 	drift.axis_value = 0.08
 	assert_eq(InputDevice.kind_of(drift, InputDevice.Kind.KEYBOARD), InputDevice.Kind.KEYBOARD, "una levetta che balla non conta")
+
+
+func test_il_tasto_resta_centrato_quando_cambia_dispositivo() -> void:
+	var glyph := InputGlyph.new(&"dodge", 32.0)
+	add_child(glyph)
+	glyph.center_on(Vector2(200.0, 100.0))
+	var wide: float = glyph.custom_minimum_size.x
+	assert_eq(glyph.position + glyph.custom_minimum_size * 0.5, Vector2(200.0, 100.0), "Shift")
+	InputDevice.current = InputDevice.Kind.GAMEPAD
+	glyph.refresh()
+	assert_true(glyph.custom_minimum_size.x < wide, "B è più stretto di Shift")
+	assert_eq(glyph.position + glyph.custom_minimum_size * 0.5, Vector2(200.0, 100.0), "B")
+	InputDevice.current = InputDevice.Kind.KEYBOARD
+
+
+func test_ogni_rarita_ha_una_forma_che_si_puo_riempire() -> void:
+	for rarity: int in Rarity.NAMES.size():
+		assert_true(Geometry2D.triangulate_polygon(Rarity.shape(rarity, Vector2(20.0, 20.0), 10.0)).size() > 0, Rarity.NAMES[rarity])

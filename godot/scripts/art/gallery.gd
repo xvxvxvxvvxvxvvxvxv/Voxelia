@@ -8,6 +8,7 @@ extends Node3D
 @export var bag_open: bool = false
 
 var stage: ArtStage
+var interface: ArtInterface
 var _directions: Array[ArtDirection] = [WorkshopDirection.new(), GlassDirection.new(), TapestryDirection.new()]
 
 
@@ -45,10 +46,19 @@ func _open_place() -> void:
 
 
 func _dress() -> void:
+	if interface != null:
+		interface.free()
 	stage.undress()
-	_directions[direction - 1].dress(stage)
+	var now: ArtDirection = _directions[direction - 1]
+	now.dress(stage)
+	# Per fotografare i tasti del controller: --dispositivo=controller
+	if CommandLine.of_game().text("dispositivo") == "controller":
+		InputDevice.current = InputDevice.Kind.GAMEPAD
+	if not CommandLine.of_game().has("senza-interfaccia"):
+		interface = now.interface(HeroSheet.sample(), stage)
+		interface.bag_open = bag_open
+		add_child(interface)
 	# Per guardare da vicino mentre si lavora: --larghezza=6 sono sei metri da un lato all'altro.
 	var wide: int = CommandLine.of_game().integer("larghezza", 0)
 	if wide > 0:
-		stage.camera.focus = stage.hero.position + Vector3.UP * 0.9
-		stage.camera.span = wide
+		stage.camera.go_to(stage.hero.position + Vector3.UP * 0.9, stage.camera.yaw, stage.camera.pitch, wide, Vector2.ZERO, true)

@@ -18,6 +18,8 @@ var air := WorldEnvironment.new()
 var hero: VoxelFigure
 ## Il punto che si guarda, in metri.
 var focus := Vector3.ZERO
+## Dove manda la missione: ci punta la bussola.
+var goal := Vector3.ZERO
 ## La misura della mappa, in metri.
 var extent: float = 0.0
 var _lights: Array[Array] = []
@@ -47,6 +49,7 @@ func _build_town() -> void:
 	_lights = builder.lights
 	extent = zone.grid.size * VoxelModel.TILE
 	focus = _tile(36.0, 38.4)
+	goal = _tile(8.5, 12.5)
 	_add_hero(_tile(37.4, 42.3), 0.45)
 
 
@@ -57,6 +60,7 @@ func _build_dungeon() -> void:
 	_lights = builder.lights
 	extent = plan.grid.size * VoxelModel.TILE
 	focus = _tile(38.2, 31.4)
+	goal = _tile(plan.way_down.x + 0.5, plan.way_down.y + 0.5)
 	_add_hero(_tile(38.4, 30.6), 2.5)
 
 

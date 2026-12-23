@@ -11,6 +11,10 @@ extends RefCounted
 @abstract func dress(stage: ArtStage) -> void
 
 
+## HUD e zaino di questa direzione.
+@abstract func interface(hero: HeroSheet, stage: ArtStage) -> ArtInterface
+
+
 ## Vero se si usa il renderer leggero: niente nebbia volumetrica, riflessi, sfocatura dell'obiettivo.
 static func is_light_renderer() -> bool:
 	return RenderingServer.get_current_rendering_method() == "gl_compatibility"

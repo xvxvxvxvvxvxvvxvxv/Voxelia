@@ -13,17 +13,23 @@ var _time: float = 0.0
 func _init(model: VoxelModel, random_seed: int = 0) -> void:
 	_seed = absi(random_seed)
 	_phase = (_seed % 628) * 0.01
-	for part: Node in model.build().get_children():
-		part.owner = null
-		part.reparent(self, false) if part.is_inside_tree() else _adopt(part)
+	var built: Node3D = model.build()
+	for piece: Node in built.get_children():
+		_adopt(piece)
+	built.free()
 
 
-func _adopt(part: Node) -> void:
-	part.get_parent().remove_child(part)
-	add_child(part)
-	var piece := part as Node3D
+func _adopt(node: Node) -> void:
+	node.get_parent().remove_child(node)
+	add_child(node)
+	var piece := node as Node3D
 	_parts[StringName(piece.name)] = piece
 	_rest[StringName(piece.name)] = piece.position
+
+
+## Una parte del corpo («hd», «ar»…), o niente se il modello non ce l'ha.
+func part(group: StringName) -> Node3D:
+	return _parts.get(group)
 
 
 func _ready() -> void:

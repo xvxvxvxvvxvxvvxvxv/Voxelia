@@ -147,6 +147,7 @@ async function main() {
     for (const [id, m] of models) (byCategory[id.split('/')[0]] ||= {})[id] = m;
     for (const c in byCategory) files.set(`data/models/${c}.json`, formatJson(byCategory[c], 1));
     files.set('data/world/new_game.json', formatJson(newGame, 1));
+    files.set('data/world/sample_hero.json', formatJson(await first.evaluate(() => Extractor.sampleHero()), 2));
     files.set('data/world/index.json', formatJson(Object.fromEntries([...zoneData].map(([k, z]) => [k, summary(z)])), 1));
     files.set('i18n/game.en.po', formatPo(tables.texts));
 

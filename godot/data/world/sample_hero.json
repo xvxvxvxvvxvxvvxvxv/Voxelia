@@ -1,0 +1,44 @@
+{
+	"level": 14,
+	"xp": 1480,
+	"xp_needed": 2274,
+	"life": 218,
+	"life_max": 303,
+	"stamina": 91,
+	"stamina_max": 114,
+	"gold": 1286,
+	"potions": 5,
+	"minutes": 640,
+	"day": 3,
+	"objective": "Atto I · Il Ciambellano Orsino vuole parlarti, nella sala del trono",
+	"lunge": {
+		"name": "Affondo",
+		"cooldown": 6
+	},
+	"attack": 130,
+	"defense": 66,
+	"critical": 12,
+	"capacity": 24,
+	"equipped": {
+		"w": {"name":"Spada del Drago","slot":"w","type":"swd","rarity":3,"base":79,"power":98,"upgrade":2,"critical":7,"life":0,"price":395,"locked":false,"arena":false},
+		"h": null,
+		"c": {"name":"Corazza d'Acciaio","slot":"c","type":"plate","rarity":1,"base":32,"power":32,"upgrade":0,"critical":0,"life":0,"price":160,"locked":false,"arena":false},
+		"s": {"name":"Scudo delle Rune","slot":"s","type":"kite","rarity":2,"base":34,"power":34,"upgrade":0,"critical":0,"life":33,"price":170,"locked":false,"arena":false}
+	},
+	"backpack": [
+		{"name":"Elmo","slot":"h","type":"helm","rarity":0,"base":19,"power":19,"upgrade":0,"critical":0,"life":0,"price":95,"locked":false,"arena":false},
+		{"name":"Lancia d'Acciaio","slot":"w","type":"spr","rarity":1,"base":40,"power":40,"upgrade":0,"critical":0,"life":0,"price":200,"locked":false,"arena":false},
+		{"name":"Brocchiere","slot":"s","type":"buck","rarity":0,"base":20,"power":20,"upgrade":0,"critical":0,"life":0,"price":100,"locked":false,"arena":false},
+		{"name":"Mannaia di Grugnak","slot":"w","type":"axe","rarity":3,"base":100,"power":100,"upgrade":0,"critical":6,"life":0,"price":600,"locked":true,"arena":false},
+		{"name":"Tunica delle Rune","slot":"c","type":"robe","rarity":2,"base":43,"power":43,"upgrade":0,"critical":0,"life":37,"price":215,"locked":false,"arena":false},
+		{"name":"Ascia delle Rune","slot":"w","type":"axe","rarity":2,"base":64,"power":64,"upgrade":0,"critical":2,"life":0,"price":320,"locked":false,"arena":false},
+		{"name":"Cappuccio d'Acciaio","slot":"h","type":"hood","rarity":1,"base":32,"power":32,"upgrade":0,"critical":0,"life":0,"price":160,"locked":false,"arena":false},
+		{"name":"Pavese d'Acciaio","slot":"s","type":"pav","rarity":1,"base":27,"power":27,"upgrade":0,"critical":0,"life":0,"price":135,"locked":false,"arena":false},
+		{"name":"Elmo del Campione","slot":"h","type":"helm","rarity":4,"base":66,"power":66,"upgrade":0,"critical":0,"life":69,"price":132,"locked":false,"arena":true},
+		{"name":"Falce","slot":"w","type":"scy","rarity":0,"base":33,"power":33,"upgrade":0,"critical":0,"life":0,"price":165,"locked":false,"arena":false},
+		{"name":"Cotta di maglia","slot":"c","type":"mail","rarity":0,"base":19,"power":19,"upgrade":0,"critical":0,"life":0,"price":95,"locked":false,"arena":false},
+		{"name":"Corona del Drago","slot":"h","type":"crn","rarity":3,"base":53,"power":53,"upgrade":0,"critical":0,"life":0,"price":265,"locked":false,"arena":false},
+		{"name":"Bastone delle Rune","slot":"w","type":"stf","rarity":2,"base":57,"power":57,"upgrade":0,"critical":6,"life":0,"price":285,"locked":false,"arena":false},
+		{"name":"Martello d'Acciaio","slot":"w","type":"ham","rarity":1,"base":50,"power":50,"upgrade":0,"critical":0,"life":0,"price":250,"locked":false,"arena":false}
+	]
+}

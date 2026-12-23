@@ -1,0 +1,91 @@
+class_name Backpack
+extends Resource
+## Quello che l'eroe porta con sé e quello che indossa. Le regole sono quelle dell'originale. Ogni cambio emette [signal changed].
+
+enum Order { NEWEST, RARITY, POWER, VALUE, KIND }
+
+@export var capacity: int = 24
+## In ordine di arrivo: l'ultimo è il più recente.
+@export var items: Array[GearItem] = []
+@export var worn: Dictionary[StringName, GearItem] = {}
+
+
+func is_full() -> bool:
+	return items.size() >= capacity
+
+
+## Gli oggetti di un tipo (vuoto = tutti), nell'ordine chiesto.
+func shown(slot: StringName, order: Order) -> Array[GearItem]:
+	var list: Array[GearItem] = items.filter(func(item: GearItem) -> bool: return slot.is_empty() or item.slot == slot)
+	var arrival: Dictionary[GearItem, int] = {}
+	for i: int in list.size():
+		arrival[list[i]] = i
+	list.sort_custom(func(a: GearItem, b: GearItem) -> bool:
+		var first: Array = _rank(a, order)
+		var second: Array = _rank(b, order)
+		if first != second:
+			return first > second
+		return arrival[a] > arrival[b] if order == Order.NEWEST else arrival[a] < arrival[b])
+	return list
+
+
+static func _rank(item: GearItem, order: Order) -> Array:
+	match order:
+		Order.RARITY:
+			return [item.rarity, item.power()]
+		Order.POWER:
+			return [item.power()]
+		Order.VALUE:
+			return [item.price]
+		Order.KIND:
+			return [-GearItem.SLOTS.find(item.slot), item.power()]
+	return []
+
+
+## Quanto si guadagna (o si perde) a indossarlo al posto di quello che si ha addosso.
+func gain(item: GearItem) -> int:
+	var current: GearItem = worn.get(item.slot)
+	return item.power() - (current.power() if current != null else 0)
+
+
+func wear(item: GearItem) -> void:
+	_swap(item)
+	emit_changed()
+
+
+func _swap(item: GearItem) -> void:
+	items.erase(item)
+	var before: GearItem = worn.get(item.slot)
+	if before != null:
+		items.append(before)
+	worn[item.slot] = item
+
+
+## Indossa il più forte di ogni tipo. Restituisce quanti ne ha cambiati.
+func wear_best() -> int:
+	var count: int = 0
+	for slot: StringName in GearItem.SLOTS:
+		var best: Array[GearItem] = shown(slot, Order.POWER)
+		if not best.is_empty() and gain(best[0]) > 0:
+			_swap(best[0])
+			count += 1
+	if count > 0:
+		emit_changed()
+	return count
+
+
+## Falso se non c'è posto nello zaino, o se non si indossa niente lì.
+func take_off(slot: StringName) -> bool:
+	var item: GearItem = worn.get(slot)
+	if item == null or is_full():
+		return false
+	worn.erase(slot)
+	items.append(item)
+	emit_changed()
+	return true
+
+
+## Un oggetto bloccato non si vende, non si getta e non si distrugge per sbaglio.
+func toggle_lock(item: GearItem) -> void:
+	item.locked = not item.locked
+	emit_changed()

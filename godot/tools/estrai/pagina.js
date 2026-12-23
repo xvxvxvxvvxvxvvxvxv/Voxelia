@@ -428,6 +428,24 @@ window.Extractor = (() => {
     return out;
   }
 
-  return { start, enter, zone, inline, survey, geometry, dungeonFloor, dungeonPieces, difference, geometryDifference, serializer, notebook, close, record, blocksOf, toModel, isModel, r3, r4,
+  // Un eroe a metà avventura, con lo zaino pieno di oggetti fatti dal gioco stesso: serve alle interfacce, finché non c'è una partita vera.
+  function sampleHero() {
+    start();
+    __seed(14);
+    const put = (slot, name, rarity, level) => { let it; do it = item(level, rarity, slot); while (it.r !== rarity || it.n !== name + RS[rarity]); return it };
+    P.lv = 14; P.xp = 1480; P.g = 1286; P.pot = 5; P.st = 1; P.sh = SHARDS.slice(0, 3); P.gt = 2 * DAYM + 10 * 60 + 40;
+    P.eq = { w: put('w', 'Spada', 3, 13), h: null, c: put('c', 'Corazza', 1, 12), s: put('s', 'Scudo', 2, 12) };
+    P.inv = [put('h', 'Elmo', 0, 11), put('w', 'Lancia', 1, 13), put('s', 'Brocchiere', 0, 12), uniq('re_goblin', 12), put('c', 'Tunica', 2, 14), put('w', 'Ascia', 2, 13), put('h', 'Cappuccio', 1, 13),
+      put('s', 'Pavese', 1, 13), arItem(AR[1], 13), put('w', 'Falce', 0, 14), put('c', 'Cotta di maglia', 0, 13), put('h', 'Corona', 3, 14), put('w', 'Bastone', 2, 14), put('w', 'Martello', 1, 14)];
+    P.eq.w.up = 2; P.inv[3].lk = 1;
+    recalc();
+    P.hp = Math.round(P.mx * .72);
+    const view = it => it && { name: it.n, slot: it.s, type: itype(it), rarity: it.r, base: it.v, power: iv(it), upgrade: it.up || 0, critical: it.cr || 0, life: it.hp || 0, price: it.p, locked: !!it.lk, arena: !!it.ar };
+    const lunge = lgTypeOf(P.eq.w.n);
+    return { level: P.lv, xp: P.xp, xp_needed: need(), life: P.hp, life_max: P.mx, stamina: Math.round(stMax() * .8), stamina_max: stMax(), gold: P.g, potions: P.pot, minutes: P.gt % DAYM, day: Math.floor(P.gt / DAYM) + 1,
+      objective: storyObj(), lunge: { name: lunge.n, cooldown: lunge.cd }, attack: atk(), defense: def(), critical: crit(), capacity: INV, equipped: Object.fromEntries([...'whcs'].map(k => [k, view(P.eq[k])])), backpack: P.inv.map(view) };
+  }
+
+  return { sampleHero, start, enter, zone, inline, survey, geometry, dungeonFloor, dungeonPieces, difference, geometryDifference, serializer, notebook, close, record, blocksOf, toModel, isModel, r3, r4,
     skipped: () => Object.fromEntries(Object.entries(ENTITY_SKIP).map(([k, v]) => [k, v[1]])), strength: () => [...STRENGTH] };
 })();

@@ -88,13 +88,17 @@ if(SET.xmas==null)SET.xmas=1;
 {const b0=setBody;setBody=function(k){let h=b0(k);if(k==='gen'&&xmDec()){
     h+=sGrp(XL('Natale','Christmas'),`<div class="row"><label for="s_xmas">${XL('🎄 Tema natalizio (neve, luci, renne, musiche, menu)','🎄 Christmas theme (snow, lights, reindeer, music, menu)')}</label><input type="checkbox" id="s_xmas" ${SET.xmas!==0?'checked':''} onchange="setv('xmas',this.checked?1:0);xmRefresh()"></div>
 <p class="mu">${XL('Resta acceso fino al 31 dicembre e poi si spegne da solo. Il cappellino di Natale si sceglie nell\'Aspetto dell\'eroe.','It stays on until December 31, then switches off by itself. The Santa hat is chosen in the hero\'s Appearance.')}</p>`)}return h}}
-function xmRefresh(){xmUI();try{if(started&&Zk){xmZone();if(typeof fastFlush==='function')fastFlush()}}catch(e){}try{const w=AU.want;AU.want='';music(XMBASE[w]||w)}catch(e){}}
+let xmApplied=xmasOn();
+function xmRefresh(){xmApplied=xmasOn();xmUI();
+  if(started&&Zk){xmSyncZone(true);FC=null;if(typeof fastFlush==='function')fastFlush();if(typeof D3!=='undefined'&&D3.on)d3Reset()}
+  const w=AU.want,base=w==='xm_feste'?(ZZ&&ZZ.mus||'town'):(XMBASE[w]||w);
+  if(w&&xmTrack(base)!==w)music(base)}
 
 /* ---------------- la neve nelle zone, sui tetti e le luci ---------------- */
 function xmZone(){const z=ZZ;if(!z)return;if(z.__xa==null&&!XSNOWZ.has(Zk))return;
   if(xmSnowZ()){if(!z.__xa)z.__xa=[z.a,z.b];z.a=xmMix(z.__xa[0],'#eef3f8',.62);z.b=xmMix(z.__xa[1],'#e4ebf2',.62)}
   else if(z.__xa){z.a=z.__xa[0];z.b=z.__xa[1];z.__xa=null}}
-{const l0=load0;load0=function(k,from){const r=l0.apply(this,arguments);try{xmZone();if(xmSnowZ())xmPlace()}catch(e){console.error(e)}return r}}
+{const l0=load0;load0=function(k,from){const r=l0.apply(this,arguments);try{xmSyncZone()}catch(e){console.error(e)}return r}}
 {const p0=partUpd;partUpd=function(dt){if(xmSnowZ()&&ZZ.pt!=='snow'){const o=ZZ.pt;ZZ.pt='snow';try{p0(dt)}finally{ZZ.pt=o}return}return p0(dt)}}
 const XLC=['#ff3b3b','#ffd84a','#3bdc5a','#3b9cff','#ff7ad8'];
 {const b0=bld;bld=function(x,y,h){b0(x,y,h);if(!xmSnowZ())return;const b=TB[BM[y][x]];if(!b||b.st==='lh'||b.st==='col')return;
@@ -124,12 +128,23 @@ const XRENNA=(()=>{const B='#8a5a32',D='#5a3a22',A='#c8b08a',L=[[-.32,-.14,0,.08
 const XPUPAZZO=[[-.3,-.3,0,.6,.6,12,'#f4f8ff'],[-.22,-.22,12,.44,.44,10,'#f8fbff'],[-.17,-.17,22,.34,.34,1.8,'#c0392b'],[-.16,-.16,23.8,.32,.32,8.4,'#ffffff'],
   [-.2,-.2,32.2,.4,.4,1.2,'#1a1a22'],[-.12,-.12,33.4,.24,.24,6,'#1a1a22'],[-.025,.16,26,.05,.12,1.6,'#ff8a2a'],[-.09,.16,28.6,.04,.02,1.4,'#111'],[.05,.16,28.6,.04,.02,1.4,'#111'],
   [-.03,.22,15,.06,.02,1.6,'#222'],[-.03,.22,18.4,.06,.02,1.6,'#222'],[.08,.22,15.6,.07,.02,5,'#c0392b'],[.22,-.02,16,.18,.04,1.2,'#5a3a22'],[-.4,-.02,16,.18,.04,1.2,'#5a3a22']];
-for(const k of['xmt','xmg','xmr','xms'])ITK.add(k);
+const XMPROPS=new Set(['xmt','xmg','xmr','xms']);
+for(const k of XMPROPS)ITK.add(k);
 function xmFree(x,y,r){if(x<2||y<2||x>N-3||y>N-3)return false;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(!WK(M[y+j][x+i])||DEC[y+j][x+i])return false;
+  if((P.px|0)===x&&(P.py|0)===y)return false;
   return!ents.some(e=>Math.abs(e.px-(x+.5))<1.6&&Math.abs(e.py-(y+.5))<1.6)}
 function xmNear(cx,cy,r,rmin,rmax){for(let d=rmin;d<=rmax;d++)for(let j=-d;j<=d;j++)for(let i=-d;i<=d;i++){if(Math.max(Math.abs(i),Math.abs(j))!==d)continue;const x=cx+i,y=cy+j;if(xmFree(x,y,r))return[x,y]}return null}
-function xmPlace(){if(ents.some(e=>e.k&&e.k.startsWith('xm')))return;
-  if(Zk==='town'){const t=xmNear(36,40,1,3,12);if(t){const[x,y]=t;ents.push({k:'xmt',n:XL('Albero di Natale','Christmas tree'),px:x+.5,py:y+.5});M[y][x]=6;DEC[y][x]='';
+function xmTreeTile(x,y,tile,live){M[y][x]=tile;
+  if(live&&TOWNMAP&&Zk==='town'){TOWNMAP.M[y][x]=tile;MAPBM=null;mapDirty()}}
+function xmSyncZone(live){xmZone();if(xmSnowZ()){xmPlace(live);return}
+  // Togli solo gli oggetti stagionali: posizione, missioni e regalo dell’eroe non cambiano.
+  for(let i=ents.length-1;i>=0;i--){const e=ents[i];if(!XMPROPS.has(e.k))continue;
+    if(e.k==='xmt'){const x=e.px|0,y=e.py|0;if(M[y][x]===6&&!DEC[y][x])xmTreeTile(x,y,e.prevTile,live)}
+    if(IT===e)IT=null;if(P&&P.tg===e){P.tg=null;P.rp=0;P.path=[]}ents.splice(i,1)}}
+function xmPlace(live){if(ents.some(e=>XMPROPS.has(e.k)))return;
+  if(Zk==='town'){const t=xmNear(36,40,1,3,12);if(t){const[x,y]=t;
+      ents.push({k:'xmt',n:XL('Albero di Natale','Christmas tree'),px:x+.5,py:y+.5,prevTile:M[y][x]});
+      xmTreeTile(x,y,6,live);
       ents.push({k:'xmg',n:XL('Regali','Gifts'),px:x+.5,py:y+1.55});
       const r1=xmNear(x,y,0,2,5);if(r1)ents.push({k:'xmr',n:XL('Renna','Reindeer'),px:r1[0]+.5,py:r1[1]+.5,rot:0,ph:1.3});
       const r2=xmNear(x,y,0,2,6);if(r2)ents.push({k:'xmr',n:XL('Renna','Reindeer'),px:r2[0]+.5,py:r2[1]+.5,rot:1,ph:3.7})}}
@@ -262,6 +277,6 @@ function xmTitles(){if(!started||!P||typeof titFix!=='function')return;
   if(f.y.length>=2)xmTitle('xmvet',['Veterano del Natale','Christmas veteran']);
   if(f.y.length>=5)xmTitle('xmvet5',['Leggenda del Natale','Christmas legend'])}
 {const b0=begin;begin=function(){const r=b0.apply(this,arguments);setTimeout(()=>{try{xmTitles()}catch(e){console.error(e)}},2500);return r}}
-setInterval(()=>{try{xmTitles()}catch(e){}},60000);
+setInterval(()=>{try{if(xmApplied!==xmasOn())xmRefresh();xmTitles()}catch(e){}},60000);
 xmSince();
 setTimeout(xmUI,0);document.addEventListener('DOMContentLoaded',xmUI);

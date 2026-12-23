@@ -38,6 +38,10 @@ func test_il_dispositivo_si_capisce_da_quello_che_si_tocca() -> void:
 	var drift := InputEventJoypadMotion.new()
 	drift.axis_value = 0.08
 	assert_eq(InputDevice.kind_of(drift, InputDevice.Kind.KEYBOARD), InputDevice.Kind.KEYBOARD, "una levetta che balla non conta")
+	var still := InputEventMouseMotion.new()
+	assert_eq(InputDevice.kind_of(still, InputDevice.Kind.GAMEPAD), InputDevice.Kind.GAMEPAD, "il motore manda eventi del mouse anche se il mouse è fermo")
+	still.relative = Vector2(12.0, 5.0)
+	assert_eq(InputDevice.kind_of(still, InputDevice.Kind.GAMEPAD), InputDevice.Kind.KEYBOARD, "chi muove il mouse vuole il mouse")
 
 
 func test_il_tasto_resta_centrato_quando_cambia_dispositivo() -> void:

@@ -152,10 +152,11 @@ func _draw_mouse(pressed: MouseButton, cap: Color, edge: Color, letter: Color) -
 
 func _draw_cross(pressed: Vector2, cap: Color, edge: Color, letter: Color) -> void:
 	var center: Vector2 = custom_minimum_size * 0.5
-	var arm: float = height * 0.34
-	for grow: float in [2.0, 0.0]:
-		var color: Color = edge if grow > 0.0 else cap
-		draw_rect(Rect2(center.x - arm * 0.5 - grow, center.y - height * 0.48 - grow + 2.0, arm + grow * 2.0, height * 0.96 + grow * 2.0 - 4.0), color)
-		draw_rect(Rect2(center.x - height * 0.48 - grow + 2.0, center.y - arm * 0.5 - grow, height * 0.96 + grow * 2.0 - 4.0, arm + grow * 2.0), color)
-	var middle: Vector2 = center + pressed * height * 0.31
-	draw_rect(Rect2(middle - Vector2.ONE * arm * 0.5, Vector2.ONE * arm), letter)
+	draw_circle(center, height * 0.5, edge, true, -1.0, true)
+	draw_circle(center, height * 0.5 - 2.0, cap, true, -1.0, true)
+	var arm: float = height * 0.22
+	var long: float = height * 0.66
+	var faint: Color = cap.lerp(letter, 0.35)
+	draw_rect(Rect2(center.x - arm * 0.5, center.y - long * 0.5, arm, long), faint)
+	draw_rect(Rect2(center.x - long * 0.5, center.y - arm * 0.5, long, arm), faint)
+	draw_rect(Rect2(center + pressed * (long - arm) * 0.5 - Vector2.ONE * arm * 0.5, Vector2.ONE * arm).expand(center), letter)

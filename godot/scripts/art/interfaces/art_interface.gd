@@ -179,6 +179,25 @@ static func label(text: String, variant: StringName = &"") -> Label:
 	return node
 
 
+## Un titolo con accanto un numero, sulla stessa linea di base: il numero segue la lunghezza della parola in ogni lingua.
+static func headline(title: Label, number: Label, gap: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", gap)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(title)
+	var drop := MarginContainer.new()
+	drop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	drop.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	drop.add_child(number)
+	row.add_child(drop)
+	row.ready.connect(func() -> void: drop.add_theme_constant_override(&"margin_top", roundi(_ascent(title) - _ascent(number))))
+	return row
+
+
+static func _ascent(node: Label) -> float:
+	return node.get_theme_font(&"font").get_ascent(node.get_theme_font_size(&"font_size"))
+
+
 static func place(node: Control, box: Rect2) -> void:
 	node.position = box.position
 	node.size = box.size

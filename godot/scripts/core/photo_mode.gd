@@ -20,7 +20,7 @@ func run(line: CommandLine) -> void:
 	DirAccess.make_dir_recursive_absolute(folder)
 	get_window().size = line.size("dimensioni", get_window().size)
 	for shot_name: String in line.text("foto").split(",", false):
-		await _take(shot_name, folder, line.integer("attesa", DEFAULT_WAIT_FRAMES))
+		await _take(shot_name, folder, line.integer("attesa", DEFAULT_WAIT_FRAMES), line.integer("misura", 0))
 	get_tree().quit(1 if _failed else 0)
 
 
@@ -42,7 +42,7 @@ static func is_blank(image: Image) -> bool:
 	return true
 
 
-func _take(shot_name: String, folder: String, wait_frames: int) -> void:
+func _take(shot_name: String, folder: String, wait_frames: int, measured_seconds: int) -> void:
 	var shot: PhotoShot = PhotoCatalog.shot(shot_name)
 	if shot == null:
 		_failed = true
@@ -66,6 +66,11 @@ func _take(shot_name: String, folder: String, wait_frames: int) -> void:
 		_failed = true
 	else:
 		print("FOTO %s %dx%d %s" % [shot_name, image.get_width(), image.get_height(), path])
+	if measured_seconds > 0:
+		var meter := FrameMeter.new()
+		add_child(meter)
+		await meter.measure(shot_name, measured_seconds)
+		meter.free()
 	remove_child(scene)
 	scene.free()
 	await get_tree().process_frame

@@ -216,12 +216,10 @@ func _build_bag() -> void:
 		cell.focus_exited.connect(func() -> void: _rose_glass.set_shader_parameter(&"focused", -1))
 		_bag.add_child(cell)
 		_cells.append(cell)
-	var title: Label = label("Zaino", &"Title")
-	title.position = Vector2(40.0, 158.0)
-	_bag.add_child(title)
 	_count = label("", &"Strong")
-	_count.position = Vector2(222.0, 204.0)
-	_bag.add_child(_count)
+	var heading: HBoxContainer = headline(label("Zaino", &"Title"), _count, 12)
+	heading.position = Vector2(40.0, 158.0)
+	_bag.add_child(heading)
 	_build_worn()
 	place(_numbers, Rect2(40.0, 780.0, 400.0, 40.0))
 	_numbers.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -387,11 +385,11 @@ func _fill_worn(slot: StringName) -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_constant_override(&"line_spacing", -7)
-	place(title, Rect2(20.0, 140.0, 154.0, 60.0))
+	place(title, Rect2(20.0, 132.0, 154.0, 60.0))
 	window.add_child(title)
 	var power: Label = label("bag.empty_slot" if item == null else "%s %d" % [tr("Attacco" if slot == GearItem.WEAPON else "Difesa"), item.power()], &"Small")
 	power.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	place(power, Rect2(18.0, 196.0, 158.0, 28.0))
+	place(power, Rect2(18.0, 198.0, 158.0, 28.0))
 	window.add_child(power)
 
 

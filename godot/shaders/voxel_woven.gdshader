@@ -98,7 +98,7 @@ void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
 		float level = lit > 0.62 ? 1.0 : lit > 0.3 ? 0.84 : 0.0;
 		DIFFUSE_LIGHT += mix(to_linear(vec3(0.62, 0.66, 0.80), OUTPUT_IS_SRGB) * (1.0 - shade_depth * 0.5), vec3(1.0), level) * LIGHT_COLOR / PI;
-	} else {
+	} else if (v_material != 19) { // la cima tagliata delle rocce è fuori dal mondo: i fuochi non la toccano
 		float level = floor(clamp(ATTENUATION * (0.35 + 0.65 * clamp(dot(NORMAL, LIGHT), 0.0, 1.0)), 0.0, 1.0) * 4.0 + 0.35) / 4.0;
 		DIFFUSE_LIGHT += level * LIGHT_COLOR / PI;
 	}

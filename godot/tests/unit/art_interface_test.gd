@@ -120,3 +120,35 @@ func test_un_oggetto_sta_nel_suo_quadrato_e_al_centro() -> void:
 	assert_almost_eq(box.get_center().length(), 0.0, 0.001)
 	var small: AABB = ItemStudio.fitted(mesh, Basis.IDENTITY, 100.0, 1.0) * mesh.get_aabb()
 	assert_almost_eq(small.size.y, 4.0, 0.001, "un oggetto piccolo non si gonfia oltre misura")
+
+
+## Due scritte non si coprono mai, in nessuna delle due lingue.
+func test_le_scritte_non_si_sovrappongono() -> void:
+	var problems: Array = []
+	for locale: String in ["it", "en"]:
+		TranslationServer.set_locale(locale)
+		for interface: ArtInterface in _all():
+			interface.toggle_bag()
+			await wait_frames(3)
+			var written: Dictionary[Label, PackedVector2Array] = {}
+			for node: Node in interface.root.find_children("*", "Label", true, false):
+				var text := node as Label
+				if text.is_visible_in_tree() and not text.text.is_empty():
+					written[text] = _ink(text)
+			for one: Label in written:
+				for other: Label in written:
+					if one.get_instance_id() < other.get_instance_id() and not Geometry2D.intersect_polygons(written[one], written[other]).is_empty():
+						problems.append("%s, %s: «%s» e «%s»" % [(interface.get_script() as Script).get_global_name(), locale, one.atr(one.text), other.atr(other.text)])
+			interface.free()
+	assert_empty(problems)
+
+
+## Dove stanno le lettere sullo schermo: quattro angoli, perché un cartellino può essere storto.
+static func _ink(text: Label) -> PackedVector2Array:
+	var all := Rect2()
+	for i: int in text.get_total_character_count():
+		var letter: Rect2 = text.get_character_bounds(i)
+		if letter.has_area():
+			all = letter if not all.has_area() else all.merge(letter)
+	all = all.grow(-3.0)
+	return text.get_global_transform() * PackedVector2Array([all.position, Vector2(all.end.x, all.position.y), all.end, Vector2(all.position.x, all.end.y)])

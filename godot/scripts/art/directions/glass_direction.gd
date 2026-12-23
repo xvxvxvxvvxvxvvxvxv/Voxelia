@@ -7,10 +7,14 @@ func title() -> String:
 	return "art.glass"
 
 
+func interface(hero: HeroSheet, stage: ArtStage) -> ArtInterface:
+	return GlassInterface.new(hero, stage)
+
+
 func dress(stage: ArtStage) -> void:
 	var is_town: bool = stage.place == ArtStage.TOWN
 	var look := VoxelLook.new()
-	look.solid = {&"occlusion": 0.6, &"saturation": 1.12, &"tint": Color.WHITE, &"wetness": 0.75 if is_town else 0.45, &"glow": 1.6 if is_town else 2.2, &"wind": 1.2, &"cut_color": Color("0b0a12")}
+	look.solid = {&"occlusion": 0.6, &"saturation": 1.12, &"tint": Color.WHITE, &"wetness": 0.75 if is_town else 0.45, &"glow": 1.6 if is_town else 2.2, &"wind": 1.2, &"cut_color": Color("0b0a12") if is_town else Color("0c0f26")}
 	look.clear = {&"clarity": 0.62, &"flow": 1.2, &"deep": Color("0c3a63"), &"foam": Color("dff2ff")}
 	look.apply()
 
@@ -53,8 +57,9 @@ func dress(stage: ArtStage) -> void:
 		air.background_mode = Environment.BG_COLOR
 		air.background_color = Color("05060d")
 		air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-		air.ambient_light_color = Color("4a5fb0")
-		air.ambient_light_energy = 0.75
+		air.ambient_light_color = Color("8fa2e6")
+		air.ambient_light_energy = 1.05
+		air.tonemap_exposure = 1.25
 	if not is_light_renderer():
 		air.volumetric_fog_enabled = true
 		air.volumetric_fog_density = 0.0045 if is_town else 0.035
@@ -64,13 +69,13 @@ func dress(stage: ArtStage) -> void:
 		air.volumetric_fog_ambient_inject = 0.1
 	stage.air.environment = air
 
-	stage.sun.light_color = Color("ffc98a") if is_town else Color("6f8cff")
-	stage.sun.light_energy = 3.6 if is_town else 0.16
+	stage.sun.light_color = Color("ffc98a") if is_town else Color("9db4ff")
+	stage.sun.light_energy = 3.6 if is_town else 0.95
 	stage.sun.light_volumetric_fog_energy = 1.6 if is_town else 0.3
-	stage.sun.rotation_degrees = Vector3(-24.0, 128.0, 0.0) if is_town else Vector3(-60.0, 30.0, 0.0)
+	stage.sun.rotation_degrees = Vector3(-24.0, 128.0, 0.0) if is_town else Vector3(-52.0, 150.0, 0.0)
 	stage.sun.light_angular_distance = 0.6
 	stage.sun.shadow_blur = 1.0
 	stage.camera.frame(48.0, 14.0 if is_town else 24.0, 17.0 if is_town else 36.0, 19.0 if is_town else 17.0)
 	stage.camera.focus = stage.focus + Vector3.UP * (1.6 if is_town else 0.0)
 	stage.sun.directional_shadow_max_distance = 110.0
-	stage.light_lamps(24 if is_town else 34, 2.2 if is_town else 3.4, 1.0 if is_town else 1.3, 0 if is_town else 5, 1.1)
+	stage.light_lamps(24 if is_town else 34, 2.2 if is_town else 3.0, 1.0 if is_town else 1.3, 0 if is_town else 5, 0.82)

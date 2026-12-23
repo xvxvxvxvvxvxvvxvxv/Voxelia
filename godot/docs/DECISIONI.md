@@ -74,3 +74,13 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Quello che si impugna è una parte del modello** (`wp`, `wl`) con il perno nella mano: fusa col braccio, un'arma alzata puntava all'indietro.
 - **Niente scheletro né AnimationPlayer**: sei parti rigide non hanno bisogno di pelle, e lo stesso gesto va bene per un goblin e per il loro re.
 - **Le animazioni si guardano su un foglio di pose** (`foto.mjs pose --gesto=…`): sei battute una accanto all'altra.
+### Foresta di Elmwood
+- **Chiome e rocce stanno su una griglia grossa** (`Clumps`, celle da 3–5 voxel) e la grana da 5 cm la disegna lo shader: un albero passa da 15.000 facce a meno di 1.800.
+  La sagoma è la stessa, e un tetto alle facce è una prova automatica.
+- **L'erba cambia tinta casella per casella** con una piccola mappa di colori sfumata: muschio, fiori e riva si leggono senza nuove mattonelle.
+- **Un costruttore per tipo di zona** (`TownBuilder`, `ForestBuilder`) sopra una base comune: la zona dice quale vuole, chi la chiede non lo sa.
+- **Le zampe davanti del lupo si chiamano come le braccia**: il passo dei bipedi diventa un trotto senza scrivere altri gesti.
+- **Nel fitto del bosco, dove non si arriva, gli alberi sono diradati**: da fuori si vede una massa uguale e si disegna la metà.
+- **Ogni casella che ferma il passo ha sopra qualcosa che si vede**: lo controlla una prova su tutta la mappa.
+### Regole
+- **Le regole dell'originale stanno in `docs/regole/`**, misurate sul gioco in esecuzione; i loro casi diventano prove in `tests/data/`.

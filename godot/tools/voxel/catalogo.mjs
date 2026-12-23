@@ -10,7 +10,9 @@ import { ITEM_TYPES, item } from './modelli/oggetti.mjs';
 import * as terreno from './modelli/terreno.mjs';
 import * as borgo from './modelli/borgo.mjs';
 import * as tana from './modelli/tana.mjs';
+import * as bosco from './modelli/bosco.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
+import * as bestie from './modelli/bestie.mjs';
 
 const cache = new Map();
 export const data = path => { if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync(join(PROJECT, 'data', path), 'utf8'))); return cache.get(path) };
@@ -49,8 +51,15 @@ export function catalog() {
 
   for (const mask of terreno.MASKS) many(`terreno/prato_${mask}`, mask === 15 ? 6 : 4, v => terreno.ground(mask, v)); many('terreno/prato_0', 4, v => terreno.ground(0, v)); many('terreno/ciuffi', 8, terreno.tufts);
   for (const mask of [0, ...terreno.MASKS]) many(`terreno/riva_${mask}`, 2, v => terreno.bank(mask, v));
+  for (const mask of terreno.MASKS) many(`terreno/sentiero_${mask}`, 4, v => terreno.track(mask, v)); for (const mask of [0, ...terreno.MASKS]) many(`terreno/sponda_${mask}`, 2, v => terreno.brook(mask, v));
   many('natura/albero', 4, natura.tree); many('natura/cespuglio', 4, natura.bush); many('natura/siepe', 2, natura.hedge); many('natura/fioriera', 2, natura.planter);
   for (const name of ['lamp', 'bench', 'well', 'statue', 'board', 'hay', 'tower', 'flag']) add(`arredi/${name}`, () => arredi[name](0)); many('arredi/crate', 3, arredi.crate); many('arredi/barrel', 2, arredi.barrel); many('arredi/grave', 3, arredi.grave); many('arredi/wall', 3, arredi.wall);
+
+  data('world/zones/forest.json').buildings.forEach((b, i) => add(`bosco/edificio_${i}`, () => building(b, 60 + i)));
+  add('nemici/lupo', () => bestie.wolf({}, 3), FIGURE); add('nemici/slime', () => bestie.slime({}, 4), FIGURE); add('nemici/troll', () => bestie.troll(model('nemico/troll'), 5), FIGURE); add('nemici/goblin_forest', () => goblin('goblin', model('nemico/goblin@forest'), 61), FIGURE);
+  const woods = { oak: ['quercia', 4], pine: ['pino', 3], birch: ['betulla', 3], edgeTree: ['bordo', 3], bush: ['cespuglio', 3], fern: ['felce', 3], rock: ['roccia', 3], ruin: ['rovina', 3], fallenLog: ['tronco', 2], redMushrooms: ['funghi', 2], menhir: ['menhir', 2], reeds: ['canne', 2], bridgeDeck: ['ponte', 2] };
+  for (const [fn, [name, n]] of Object.entries(woods)) many(`bosco/${name}`, n, bosco[fn], fn === 'bridgeDeck' ? FIGURE : undefined);
+  for (const [fn, name] of Object.entries({ greatOak: 'grande_quercia', stakePost: 'palo', stakeHalf: 'palizzata', bridgeRail: 'parapetto', bridgeEnd: 'soglia', tent: 'tenda', bonePile: 'ossa', moonAltar: 'altare', woodpile: 'legna', hideRack: 'pelli', signpost: 'cartello', moonHerb: 'erba_lunare' })) add(`bosco/${name}`, () => bosco[fn]());
 
   const people = new Set(town.entities.filter(e => (e.k === 'npc' || e.k === 'dil48') && e.m?.$model).map(e => e.m.$model)); let seed = 1;
   for (const id of people) { const m = model(id), n = seed++; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }

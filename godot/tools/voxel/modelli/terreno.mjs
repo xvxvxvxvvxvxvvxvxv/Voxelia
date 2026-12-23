@@ -58,6 +58,32 @@ export function ground(mask, variant) {
   return { grid, options: { region: REGION } };
 }
 
+// Il sentiero del bosco: terra battuta, sassolini e solchi, con l'erba che rientra dai bordi.
+const TRACK = tones('#8f6f49', M.earth), GRAVEL = tones('#a59a86', M.stone);
+export function track(mask, variant) {
+  const seed = 1700 + mask * 31 + variant * 7, grid = new Grid([-HALF - PAD, -4, -HALF - PAD], [HALF + PAD, 6, HALF + PAD]), f = field(mask, seed, .4, 6);
+  for (let x = -HALF - PAD; x < HALF + PAD; x++) for (let z = -HALF - PAD; z < HALF + PAD; z++) {
+    const k = f(x, z), calm = Math.min(x + HALF, HALF - 1 - x, z + HALF, HALF - 1 - z) > 1;
+    if (k <= .47) { grassTop(grid, x, z, seed); continue }
+    const n = calm ? noise(x, 0, z, 6, seed + 1) : .5; grid.box([x, -4, z], [x + 1, -1, z + 1], TRACK(.8)); grid.set(x, -1, z, TRACK(k < .53 ? .82 : .92 + .2 * Math.round(n * 3) / 3));
+  }
+  if (mask === 15 || variant % 2) for (let k = 0; k < 4 + variant * 2; k++) { const x = Math.floor(-13 + 25 * hash(k, 1, 0, seed)), z = Math.floor(-13 + 25 * hash(k, 2, 0, seed)), s = 1 + Math.floor(2.4 * hash(k, 3, 0, seed)); if (f(x, z) > .6) grid.box([x, 0, z], [x + s, 1, z + s], GRAVEL(.74 + .3 * hash(k, 4, 0, seed))) }
+  return { grid, options: { region: REGION } };
+}
+
+// La sponda del ruscello: erba, un gradino di terra, sassi tondi e l'acqua bassa. La mattonella 0 è acqua aperta.
+export function brook(mask, variant) {
+  const seed = 1800 + mask * 17 + variant, grid = new Grid([-HALF - PAD, -20, -HALF - PAD], [HALF + PAD, 8, HALF + PAD]), f = field(mask, seed, .3, 6), water = ink('#3f8fc4', M.water), bed = tones('#6d705a', M.earth), pebble = tones('#8f8d80', M.stone);
+  for (let x = -HALF - PAD; x < HALF + PAD; x++) for (let z = -HALF - PAD; z < HALF + PAD; z++) {
+    const k = f(x, z);
+    if (k > .56) { grid.box([x, -20, z], [x + 1, 0, z + 1], EARTH(.95)); grassTop(grid, x, z, seed) }
+    else if (k > .48) grid.box([x, -20, z], [x + 1, -3, z + 1], EARTH(1.1));
+    else { const deep = k < .3 ? -14 : -9; grid.box([x, -20, z], [x + 1, deep, z + 1], bed(.9 + .2 * Math.round(noise(x, 0, z, 6, seed) * 2) / 2)); grid.box([x, deep, z], [x + 1, -6, z + 1], water) }
+  }
+  if (mask) for (let k = 0; k < 9; k++) { const x = -12 + 24 * hash(k, 1, 0, seed), z = -12 + 24 * hash(k, 2, 0, seed), r = 1.6 + 2 * hash(k, 3, 0, seed), v = f(Math.floor(x), Math.floor(z)); if (v > .3 && v < .56) grid.ellipsoid([x, -5, z], [r, r * .9, r], (a, y, b) => pebble(.82 + .26 * hash(k, 5, 0, seed))) }
+  return { grid, options: { region: [[-HALF, -20, -HALF], [HALF, 12, HALF]] } };
+}
+
 export function grass(variant) { return ground(0, variant) }
 
 // I ciuffi stanno a parte: si muovono col vento e sui PC deboli se ne mettono meno.

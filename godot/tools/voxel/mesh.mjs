@@ -17,8 +17,9 @@ class Surface {
    color   colore (rgb, sRGB) e occlusione (a: 1 aperto, 0 in un angolo)
    uv      posto nella faccia, in voxel;  size  misure della faccia, in voxel
    custom  materia · bordi (2 bit per lato −u +u −v +v: 1 sporge, 2 rientra) · bagliore · peso del vento */
+// `scale`: quanti voxel è larga una cella (le chiome sono fatte a ciuffi); la grana per voxel la mette comunque lo shader.
 // `region` [da, a]: si disegna solo quello che sta dentro; il resto della griglia serve per le ombre e per non chiudere i lati.
-export function mesh(grid, { bottom = false, sway = null, sides = null, region = null } = {}) {
+export function mesh(grid, { bottom = false, sway = null, sides = null, region = null, scale = 1 } = {}) {
   const solid = new Surface(), clear = new Surface(), { min, size, data } = grid;
   const stride = [1, size[0] * size[2], size[0]]; // passo di x, y, z dentro data
   const isClear = v => CLEAR.has(inkOf(v).material), clearCache = new Uint8Array(65536);
@@ -74,12 +75,12 @@ export function mesh(grid, { bottom = false, sway = null, sides = null, region =
     const k = inkOf(id), at = to.quads++ * 4, p = [0, 0, 0], corners = [[0, 0], [w, 0], [w, h], [0, h]];
     for (let c = 0; c < 4; c++) {
       const [x, y] = corners[c];
-      p[axis] = (min[axis] + s + (sign > 0 ? 1 : 0)) * VOXEL;
-      p[U] = (min[U] + u + x) * VOXEL + (x ? OVERLAP : -OVERLAP); p[V] = (min[V] + v + y) * VOXEL + (y ? OVERLAP : -OVERLAP);
+      p[axis] = (min[axis] + s + (sign > 0 ? 1 : 0)) * scale * VOXEL;
+      p[U] = (min[U] + u + x) * scale * VOXEL + (x ? OVERLAP : -OVERLAP); p[V] = (min[V] + v + y) * scale * VOXEL + (y ? OVERLAP : -OVERLAP);
       to.position.push(p[0], p[1], p[2]);
       to.normal.push(axis === 0 ? sign : 0, axis === 1 ? sign : 0, axis === 2 ? sign : 0);
       to.color.push(k.rgb[0] / 255, k.rgb[1] / 255, k.rgb[2] / 255, ao[c] / 3);
-      to.uv.push(x, y); to.size.push(w, h);
+      to.uv.push(x * scale, y * scale); to.size.push(w * scale, h * scale);
       to.custom.push(k.material, border, Math.round(k.glow * 255), sway ? Math.round(255 * Math.max(0, Math.min(1, sway(p[0] / VOXEL, p[1] / VOXEL, p[2] / VOXEL, k)))) : 0);
     }
     // La diagonale unisce gli angoli più chiari, altrimenti l'ombra negli angoli viene storta. Senso orario: è il davanti di Godot.
@@ -87,4 +88,23 @@ export function mesh(grid, { bottom = false, sway = null, sides = null, region =
     else to.index.push(at + 1, at + 3, at + 2, at + 1, at, at + 3);
   }
   return { solid: solid.done(), clear: clear.done() };
+}
+
+// Più superfici in una: serve ai modelli fatti di una griglia fine e di una a ciuffi.
+function join(surfaces) {
+  const all = new Surface(); let vertices = 0;
+  for (const s of surfaces) {
+    for (const k of ['position', 'normal', 'color', 'uv', 'size', 'custom']) for (const v of s[k]) all[k].push(v);
+    for (const i of s.index) all.index.push(i + vertices);
+    vertices += s.quads * 4; all.quads += s.quads;
+  }
+  return all.done();
+}
+
+// La mesh di un modello intero: `grid` e, se c'è, `clumps` (una griglia larga con il suo `scale`).
+export function meshOf(made, options = {}) {
+  const all = { ...options, ...made.options }, fine = mesh(made.grid, all);
+  if (!made.clumps) return fine;
+  const wide = mesh(made.clumps, { ...all, bottom: true, scale: made.clumps.scale });
+  return { solid: join([fine.solid, wide.solid]), clear: join([fine.clear, wide.clear]) };
 }

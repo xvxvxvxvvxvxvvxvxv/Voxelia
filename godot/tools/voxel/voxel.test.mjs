@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { Grid, ink, MATERIAL } from './griglia.mjs';
-import { mesh } from './mesh.mjs';
+import { Clumps, Grid, ink, MATERIAL } from './griglia.mjs';
+import { mesh, meshOf } from './mesh.mjs';
 import { pack, unpack } from './pacco.mjs';
 import { character } from './blocchi.mjs';
 import { readFileSync } from 'node:fs';
@@ -124,4 +124,31 @@ test('quello che si impugna è una parte sua, con il perno nella mano', () => {
   const hand = goblin.pivots.wp, arm = goblin.parts.ar;
   assert.ok(hand[1] >= arm.min[1] && hand[1] <= arm.min[1] + 4, `il perno è all'altezza della mano: ${hand}, braccio da ${arm.min[1]}`);
   assert.ok(goblin.parts.wp.min[0] <= hand[0] && goblin.parts.wp.max[0] >= hand[0], 'il perno sta dentro il manico');
+});
+
+test('gli alberi del bosco sono leggeri: nella foresta se ne vedono centinaia insieme', async () => {
+  const bosco = await import('./modelli/bosco.mjs');
+  for (const [name, limit] of [['oak', 1800], ['pine', 1600], ['birch', 1500], ['edgeTree', 1800], ['bush', 700], ['rock', 700]]) for (let v = 0; v < 3; v++) {
+    const quads = meshOf(bosco[name](v)).solid.quads;
+    assert.ok(quads <= limit, `${name} ${v}: ${quads} facce, al massimo ${limit}`);
+    assert.ok(quads > 100, `${name} ${v} è quasi vuoto`);
+  }
+});
+
+test('un albero del bosco poggia a terra e il tronco sta nella sua casella', async () => {
+  const bosco = await import('./modelli/bosco.mjs');
+  for (const name of ['oak', 'pine', 'birch', 'edgeTree']) for (let v = 0; v < 3; v++) {
+    const { grid, clumps } = bosco[name](v), q = clumps.scale; let ground = 0, wide = 0;
+    grid.each((x, y, z) => { if (y === 0) ground++; if (y < 12) wide = Math.max(wide, Math.abs(x + .5), Math.abs(z + .5)) });
+    clumps.each((x, y, z) => { if (y * q < 12) wide = Math.max(wide, Math.abs(x + .5) * q, Math.abs(z + .5) * q) });
+    assert.ok(ground > 6, `${name} ${v} non tocca terra`);
+    assert.ok(wide <= 16, `${name} ${v}: in basso arriva a ${wide} voxel dal centro`);
+  }
+});
+
+test('una griglia a ciuffi dà le stesse facce della griglia fine, ma unite', () => {
+  const wide = new Clumps([-8, 0, -8], [8, 12, 8], 4), fine = new Grid([-8, 0, -8], [8, 12, 8]);
+  for (const [X, Y, Z] of [[-1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 2, -2]]) { wide.set(X, Y, Z, RED); fine.box([X * 4, Y * 4, Z * 4], [X * 4 + 4, Y * 4 + 4, Z * 4 + 4], RED) }
+  checkCoverage(fine, mesh(wide, { bottom: true, scale: 4 }).solid, { bottom: true });
+  assert.ok(wide.at(-1, 3, 2) && !wide.at(-5, 3, 2));
 });

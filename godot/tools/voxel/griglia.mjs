@@ -130,3 +130,11 @@ export class Grid {
     return this;
   }
 }
+
+// Una griglia di ciuffi: ogni cella è un cubo di `scale` voxel. Il posto (0, 0, 0) è lo stesso della griglia fine.
+export class Clumps extends Grid {
+  constructor(min, max, scale) { super(min.map(v => v / scale), max.map(v => v / scale)); this.scale = scale }
+  at(x, y, z) { const q = this.scale; return this.get(Math.floor(x / q), Math.floor(y / q), Math.floor(z / q)) }
+  // Toglie dalla griglia fine quello che resta sepolto nei ciuffi: non si vedrebbe mai.
+  bury(fine) { fine.each((x, y, z) => { if (this.at(x, y, z)) fine.set(x, y, z, 0) }); return this }
+}

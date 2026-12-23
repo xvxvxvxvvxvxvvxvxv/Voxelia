@@ -288,5 +288,20 @@ function townHall(b, i) {
   return { ...made, grid };
 }
 
-const SPECIAL = { cas: castle, col: colosseum, tem: temple, obs: observatory, mun: townHall };
+// La baita: tronchi sovrapposti con le teste che sporgono agli angoli, zoccolo di sasso, corna di cervo sopra la porta.
+function logCabin(b, i) {
+  const { W, D, seed, grid } = around(b, i, 200), x0 = 8, z0 = 8, x1 = W - 8, z1 = D - 10, H = 66, plinth = course('#7f7c72', seed), bark = tones(b.wall, M.wood), end = tones('#c8a070', M.wood);
+  const wall = (x, y, z) => { const k = (y + 60) % 7; return bark((k === 6 ? .6 : k === 0 ? .8 : .94) + .14 * hash((x + z) >> 4, Math.floor(y / 7), 0, seed)) };
+  grid.box([x0 - 2, 0, z0 - 2], [x1 + 2, 9, z1 + 2], (x, y, z) => plinth(x + z, y)); grid.box([x0, 9, z0], [x1, H, z1], wall);
+  for (const [x, z] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) for (let r = 0; r < 7; r++) { const y = 9 + r * 7, sx = x === x0 ? -1 : 1, sz = z === z0 ? -1 : 1; if (r % 2) grid.box([Math.min(x, x + sx * 5), y, z - (sz > 0 ? 6 : 0)], [Math.max(x, x + sx * 5), y + 6, z + (sz > 0 ? 0 : 6)], (X) => X === (sx < 0 ? x - 5 : x + 4) ? end(1) : bark(.9)); else grid.box([x - (sx > 0 ? 6 : 0), y, Math.min(z, z + sz * 5)], [x + (sx > 0 ? 0 : 6), y + 6, Math.max(z, z + sz * 5)], (X, Y, Z) => Z === (sz < 0 ? z - 5 : z + 4) ? end(1) : bark(.9)) }
+  const ridge = roof(grid, { x0, z0, x1, z1, y: H, color: b.roof, over: 7, slope: .8, seed, material: M.wood, fill: wall }), south = new Facade(grid, 's', x0, z0, x1, z1), a = doorX(b) - x0;
+  door(south, a, { seed, color: '#5a3a1e' });
+  for (const s of [-1, 1]) for (let k = 0; k < 9; k++) { const u = a + s * (3 + k), y = 50 + Math.round(Math.sqrt(k) * 3); south.box(Math.min(u, u + 1), y, 0, Math.max(u, u + 1), y + 2, 3, ink('#e6dfca', M.bone)); if (k === 4 || k === 7) south.box(u, y, 1, u + 1, y + 5, 2, ink('#e6dfca', M.bone)) }
+  const lights = []; for (const u of [a - 48, a + 34, a + 62]) if (u > 6 && u + 16 < x1 - x0 - 6) { window(south, u, 23, 15, 16, { seed, shutters: '#5a7a4a', lit: true }); lights.push({ at: [x0 + u + 8, 30, z1 + 12], radius: 3.2, color: '#ffc878', energy: .7 }) }
+  const east = new Facade(grid, 'e', x0, z0, x1, z1); window(east, Math.round((z1 - z0) / 2) - 8, 23, 15, 16, { seed: seed + 1, shutters: '#5a7a4a', lit: true }); lantern(south, a + 18, 32);
+  lights.push({ at: [x0 + a + 19, 36, z1 + 10], radius: 3.6, color: '#ffb65a', energy: 1 });
+  return { grid, lights, smoke: chimney(grid, Math.round(W * .2), Math.round(D * .3), H, ridge + 14, seed) };
+}
+
+const SPECIAL = { baita: logCabin, cas: castle, col: colosseum, tem: temple, obs: observatory, mun: townHall };
 export const building = (b, i) => (SPECIAL[b.st] ?? house)(b, i);

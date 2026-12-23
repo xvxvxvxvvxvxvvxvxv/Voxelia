@@ -9,14 +9,14 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { fileURLToPath } from 'node:url';
 import { PROJECT, engineProblems, godot } from '../comune/ambiente.mjs';
 import { catalog } from './catalogo.mjs';
-import { mesh } from './mesh.mjs';
+import { mesh, meshOf } from './mesh.mjs';
 import { pack } from './pacco.mjs';
 
 export function bake(entry) {
   const made = entry.build(), parts = {}, options = entry.options ?? {};
   for (const [part, grid] of Object.entries(made.parts ?? { all: made.grid })) {
     // I vertici di ogni parte partono dal suo perno: a Godot basta girare il nodo.
-    const m = parts[part] = mesh(grid, { ...options, ...made.options }), pivot = made.pivots?.[part];
+    const m = parts[part] = made.clumps ? meshOf(made, options) : mesh(grid, { ...options, ...made.options }), pivot = made.pivots?.[part];
     if (pivot) for (const surface of Object.values(m)) for (let i = 0; i < surface.position.length; i++) surface.position[i] -= pivot[i % 3] * .05;
   }
   const metres = p => p.map(v => v * .05);

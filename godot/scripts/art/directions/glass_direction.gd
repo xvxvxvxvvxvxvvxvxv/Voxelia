@@ -70,7 +70,7 @@ func dress(stage: ArtStage) -> void:
 	stage.air.environment = air
 
 	stage.sun.light_color = Color("ffc98a") if is_town else Color("9db4ff")
-	stage.sun.light_energy = 3.6 if is_town else 0.95
+	stage.sun.light_energy = lit(3.6 if is_town else 0.95)
 	stage.sun.light_volumetric_fog_energy = 1.6 if is_town else 0.3
 	stage.sun.rotation_degrees = Vector3(-24.0, 128.0, 0.0) if is_town else Vector3(-52.0, 150.0, 0.0)
 	stage.sun.light_angular_distance = 0.6

@@ -69,13 +69,13 @@ func _studio_light(frame: SubViewport) -> void:
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-35.0, -40.0, 0.0)
 	key.light_color = Color("fff1d6")
-	key.light_energy = 1.7
+	key.light_energy = ArtDirection.lit(1.7)
 	frame.add_child(key)
 	# La luce che arriva da dietro, attraverso il vetro.
 	var back := DirectionalLight3D.new()
 	back.rotation_degrees = Vector3(-20.0, 150.0, 0.0)
 	back.light_color = Color("a9c4ff")
-	back.light_energy = 2.4
+	back.light_energy = ArtDirection.lit(2.4)
 	frame.add_child(back)
 	var air := Environment.new()
 	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR

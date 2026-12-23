@@ -22,7 +22,7 @@ void vertex() {
 	v_side_u = vec3(0.0);
 	v_side_v = vec3(0.0);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	COLOR.rgb = to_linear(COLOR.rgb);
+	COLOR.rgb = to_linear(COLOR.rgb, OUTPUT_IS_SRGB);
 }
 
 void fragment() {

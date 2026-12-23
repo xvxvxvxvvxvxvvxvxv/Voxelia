@@ -85,7 +85,7 @@ void fragment() {
 	float groove = smoothstep(0.0, 0.16, min(f.x, 1.0 - f.x)) * smoothstep(0.0, 0.14, abs(f.x - 0.5));
 	color *= mix(1.0, (0.80 + 0.26 * strand) * mix(0.78, 1.04, groove), near);
 	color *= 0.97 + 0.06 * hash31(cell + 11.0);
-	ALBEDO = to_linear(color);
+	ALBEDO = to_linear(color, OUTPUT_IS_SRGB);
 	ROUGHNESS = 1.0;
 	EMISSION = ALBEDO * v_glow * glow;
 	// La luce si prende al centro del voxel: l'ombra ha il bordo a gradini, come il disegno.
@@ -97,7 +97,7 @@ void light() {
 	float lit = clamp(dot(NORMAL, LIGHT), 0.0, 1.0) * ATTENUATION;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float level = lit > 0.62 ? 1.0 : lit > 0.3 ? 0.84 : 0.0;
-		DIFFUSE_LIGHT += mix(to_linear(vec3(0.62, 0.66, 0.80)) * (1.0 - shade_depth * 0.5), vec3(1.0), level) * LIGHT_COLOR / PI;
+		DIFFUSE_LIGHT += mix(to_linear(vec3(0.62, 0.66, 0.80), OUTPUT_IS_SRGB) * (1.0 - shade_depth * 0.5), vec3(1.0), level) * LIGHT_COLOR / PI;
 	} else {
 		float level = floor(clamp(ATTENUATION * (0.35 + 0.65 * clamp(dot(NORMAL, LIGHT), 0.0, 1.0)), 0.0, 1.0) * 4.0 + 0.35) / 4.0;
 		DIFFUSE_LIGHT += level * LIGHT_COLOR / PI;

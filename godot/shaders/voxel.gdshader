@@ -33,7 +33,7 @@ void vertex() {
 	face_axes(NORMAL, u, v);
 	v_side_u = MODELVIEW_NORMAL_MATRIX * u;
 	v_side_v = MODELVIEW_NORMAL_MATRIX * v;
-	COLOR.rgb = to_linear(COLOR.rgb);
+	COLOR.rgb = to_linear(COLOR.rgb, OUTPUT_IS_SRGB);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	if (CUSTOM0.a > 0.0) {
 		VERTEX += (inverse(MODEL_MATRIX) * vec4(wind_offset(v_world, CUSTOM0.a, wind, TIME), 0.0)).xyz;

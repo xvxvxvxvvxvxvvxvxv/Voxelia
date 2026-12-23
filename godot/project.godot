@@ -1318,6 +1318,7 @@ locale/translations=PackedStringArray("res://i18n/ui.en.po", "res://i18n/ui.it.p
 
 [rendering]
 
+limits/opengl/max_lights_per_object=24
 lights_and_shadows/directional_shadow/size=8192
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=4
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3

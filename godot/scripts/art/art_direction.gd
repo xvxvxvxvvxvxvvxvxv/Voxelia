@@ -20,6 +20,11 @@ static func is_light_renderer() -> bool:
 	return RenderingServer.get_current_rendering_method() == "gl_compatibility"
 
 
+## La forza di una luce. Il renderer leggero somma le luci in sRGB: a pari energia brucerebbe i chiari.
+static func lit(energy: float) -> float:
+	return energy * (0.68 if is_light_renderer() else 1.0)
+
+
 static func plain_material(color: Color, roughness: float = 0.9) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
 	material.albedo_color = color

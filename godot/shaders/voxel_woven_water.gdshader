@@ -26,7 +26,7 @@ void fragment() {
 	bool water = v_material == 18;
 	vec3 up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz;
 	vec2 cell = floor(v_world.xz * 20.0 + 0.001);
-	vec3 color = to_linear(COLOR.rgb);
+	vec3 color = to_linear(COLOR.rgb, OUTPUT_IS_SRGB);
 	if (water && up.y > 0.5) {
 		// Onde a dorso di mulo, come nei mari degli arazzi: ogni fila è spostata di mezza onda.
 		float row = floor(cell.y / 7.0);

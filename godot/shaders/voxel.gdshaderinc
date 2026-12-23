@@ -11,7 +11,11 @@ varying vec3 v_cell; // posto nel modello, in voxel
 varying vec3 v_side_u;
 varying vec3 v_side_v;
 
-vec3 to_linear(vec3 c) {
+// Il renderer Compatibility vuole i colori così come sono scritti: gli altri li vogliono lineari. Si passa OUTPUT_IS_SRGB.
+vec3 to_linear(vec3 c, bool already_srgb) {
+	if (already_srgb) {
+		return c;
+	}
 	return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92, lessThan(c, vec3(0.04045)));
 }
 

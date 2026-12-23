@@ -98,8 +98,9 @@ func light_lamps(count: int, energy: float, reach: float = 1.0, with_shadow: int
 		lamp.position = near[i][0]
 		lamp.omni_range = (near[i][1] as float) * reach
 		lamp.light_color = tone
-		lamp.light_energy = (near[i][3] as float) * energy
+		lamp.light_energy = (near[i][3] as float) * ArtDirection.lit(energy)
 		lamp.omni_attenuation = 1.4
-		lamp.shadow_enabled = i < with_shadow
+		# Nel renderer leggero ogni ombra è un passaggio in più, e si vede il taglio netto.
+		lamp.shadow_enabled = i < with_shadow and not ArtDirection.is_light_renderer()
 		lamp.light_size = 0.12
 		extras.add_child(lamp)

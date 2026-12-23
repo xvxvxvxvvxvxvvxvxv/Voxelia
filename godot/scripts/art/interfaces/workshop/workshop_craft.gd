@@ -146,7 +146,7 @@ static func light_up(frame: SubViewport) -> void:
 	var window := DirectionalLight3D.new()
 	window.rotation_degrees = Vector3(-52.0, -48.0, 0.0)
 	window.light_color = Color("ffe6c2")
-	window.light_energy = 1.9
+	window.light_energy = ArtDirection.lit(1.9)
 	window.light_angular_distance = 1.6
 	window.shadow_enabled = true
 	window.shadow_blur = 1.6

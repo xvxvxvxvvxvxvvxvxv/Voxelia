@@ -267,7 +267,9 @@ function xmTitles(){if(!started||!P||typeof titFix!=='function')return;
   {const C=titFix();if(!C.pk&&C.on&&T[C.on]){C.on='';try{save()}catch(e){}}}
   const now=new Date(),y=now.getFullYear(),mo=now.getMonth()+1,d=now.getDate(),since=xmSince(),y0=+since.slice(0,4);
   xmTitle('dal'+y0,['Eroe dal '+y0,'Hero since '+y0]);
-  const yrs=Math.floor((now-new Date(since+'T00:00:00'))/(365.25*864e5));for(let i=1;i<=yrs;i++)xmTitle('vet'+i,i===1?['Veterano · 1 anno','Veteran · 1 year']:['Veterano · '+i+' anni','Veteran · '+i+' years']);
+  // Confronto locale MM-GG: per chi ha iniziato il 29 febbraio, negli anni comuni si festeggia il 1° marzo.
+  const yrs=y-y0-(xmDay(now).slice(5)<since.slice(5)?1:0);
+  for(let i=1;i<=yrs;i++)xmTitle('vet'+i,i===1?['Veterano · 1 anno','Veteran · 1 year']:['Veterano · '+i+' anni','Veteran · '+i+' years']);
   const f=xmF();
   if(mo===12){if(!f.y.includes(y)){f.y.push(y);LS.set('voxelia_feste',f)}xmTitle('xm'+y,['Natale '+y,'Christmas '+y]);
     if(d===24)xmTitle('vig'+y,['Vigilia di Natale '+y,'Christmas Eve '+y]);if(d===25)xmTitle('nat'+y,['Giorno di Natale '+y,'Christmas Day '+y]);

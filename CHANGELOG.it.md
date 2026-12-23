@@ -8,6 +8,7 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 ## 10.1.1 — Tema natalizio aggiornato senza ricaricare (17 dicembre 2026)
 
 - Attivare o disattivare il tema natalizio ora aggiunge o rimuove subito gli oggetti delle feste. Al cambio d’anno Aldoria si sveste delle decorazioni e la casella dell’albero torna percorribile. I titoli ottenuti e il regalo del giorno restano salvati.
+- I titoli Veterano si sbloccano nel giorno dell’anniversario secondo il calendario locale, anche dopo un anno bisestile.
 
 ---
 

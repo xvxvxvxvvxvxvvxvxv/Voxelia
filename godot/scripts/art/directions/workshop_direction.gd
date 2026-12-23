@@ -47,19 +47,37 @@ func dress(stage: ArtStage) -> void:
 	stage.camera.near = 5.0
 	stage.camera.far = 900.0
 	stage.sun.directional_shadow_max_distance = stage.camera.distance() + 70.0
-	if not is_light_renderer():
-		var lens := CameraAttributesPractical.new()
-		lens.dof_blur_far_enabled = true
-		lens.dof_blur_far_distance = stage.camera.distance() + 5.0
-		lens.dof_blur_far_transition = 14.0
-		lens.dof_blur_near_enabled = true
-		lens.dof_blur_near_distance = stage.camera.distance() - 4.5
-		lens.dof_blur_near_transition = 9.0
-		lens.dof_blur_amount = 0.16
-		stage.air.camera_attributes = lens
+	_set_lens(stage)
 	_put_on_the_bench(stage)
 	if not is_town:
 		stage.light_lamps(30, 2.6, 1.15, 4)
+
+
+func interface(hero: HeroSheet, stage: ArtStage) -> ArtInterface:
+	return WorkshopInterface.new(hero, stage)
+
+
+## Fuoco corto intorno al punto guardato: è quello che fa sembrare il mondo una miniatura.
+static func _set_lens(stage: ArtStage) -> void:
+	if is_light_renderer():
+		return
+	var lens := CameraAttributesPractical.new()
+	lens.dof_blur_far_enabled = true
+	lens.dof_blur_near_enabled = true
+	lens.dof_blur_amount = 0.16
+	stage.air.camera_attributes = lens
+	stage.camera.lens = lens
+
+
+## Con lo zaino aperto la telecamera scende sull'eroe, che si sposta a sinistra per lasciare posto al banco.
+static func look_closer(stage: ArtStage, closer: bool, at_once: bool) -> void:
+	var camera: OrbitCamera = stage.camera
+	# Da vicino la penombra larga si sgrana: il sole diventa più piccolo.
+	stage.sun.light_angular_distance = 0.5 if closer else 2.2
+	if closer:
+		camera.go_to(stage.hero.position + Vector3.UP * 0.86, 24.0, 15.0, 7.6, Vector2(0.302, -0.012), at_once)
+	else:
+		camera.go_home(stage.focus, at_once)
 
 
 ## Il plastico poggia su una base di legno, la base sul banco.

@@ -1,0 +1,10 @@
+# Cache dell'editor: Godot la ricrea da sola
+.godot/
+# Percorsi di questo PC (GODOT_BIN): ognuno ha i suoi
+.env.local
+# Uscite delle prove e degli strumenti
+/uscite/
+# Esportazioni
+/build/
+/android/
+*.translation

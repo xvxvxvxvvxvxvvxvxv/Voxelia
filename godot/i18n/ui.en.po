@@ -1,0 +1,13 @@
+# Testi nuovi del remake (interfacce). Quelli dell'originale stanno in game.en.po, estratto da ENX.
+msgid ""
+msgstr ""
+"Project-Id-Version: Voxelia\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "foundation.title"
+msgstr "Voxelia"
+
+msgid "foundation.version"
+msgstr "Godot remake · foundations {0}"

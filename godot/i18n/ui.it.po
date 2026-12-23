@@ -1,0 +1,13 @@
+# Testi nuovi del remake (interfacce), in italiano.
+msgid ""
+msgstr ""
+"Project-Id-Version: Voxelia\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "foundation.title"
+msgstr "Voxelia"
+
+msgid "foundation.version"
+msgstr "Remake in Godot · fondamenta {0}"

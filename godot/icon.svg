@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" shape-rendering="crispEdges">
+<rect width="128" height="128" rx="22" fill="#16121f" shape-rendering="auto"/>
+<g><path fill="#8a5a1e" d="M24 92h80v12H24z"/><path fill="#d79a35" d="M24 76h80v16H24z"/><path fill="#f3c25a" d="M24 72h80v8H24z"/>
+<path fill="#d79a35" d="M24 44h12v28H24zM92 44h12v28H92zM58 32h12v40H58z"/><path fill="#f3c25a" d="M24 44h6v28h-6zM92 44h6v28h-6zM58 32h6v40h-6z"/>
+<path fill="#d79a35" d="M36 60h8v12h-8zM84 60h8v12h-8zM48 56h10v16H48zM70 56h10v16H70z"/></g>
+<g><path fill="#e0344a" d="M24 34h12v10H24z"/><path fill="#ff8592" d="M24 34h6v5h-6z"/><path fill="#2f7be0" d="M92 34h12v10H92z"/><path fill="#8fc0ff" d="M92 34h6v5h-6z"/>
+<path fill="#e9f4ff" d="M58 20h12v12H58z"/><path fill="#ffffff" d="M58 20h6v6h-6z"/><path fill="#29b36b" d="M34 80h10v8H34z"/><path fill="#9a55e8" d="M59 80h10v8H59z"/><path fill="#ffb02e" d="M84 80h10v8H84z"/></g>
+</svg>

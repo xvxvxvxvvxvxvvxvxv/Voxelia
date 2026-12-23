@@ -1,0 +1,10 @@
+# Crediti e licenze
+
+Tutto quello che non è nato per Voxelia.
+
+| Cosa | A cosa serve | Autori | Licenza | Dove |
+|---|---|---|---|---|
+| Godot AI 4.6.2 | Collega l'editor agli assistenti (MCP). Dichiara Godot 4.7+ nella linea 4.x. Non entra nel gioco esportato: se ne toglie da solo. | Godot AI (hi-godot/godot-ai) | MIT | `addons/godot_ai/` |
+| Atkinson Hyperlegible Next | Font di base, disegnato per essere leggibile | The Atkinson Hyperlegible Next Project Authors | SIL OFL 1.1 | `resources/fonts/originali/atkinson_hyperlegible_next/` |
+
+I campioni audio avranno il loro elenco in `audio/LICENZE.md`.

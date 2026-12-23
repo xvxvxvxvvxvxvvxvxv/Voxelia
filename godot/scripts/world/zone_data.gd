@@ -1,0 +1,81 @@
+class_name ZoneData
+extends Resource
+## Una zona del mondo com'è nei dati estratti: terreno, edifici, decorazioni e chi ci sta.
+
+const FOLDER: String = "res://data/world/zones"
+
+
+## Un edificio: la pianta in caselle e dove porta la sua porta.
+class Building extends RefCounted:
+	var footprint: Rect2i
+	var door_x: int = -1
+	var leads_to: String = ""
+
+
+## Un personaggio o una cosa con cui si interagisce, al suo posto in caselle (il centro di una casella ha la virgola).
+class Entity extends RefCounted:
+	var kind: String
+	var title: String
+	var at: Vector2
+	## Il modello a voxel, vuoto se la cosa non ne ha uno suo.
+	var model: String = ""
+
+
+@export var id: String = ""
+## Il nome in italiano, che è anche la chiave della traduzione.
+@export var title: String = ""
+@export var spawn := Vector2i.ZERO
+@export var grid: TileGrid
+## Le caselle con una decorazione che nell'originale stanno sopra un sentiero.
+@export var path_under_decor: PackedInt32Array = []
+var buildings: Array[Building] = []
+var entities: Array[Entity] = []
+
+
+static func from_file(zone_id: String) -> ZoneData:
+	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FOLDER.path_join(zone_id + ".json")))
+	var zone := ZoneData.new()
+	zone.id = zone_id
+	zone.title = source["name"]
+	var spawn_cell: Array = source["spawn"]
+	zone.spawn = Vector2i(roundi(spawn_cell[0] as float), roundi(spawn_cell[1] as float))
+	zone.grid = TileGrid.filled(roundi(source["size"] as float), TileGrid.Tile.FLOOR)
+	zone.grid.terrain = "".join(source["terrain"] as Array).to_ascii_buffer()
+	for i: int in zone.grid.terrain.size():
+		zone.grid.terrain[i] -= 48 # da carattere a numero
+	var decor: Dictionary = source["decor"]
+	for code: String in decor:
+		for cell: float in decor[code]:
+			zone.grid.decor[roundi(cell)] = code
+	for cell: float in source.get("path_under_decor", []):
+		zone.path_under_decor.append(roundi(cell))
+	for entry: Dictionary in source["buildings"]:
+		zone.buildings.append(_building(entry))
+	for entry: Dictionary in source["entities"]:
+		zone.entities.append(_entity(entry))
+	return zone
+
+
+static func _building(entry: Dictionary) -> Building:
+	var building := Building.new()
+	building.footprint = Rect2i(_int(entry, "x"), _int(entry, "y"), _int(entry, "w"), _int(entry, "h"))
+	building.leads_to = entry.get("to", "")
+	building.door_x = _int(entry, "dx") if entry.has("dx") else -1
+	return building
+
+
+static func _entity(entry: Dictionary) -> Entity:
+	var entity := Entity.new()
+	entity.kind = entry["k"]
+	entity.title = entry.get("n", "")
+	entity.at = Vector2(entry["px"] as float, entry["py"] as float)
+	var look: Dictionary = entry.get("m", {}) if entry.get("m") is Dictionary else {}
+	if look.has("$model"):
+		var model_id: String = look["$model"]
+		# I nomi dei file non possono avere «@» e «.»: li cambia anche tools/voxel/catalogo.mjs.
+		entity.model = "personaggi/" + model_id.get_slice("/", 1).replace("@", "_").replace(".", "_")
+	return entity
+
+
+static func _int(entry: Dictionary, key: String) -> int:
+	return roundi(entry.get(key, 0) as float)

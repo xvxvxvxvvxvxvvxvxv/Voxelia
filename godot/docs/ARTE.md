@@ -51,8 +51,9 @@ Fotogrammi al secondo a 1080p nella piazza, con abitanti e interfaccia (`foto.mj
 | RTX 5060, renderer leggero (web) | 160 | 87 | 168 |
 | Radeon 860M integrata, Forward+ | 15 | 13 | 36 |
 
-Il traguardo è 60 a 1080p: sulla scheda dedicata Bottega e Arazzo ci stanno, la Vetrata è un soffio sotto. Sulla grafica integrata nessuna ci
-arriva: qualunque sia la scelta, alla tappa 3 serve un livello di qualità più leggero.
+Con il caricabatterie attaccato: a batteria la RTX si ferma a 30 in tutte e tre. Il traguardo è 60 a 1080p: sulla scheda dedicata Bottega e
+Arazzo ci stanno, la Vetrata è un soffio sotto. Sulla grafica integrata nessuna ci arriva: qualunque sia la scelta, alla tappa 3 serve un livello
+di qualità più leggero.
 
 ## Perché la Bottega
 

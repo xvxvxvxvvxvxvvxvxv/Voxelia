@@ -13,6 +13,9 @@ costruisce i modelli, circa mezzo minuto). Le direzioni si guardano aprendo `sce
 - `node godot/tools/prova.mjs` lancia tutte le prove, compresa l'apertura di una copia pulita.
 - Comandi per tastiera, mouse e controller. Impostazioni (lingua, dimensione del testo, daltonismo) con salvataggio e valori rovinati gestiti.
 - Dati: 138 zone, 12 dungeon, 216 personaggi, 113 nemici, 130 missioni, 55 filmati, 112 brani, 14.835 testi inglesi. Formato in `tools/estrai/LEGGIMI.md`.
+  Il pannello sviluppatore dell'originale ne prova 167: sono le stesse, più i 36 piani dei dungeon e meno le 7 che salta (`mare`, `cuore80`, `dim_*`).
+- I dati vengono dalla versione 10.1.2, quella di `main` il 23 dicembre 2026. La 10.1.3, ancora su un ramo suo, cambia solo il pannello sviluppatore.
+  Quando esce una versione nuova: unire `main` in `remake` e rilanciare `estrai.mjs`.
 - Generatore dei dungeon identico all'originale (10 ms a piano).
 - Modelli a voxel: 331, da `tools/voxel/`. Piazza di Aldoria con edifici, bancarelle, fontana e abitanti; Tana dei Goblin.
 - Tre direzioni complete su piazza, dungeon, HUD e zaino: filtri, ordine, confronto, equipaggiamento, blocco. Mouse, tastiera e controller provati con
@@ -27,6 +30,9 @@ Piazza a 1080p con abitanti e interfaccia, `foto.mjs --misura=3`, fotogrammi al 
 | RTX 5060 portatile, Forward+ | 80 | 59 | 174 |
 | RTX 5060 portatile, renderer leggero | 160 | 87 | 168 |
 | Radeon 860M integrata, Forward+ | 15 | 13 | 36 |
+
+**Si misura con il caricabatterie attaccato.** A batteria la RTX si ferma a 30 esatti in tutte e tre le direzioni, anche se la scheda video lavora solo
+12,5, 18 e 5,8 ms: è un tetto messo da fuori, quasi certamente dal driver NVIDIA. Il renderer leggero scende a 93, 58 e 93; la Radeon non cambia.
 
 ## Provvisorio
 - Eroe e abitanti hanno solo la posa ferma. Nello zaino l'eroe non cambia aspetto quando si equipaggia qualcosa.

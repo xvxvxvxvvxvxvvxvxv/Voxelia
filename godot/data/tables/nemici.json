@@ -40,6 +40,12 @@
 		[11.5,13.5,12,10.5],
 		[16.5,13.5,16,10.5]
 	],
+	"B43": {
+		"ph2": ["rain","charge"],
+		"ph3": ["nova","charge","rain"],
+		"gap": [1,0.85,0.68],
+		"seen": 0
+	},
 	"BAB": {
 		"troll": ["charge","slam2"],
 		"faraone": ["summon:mummia","rain"],

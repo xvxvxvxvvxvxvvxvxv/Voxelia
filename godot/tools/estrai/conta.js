@@ -49,13 +49,13 @@ window.Conta = (() => {
     window.__stored = JSON.stringify(localStorage);
   }
 
-  function enter(key) {
+  function enter(key, salt = '') {
     P = JSON.parse(window.__save);
     clean();
     localStorage.clear();
     Object.entries(JSON.parse(window.__stored)).forEach(([k, v]) => localStorage.setItem(k, v));
     ents = [];
-    __seed(hs(key));
+    __seed(hs(key + salt));
     load(key, 'town');
     try { cl() } catch { /* nessuna finestra aperta */ }
     if (Zk !== key) throw new Error(`volevo ${key}, sono in ${Zk}`);
@@ -69,7 +69,7 @@ window.Conta = (() => {
   // I conti di una zona. `solid` conta anche i blocchi disegnati, passando dalla funzione con cui il gioco prepara la vista 3D.
   function zone(key, solid) {
     enter(key);
-    const r = { size: N, terrain: {}, decor: {}, buildings: BM ? TB.length : 0, buildingCells: 0, entities: {}, names: 0, enemies: {}, doors: [], spawn: [Math.floor(P.px), Math.floor(P.py)] };
+    const r = { size: N, terrain: {}, decor: {}, buildings: BM ? TB.length : 0, buildingCells: 0, entities: {}, names: 0, enemies: {}, doors: [], spawn: [Math.floor(P.px), Math.floor(P.py)], pier: [...PIERD].sort((a, b) => a - b) };
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       add(r.terrain, M[y][x]);
       if (DEC[y][x]) add(r.decor, DEC[y][x]);
@@ -98,10 +98,17 @@ window.Conta = (() => {
     return r;
   }
 
+  // Chi e che cosa c'è in una zona con un caso diverso: farfalle e lucciole a parte, che volano dove capita.
+  function where(key, salt) {
+    enter(key, '#' + salt);
+    return M.map(r => r.join('')).join() + ents.filter(e => !['bf', 'ff'].includes(e.k)).map(e => [e.k, e.t, e.nid, e.n, e.px, e.py].join()).sort().join(' ');
+  }
+  const wall = (i, h) => { NK = 0; return d3Rec(() => EWAL[i].f(0, 0, h, EWAL[i].c), 1, 0).length / 10 };
+
   // Le parti di gioco che l'estrattore deve spiegare: tutto ciò che non è un dato.
   function odd(name) {
     return lines(name).filter(l => l.endsWith(' = ƒ') || l.endsWith(' = ∅')).map(l => l.replace(/ = (ƒ|∅)$/, (_, m) => m === 'ƒ' ? ' ƒ' : ' ∅'));
   }
 
-  return { lines, start, enter, visit, zone, odd };
+  return { lines, start, enter, visit, zone, odd, where, wall };
 })();

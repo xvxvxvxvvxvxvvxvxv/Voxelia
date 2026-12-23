@@ -14,8 +14,8 @@ manca (e perché) in `RAPPORTO.md`.
 | brani | 112 |
 | tipi di arma | 20 |
 | testi in inglese | 14835 |
-| tabelle | 602 |
-| modelli | 2314 (42869 blocchi) |
+| tabelle | 611 |
+| modelli | 2367 (43033 blocchi) |
 | entità nelle zone | 1808 |
 | momenti della storia | 134 (627 stati di zona diversi) |
 
@@ -234,7 +234,7 @@ manca (e perché) in `RAPPORTO.md`.
 | `RUB9S` | enigmi delle sei stanze del Cuore |
 | `TOP9` | enigmi delle sei stanze del Cuore |
 | `UNL55T` | avviso per Tomorrow chiuso |
-| `W80` | ondate dell'arena del Cuore |
+| `W80` | ondate dell'arena del Cuore; alla fine arrivava l'Eco della Corona (E.eco80), che oggi nessuno crea più (tolto dal gioco: Vecchia arena del Cuore: dalla 8.9 al suo posto ci sono le sei stanze) |
 | `ZAF9` | enigmi delle sei stanze del Cuore |
 
 ## `tables/dialoghi.json`
@@ -250,10 +250,10 @@ manca (e perché) in `RAPPORTO.md`.
 
 | Tabella | Che cos'è |
 |---|---|
-| `DG` | i sette dungeon: livello, piani, nemici, boss, ingresso, tema |
+| `DG` | i dodici dungeon: livello, piani, nemici, boss, ingresso, tema |
 | `DGH` | indicazioni per trovare i dungeon |
 | `DGX` | nemici aggiunti ai dungeon |
-| `DLORE` | testo d'ingresso di ogni dungeon |
+| `DLORE` | testo d'ingresso di sette dungeon; gli altri cinque (tempio48, fonderia88, giardini88, archivio88, trono88) non ce l'hanno |
 | `DPROP` | arredi per tema del dungeon |
 | `DS55` | arredi per tema del dungeon |
 | `FL55` | colori dei pavimenti speciali come funzioni |
@@ -362,9 +362,9 @@ manca (e perché) in `RAPPORTO.md`.
 | `FRBOSS` | ricordi dei frammenti e boss di ogni ricordo |
 | `FRMEM` | ricordi dei frammenti e boss di ogni ricordo |
 | `FSET` | scenografie dei filmati come funzioni |
-| `ICAM` | introduzione: scene, colori e telecamere |
-| `IGR` | introduzione: scene, colori e telecamere |
-| `ISC2` | introduzione: scene, colori e telecamere |
+| `ICAM` | introduzione: scene, colori e telecamere (tolto dal gioco: Vecchio prologo: dalla 8.14 si vede il filmato `prologo`) |
+| `IGR` | introduzione: scene, colori e telecamere (tolto dal gioco: Vecchio prologo: dalla 8.14 si vede il filmato `prologo`) |
+| `ISC2` | introduzione: scene, colori e telecamere (tolto dal gioco: Vecchio prologo: dalla 8.14 si vede il filmato `prologo`) |
 | `RECZ` | colori e punti fissi dei filmati |
 | `SOT` | sottosuolo del filmato dell'Occhio: misure e strati |
 | `SOTS` | sottosuolo del filmato dell'Occhio: misure e strati |
@@ -372,6 +372,18 @@ manca (e perché) in `RAPPORTO.md`.
 | `TCF` | arredi e scene da non togliere durante i filmati |
 | `TREASC` | didascalie dei filmati di prima versione |
 | `TRONO` | colori e punti fissi dei filmati |
+
+## `tables/interfaccia.json`
+
+| Tabella | Che cos'è |
+|---|---|
+| `ICOS` | icone vettoriali con i loro colori: riferimento per rifarle |
+| `INA` | le azioni con nome, tasto e gruppo; `kb` solo tastiera, `pad` solo controller |
+| `INAG` | nomi dei gruppi di azioni |
+| `ITK` | tipi di entità che si usano con il tasto dell'interazione |
+| `SETCAT` | categorie delle impostazioni e che cosa contengono |
+| `SETD` | le impostazioni con il valore di partenza |
+| `XSV` | campi dell'eroe aggiunti al salvataggio: servono per importare i vecchi eroi |
 
 ## `tables/missioni.json`
 
@@ -425,6 +437,7 @@ manca (e perché) in `RAPPORTO.md`.
 | `AB_D` | Abominio: danni, centro, posizioni, braccia e ventose |
 | `AF86` | livelli di minaccia: nomi, colori, descrizioni e doti dei nemici |
 | `ARMS` | Abominio: danni, centro, posizioni, braccia e ventose |
+| `B43` | mosse che i boss aggiungono nella seconda e terza fase (sotto il 66% e il 33% della vita) e quanto si accorcia l'attesa fra una e l'altra; `seen` è solo un promemoria |
 | `BAB` | mosse dei boss e loro nomi |
 | `BABN` | mosse dei boss e loro nomi |
 | `BX` | Abominio: danni, centro, posizioni, braccia e ventose |
@@ -523,8 +536,8 @@ manca (e perché) in `RAPPORTO.md`.
 | `DIL48` | vie della Voce: descrizioni, dilemmi, epiloghi |
 | `DLINES` | battute del sogno |
 | `EPI48` | vie della Voce: descrizioni, dilemmi, epiloghi |
-| `ERA` | modalità Dimensioni: epoche con armi, nemici, testi; ordine |
-| `ERAK` | modalità Dimensioni: epoche con armi, nemici, testi; ordine |
+| `ERA` | modalità Dimensioni: epoche con armi, nemici, testi; ordine (tolto dal gioco: Modalità Dimensioni: tolta nella 7.55, tornata nella 7.57 dentro Aldoria 3026, tolta con lei nella 8.4) |
+| `ERAK` | modalità Dimensioni: epoche con armi, nemici, testi; ordine (tolto dal gioco: Modalità Dimensioni: tolta nella 7.55, tornata nella 7.57 dentro Aldoria 3026, tolta con lei nella 8.4) |
 | `KDBARCHE` | Killer Dragon: posti e modelli di Montalbo e della stanza |
 | `KDEDI` | Killer Dragon: posti e modelli di Montalbo e della stanza |
 | `KDI` | Killer Dragon: indizi, luoghi e testi |
@@ -676,7 +689,7 @@ manca (e perché) in `RAPPORTO.md`.
 
 | Tabella | Che cos'è |
 |---|---|
-| `ENR` | traduzione inglese (non c'è un dominio «lingua») |
+| `ENR` | traduzione inglese (non c'è un dominio «lingua») (tolto dal gioco: Vecchia traduzione: la usa solo una versione di trText poi sostituita) |
 | `FRASI43` | frasi casuali del menu |
 | `HX` | file dell'eroe da esportare: nomi e versione (serve per importare i vecchi eroi) |
 | `L88` | traduzione inglese (non c'è un dominio «lingua») |
@@ -755,6 +768,7 @@ manca (e perché) in `RAPPORTO.md`.
 | `PYH` | seme e misure della generazione di una zona |
 | `ROOMS` | interni: nome, colori, pianta e personaggi |
 | `ROOMT` | piante degli interni in caratteri |
+| `SKD` | i tre colori del crepuscolo, dall'alto in basso: il cielo di ogni zona (SKY) ci si mescola secondo l'ora |
 | `SKY` | colori e particelle dei temi |
 | `STALLG` | bancarelle del mercato: merci, posti e venditori |
 | `TH` | colori e particelle dei temi |

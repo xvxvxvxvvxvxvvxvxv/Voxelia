@@ -36,7 +36,7 @@ function countZone(z) {
     buildingCells: Object.values(z.building_cells).reduce((n, cells) => n + cells.length, 0),
     entities: sorted(histogram(z.entities.map(e => e.k))), names: z.entities.reduce((n, e) => n + (e.n || '').length, 0),
     enemies: sorted(histogram(z.entities.filter(e => e.k === 'en').map(e => e.t))),
-    doors: z.entities.filter(e => e.k === 'po').map(e => e.to).sort(), spawn: z.spawn,
+    doors: z.entities.filter(e => e.k === 'po').map(e => e.to).sort(), spawn: z.spawn, pier: z.pier || [],
   };
 }
 const tidy = z => ({ ...z, terrain: sorted(z.terrain), decor: sorted(z.decor), entities: sorted(z.entities), enemies: sorted(z.enemies) });
@@ -53,6 +53,7 @@ function applyState(base, state) {
   for (const [cell, code] of cells) (z.decor[code] ||= []).push(cell);
   if (state.buildings) { z.buildings = state.buildings; z.building_cells = state.building_cells }
   if (state.spawn) z.spawn = state.spawn;
+  if (state.pier) z.pier = state.pier;
   const e = state.entities || {}, gone = new Set(e.removed || []);
   for (const [i, fields] of e.changed || []) for (const k in fields) fields[k] === null ? delete z.entities[i][k] : z.entities[i][k] = fields[k];
   z.entities = z.entities.filter((_, i) => !gone.has(i)).concat(e.added || []);
@@ -176,6 +177,51 @@ describe('estrazione dei dati', { concurrency: true }, () => {
     const wrong = Object.keys(live).filter(k => po.get(k) !== live[k]);
     assert.deepEqual(wrong.slice(0, 5), [], `${wrong.length} testi mancanti o diversi`);
     assert.equal(po.size, Object.keys(live).length);
+  });
+
+  test('ogni arredo che compare nei piani dei dungeon ha il suo pezzo', () => {
+    const { whole } = JSON.parse(readFileSync(join(PROJECT, 'tests/data/dungeon_floors.json'), 'utf8')), pieces = readJson('world/dungeons.json'), missing = new Set();
+    for (const key in whole) {
+      const id = key.split('@')[0];
+      for (const cell of whole[key].decor.split(' ').filter(Boolean)) if (!pieces[id][`arredo ${cell.slice(cell.indexOf(':') + 1)}`]) missing.add(`${id}: ${cell.slice(cell.indexOf(':') + 1)}`);
+    }
+    assert.deepEqual([...missing], []);
+  });
+
+  test('le zone che il gioco rimescola a ogni ingresso sono quelle dichiarate', async () => {
+    const live = (await share(list('world/zones'), (page, part) => page.evaluate(keys => { Conta.start(); return keys.filter(k => Conta.where(k, 1) !== Conta.where(k, 2)) }, part))).sort();
+    assert.ok(live.includes('forest') && live.includes('torre1') && !live.includes('campi'), live.join());
+    assert.deepEqual(Object.keys(readJson('report.json').rerolled).sort(), live);
+  });
+
+  test('i muri dello Studio hanno tutte le forme che il caso può dare', async () => {
+    const walls = readJson('tables/editor.json').EWAL;
+    const live = await games[PAGES].page.evaluate(() => { Conta.start(); return EWAL.map((w, i) => [...new Set(Array.from({ length: 21 }, (_, n) => Conta.wall(i, n / 20)))].sort((a, b) => a - b)) });
+    live.forEach((counts, i) => {
+      const saved = [walls[i].f.$result, ...Object.values(walls[i].f.$variants || {})].map(m => model(m.$model).blocks.length);
+      assert.deepEqual([...new Set(saved)].sort((a, b) => a - b), counts, walls[i].n);
+    });
+  });
+
+  test('una scena che si muove resta fra le cose da rifare, anche se un fotogramma c\'è', () => {
+    const report = readJson('report.json'), sets = report.fields.filter(f => f.path.startsWith('FSET.')), text = readFileSync(join(DATA, 'RAPPORTO.md'), 'utf8');
+    assert.equal(sets.length, 20);
+    for (const f of sets) {
+      assert.ok(f.result && f.partial, f.path);
+      const row = text.split('\n').find(l => l.startsWith(`| \`${f.path}\``));
+      assert.ok(row.includes(f.result) && row.includes(f.remake), row);
+    }
+  });
+
+  test('ogni regola scritta nel codice indica una riga che esiste', () => {
+    const plain = s => s.replaceAll("\\'", "'").replace(/(\\n)+/g, ' ');   // negli esempi apostrofi e a capo sono già sciolti
+    const wrong = [];
+    for (const h of readJson('report.json').hidden) {
+      const [, file, line] = h.where.match(/^(.+):(\d+)$/), source = plain(readFileSync(join(PROJECT, '..', file), 'utf8')).split('\n'), start = h.example.slice(0, 40);
+      // Le voci che contano testi indicano dove cominciano; le regole la riga precisa.
+      if (h.what.includes(' testi, ') || h.what.includes(' testo, ') ? !source.some(l => l.includes(start.slice(0, 16))) : !source[line - 1].includes(plain(start))) wrong.push(h.where);
+    }
+    assert.deepEqual(wrong, []);
   });
 
   test('i modelli: nessuno vuoto, nessun riferimento perso', () => {

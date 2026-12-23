@@ -10,8 +10,10 @@ import { PROJECT } from '../comune/ambiente.mjs';
 import { openBrowser, openGame } from './gioco.mjs';
 import { formatJson, formatPo } from './scrivi.mjs';
 import { buildReport } from './rapporto.mjs';
+import { findRules } from './regole.mjs';
 
 const PAGES = 6;
+const SOURCE = join(PROJECT, '..', 'src');
 const CHECK = process.argv.includes('--verifica');
 const here = name => fileURLToPath(new URL(name, import.meta.url));
 const input = name => JSON.parse(readFileSync(here(name), 'utf8'));
@@ -118,22 +120,23 @@ async function main() {
       Promise.all(split(zoneKeys, PAGES - 1).map((keys, i) => games.filter(g => g.page !== fresh)[i].page.evaluate(keys => keys.map(key => {
         const notes = Extractor.notebook();
         const zone = Extractor.zone(key, notes);
-        return { key, zone, geometry: Extractor.geometry(Extractor.survey()), notes: Extractor.close(notes) };
+        return { key, zone, geometry: Extractor.geometry(Extractor.survey()), rerolled: Extractor.rerolled(key), notes: Extractor.close(notes) };
       }), keys))),
     ]);
     problems.push(...tables.failed.map(f => 'tabella ' + f));
     const tableData = rename(tables.out, tables.notes);
     collect(tables.notes);
-    const zoneData = new Map();
+    const zoneData = new Map(), rerolled = {};
     for (const z of zones.flat().sort((a, b) => zoneKeys.indexOf(a.key) - zoneKeys.indexOf(b.key))) {
       collect(z.notes);
       zoneData.set(z.key, rename(z.zone, z.notes));
+      if (z.rerolled) rerolled[z.key] = z.rerolled;
       files.set(`data/world/zones/${z.key}.json`, formatJson(zoneData.get(z.key), 2));
       files.set(`data/world/geometry/${z.key}.json`, formatJson(z.geometry, 1, { pieces: 2 }));
     }
     lap(`${Object.keys(tableData).length} tabelle e ${zoneData.size} zone`);
 
-    await readDungeons(games.map(g => g.page));
+    const invisible = await readDungeons(games.map(g => g.page));
     lap('dungeon');
 
     const states = await readVariants(games.map(g => g.page));
@@ -166,7 +169,7 @@ async function main() {
     const look = v => { if (!v || typeof v !== 'object') return; if (v.$code && '$result' in v) results.set(v.$code, describe(v.$result)); for (const k in v) look(v[k]) };
     look(tableData);
     const report = buildReport({
-      results,
+      results, rerolled, invisible, gameRules: findRules(SOURCE, HIDDEN), removedVariants: VARIANTS.filter(v => v.removed),
       globals: GLOBALS, rules: RULES, hidden: HIDDEN, notes, counts, elsewhere: ELSEWHERE, untranslated: tables.untranslated, aliases,
       extracted: new Map(Object.entries(domains).flatMap(([d, t]) => Object.keys(t).map(n => [n, `tables/${d}.json`]))),
       entitySkip: await first.evaluate(() => Extractor.skipped()), strength: await first.evaluate(() => Extractor.strength()),
@@ -192,7 +195,8 @@ const describe = r => r && r.$model ? `modello \`${r.$model}\`` : Array.isArray(
 
 function summary(z) {
   const d = z.definition;
-  return { name: z.name, size: z.size, level: d.lv, interior: !!d.int, music: d.mus ?? null, entities: z.entities.length };
+  // Il gioco alza `lv` secondo il livello dell'eroe e tiene in `lv0` quello della zona.
+  return { name: z.name, size: z.size, level: d.lv0 ?? d.lv, interior: !!d.int, music: d.mus ?? null, entities: z.entities.length };
 }
 
 // Ogni momento della storia: si rifà la partita fino a lì, si entra in tutte le zone e si guarda che cosa è cambiato.
@@ -269,7 +273,13 @@ async function readDungeons(pages) {
     Object.assign(digest, d.digest);
   }
   files.set('data/world/dungeons.json', formatJson(pieces, 2));
+  const invisible = {};
+  for (const id in pieces) for (const group in pieces[id]) if (group.startsWith('arredo ')) for (const { note } of pieces[id][group].map(n => models.get(n))) if (note) {
+    const entry = invisible[group.replace('arredo ', '')] ||= { note, dungeons: [] };
+    if (!entry.dungeons.includes(id)) entry.dungeons.push(id);
+  }
   files.set('tests/data/dungeon_floors.json', formatJson({ whole, digest }, 3));
+  return invisible;
 }
 
 const unwrap = v => {

@@ -81,9 +81,20 @@ window.Extractor = (() => {
         if (Array.isArray(value) && !value.length) mark.$result = [];
         else if (value !== undefined && value !== null) mark.$result = write(value, path + '()');
       } else if (draws.some(r => r.test(path))) {
-        const color = path.startsWith('EWAL') ? (0, eval)(path.replace(/\.f$/, '.c')) : undefined;
-        const { raw } = record(() => fn(0, 0, .5, color));
-        if (raw.length) mark.$result = { $model: notes.model({ blocks: blocksOf(raw) }, path) };
+        const wall = path.startsWith('EWAL'), color = wall ? (0, eval)(path.replace(/\.f$/, '.c')) : undefined;
+        const draw = (h, time = 0) => blocksOf(record(() => fn(0, 0, h, color), { time }).raw), blocks = draw(.5);
+        if (blocks.length) mark.$result = { $model: notes.model({ blocks }, path) };
+        if (JSON.stringify(draw(.5, 1.7)) !== JSON.stringify(blocks)) notes.fields[notes.fields.length - 1].moves = true;
+        if (wall) {
+          // Un muro cambia con il caso h, da 0 a 1: una variante per ogni forma, con l'h da cui comincia.
+          const seen = new Set([blocks.length]);
+          for (let i = 0; i <= 20; i++) {
+            const h = i / 20, shape = draw(h);
+            if (seen.has(shape.length)) continue;
+            seen.add(shape.length);
+            (mark.$variants ||= {})[h] = { $model: notes.model({ blocks: shape }, `${path}@${h}`) };
+          }
+        }
       }
       return mark;
     };
@@ -156,12 +167,13 @@ window.Extractor = (() => {
     return JSON.parse(save);
   }
   // Entrare in una zona cambia la partita: ogni volta si riparte dalla stessa copia.
-  function enter(key) {
+  // `salt` cambia il caso: serve a scoprire che cosa il gioco rimescola a ogni ingresso.
+  function enter(key, salt = '') {
     P = JSON.parse(save);
     sweep();
     [CRK80, DIMK].forEach((k, i) => notes0[i] == null ? LS.del(k) : LS.set(k, notes0[i]));
     ents = [];
-    __seed(hs(key));
+    __seed(hs(key + salt));
     load(key, 'town');
     try { cl() } catch { /* nessuna finestra aperta */ }
     if (Zk !== key) throw new Error(`volevo entrare in ${key}, sono in ${Zk}`);
@@ -186,6 +198,15 @@ window.Extractor = (() => {
 
   // Negli interni il gioco azzera la mappa degli edifici (BM) ma lascia in TB l'elenco della zona di prima: non conta.
   const buildingsHere = () => BM && TB ? TB : [];
+
+  // Che cosa cambia in una zona fra un ingresso e l'altro: quante entità per tipo, e se cambia anche la mappa.
+  // Farfalle e lucciole volano dove capita: non contano.
+  function rerolled(key) {
+    const look = salt => { enter(key, salt); return { map: M.map(r => r.join('')).join(), here: ents.filter(e => !['bf', 'ff'].includes(e.k)).map(e => [e.k, [e.k, e.t, e.nid, e.n, e.px, e.py].join()]) } };
+    const a = look('#1'), b = look('#2'), known = new Set(b.here.map(([, id]) => id)), moved = {};
+    for (const [kind, id] of a.here) if (!known.has(id)) moved[kind] = (moved[kind] || 0) + 1;
+    return a.map !== b.map || Object.keys(moved).length || a.here.length !== b.here.length ? { map: a.map !== b.map, entities: moved } : null;
+  }
 
   function zone(key, notes) {
     enter(key);
@@ -225,6 +246,7 @@ window.Extractor = (() => {
     return {
       key, name: ZZ.n, size: N, spawn: [Math.floor(P.px), Math.floor(P.py)], definition, terrain, decor,
       path_under_decor: [...RDF].sort((a, b) => a - b), buildings: buildingsHere().map((b, i) => write(b, `${key}:edificio[${i}]`)), building_cells: cells, entities,
+      ...(PIERD.size ? { pier: [...PIERD].sort((a, b) => a - b) } : {}),   // acqua coperta da assi di molo
     };
   }
 
@@ -324,15 +346,22 @@ window.Extractor = (() => {
   }
 
   // Come sono fatti muri, pavimenti e arredi di un dungeon: si girano parecchi piani e si tiene un esemplare per ogni forma.
+  const INVISIBLE = 'nell\'originale non si vede';
   function dungeonPieces(id, notes, runs = 10, most = 8) {
     const groups = {}, seen = new Set();
-    const keep = (group, draw, x, y) => {
+    const keep = (group, draw, x, y, note) => {
       const blocks = blocksOf(record(draw).raw, x, y);
-      if (!blocks.length) return;
+      if (!blocks.length) return false;
       const shape = group + JSON.stringify(blocks.map(b => b[6]).sort()), list = groups[group] ||= [];
-      if (seen.has(shape) || list.length >= most) return;
+      if (seen.has(shape) || list.length >= most) return true;
       seen.add(shape);
-      list.push(notes.model({ blocks }, `dungeon/${id}/${group}`));
+      list.push(notes.model({ blocks, ...(note ? { note } : {}) }, `dungeon/${id}/${group}`));
+      return true;
+    };
+    // Un arredo che il gioco mette ma non disegna: la forma c'è (PR55), una riga di un altro file la salta.
+    const furnish = (code, x, y) => {
+      if (keep('arredo ' + code, () => fObj(x, y), x, y)) return;
+      if (!PR55[code] || !keep('arredo ' + code, () => PR55[code](x, y, hh(x, y)), x, y, INVISIBLE + (M[y][x] === 6 ? ', ma blocca il passo' : ''))) throw new Error(`${id}: l'arredo ${code} non ha blocchi`);
     };
     for (let run = 0; run < runs; run++) for (let f = 1; f <= DG[id].fls; f++) {
       dungeonFloor(id, f, run, '');
@@ -342,7 +371,7 @@ window.Extractor = (() => {
         // I muri circondati da altri muri non si vedono: contano quelli che danno su una stanza.
         if (c === 1) { if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => ![1, undefined].includes(M[y + j]?.[x + i]))) keep('muro', () => fObj(x, y), x, y) }
         else if (c === 2) keep('vasca', () => { WMODE = 1; try { floor(x, y, 2, shade) } finally { WMODE = 0 } }, x, y);
-        else { keep('pavimento ' + (RT55[y * N + x] || 'semplice'), () => floor(x, y, 0, shade), x, y); if (DEC[y][x]) keep('arredo ' + DEC[y][x], () => fObj(x, y), x, y) }
+        else { keep('pavimento ' + (RT55[y * N + x] || 'semplice'), () => floor(x, y, 0, shade), x, y); if (DEC[y][x]) furnish(DEC[y][x], x, y) }
       }
       for (const e of ents) {
         if (e.k === 'en') continue;
@@ -379,6 +408,7 @@ window.Extractor = (() => {
     if (!sameText(a.path_under_decor, b.path_under_decor)) d.path_under_decor = b.path_under_decor;
     if (!sameText(a.buildings, b.buildings) || !sameText(a.building_cells, b.building_cells)) { d.buildings = b.buildings; d.building_cells = b.building_cells }
     if (!sameText(a.spawn, b.spawn)) d.spawn = b.spawn;
+    if (!sameText(a.pier, b.pier)) d.pier = b.pier || [];
     const definition = {};
     for (const f of new Set([...Object.keys(a.definition), ...Object.keys(b.definition)])) if (!sameText(a.definition[f], b.definition[f])) definition[f] = b.definition[f] ?? null;
     if (Object.keys(definition).length) d.definition = definition;
@@ -446,6 +476,6 @@ window.Extractor = (() => {
       objective: storyObj(), lunge: { name: lunge.n, cooldown: lunge.cd }, attack: atk(), defense: def(), critical: crit(), capacity: INV, equipped: Object.fromEntries([...'whcs'].map(k => [k, view(P.eq[k])])), backpack: P.inv.map(view) };
   }
 
-  return { sampleHero, start, enter, zone, inline, survey, geometry, dungeonFloor, dungeonPieces, difference, geometryDifference, serializer, notebook, close, record, blocksOf, toModel, isModel, r3, r4,
+  return { sampleHero, start, enter, zone, rerolled, inline, survey, geometry, dungeonFloor, dungeonPieces, difference, geometryDifference, serializer, notebook, close, record, blocksOf, toModel, isModel, r3, r4,
     skipped: () => Object.fromEntries(Object.entries(ENTITY_SKIP).map(([k, v]) => [k, v[1]])), strength: () => [...STRENGTH] };
 })();

@@ -234,5 +234,21 @@
 		{"k":"npc","nid":"marinaio","n":"Marinaia Sara","px":15.5,"py":27.5,"role":"","m":{"$model":"personaggio/marinaio@porto.2"},"wd":1},
 		{"k":"npc","nid":"marinaio","n":"Nostromo Lupo","px":38.5,"py":13.5,"role":"","m":{"$model":"personaggio/marinaio@porto.3"},"wd":1},
 		{"k":"npc","nid":"capitanomarina48","n":"Capitana Marina · traghetto per Thalassa","px":30.5,"py":28.5,"role":"","m":{"$model":"personaggio/capitanomarina48"}}
+	],
+	"pier": [
+		1742,
+		1744,
+		1758,
+		1774,
+		1783,
+		1874,
+		1968,
+		1982,
+		2390,
+		2470,
+		2490,
+		2531,
+		2654,
+		2774
 	]
 }

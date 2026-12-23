@@ -12,7 +12,7 @@ const PROPS: Dictionary[String, Array] = {
 	"ⓚ": ["minecart"], "ⓛ": ["stalagmite_", 2], "ⓥ": ["goldpile"], "ⓩ": ["crystals"],
 	"b": ["../arredi/barrel_", 2], "k": ["../arredi/crate_", 3],
 }
-## Nell'originale questi due codici bloccano il passo ma non si vedono: qui non si mettono (vedi docs/PROGRESSO.md).
+## Nell'originale le colonne ⓐ (che bloccano il passo) e le isole ⓓ non si vedono: per ora neanche qui (vedi docs/PROGRESSO.md).
 const INVISIBLE: String = "ⓐⓓ"
 const ANY_TURN: String = "m2{ⓘⓙⓛⓥⓩbk"
 

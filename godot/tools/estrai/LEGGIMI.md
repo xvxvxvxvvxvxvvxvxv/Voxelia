@@ -19,6 +19,7 @@ Serve `npm ci` nella cartella principale (Playwright). Lanciato due volte dà gl
 | `gioco.mjs` | Apre il gioco sempre nello stesso modo |
 | `pagina.js` | Gira dentro la pagina: trasforma la memoria del gioco in dati |
 | `estrai.mjs` | Divide il lavoro fra sei pagine e scrive i file |
+| `regole.mjs` | Cerca nei sorgenti le funzioni che cambiano vita, forza, oro o esperienza, per l'elenco nel rapporto |
 | `rapporto.mjs` | Scrive `RAPPORTO.md`, `report.json` e `INDICE.md`; si ferma se manca una spiegazione |
 | `globali.json` | Ogni variabile globale del gioco: che cos'è e se si estrae |
 | `funzioni.json` | Le funzioni dentro le tabelle: che cosa fanno e che cosa diventano nel remake |
@@ -43,6 +44,7 @@ Tutto sta in `godot/data/`, che Godot non guarda (`.gdignore`): il gioco usa le 
 | `world/variants.json`, `world/variants/<zona>.json` | Come cambiano le zone con la storia |
 | `world/dungeons.json` | Di che pezzi è fatto ogni dungeon |
 | `world/new_game.json` | Il salvataggio di una partita appena cominciata |
+| `world/sample_hero.json` | Un eroe di livello 14 con lo zaino pieno, fatto dalle funzioni del gioco: serve a provare le interfacce finché non c'è una partita vera |
 | `../i18n/game.en.po` | I testi in inglese; la chiave è la frase italiana, `{0}` e `{1}` le parti che cambiano |
 | `../tests/data/dungeon_floors.json` | I piani di dungeon con cui si prova `DungeonGenerator` |
 
@@ -51,6 +53,11 @@ Tutto sta in `godot/data/`, che Godot non guarda (`.gdignore`): il gioco usa le 
 - `{"$model": "nemico/lupo"}`: un modello di `models/nemico.json`.
 - `{"$code": "PR55.ⓐ", "$result": …}`: qui c'era una funzione, spiegata nel rapporto. `$result` è quello che restituisce o disegna.
 - `{"$set": […]}`, `{"$map": [[chiave, valore]…]}`, `{"$regex", "flags"}`, `{"$list": […], "$props": {…}}` (elenco con proprietà).
+
+- `"$variants": {"0.85": …}` accanto a `$result` (muri dello Studio): le altre forme che il caso può dare, con il valore di `h` da cui compaiono.
+
+Negli elenchi `globali.json`, `funzioni.json`, `nascosti.json` e `varianti.json`: `removed` dice che la cosa è nel codice ma è stata tolta dal
+gioco, e quando; `partial` che nei dati c'è un momento solo di qualcosa che si muove.
 
 ### Modelli
 
@@ -75,6 +82,11 @@ Le entità tengono i nomi dell'originale: `k` tipo (`npc`, `en` nemico, `po` por
 `floors` e `objects` sono tratti `[quante caselle, pezzo, quante, pezzo…]`, con -1 dove non c'è niente; `buildings` ed `entities`
 un pezzo per voce. `night` è come cambiano di notte, `moving` quali si muovono, `lights` le luci `[x, y, z, raggio in pixel, "r,g,b", forza]`.
 
+`definition.lv0` è il livello della zona, `definition.lv` quello dei nemici per un eroe di livello 1 (il gioco li alza di 2, e di più se l'eroe
+è più forte): per le formule si parte sempre da `lv0`. Dove `lv0` non c'è, il livello non cambia. `index.json` porta il livello della zona.
+`pier` (solo al Porto) elenca le caselle d'acqua coperte da assi di molo. Le zone elencate in `report.json` alla voce `rerolled` cambiano a ogni
+ingresso: il loro file è un esemplare.
+
 ### Momenti della storia
 
 `variants.json` dice quando succede ogni momento, che cosa cambia nel salvataggio (`state`) e, zona per zona, quale stato usare.
@@ -84,4 +96,5 @@ per una decorazione tolta; `entities` con `removed`, `added` e `changed`).
 ### Dungeon
 
 I piani si generano (`scripts/world/dungeon_generator.gd`). `dungeons.json` elenca per ogni dungeon gli esemplari di muri,
-pavimenti (`pavimento <stile>`), arredi (`arredo <codice>`), scale, torce e forzieri, tutti modelli di `models/dungeon.json`.
+pavimenti (`pavimento <stile>`), arredi (`arredo <codice>`), scale, torce e forzieri, tutti modelli di `models/dungeon.json`. Quelli con
+una `note` nell'originale non si vedono.

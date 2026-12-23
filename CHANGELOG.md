@@ -15,6 +15,15 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 - **The server no longer piles up expired data.** The anti-farm pairs of the arena and the expired admin panel sessions
   stayed in memory until the server restarted; now they are cleared every hour. Nothing changes for players or saves.
 
+---
+
+## 10.1.1 — Christmas theme updates without reloading (December 17, 2026)
+
+- Changing the Christmas theme now adds or removes seasonal objects immediately. When the theme ends on January 1, Aldoria clears the festive objects and the tree no longer blocks its tile. Earned titles and the day’s gift stay saved.
+- Veteran titles now unlock on the local anniversary date, including across leap years.
+
+---
+
 ## 10.1.0 — Christmas in Voxelia, Santa hat, veteran and holiday titles (December 17, 2026)
 
 - **All of December, Voxelia celebrates, by itself.** It follows the date on the computer or phone you play on. On January 1

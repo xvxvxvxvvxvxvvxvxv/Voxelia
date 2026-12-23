@@ -64,6 +64,8 @@ export function prop(model, { scale = 1, seed = 1, living = false } = {}) {
   return { grid: g, height: (g.max[1] - Math.min(0, base)) * .05 };
 }
 
+// Quello che si impugna: 'wp' nella destra, 'wl' nella sinistra.
+const HELD = { ar: 'wp', al: 'wl' }, ARMS = new Set(['ar', 'al', 'wp', 'wl']);
 const GROUPS = ['bd', 'hd', 'al', 'ar', 'll', 'lr'];
 
 // Un personaggio in piedi. `blocks` sono in ordine di disegno, `groupOf(i)` dice il pezzo dello scheletro.
@@ -75,7 +77,7 @@ export function humanoid(blocks, groupOf, { seed = 1, scale = 1, eyes = null } =
   const K = scale, foot = tones(pants ? mix(pants[6], '#2e2219', .62) : '#3a2a1e', M.leather);
   blocks.forEach((b, i) => {
     if (lit.has(b) || (b[9] ?? 0) > 1) return; const g = groupOf(i); let m = guess(b[6], b, b[7] ?? 1, true);
-    if (b[6] === skin && (g !== 'bd' || b[3] * 32 < 6)) m = M.skin; else if (g === 'hd' && hairOf(b)) m = M.hair; else if (g === 'hd' && m === M.gold && b[3] * 32 > 9 * K && b[5] < 3) m = M.cloth; else if ((g === 'ar' || g === 'al') && b[5] > 14 && m === M.leather) m = M.wood; else if ((g === 'll' || g === 'lr') && b[5] < 3) m = M.leather;
+    if (b[6] === skin && (g !== 'bd' || b[3] * 32 < 6)) m = M.skin; else if (g === 'hd' && hairOf(b)) m = M.hair; else if (g === 'hd' && m === M.gold && b[3] * 32 > 9 * K && b[5] < 3) m = M.cloth; else if (ARMS.has(g) && b[5] > 14 && m === M.leather) m = M.wood; else if ((g === 'll' || g === 'lr') && b[5] < 3) m = M.leather;
     paint(grid, owner, id(g), b, m, seed + i, scale);
   });
   const at = (x, y, z, v, g) => { grid.set(x, y, z, v); owner.set(x, y, z, id(g)) }, isInk = (x, y, z, c, m) => { const k = grid.get(x, y, z); return k && inkOf(k).material === m && (!c || inkOf(k).hex === c) };
@@ -105,10 +107,12 @@ export function humanoid(blocks, groupOf, { seed = 1, scale = 1, eyes = null } =
   if (chest) { const [lo, hi] = box(chest, K), z = hi[2] - 1; const t = tones(chest[6], M.cloth); for (let y = lo[1] + 3; y < hi[1]; y++) if (isInk(0, y, z, null, M.cloth) && !grid.get(0, y, z + 1) && !grid.get(-1, y, z + 1)) { at(-1, y, z, t(.8), 'bd'); if ((y - lo[1]) % 3 === 0) at(0, y, z, ink('#d9c48a', M.bone), 'bd') } for (const y of [lo[1], lo[1] + 1]) for (const x of [-1, 0]) { const k = grid.get(x, y, z + 1) ? z + 1 : z; if (grid.get(x, y, k) && !grid.get(x, y, k + 1)) at(x, y, k, ink('#e2b14a', M.gold), 'bd') } }
   // Spigoli: via gli angoli, e per testa e busto anche i bordi verticali.
   const whole = grid.copy(); whole.each((x, y, z) => { const o = owner.get(x, y, z), side = a => { const p = [x, y, z], q = [x, y, z]; p[a]++; q[a]--; return whole.get(...p) && owner.get(...p) === o && whole.get(...q) && owner.get(...q) === o ? 0 : 1 }, f = [side(0), side(1), side(2)]; const n = names[o - 1]; if (f[0] + f[1] + f[2] === 3 || ((n === 'hd' || n === 'bd') && f[0] && f[2] && !f[1] && inkOf(whole.get(x, y, z)).material !== M.gold && thick(whole, owner, o, x, y, z))) grid.set(x, y, z, 0) });
-  const parts = {}, pivots = {};
+  // Il manico scava la mano: dentro il pugno si rimette la pelle, così quando il polso gira non si vede un buco.
+  const inner = {}; for (const [arm, held] of Object.entries(HELD)) { if (!names.includes(held)) continue; const hand = of(arm).reduce((a, b) => b[2] < a[2] ? b : a), [lo, hi] = box(hand, K), top = Math.min(hi[1] - 1, lo[1] + 5), fill = tones(hand[6], M.skin)(.9); inner[arm] = g => { for (let y = lo[1] + 1; y < top; y++) for (let z = lo[2] + 1; z < hi[2] - 1; z++) for (let x = lo[0] + 1; x < hi[0] - 1; x++) if (owner.get(x, y, z) === id(held)) g.set(x, y, z, fill) } }
+  const parts = {}, pivots = {}, grip = (name, lo, hi) => { const hand = box(of(name === 'wp' ? 'ar' : 'al').reduce((a, b) => b[2] < a[2] ? b : a), K); return [Math.floor((lo[0] + hi[0]) / 2), hand[0][1] + Math.min(2, Math.round((hand[1][1] - hand[0][1]) / 2)), Math.floor((lo[2] + hi[2]) / 2)] };
   names.forEach((name, k) => {
-    const g = new Grid(grid.min, grid.max); grid.each((x, y, z, v) => { if (owner.get(x, y, z) === k + 1) g.set(x, y, z, v) }); const t = g.trimmed(); if (t.data.every(v => !v)) return; const first = of(name)[0], [lo, hi] = box(first, K), mid = Math.round((lo[0] + hi[0]) / 2);
-    parts[name] = t; pivots[name] = name === 'hd' ? [0, lo[1], 0] : name === 'bd' ? [0, lo[1], 0] : name === 'al' || name === 'ar' ? [mid, hi[1] - 2, 0] : name === 'll' || name === 'lr' ? [mid, hi[1], 0] : [0, 0, 0];
+    const g = new Grid(grid.min, grid.max); grid.each((x, y, z, v) => { if (owner.get(x, y, z) === k + 1) g.set(x, y, z, v) }); inner[name]?.(g); const t = g.trimmed(); if (t.data.every(v => !v)) return; const first = of(name)[0], [lo, hi] = box(first, K), mid = Math.round((lo[0] + hi[0]) / 2);
+    parts[name] = t; pivots[name] = name === 'hd' ? [0, lo[1], 0] : name === 'bd' ? [0, lo[1], 0] : name === 'al' || name === 'ar' ? [mid, hi[1] - 2, 0] : name === 'wp' || name === 'wl' ? grip(name, lo, hi) : name === 'll' || name === 'lr' ? [mid, hi[1], 0] : [0, 0, 0];
   });
   return { parts, pivots, height: Math.max(...Object.values(parts).map(p => p.max[1])) * .05 };
 }
@@ -117,6 +121,8 @@ function thick(g, owner, o, x, y, z) { let a = 0, b = 0; for (let k = -6; k <= 6
 
 export function character(model, seed) {
   const g = {}; for (const [name, list] of Object.entries(model.groups ?? {})) for (const i of list) g[i] = GROUPS.includes(name) ? name : 'bd';
+  // Un braccio comincia con manica e mano; da quello che tocca la mano in poi è roba impugnata.
+  for (const arm of ['ar', 'al']) { const list = model.groups?.[arm] ?? [], [lo, hi] = list.length > 2 ? box(model.blocks[list[1]]) : []; let held = false; list.slice(2).forEach(i => { const [a, b] = box(model.blocks[i]); held ||= [0, 1, 2].every(k => a[k] <= hi[k] && b[k] >= lo[k]); if (held) g[i] = HELD[arm] }) }
   const torso = model.blocks.find((b, i) => g[i] === 'bd'), scale = 1; void torso;
   return humanoid(model.blocks, i => g[i] ?? 'bd', { seed, scale });
 }

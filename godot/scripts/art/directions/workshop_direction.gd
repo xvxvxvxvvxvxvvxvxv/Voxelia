@@ -5,10 +5,7 @@ extends ArtDirection
 
 func dress(stage: ArtStage) -> void:
 	var is_town: bool = stage.place == ArtStage.TOWN
-	var look := VoxelLook.new()
-	look.solid = {&"occlusion": 0.7, &"saturation": 1.04, &"tint": Color(1.0, 0.985, 0.95), &"wetness": 0.0, &"glow": 1.0 if is_town else 1.5, &"wind": 0.6, &"cut_color": Color("c39a68"), &"cut_grain": 0.4, &"cut_light": 0.0 if is_town else 0.16}
-	look.clear = {&"clarity": 0.5, &"flow": 0.7, &"deep": Color("1c5a73"), &"foam": Color("eef6f2")}
-	look.apply()
+	paint_voxels(is_town)
 
 	var air := Environment.new()
 	air.background_mode = Environment.BG_COLOR
@@ -47,6 +44,14 @@ func dress(stage: ArtStage) -> void:
 	_put_on_the_bench(stage)
 	if not is_town:
 		stage.light_lamps(30, 2.6, 1.15, 4)
+
+
+## La materia dei voxel: di giorno la luce entra, sotto terra i pezzi che brillano contano di più.
+static func paint_voxels(is_town: bool) -> void:
+	var look := VoxelLook.new()
+	look.solid = {&"occlusion": 0.7, &"saturation": 1.04, &"tint": Color(1.0, 0.985, 0.95), &"wetness": 0.0, &"glow": 1.0 if is_town else 1.5, &"wind": 0.6, &"cut_color": Color("c39a68"), &"cut_grain": 0.4, &"cut_light": 0.0 if is_town else 0.16}
+	look.clear = {&"clarity": 0.5, &"flow": 0.7, &"deep": Color("1c5a73"), &"foam": Color("eef6f2")}
+	look.apply()
 
 
 func interface(hero: HeroSheet, stage: ArtStage) -> ArtInterface:

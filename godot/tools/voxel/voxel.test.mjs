@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { Grid, ink, MATERIAL } from './griglia.mjs';
 import { mesh } from './mesh.mjs';
 import { pack, unpack } from './pacco.mjs';
+import { character } from './blocchi.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PROJECT } from '../comune/ambiente.mjs';
 
 const RED = ink('#c03030', MATERIAL.paint), BLUE = ink('#3050c0', MATERIAL.paint);
 
@@ -109,4 +113,15 @@ test('una mattonella disegna solo il suo quadrato, e i lati dove il terreno cont
   const s = mesh(g, { region: [[0, 0, 0], [8, 6, 8]] }).solid;
   assert.equal(s.quads, 1, 'solo la faccia di sopra');
   for (let v = 0; v < 4; v++) assert.ok(s.position[v * 3] <= .401 && s.position[v * 3] >= -.001);
+});
+
+test('quello che si impugna è una parte sua, con il perno nella mano', () => {
+  const read = (file, name) => JSON.parse(readFileSync(join(PROJECT, 'data', 'models', `${file}.json`), 'utf8'))[`${file}/${name}`];
+  const goblin = character(read('nemico', 'goblin'), 1), archer = character(read('nemico', 'arciere'), 1), bare = character(read('personaggio', 'lino'), 1);
+  assert.ok(goblin.parts.wp, 'la mazza del goblin'); assert.ok(!goblin.parts.wl);
+  assert.ok(archer.parts.wl, "l'arco sta nella sinistra"); assert.ok(!archer.parts.wp);
+  assert.ok(!bare.parts.wp && !bare.parts.wl, 'a mani vuote non c\'è niente');
+  const hand = goblin.pivots.wp, arm = goblin.parts.ar;
+  assert.ok(hand[1] >= arm.min[1] && hand[1] <= arm.min[1] + 4, `il perno è all'altezza della mano: ${hand}, braccio da ${arm.min[1]}`);
+  assert.ok(goblin.parts.wp.min[0] <= hand[0] && goblin.parts.wp.max[0] >= hand[0], 'il perno sta dentro il manico');
 });

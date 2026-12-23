@@ -20,8 +20,11 @@ const model = id => { const [file, name] = id.split('/'), m = data(`models/${fil
 const wearing = () => {
   const p = (name, color, group) => ({ model: model(`eroe-pezzo/${name}`), color, group });
   return [p('gambe', '#3b3a52'), p('busto', '#35619a', 'bd'), p('braccia', '#ffdfc0'), p('testa', '#ffdfc0', 'hd'), p('occhi', '#2f5f8a', 'hd'), p('capelli_Corti', '#7a4524', 'hd'), p('mantello_1', '#a8303a', 'bd'), p('zaino_1', undefined, 'bd'),
-    { model: model('corazza-indossato/plate_r1') }, { model: model('scudo-indossato/kite_r2'), group: 'al' }, { model: model('arma-indossato/swd_r3'), group: 'ar' }];
+    { model: model('corazza-indossato/plate_r1') }, { model: model('scudo-indossato/kite_r2'), group: 'al' }, { model: model('arma-indossato/swd_r3'), group: 'wp' }];
 };
+
+// Chi si muove salta, rotola e cade: le suole si devono vedere.
+const FIGURE = { bottom: true };
 
 export function catalog() {
   const list = [], add = (name, build, options) => list.push({ name, build, options }), many = (name, n, fn, options) => { for (let k = 0; k < n; k++) add(`${name}_${k}`, () => fn(k), options) };
@@ -40,9 +43,9 @@ export function catalog() {
   for (const mask of terreno.MASKS) many(`tana/roccia_${mask}`, mask === 15 ? 1 : 3, v => tana.rock(mask, v));
   for (const [style, n] of [['dirt', 3], ['plain', 4], ['moss', 3], ['straw', 3], ['rail', 1], ['rune', 1]]) many(`tana/suolo_${style}`, n, v => tana.floor(style, v));
   for (const name of ['campfire', 'spit', 'hut', 'totem', 'minecart', 'brazier', 'torch', 'goldpile', 'crystals', 'wisps', 'cage', 'chest', 'lever']) add(`tana/${name}`, () => tana[name]());
-  many('tana/bones', 2, tana.bones); many('tana/mushrooms', 4, tana.mushrooms); many('tana/stalagmite', 2, tana.stalagmite); many('tana/log', 2, tana.log); add('tana/fianco', () => tana.flank()); for (const [name, id] of [['cerchio', 'ⓒ'], ['portale', 'ⓔ']]) add(`tana/${name}`, () => prop(model(`tabella/PR55.${id}`), { seed: 5 }));
+  many('tana/bones', 2, tana.bones); many('tana/mushrooms', 4, tana.mushrooms); many('tana/stalagmite', 2, tana.stalagmite); many('tana/log', 2, tana.log); many('tana/column', 2, tana.column); add('tana/islet', () => tana.islet()); add('tana/fianco', () => tana.flank()); for (const [name, id] of [['cerchio', 'ⓒ'], ['portale', 'ⓔ']]) add(`tana/${name}`, () => prop(model(`tabella/PR55.${id}`), { seed: 5 }));
   add('tana/stairs_up', () => tana.stairs(true)); add('tana/stairs_down', () => tana.stairs(false));
-  ['goblin', 'arciere', 'ratto', 'sciamano_goblin', 'cavalcalupi', 're_goblin'].forEach((id, i) => { const m = model(`nemico/${id}`); add(`nemici/${id}`, () => m.kind === 'h' ? goblin(id, m, 50 + i) : id === 'cavalcalupi' ? rider(m, 50 + i) : prop(m, { seed: 50 + i, living: true })) });
+  ['goblin', 'arciere', 'ratto', 'sciamano_goblin', 'cavalcalupi', 're_goblin'].forEach((id, i) => { const m = model(`nemico/${id}`); add(`nemici/${id}`, () => m.kind === 'h' ? goblin(id, m, 50 + i) : id === 'cavalcalupi' ? rider(m, 50 + i) : prop(m, { seed: 50 + i, living: true }), FIGURE) });
 
   for (const mask of terreno.MASKS) many(`terreno/prato_${mask}`, mask === 15 ? 6 : 4, v => terreno.ground(mask, v)); many('terreno/prato_0', 4, v => terreno.ground(0, v)); many('terreno/ciuffi', 8, terreno.tufts);
   for (const mask of [0, ...terreno.MASKS]) many(`terreno/riva_${mask}`, 2, v => terreno.bank(mask, v));
@@ -50,8 +53,8 @@ export function catalog() {
   for (const name of ['lamp', 'bench', 'well', 'statue', 'board', 'hay', 'tower', 'flag']) add(`arredi/${name}`, () => arredi[name](0)); many('arredi/crate', 3, arredi.crate); many('arredi/barrel', 2, arredi.barrel); many('arredi/grave', 3, arredi.grave); many('arredi/wall', 3, arredi.wall);
 
   const people = new Set(town.entities.filter(e => (e.k === 'npc' || e.k === 'dil48') && e.m?.$model).map(e => e.m.$model)); let seed = 1;
-  for (const id of people) { const m = model(id), n = seed++; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true })) }
-  add('personaggi/eroe', () => hero(wearing(), { seed: 77 }));
+  for (const id of people) { const m = model(id), n = seed++; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }
+  add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
   return list;
 }

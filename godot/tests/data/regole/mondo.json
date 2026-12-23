@@ -1,0 +1,245 @@
+{
+ "sistema": "mondo",
+ "casi": [
+  {
+   "id": "orologio",
+   "ingresso": "8:00, passano 10 s",
+   "atteso": "8:10; gt 480 -> 490",
+   "script": "m5"
+  },
+  {
+   "id": "orologio-pannello",
+   "ingresso": "zaino aperto per 1 s",
+   "atteso": "l'orologio avanza di 1 minuto",
+   "script": "m5"
+  },
+  {
+   "id": "buio",
+   "ingresso": "NK alle 5:00, 6:00, 7:00, 18:30, 19:18, 20:00, 21:00",
+   "atteso": "1; 0,5; 0; 0; 0,32; 0,6; 1",
+   "script": "m2"
+  },
+  {
+   "id": "arancio",
+   "ingresso": "DK alle 6:12, 7:00, 12:00, 18:30, 19:18, 20:00",
+   "atteso": "1; 0,385; 0; 0,467; 1; 0,533",
+   "script": "m2"
+  },
+  {
+   "id": "abitanti-ore",
+   "ingresso": "persone in città alle 8:00, 18:54, 19:36, 20:42, 2:00, 6:42, 7:24",
+   "atteso": "33; 33; 28; 19; 19; 17; 33",
+   "script": "m7"
+  },
+  {
+   "id": "grida",
+   "ingresso": "eroe in piazza (35,5; 43,5) per 120 s alle 10:00; poi a (60,5; 55,5) per 30 s",
+   "atteso": "Fornaio e Fioraia (entro 10) gridano 12 volte l'uno, ogni 7,15–13,55 s; Nora (12,65) e Tano (13,0) mai; da lontano nessuno",
+   "script": "m14"
+  },
+  {
+   "id": "mercato",
+   "ingresso": "mercato alle 6:54, 7:00, 18:59, 19:00",
+   "atteso": "chiuso; aperto; aperto; chiuso",
+   "script": "m11"
+  },
+  {
+   "id": "ugo-rientra",
+   "ingresso": "Ugo (47,5; 30,5) dalle 19:09",
+   "atteso": "parte alle 19:13 e sparisce alla porta del Tempio (50,5; 26,5) alle 19:16",
+   "script": "m7"
+  },
+  {
+   "id": "passeggio",
+   "ingresso": "Elsa per 30 s alle 10:00",
+   "atteso": "velocità massima 1,6 caselle/s",
+   "script": "m7"
+  },
+  {
+   "id": "passo",
+   "ingresso": "tasto S per 1 s da (36,5; 43,5)",
+   "atteso": "(39,258; 46,258): 3,9 caselle",
+   "script": "m5"
+  },
+  {
+   "id": "corsa",
+   "ingresso": "Maiusc + S, dopo la capriola iniziale",
+   "atteso": "5,85 caselle/s; stamina -16 al secondo",
+   "script": "m5"
+  },
+  {
+   "id": "capriola-ferma",
+   "ingresso": "capriola da fermo guardando a sud (35,5; 43,5)",
+   "atteso": "(35,5; 42,24); stamina 101 -> 89",
+   "script": "m8"
+  },
+  {
+   "id": "muro",
+   "ingresso": "sala del trono, tasto A contro il muro ovest",
+   "atteso": "x si ferma a 1,259 (mai sotto 1,24) e si scivola in y",
+   "script": "m5"
+  },
+  {
+   "id": "raggio",
+   "ingresso": "R vicino a Marcus a 1,60, 1,69, 1,70, 1,75",
+   "atteso": "sì; sì; no; no",
+   "script": "m5"
+  },
+  {
+   "id": "precedenza",
+   "ingresso": "personaggio a 1,4 e forziere a 1,2; poi personaggio a 1,2 e forziere a 1,4",
+   "atteso": "forziere; personaggio: vince sempre il più vicino",
+   "script": "m13"
+  },
+  {
+   "id": "clic-parla",
+   "ingresso": "clic su Remo da (35,5; 43,5)",
+   "atteso": "il dialogo si apre dopo 2,45 s, a 1,219 caselle",
+   "script": "m10"
+  },
+  {
+   "id": "arrivi",
+   "ingresso": "città -> castello; castello -> città; città -> Foresta; Foresta -> tana@1",
+   "atteso": "(6,5; 14,5); (7,5; 12,5); (31,5; 61,5); (5,5; 36,5)",
+   "script": "m3"
+  },
+  {
+   "id": "tana-chiusa",
+   "ingresso": "R sulla Tana con P.st = 0",
+   "atteso": "resta nella Foresta, messaggio «Un'ombra ti sbarra la strada…»",
+   "script": "m5"
+  },
+  {
+   "id": "tana-aperta",
+   "ingresso": "capitolo 1 finito, R, «Entra senza maledizioni»",
+   "atteso": "prima il pannello mal43, poi tana@1 in (5,5; 36,5)",
+   "script": "m5"
+  },
+  {
+   "id": "cancello",
+   "ingresso": "eroe a 5 caselle dal cancello nord per 1 s, poi a 3,5 per 1 s (dt 0,05)",
+   "atteso": "apertura 0; 0,922",
+   "script": "m7"
+  },
+  {
+   "id": "livelli",
+   "ingresso": "livello eroe 1, 5, 6, 10, 20: Foresta / Tana 1 / Tana 2",
+   "atteso": "3/4/5; 4/5/5; 5/5/6; 7/8/8; 13/14/14",
+   "script": "m6"
+  },
+  {
+   "id": "ciclo",
+   "ingresso": "Tana dopo una vittoria, eroe a livello 1",
+   "atteso": "piano 1 livello 7, piano 2 livello 8; lati 48 e 52",
+   "script": "m11"
+  },
+  {
+   "id": "leve",
+   "ingresso": "L1, dopo 18,1 s L2; poi subito L1",
+   "atteso": "ancora chiusa; aperta; al rientro resta aperta. 3 guardiani per leva",
+   "script": "m6"
+  },
+  {
+   "id": "falo",
+   "ingresso": "vita 10/100, per 1 s a 1,50, 1,85, 1,95, 2,20 dal falò",
+   "atteso": "+3; +3; 0; 0",
+   "script": "m9"
+  },
+  {
+   "id": "falo-ingresso",
+   "ingresso": "falò di tana@1 dalla Foresta e da tana@2",
+   "atteso": "(41,31) e (5,39); solo (41,15)",
+   "script": "m10"
+  },
+  {
+   "id": "forziere",
+   "ingresso": "300 forzieri normali e 300 ricchi in tana@1, livello 4",
+   "atteso": "oro 50–150, 1–2 oggetti; oro 150–450, 3 oggetti mai Comuni (su 900: 792 Rari, 88 Epici, 20 Leggendari)",
+   "script": "m6"
+  },
+  {
+   "id": "trasparenza",
+   "ingresso": "muro con (d; s) = (0; 0), (0,1; 0), (5,4; 0), (5,5; 0), (3; 3,4), (3; 3,5)",
+   "atteso": "pieno; 35%; 35%; pieno; 35%; pieno",
+   "script": "m13"
+  },
+  {
+   "id": "scavo",
+   "ingresso": "terra smossa con r = 0,364",
+   "atteso": "dopo 0,65 s: +1 pozione, il punto sparisce",
+   "script": "m11"
+  },
+  {
+   "id": "notte-xp",
+   "ingresso": "goblin della Foresta ucciso alle 12:00 e alle 23:00",
+   "atteso": "19; 23 esperienza",
+   "script": "m9"
+  },
+  {
+   "id": "letto",
+   "ingresso": "letto alle 8:00; alle 19:42 (NK 0,48); giorno 2 alle 20:00",
+   "atteso": "rifiutato; rifiutato; giorno 3 ore 7:00, vita piena",
+   "script": "m6"
+  },
+  {
+   "id": "casa-notte",
+   "ingresso": "parlare con Rosa alle 23:00; con Borin alle 23:00",
+   "atteso": "«Zzz... dorme profondamente…»; dialogo e negozio normali",
+   "script": "m9"
+  },
+  {
+   "id": "prezzi-giorno-1",
+   "ingresso": "livello 1, P.st 0, giorno 1: pot, pot5, rnd, ela, eld, fr1, fr2, pick, motel",
+   "atteso": "31, 65, 106, 108, 74, 105, 345, 243, 278",
+   "script": "m2"
+  },
+  {
+   "id": "prezzo-pozione",
+   "ingresso": "stesso eroe, pozione nei giorni 1…8",
+   "atteso": "31, 33, 24, 34, 13, 25, 26, 22",
+   "script": "m2"
+  },
+  {
+   "id": "prezzo-giuramento",
+   "ingresso": "pozione e motel il giorno 1 con P.st 0 e 1",
+   "atteso": "31 -> 33; 278 -> 301",
+   "script": "m2, m10"
+  },
+  {
+   "id": "merce-ugo",
+   "ingresso": "giorno 1, livello 1, P.st 0: prezzi in vetrina",
+   "atteso": "179, 68, 56, 71, 145, 56",
+   "script": "m7"
+  },
+  {
+   "id": "merce-borin",
+   "ingresso": "stesso giorno, set del Grifone e dell'Aquila",
+   "atteso": "246, 172, 168, 176; 484, 637, 438, 355",
+   "script": "m7"
+  },
+  {
+   "id": "potenziamento",
+   "ingresso": "arma con valore 5 e p 100, giorno 1, P.st 1: cinque volte",
+   "atteso": "costa 77, 145, 211, 289, 357; p finale 201; valore 5 -> 8",
+   "script": "m6"
+  },
+  {
+   "id": "locanda",
+   "ingresso": "100 oro, vita 1, «Riposa»",
+   "atteso": "90 oro, vita piena, orologio fermo",
+   "script": "m6"
+  },
+  {
+   "id": "morte",
+   "ingresso": "1000 oro a Normale, morte nella Foresta",
+   "atteso": "Aldoria (35,5; 43,5), 850 oro, vita piena",
+   "script": "m6"
+  },
+  {
+   "id": "forziere-casa",
+   "ingresso": "forziere di Casa di Rosa, si rientra dopo 590 s e dopo 610 s veri",
+   "atteso": "non c'è; è tornato",
+   "script": "m13"
+  }
+ ]
+}

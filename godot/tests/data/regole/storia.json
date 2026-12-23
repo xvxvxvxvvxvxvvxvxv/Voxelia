@@ -1,0 +1,907 @@
+{
+ "sistema": "storia, missioni e salvataggi",
+ "gioco": "10.1.2",
+ "misurato": "sul gioco in esecuzione",
+ "casi": [
+  {
+   "id": "S01",
+   "area": "nome",
+   "righe": [
+    {
+     "ingresso": {
+      "campo": ""
+     },
+     "uscita": {
+      "nome": "Eroe"
+     }
+    },
+    {
+     "ingresso": {
+      "campo": " <Ada> della Torre Lunga "
+     },
+     "uscita": {
+      "nome": "Ada della Torr"
+     }
+    },
+    {
+     "ingresso": {
+      "campo": "<>"
+     },
+     "uscita": {
+      "nome": ""
+     }
+    },
+    {
+     "ingresso": {
+      "campo": "Grugnak"
+     },
+     "uscita": {
+      "nome": "Grugnak"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "area": "eroe nuovo",
+   "ingresso": {
+    "difficolta": "Normale"
+   },
+   "uscita": {
+    "livello": 1,
+    "xp": 0,
+    "oro": 30,
+    "pozioni": 3,
+    "vita": 75,
+    "vita_max": 75,
+    "attacco": 9,
+    "difesa": 0,
+    "critico": 5,
+    "xp_per_livello": 32,
+    "zaino": 24,
+    "zona": "town",
+    "casella": [
+     35.5,
+     43.5
+    ],
+    "ora": "08:00",
+    "st": 0,
+    "arma": "Pugnale",
+    "obiettivo": "Parla con il Re Aldric nel castello (nord-ovest)"
+   }
+  },
+  {
+   "id": "S03",
+   "area": "livello",
+   "righe": [
+    {
+     "ingresso": {
+      "livello": 2,
+      "equipaggiamento": "solo il Pugnale di partenza (valore 3)"
+     },
+     "uscita": {
+      "vita_max": 90,
+      "attacco": 11,
+      "xp_per_livello": 66
+     }
+    },
+    {
+     "ingresso": {
+      "livello": 3,
+      "equipaggiamento": "solo il Pugnale di partenza (valore 3)"
+     },
+     "uscita": {
+      "vita_max": 105,
+      "attacco": 13,
+      "xp_per_livello": 124
+     }
+    },
+    {
+     "ingresso": {
+      "livello": 5,
+      "equipaggiamento": "solo il Pugnale di partenza (valore 3)"
+     },
+     "uscita": {
+      "vita_max": 135,
+      "attacco": 17,
+      "xp_per_livello": 308
+     }
+    },
+    {
+     "ingresso": {
+      "livello": 10,
+      "equipaggiamento": "solo il Pugnale di partenza (valore 3)"
+     },
+     "uscita": {
+      "vita_max": 210,
+      "attacco": 27,
+      "xp_per_livello": 1170
+     }
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "area": "tana chiusa",
+   "ingresso": {
+    "st": 0,
+    "capitolo_c1": "da cominciare"
+   },
+   "uscita": {
+    "zona": "forest",
+    "messaggio": "Un'ombra ti sbarra la strada: non sai ancora dove portano i carri. Parla con il Capitano Marcus, alla porta nord."
+   }
+  },
+  {
+   "id": "S05",
+   "area": "Orsino prima del giuramento",
+   "ingresso": {
+    "st": 0
+   },
+   "uscita": {
+    "riquadro_atto1": false
+   }
+  },
+  {
+   "id": "S06",
+   "area": "giuramento",
+   "ingresso": {
+    "azione": "Accetta la missione del Re"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 0,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Il Ciambellano Orsino vuole parlarti, nella sala del trono",
+    "pannello": "La missione del Re"
+   }
+  },
+  {
+   "id": "S07",
+   "area": "Marcus prima di Orsino",
+   "ingresso": {
+    "s": 0
+   },
+   "uscita": {
+    "riquadro_atto1": false
+   }
+  },
+  {
+   "id": "S08",
+   "area": "passo 0",
+   "ingresso": {
+    "azione": "ascoltare Orsino fino in fondo"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 1,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Parla con il Capitano Marcus, alla porta nord",
+    "pagine": 3
+   }
+  },
+  {
+   "id": "S09",
+   "area": "foresta troppo presto",
+   "ingresso": {
+    "s": 1,
+    "azione": "entrare in forest"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 1,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Parla con il Capitano Marcus, alla porta nord"
+   }
+  },
+  {
+   "id": "S10",
+   "area": "passo 1",
+   "ingresso": {
+    "azione": "ascoltare Marcus"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 2,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Cerca le tracce dei carri nella Foresta di Elmwood",
+    "pagine": 2
+   }
+  },
+  {
+   "id": "S11",
+   "area": "passo 2",
+   "ingresso": {
+    "azione": "entrare in forest"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 3,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Sconfiggi i goblin che razziano la strada (0/6)",
+    "pannello": "Le tracce nel fango"
+   }
+  },
+  {
+   "id": "S12",
+   "area": "passo 3, nemici sbagliati",
+   "ingresso": {
+    "uccisi_in_forest": [
+     "lupo",
+     "slime",
+     "sciamano_goblin",
+     "cavalcalupi"
+    ]
+   },
+   "uscita": {
+    "st": 1,
+    "s": 3,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Sconfiggi i goblin che razziano la strada (0/6)"
+   }
+  },
+  {
+   "id": "S13",
+   "area": "passo 3, zona sbagliata",
+   "ingresso": {
+    "ucciso_in_tana": "goblin"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 3,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Sconfiggi i goblin che razziano la strada (0/6)"
+   }
+  },
+  {
+   "id": "S14",
+   "area": "passo 3, cinque",
+   "ingresso": {
+    "uccisi_in_forest": "3 goblin, 2 arcieri"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 3,
+    "kc": 5,
+    "cap": [],
+    "obiettivo": "Atto I · Sconfiggi i goblin che razziano la strada (5/6)"
+   }
+  },
+  {
+   "id": "S15",
+   "area": "passo 3, sesto",
+   "ingresso": {
+    "ucciso_in_forest": "arciere"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 4,
+    "kc": 0,
+    "cap": [],
+    "obiettivo": "Atto I · Torna dal Capitano Marcus con quello che hai scoperto",
+    "pannello": "Predoni sulla strada"
+   }
+  },
+  {
+   "id": "S16",
+   "area": "tana ancora chiusa",
+   "ingresso": {
+    "s": 4
+   },
+   "uscita": {
+    "zona": "forest",
+    "messaggio": "Un'ombra ti sbarra la strada: non sai ancora dove portano i carri. Parla con il Capitano Marcus, alla porta nord."
+   }
+  },
+  {
+   "id": "S17",
+   "area": "passo 4",
+   "ingresso": {
+    "azione": "tornare da Marcus"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 5,
+    "kc": 0,
+    "cap": [
+     "c1"
+    ],
+    "obiettivo": "Atto I · Recupera il frammento: Tana dei Goblin",
+    "pagine": 1
+   }
+  },
+  {
+   "id": "S18",
+   "area": "tana aperta",
+   "ingresso": {
+    "s": 5,
+    "mal43": 1
+   },
+   "uscita": {
+    "pannello": "mal43"
+   }
+  },
+  {
+   "id": "S19",
+   "area": "resa di Grugnak",
+   "ingresso": {
+    "vita_del_boss": 0
+   },
+   "uscita": {
+    "ancora_vivo": true,
+    "vita_del_boss": 1,
+    "pannello": "sp48",
+    "frammento_a_terra": false
+   }
+  },
+  {
+   "id": "S20",
+   "area": "Risparmialo",
+   "ingresso": {},
+   "uscita": {
+    "scelte": {
+     "tana": 1
+    },
+    "karma": 1,
+    "via": "equi",
+    "frammento_a_terra": true,
+    "vittorie": 1,
+    "ciclo": 1
+   }
+  },
+  {
+   "id": "S21",
+   "area": "frammento",
+   "ingresso": {
+    "azione": "raccogliere il frammento"
+   },
+   "uscita": {
+    "st": 1,
+    "s": 5,
+    "kc": 0,
+    "cap": [
+     "c1"
+    ],
+    "obiettivo": "Atto I · La Sacerdotessa Lia ti cerca, al Tempio della Luce",
+    "sh": [
+     "tana"
+    ],
+    "pannello": "Frammento della Corona (1/6)"
+   }
+  },
+  {
+   "id": "S22",
+   "area": "ricompensa",
+   "righe": [
+    {
+     "ingresso": {
+      "missione": "c1",
+      "livello": 1
+     },
+     "uscita": {
+      "oro": 57,
+      "xp": 38
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "c1",
+      "livello": 5
+     },
+     "uscita": {
+      "oro": 70,
+      "xp": 50
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "c2",
+      "livello": 2
+     },
+     "uscita": {
+      "oro": 90,
+      "xp": 71
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "c3",
+      "livello": 3
+     },
+     "uscita": {
+      "oro": 201,
+      "xp": 158
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "m1",
+      "livello": 1
+     },
+     "uscita": {
+      "oro": 48,
+      "xp": 34
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "t1",
+      "livello": 1
+     },
+     "uscita": {
+      "oro": 38,
+      "xp": 28
+     }
+    },
+    {
+     "ingresso": {
+      "missione": "ab3",
+      "livello": 4
+     },
+     "uscita": {
+      "oro": 151,
+      "xp": 115
+     }
+    }
+   ]
+  },
+  {
+   "id": "S23",
+   "area": "offerta",
+   "righe": [
+    {
+     "ingresso": {
+      "personaggio": "marcus",
+      "livello": 1,
+      "qi": 0
+     },
+     "uscita": {
+      "missione": "c1"
+     }
+    },
+    {
+     "ingresso": {
+      "personaggio": "marcus",
+      "livello": 1,
+      "qi": 3
+     },
+     "uscita": {
+      "missione": "c1"
+     }
+    },
+    {
+     "ingresso": {
+      "personaggio": "moreau",
+      "livello": 1
+     },
+     "uscita": {
+      "missione": null
+     }
+    },
+    {
+     "ingresso": {
+      "personaggio": "moreau",
+      "livello": 3
+     },
+     "uscita": {
+      "missione": "mo5"
+     }
+    },
+    {
+     "ingresso": {
+      "personaggio": "gilda",
+      "capitolo_c1": false,
+      "livello": 1
+     },
+     "uscita": {
+      "missione": "g2"
+     }
+    },
+    {
+     "ingresso": {
+      "personaggio": "gilda",
+      "capitolo_c1": true,
+      "livello": 1
+     },
+     "uscita": {
+      "missione": "g1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S24",
+   "area": "accettare",
+   "ingresso": {
+    "missione": "c1"
+   },
+   "uscita": {
+    "q": [
+     {
+      "id": "c1",
+      "npc": "marcus",
+      "c": 0
+     }
+    ],
+    "qi": 1,
+    "altra_offerta": null
+   }
+  },
+  {
+   "id": "S25",
+   "area": "uccidere oltre il numero",
+   "ingresso": {
+    "lupi": 10
+   },
+   "uscita": {
+    "conto": 8,
+    "pronta": true
+   }
+  },
+  {
+   "id": "S26",
+   "area": "consegna",
+   "ingresso": {
+    "missione": "c1",
+    "livello": 1,
+    "xp_prima": 0
+   },
+   "uscita": {
+    "oro": 57,
+    "livello": 2,
+    "xp": 6,
+    "qd": 1,
+    "prossima": "c2"
+   }
+  },
+  {
+   "id": "S27",
+   "area": "cinque missioni attive",
+   "ingresso": {},
+   "uscita": {
+    "attive": 5,
+    "offerta_di_gilda": null
+   }
+  },
+  {
+   "id": "S28",
+   "area": "cadere",
+   "righe": [
+    {
+     "ingresso": {
+      "difficolta": "Facile",
+      "oro": 101
+     },
+     "uscita": {
+      "oro": 101,
+      "vita_piena": true,
+      "salvataggio": true,
+      "pannello": null
+     }
+    },
+    {
+     "ingresso": {
+      "difficolta": "Normale",
+      "oro": 101
+     },
+     "uscita": {
+      "oro": 85,
+      "vita_piena": true,
+      "salvataggio": true,
+      "pannello": null
+     }
+    },
+    {
+     "ingresso": {
+      "difficolta": "Difficile",
+      "oro": 101
+     },
+     "uscita": {
+      "oro": 75,
+      "vita_piena": true,
+      "salvataggio": true,
+      "pannello": null
+     }
+    },
+    {
+     "ingresso": {
+      "difficolta": "Incubo",
+      "oro": 101
+     },
+     "uscita": {
+      "oro": 101,
+      "vita_piena": false,
+      "salvataggio": false,
+      "pannello": "dead"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S29",
+   "area": "campi del salvataggio",
+   "ingresso": {},
+   "uscita": {
+    "v": 4,
+    "name": "Prova",
+    "df": 1,
+    "zona_salvata": false,
+    "chiavi": [
+     "v",
+     "name",
+     "code",
+     "df",
+     "t",
+     "gnd",
+     "p"
+    ]
+   }
+  },
+  {
+   "id": "S30",
+   "area": "continua",
+   "ingresso": {
+    "salvato_in": "forest",
+    "s": 3,
+    "kc": 4,
+    "oro": 1234
+   },
+   "uscita": {
+    "st": 1,
+    "s": 3,
+    "kc": 4,
+    "cap": [],
+    "obiettivo": "Atto I · Sconfiggi i goblin che razziano la strada (4/6)",
+    "zona": "town",
+    "oro": 1234
+   }
+  },
+  {
+   "id": "S31",
+   "area": "continua con un altro nome nel campo",
+   "ingresso": {
+    "salvato": "Prova",
+    "campo": "Altro"
+   },
+   "uscita": {
+    "nome": "Altro"
+   }
+  },
+  {
+   "id": "S32",
+   "area": "salvataggio senza a1x",
+   "ingresso": {
+    "oro": 1234,
+    "st": 1
+   },
+   "uscita": {
+    "st": 0,
+    "oro": 30,
+    "avviso": true
+   }
+  },
+  {
+   "id": "S33",
+   "area": "codice di controllo",
+   "righe": [
+    {
+     "ingresso": {
+      "testo": ""
+     },
+     "uscita": {
+      "controllo": "811c9dc5dacd7450"
+     }
+    },
+    {
+     "ingresso": {
+      "testo": "a"
+     },
+     "uscita": {
+      "controllo": "e40c292ca26de923"
+     }
+    },
+    {
+     "ingresso": {
+      "testo": "Voxelia"
+     },
+     "uscita": {
+      "controllo": "9a0a0e21b251afb3"
+     }
+    },
+    {
+     "ingresso": {
+      "testo": "È già"
+     },
+     "uscita": {
+      "controllo": "26dc6d37bcb7c3ce"
+     }
+    },
+    {
+     "ingresso": {
+      "testo": "{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"p\":{\"lv\":3}}"
+     },
+     "uscita": {
+      "controllo": "3588b9c7e3002e20"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S34",
+   "area": "importare",
+   "righe": [
+    {
+     "ingresso": {
+      "file": "buono",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":3,\"g\":10}},\"controllo\":\"63e553001f9fee41\"}"
+     },
+     "uscita": {
+      "ok": true,
+      "nome": "Prova",
+      "livello": 3
+     }
+    },
+    {
+     "ingresso": {
+      "file": "JSON rotto",
+      "testo": "{"
+     },
+     "uscita": {
+      "ok": false,
+      "errore": "Il file non si legge: non è un file di Voxelia o è rovinato."
+     }
+    },
+    {
+     "ingresso": {
+      "file": "versione 2",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":2,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":3,\"g\":10}},\"controllo\":\"63e553001f9fee41\"}"
+     },
+     "uscita": {
+      "ok": false,
+      "errore": "Il file viene da una versione più nuova del gioco: aggiorna Voxelia e riprova."
+     }
+    },
+    {
+     "ingresso": {
+      "file": "oro ritoccato",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":3,\"g\":99999}},\"controllo\":\"63e553001f9fee41\"}"
+     },
+     "uscita": {
+      "ok": false,
+      "errore": "Il file è stato modificato o si è rovinato: il codice di controllo non torna. Non lo importo."
+     }
+    },
+    {
+     "ingresso": {
+      "file": "oro assurdo, codice rifatto",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":3,\"g\":1000000000000}},\"controllo\":\"67943e04e71c96af\"}"
+     },
+     "uscita": {
+      "ok": true,
+      "nome": "Prova",
+      "livello": 3
+     }
+    },
+    {
+     "ingresso": {
+      "file": "Incubo",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":3,\"t\":1,\"p\":{\"lv\":3,\"g\":10}},\"controllo\":\"cd7caa1a94ab1f0f\"}"
+     },
+     "uscita": {
+      "ok": false,
+      "errore": "È un eroe in difficoltà Incubo: con la morte permanente non si importa."
+     }
+    },
+    {
+     "ingresso": {
+      "file": "livello 0",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"Prova\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":0}},\"controllo\":\"e28dcce74eaafaf3\"}"
+     },
+     "uscita": {
+      "ok": false,
+      "errore": "I dati dell'eroe non sono validi (livello)."
+     }
+    },
+    {
+     "ingresso": {
+      "file": "nome lungo",
+      "testo": "{\"formato\":\"voxelia-eroe\",\"v\":1,\"gioco\":\"10.1.2\",\"modo\":\"story\",\"dati\":{\"v\":4,\"name\":\"NomeLunghissimoDavvero\",\"code\":\"\",\"df\":1,\"t\":1,\"p\":{\"lv\":3,\"g\":10}},\"controllo\":\"8421edf4a01c88fc\"}"
+     },
+     "uscita": {
+      "ok": true,
+      "nome": "NomeLunghissim",
+      "livello": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "S35",
+   "area": "prologo",
+   "ingresso": {
+    "azione": "Nuova partita, senza saltare",
+    "passo_s": 0.25
+   },
+   "uscita": {
+    "durata_s": 90.5,
+    "scene": 11
+   }
+  },
+  {
+   "id": "S36",
+   "area": "film del giuramento",
+   "ingresso": {
+    "azione": "story(1)",
+    "passo_s": 0.25
+   },
+   "uscita": {
+    "durata_s": 53,
+    "scene": 7,
+    "pannello_dopo": "La missione del Re"
+   }
+  },
+  {
+   "id": "S37",
+   "area": "film del frammento",
+   "ingresso": {
+    "frammento": "tana",
+    "ordine": 1,
+    "passo_s": 0.25
+   },
+   "uscita": {
+    "durata_s": 16,
+    "scene": 2,
+    "parte_dopo_ms": 2200
+   }
+  },
+  {
+   "id": "S38",
+   "area": "caricamento",
+   "ingresso": {
+    "azione": "eroe nuovo, senza premere niente",
+    "passo_s": 0.1
+   },
+   "uscita": {
+    "comincia_a_sfumare_s": 2.5,
+    "sfumatura_s": 0.75
+   }
+  },
+  {
+   "id": "S39",
+   "area": "giro della città",
+   "ingresso": {
+    "azione": "senza premere niente",
+    "passo_s": 0.05
+   },
+   "uscita": {
+    "inizio_delle_tappe_s": [
+     0,
+     6.9,
+     14.4,
+     20.9,
+     27.3,
+     34.8,
+     41.7
+    ],
+    "fine_s": 49.1
+   }
+  },
+  {
+   "id": "S40",
+   "area": "salvataggio automatico",
+   "ingresso": {
+    "secondi_di_gioco": 61
+   },
+   "uscita": {
+    "salvataggi": 3
+   }
+  }
+ ]
+}

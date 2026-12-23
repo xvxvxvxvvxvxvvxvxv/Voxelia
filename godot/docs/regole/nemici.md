@@ -145,7 +145,8 @@ Giro principale `base/5_game.js:163-171`, movimento `base/8_main0_attivita.js:60
 - La vista è solo una distanza: **vedono attraverso i muri** [V]. Non girano intorno all'eroe e possono stare uno sull'altro [L].
 - **Branco** (`8v_sfida.js:20-21`) [V]: la prima volta che un nemico va in allarme, chiama quelli fermi entro 4,5 caselle (dungeon) o 3,2 (Foresta).
   I chiamati non ne chiamano altri.
-- La ricarica scende sempre, anche da fermi: all'arrivo il primo colpo parte subito.
+- La ricarica nasce **piena** (lo dicono i tempi del caso 23: arciere 1,8 s + volo, sciamano 2,2 s + volo) e scende sempre, anche da fermi: chi arriva
+  da lontano colpisce appena è a portata.
 
 ### 2.2 Movimento [L dove non segnato]
 

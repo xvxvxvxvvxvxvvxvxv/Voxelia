@@ -152,7 +152,7 @@ func _center(node: Label, at: Vector2) -> void:
 
 
 func _refresh_hud() -> void:
-	_board.show_bars(hero.life / float(hero.life_max()), hero.stamina / float(hero.stamina_max))
+	_board.show_bars(hero.life / float(hero.life_max()), hero.stamina / hero.stamina_max())
 	_life_text.text = "%d / %d" % [hero.life, hero.life_max()]
 	_potions_text.text = str(hero.potions)
 

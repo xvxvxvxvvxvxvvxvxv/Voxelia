@@ -14,6 +14,8 @@ const WALKABLE: PackedByteArray = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
 @export var terrain: PackedByteArray = []
 ## Il codice della decorazione, vuoto dove non c'è niente.
 @export var decor: PackedStringArray = []
+## Cerca le strade; si rifà quando il terreno cambia.
+var _finder: AStarGrid2D
 
 
 static func filled(side: int, tile: Tile) -> TileGrid:
@@ -40,10 +42,58 @@ func has(x: int, y: int) -> bool:
 func put(x: int, y: int, tile: Tile, code: String = "") -> void:
 	terrain[y * size + x] = tile
 	decor[y * size + x] = code
+	_finder = null
 
 
 static func is_walkable(tile: int) -> bool:
 	return WALKABLE[tile] == 1
+
+
+## Vero se un punto, in caselle, sta dove si cammina.
+func is_free(point: Vector2) -> bool:
+	var x: int = floori(point.x)
+	var y: int = floori(point.y)
+	return has(x, y) and WALKABLE[terrain[y * size + x]] == 1
+
+
+## Si sposta un asse per volta: contro un muro si scivola. [param ahead] è quanto spazio serve davanti.
+func slide(from: Vector2, step: Vector2, ahead: float = 0.0) -> Vector2:
+	if is_free(Vector2(from.x + step.x + signf(step.x) * ahead, from.y)):
+		from.x += step.x
+	if is_free(Vector2(from.x, from.y + step.y + signf(step.y) * ahead)):
+		from.y += step.y
+	return from
+
+
+## La strada più corta fra due caselle, anche in diagonale ma senza tagliare gli angoli: i centri delle caselle, senza quella di partenza.
+func path(from: Vector2i, to: Vector2i) -> PackedVector2Array:
+	if not is_free(from) or not is_free(to):
+		return []
+	if _finder == null:
+		_finder = AStarGrid2D.new()
+		_finder.region = Rect2i(0, 0, size, size)
+		_finder.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+		_finder.update()
+		for i: int in terrain.size():
+			if WALKABLE[terrain[i]] == 0:
+				_finder.set_point_solid(Vector2i(i % size, i / size))
+	var way: PackedVector2Array = []
+	for cell: Vector2i in _finder.get_id_path(from, to).slice(1):
+		way.append(Vector2(cell) + Vector2(0.5, 0.5))
+	return way
+
+
+## La casella libera più vicina, o (-1, -1) se non ce n'è entro otto passi.
+func free_near(cell: Vector2i) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var nearest: int = 1000
+	for y: int in range(cell.y - 8, cell.y + 9):
+		for x: int in range(cell.x - 8, cell.x + 9):
+			var away: int = (x - cell.x) * (x - cell.x) + (y - cell.y) * (y - cell.y)
+			if away < nearest and has(x, y) and is_walkable(at(x, y)):
+				nearest = away
+				best = Vector2i(x, y)
+	return best
 
 
 ## Quanti passi servono per arrivare da [param from] a ogni casella, senza diagonali. [constant UNREACHABLE] dove non si arriva.

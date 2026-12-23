@@ -1,0 +1,790 @@
+{
+ "sistema": "nemici",
+ "predefiniti": {
+  "difficolta": 1,
+  "eroe": 1,
+  "minaccia": 0
+ },
+ "casi": [
+  {
+   "id": "livello-zona",
+   "che": "Livello della zona con eroe di livello 1",
+   "ingresso": {
+    "eroe": 1
+   },
+   "atteso": {
+    "forest": 3,
+    "tana@1": 4,
+    "tana@2": 5
+   },
+   "misurato": true
+  },
+  {
+   "id": "livello-zona-10",
+   "che": "Livello della zona con eroe di livello 10",
+   "ingresso": {
+    "eroe": 10
+   },
+   "atteso": {
+    "forest": 7,
+    "tana@1": 8,
+    "tana@2": 8
+   },
+   "misurato": true
+  },
+  {
+   "id": "goblin-foresta-st0",
+   "che": "Goblin in Foresta prima del Giuramento",
+   "ingresso": {
+    "st": 0,
+    "zona": "forest"
+   },
+   "atteso": {
+    "vita": 59,
+    "attacco": 11.96,
+    "xp": 19,
+    "vista": 7.56
+   },
+   "misurato": true
+  },
+  {
+   "id": "goblin-foresta-st1",
+   "che": "Goblin in Foresta dopo il Giuramento",
+   "ingresso": {
+    "st": 1,
+    "zona": "forest"
+   },
+   "atteso": {
+    "vita": 62,
+    "attacco": 12.558,
+    "xp": 19
+   },
+   "misurato": true
+  },
+  {
+   "id": "slime-incubo",
+   "che": "Slime in Foresta, Incubo, dopo il Giuramento",
+   "ingresso": {
+    "st": 1,
+    "difficolta": 3
+   },
+   "atteso": {
+    "vita": 92,
+    "attacco": 13.377
+   },
+   "misurato": true
+  },
+  {
+   "id": "arciere-tana",
+   "che": "Arciere al piano 1, dopo il Giuramento",
+   "ingresso": {
+    "st": 1,
+    "zona": "tana@1"
+   },
+   "atteso": {
+    "vita": 61,
+    "attacco": 15.876,
+    "xp": 24.2
+   },
+   "misurato": true
+  },
+  {
+   "id": "re-goblin",
+   "che": "Re Goblin dopo il Giuramento, vita/attacco per difficoltà",
+   "ingresso": {
+    "st": 1,
+    "zona": "tana@2"
+   },
+   "atteso": {
+    "facile": [
+     665,
+     16.187
+    ],
+    "normale": [
+     1036,
+     29.43
+    ],
+    "difficile": [
+     1685,
+     44.636
+    ],
+    "incubo": [
+     2471,
+     63.765
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "troll",
+   "che": "Troll prima e dopo il Giuramento, vita/attacco",
+   "ingresso": {
+    "zona": "forest"
+   },
+   "atteso": {
+    "st0": [
+     575,
+     23.92
+    ],
+    "st1": [
+     651,
+     26.073
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "campione",
+   "che": "Goblin della Tana 1 (st 1) che diventa Campione",
+   "ingresso": {
+    "vita": 72,
+    "attacco": 14.112,
+    "xp": 22,
+    "velocita": 2,
+    "ricarica": 1.1
+   },
+   "atteso": {
+    "vita": 137,
+    "attacco": 18.346,
+    "xp": 55,
+    "velocita": 2.2,
+    "ricarica": 1.012
+   },
+   "misurato": true
+  },
+  {
+   "id": "chimera",
+   "che": "Goblin della Tana 1 (st 1) che nasce chimera",
+   "ingresso": {
+    "vita": 72,
+    "xp": 22
+   },
+   "atteso": {
+    "vita": 94,
+    "xp": 33,
+    "attacco": 14.112
+   },
+   "misurato": true
+  },
+  {
+   "id": "tana-prima-corsa",
+   "che": "Nemici dei due piani, corsa 0",
+   "ingresso": {
+    "corsa": 0
+   },
+   "atteso": {
+    "tana@1": {
+     "cavalcalupi": 4,
+     "sciamano_goblin": 6,
+     "arciere": 4,
+     "goblin": 5,
+     "ratto": 3
+    },
+    "tana@2": {
+     "ratto": 10,
+     "sciamano_goblin": 9,
+     "goblin": 2,
+     "cavalcalupi": 4,
+     "arciere": 1,
+     "re_goblin": 1
+    },
+    "campioni": [
+     2,
+     3
+    ],
+    "chimere": [
+     0,
+     0
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "vista-goblin",
+   "che": "Goblin in Foresta fermo: si allarma a 7,5 caselle, non a 7,6",
+   "ingresso": {
+    "distanze": [
+     7.5,
+     7.6
+    ]
+   },
+   "atteso": {
+    "allarme": [
+     true,
+     false
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "muro",
+   "che": "Goblin a 5 caselle con un muro in mezzo",
+   "ingresso": {
+    "distanza": 5,
+    "muro": true
+   },
+   "atteso": {
+    "allarme": true
+   },
+   "misurato": true
+  },
+  {
+   "id": "abbandono",
+   "che": "Goblin in Foresta in allarme: smette oltre 18,9 caselle e resta fermo",
+   "ingresso": {
+    "distanze": [
+     18.85,
+     19.1
+    ]
+   },
+   "atteso": {
+    "allarme": [
+     true,
+     false
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "branco",
+   "che": "Un goblin vede l'eroe; altri a 3, 3,3 e 6 caselle da lui (Foresta). Nella Tana: a 4,4 e 4,6",
+   "ingresso": {},
+   "atteso": {
+    "foresta": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "tana": [
+     true,
+     true,
+     false
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "velocita",
+   "che": "Strada fatta in 1 s inseguendo",
+   "ingresso": {},
+   "atteso": {
+    "slime": 1.4,
+    "lupo": 2.8,
+    "goblin": 2
+   },
+   "misurato": true
+  },
+  {
+   "id": "avviso",
+   "che": "Tempo fra «!» e danno; tempo fra due danni",
+   "ingresso": {},
+   "atteso": {
+    "goblin": [
+     0.517,
+     1.1
+    ],
+    "ratto": [
+     0.517,
+     0.8
+    ],
+    "troll": [
+     0.433,
+     1.517
+    ],
+    "re_goblin": [
+     0.433,
+     1.3
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "portata",
+   "che": "Eroe spostato alla distanza d mentre il colpo si prepara: preso / mancato",
+   "ingresso": {},
+   "atteso": {
+    "goblin": {
+     "preso": 1.45,
+     "mancato": 1.5
+    },
+    "ratto": {
+     "preso": 1.3,
+     "mancato": 1.35
+    },
+    "troll": {
+     "preso": 2.15,
+     "mancato": 2.2
+    }
+   },
+   "misurato": true
+  },
+  {
+   "id": "schivata-perfetta",
+   "che": "Capriola X s prima che arrivi il colpo del goblin",
+   "ingresso": {
+    "x": [
+     0.05,
+     0.15,
+     0.25,
+     0.29,
+     0.35,
+     0.45
+    ]
+   },
+   "atteso": {
+    "perfetta": [
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "danno": 0
+   },
+   "misurato": true
+  },
+  {
+   "id": "interrotto",
+   "che": "Goblin stordito 0,3 s durante la preparazione",
+   "ingresso": {},
+   "atteso": {
+    "danno": 0
+   },
+   "misurato": true
+  },
+  {
+   "id": "danno-eroe",
+   "che": "Attacco 20 su 4000 colpi: minimo e massimo per difesa",
+   "ingresso": {
+    "attacco": 20
+   },
+   "atteso": {
+    "difesa0": [
+     16,
+     24
+    ],
+    "difesa10": [
+     13,
+     20
+    ],
+    "difesa30": [
+     10,
+     15
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "parata",
+   "che": "Colpi diretti da 100 parati, su 4000 distanziati",
+   "ingresso": {
+    "colpi": 4000
+   },
+   "atteso": {
+    "goblin": 748,
+    "re_goblin": 487,
+    "danno_parato": 20
+   },
+   "misurato": true
+  },
+  {
+   "id": "primo-danno",
+   "che": "Nemico a 7 caselle, eroe fermo, Tana 1: secondi fino al primo danno",
+   "ingresso": {
+    "distanza": 7
+   },
+   "atteso": {
+    "goblin": 3.55,
+    "ratto": 2.45,
+    "cavalcalupi": 2.5,
+    "arciere": 2.317,
+    "sciamano_goblin": 2.783
+   },
+   "misurato": true
+  },
+  {
+   "id": "freccia",
+   "che": "Proiettile dell'arciere",
+   "ingresso": {},
+   "atteso": {
+    "velocita": 7,
+    "gittata": 11.083,
+    "preavviso": false
+   },
+   "misurato": true
+  },
+  {
+   "id": "boss-fase1",
+   "che": "Re Goblin vicino all'eroe: secondi delle prime mosse",
+   "ingresso": {
+    "st": 0
+   },
+   "atteso": {
+    "schianto": [
+     4.017,
+     11.033,
+     18.05
+    ],
+    "carica1": 4.033,
+    "evoca3": 10.65,
+    "nucleo": [
+     4.05,
+     16.333
+    ],
+    "attacco_schianto": 40.5
+   },
+   "misurato": true
+  },
+  {
+   "id": "boss-soglie",
+   "che": "Re Goblin portato di colpo al 45% e al 20%",
+   "ingresso": {
+    "st": 0
+   },
+   "atteso": {
+    "45%": {
+     "goblin_chiamati": 3,
+     "velocita": 2.34,
+     "ricarica": 0.91
+    },
+    "20%": {
+     "goblin_chiamati": 5,
+     "velocita": 2.621,
+     "ricarica": 0.774
+    }
+   },
+   "misurato": true
+  },
+  {
+   "id": "nucleo",
+   "che": "Cinque colpi da 10 sul nucleo aperto del Re Goblin",
+   "ingresso": {
+    "colpi": 5
+   },
+   "atteso": {
+    "danni": [
+     20,
+     20,
+     20,
+     20,
+     15
+    ],
+    "stordito_dopo": 4,
+    "durata": 3
+   },
+   "misurato": true
+  },
+  {
+   "id": "resa",
+   "che": "Re Goblin a zero, eroe 8, st 1",
+   "ingresso": {
+    "eroe": 8,
+    "st": 1
+   },
+   "atteso": {
+    "vita": 1,
+    "finestra_aperta_a": 0.7,
+    "xp": 558,
+    "frammento": true,
+    "baule_ricco": true,
+    "corsa": 1,
+    "livello_tana1_dopo": 8,
+    "mannaia": 68
+   },
+   "misurato": true
+  },
+  {
+   "id": "oro",
+   "che": "Oro di un nemico, minimo–massimo",
+   "ingresso": {},
+   "atteso": {
+    "goblin_foresta": [
+     2,
+     15
+    ],
+    "goblin_tana@1": [
+     2,
+     18
+    ],
+    "goblin_tana@2": [
+     2,
+     21
+    ],
+    "campione_tana@1": [
+     12,
+     54
+    ],
+    "troll": [
+     12,
+     90
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "oggetti-difficolta",
+   "che": "Oggetti per goblin, 4000 uccisioni; attesi 0,56 / 0,40 / 0,36 / 0,32",
+   "ingresso": {
+    "uccisioni": 4000
+   },
+   "atteso": {
+    "facile": 0.545,
+    "normale": 0.412,
+    "difficile": 0.368,
+    "incubo": 0.33
+   },
+   "misurato": true
+  },
+  {
+   "id": "rarita",
+   "che": "100000 oggetti(4): percentuali comune, raro, epico, leggendario",
+   "ingresso": {
+    "lv": 4,
+    "prove": 100000
+   },
+   "atteso": {
+    "almeno0": [
+     55.433,
+     30.072,
+     11.513,
+     2.982
+    ],
+    "almeno1": [
+     0,
+     85.18,
+     11.814,
+     3.006
+    ],
+    "almeno2": [
+     0,
+     0,
+     96.919,
+     3.081
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "valori",
+   "che": "oggetto(4), minimo–massimo del valore (chimere escluse)",
+   "ingresso": {
+    "lv": 4
+   },
+   "atteso": {
+    "arma": [
+     [
+      11,
+      15
+     ],
+     [
+      15,
+      21
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      31,
+      42
+     ]
+    ],
+    "elmo": [
+     [
+      7,
+      9
+     ],
+     [
+      10,
+      13
+     ],
+     [
+      13,
+      18
+     ],
+     [
+      19,
+      26
+     ]
+    ],
+    "corazza": [
+     [
+      8,
+      11
+     ],
+     [
+      11,
+      15
+     ],
+     [
+      16,
+      21
+     ],
+     [
+      23,
+      31
+     ]
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "bauli",
+   "che": "Oro dei bauli, minimo–massimo; normale 1–2 oggetti, ricco 3",
+   "ingresso": {},
+   "atteso": {
+    "forest": [
+     40,
+     120
+    ],
+    "forest_ricco": [
+     120,
+     360
+    ],
+    "tana@1": [
+     50,
+     150
+    ],
+    "tana@2": [
+     60,
+     180
+    ],
+    "tana@2_ricco": [
+     180,
+     540
+    ]
+   },
+   "misurato": true
+  },
+  {
+   "id": "notte",
+   "che": "Moltiplicatore xp secondo il minuto del giorno",
+   "ingresso": {
+    "minuti": [
+     359,
+     361,
+     1184,
+     1186
+    ]
+   },
+   "atteso": {
+    "foresta": [
+     1.2,
+     1,
+     1,
+     1.2
+    ],
+    "tana@1_a_1400": 1
+   },
+   "misurato": true
+  },
+  {
+   "id": "minaccia",
+   "che": "Livello di Minaccia nella Tana, st 1, giorni 0, 1, 2, 4, 16; Facile a 4 giorni",
+   "ingresso": {
+    "st": 1
+   },
+   "atteso": {
+    "normale": [
+     0,
+     0,
+     1,
+     1,
+     4
+    ],
+    "facile_4_giorni": 0
+   },
+   "misurato": true
+  },
+  {
+   "id": "guardia",
+   "che": "Goblin in guardia (Minaccia 1): tre colpi da 20",
+   "ingresso": {
+    "minaccia": 1
+   },
+   "atteso": {
+    "danni": [
+     4,
+     33,
+     26
+    ],
+    "fermo": 1.3,
+    "durata_guardia": 1.7
+   },
+   "misurato": true
+  },
+  {
+   "id": "scudo",
+   "che": "Campione con Scudo, 136 di vita: colpi da 10 e da 100",
+   "ingresso": {
+    "minaccia": 1
+   },
+   "atteso": {
+    "scudo": [
+     27,
+     17,
+     0
+    ],
+    "vita": [
+     136,
+     136,
+     53
+    ],
+    "ricarica_dopo": 7,
+    "ricariche": 1
+   },
+   "misurato": true
+  },
+  {
+   "id": "leve",
+   "che": "Prima leva; seconda dopo 17 s",
+   "ingresso": {
+    "attesa": 17
+   },
+   "atteso": {
+    "guardiani": [
+     "goblin",
+     "arciere",
+     "ratto"
+    ],
+    "grata_aperta": true
+   },
+   "misurato": true
+  },
+  {
+   "id": "rientro",
+   "che": "Tana 1: 5 nemici uccisi, uscita e rientro. Oggetto a terra in Foresta, uscita e rientro",
+   "ingresso": {},
+   "atteso": {
+    "nemici": [
+     22,
+     17,
+     22
+    ],
+    "oggetti_a_terra": [
+     1,
+     0
+    ],
+    "troll_ricompare": true
+   },
+   "misurato": true
+  },
+  {
+   "id": "morte",
+   "che": "Morte con 1000 monete",
+   "ingresso": {
+    "oro": 1000
+   },
+   "atteso": {
+    "facile": 1000,
+    "normale": 850,
+    "difficile": 750,
+    "zona": "town"
+   },
+   "misurato": true
+  }
+ ],
+ "preparazione": "arena vuota dentro la zona, upd(1/60), senza scene ne rallentatore; eroe fermo"
+}

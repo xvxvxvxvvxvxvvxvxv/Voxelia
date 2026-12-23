@@ -1,0 +1,860 @@
+{
+ "gioco": "Voxelia 10.1.2",
+ "passo": "1/60 s",
+ "sistema": "combattimento dell'eroe",
+ "note": "attacco 100 = livello 1 con arma di valore 94; caso = valore fisso di Math.random; tolleranza 0,005",
+ "casi": [
+  {
+   "n": 1,
+   "nome": "Eroe nuovo",
+   "ingresso": "Partita nuova, Normale",
+   "atteso": {
+    "vita": 75,
+    "attacco": 9,
+    "difesa": 0,
+    "critico": 5,
+    "xpPerLivello": 32,
+    "stamina": 101,
+    "oro": 30,
+    "pozioni": 3
+   },
+   "misurato": {
+    "vita": 75,
+    "attacco": 9,
+    "difesa": 0,
+    "critico": 5,
+    "xpPerLivello": 32,
+    "stamina": 101,
+    "oro": 30,
+    "pozioni": 3
+   },
+   "ok": true
+  },
+  {
+   "n": 2,
+   "nome": "Eroe di livello 10 con il Pugnale iniziale",
+   "ingresso": "P.lv=10",
+   "atteso": {
+    "vita": 210,
+    "attacco": 27,
+    "xpPerLivello": 1170,
+    "stamina": 110
+   },
+   "misurato": {
+    "vita": 210,
+    "attacco": 27,
+    "xpPerLivello": 1170,
+    "stamina": 110
+   },
+   "ok": true
+  },
+  {
+   "n": 3,
+   "nome": "Valore di un oggetto potenziato",
+   "ingresso": "[valore, +N, maestria]: [20,0,0] [20,1,1] [20,5,10] [3,5,0]",
+   "atteso": [
+    20,
+    23,
+    45,
+    5
+   ],
+   "misurato": [
+    20,
+    23,
+    45,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "n": 4,
+   "nome": "Tiro del danno",
+   "ingresso": "attacco 100, moltiplicatore 1, caso 0,25 / 0,5 / 0,75, critico 5%",
+   "atteso": [
+    90,
+    100,
+    110
+   ],
+   "misurato": [
+    90,
+    100,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "n": 5,
+   "nome": "Tiro critico",
+   "ingresso": "attacco 100, primo caso 0,5 (danno), secondo 0,049 / 0,05 (critico)",
+   "atteso": [
+    180,
+    100
+   ],
+   "misurato": [
+    180,
+    100
+   ],
+   "ok": true
+  },
+  {
+   "n": 6,
+   "nome": "Catena della Spada",
+   "ingresso": "attacco 100, caso 0,5; [fotogramma, danno]",
+   "atteso": [
+    [
+     7,
+     100
+    ],
+    [
+     21,
+     110
+    ],
+    [
+     36,
+     160
+    ]
+   ],
+   "misurato": [
+    [
+     7,
+     100
+    ],
+    [
+     21,
+     110
+    ],
+    [
+     36,
+     160
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 7,
+   "nome": "Catena del Pugnale",
+   "ingresso": "come sopra",
+   "atteso": [
+    [
+     5,
+     85
+    ],
+    [
+     15,
+     85
+    ],
+    [
+     27,
+     145
+    ]
+   ],
+   "misurato": [
+    [
+     5,
+     85
+    ],
+    [
+     15,
+     85
+    ],
+    [
+     27,
+     145
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 8,
+   "nome": "Catena del Martello",
+   "ingresso": "come sopra",
+   "atteso": [
+    [
+     11,
+     145
+    ],
+    [
+     30,
+     155
+    ],
+    [
+     52,
+     210
+    ]
+   ],
+   "misurato": [
+    [
+     11,
+     145
+    ],
+    [
+     30,
+     155
+    ],
+    [
+     52,
+     210
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 9,
+   "nome": "Catena dello Spadone",
+   "ingresso": "come sopra",
+   "atteso": [
+    [
+     16,
+     140
+    ],
+    [
+     34,
+     140
+    ],
+    [
+     57,
+     210
+    ]
+   ],
+   "misurato": [
+    [
+     16,
+     140
+    ],
+    [
+     34,
+     140
+    ],
+    [
+     57,
+     210
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 10,
+   "nome": "Colpo perfetto",
+   "ingresso": "Spada: secondo clic al fotogramma 5 / 10 / 40 dal primo; danno del secondo colpo",
+   "atteso": [
+    110,
+    143,
+    110
+   ],
+   "misurato": [
+    110,
+    143,
+    110
+   ],
+   "ok": true
+  },
+  {
+   "n": 11,
+   "nome": "La catena scade",
+   "ingresso": "Spada: secondo clic 0,6 s / 0,7 s dopo la fine della prima mossa; numero della mossa",
+   "atteso": [
+    1,
+    0
+   ],
+   "misurato": [
+    1,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "n": 12,
+   "nome": "Stamina della catena",
+   "ingresso": "Spada, livello 1: stamina dopo il primo, secondo, terzo colpo",
+   "atteso": [
+    87,
+    73,
+    54.8
+   ],
+   "misurato": [
+    87,
+    73,
+    54.8
+   ],
+   "ok": true
+  },
+  {
+   "n": 13,
+   "nome": "Portata della Spada",
+   "ingresso": "primo colpo, nemico piccolo a 2,09 e 2,11 caselle: colpito?",
+   "atteso": [
+    true,
+    false
+   ],
+   "misurato": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "n": 14,
+   "nome": "Arco della Spada",
+   "ingresso": "primo colpo (140 gradi), nemico a 1,2 caselle, fuori asse di 69 / 71 gradi: colpito?",
+   "atteso": [
+    true,
+    false
+   ],
+   "misurato": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "n": 15,
+   "nome": "Fulmine del Bastone",
+   "ingresso": "terzo colpo, quattro nemici in fila a 2, 4, 6, 8 caselle",
+   "atteso": [
+    125,
+    88,
+    88,
+    0
+   ],
+   "misurato": [
+    125,
+    88,
+    88,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "n": 16,
+   "nome": "Sanguinamento del Pugnale",
+   "ingresso": "terzo colpo (145) su un nemico: [danno del battito, battiti]",
+   "atteso": [
+    17,
+    5
+   ],
+   "misurato": [
+    17,
+    5
+   ],
+   "ok": true
+  },
+  {
+   "n": 17,
+   "nome": "Corazza spezzata",
+   "ingresso": "Ascia: terzo colpo, poi un primo colpo",
+   "atteso": [
+    190,
+    169
+   ],
+   "misurato": [
+    190,
+    169
+   ],
+   "ok": true
+  },
+  {
+   "n": 18,
+   "nome": "Il terzo colpo interrompe",
+   "ingresso": "nemico con un attacco in preparazione, preso dal terzo colpo della Spada: attacco ancora vivo?",
+   "atteso": false,
+   "misurato": false,
+   "ok": true
+  },
+  {
+   "n": 19,
+   "nome": "Tenere premuto",
+   "ingresso": "Spada: stamina spesa lasciando il tasto al fotogramma 17 / 20 / 90",
+   "atteso": [
+    14,
+    40,
+    54
+   ],
+   "misurato": [
+    14,
+    40,
+    54
+   ],
+   "ok": true
+  },
+  {
+   "n": 20,
+   "nome": "Caricato pieno della Spada",
+   "ingresso": "cbHeavy(1), nemico a 1,8 caselle: [fotogramma, danno] dei due giri",
+   "atteso": [
+    [
+     8,
+     158
+    ],
+    [
+     25,
+     158
+    ]
+   ],
+   "misurato": [
+    [
+     8,
+     158
+    ],
+    [
+     25,
+     158
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 21,
+   "nome": "Affondo della Spada",
+   "ingresso": "F, nemico a 2 caselle: [caselle percorse, danno, stamina spesa, ricarica]",
+   "atteso": [
+    2.917,
+    160,
+    0,
+    6
+   ],
+   "misurato": [
+    2.917,
+    160,
+    0,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "n": 22,
+   "nome": "Camminare",
+   "ingresso": "1 s verso destra dello schermo: spostamento (x, y)",
+   "atteso": [
+    2.758,
+    -2.758
+   ],
+   "misurato": [
+    2.758,
+    -2.758
+   ],
+   "ok": true
+  },
+  {
+   "n": 23,
+   "nome": "Correre",
+   "ingresso": "1 s di corsa piena: [caselle, stamina spesa]",
+   "atteso": [
+    5.85,
+    16
+   ],
+   "misurato": [
+    5.85,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "n": 24,
+   "nome": "Capriola",
+   "ingresso": "con la direzione premuta: [caselle in 21 fotogrammi, stamina, invulnerabilita, ricarica]",
+   "atteso": [
+    2.66,
+    20,
+    0.36,
+    0.42
+   ],
+   "misurato": [
+    2.66,
+    20,
+    0.36,
+    0.42
+   ],
+   "ok": true
+  },
+  {
+   "n": 25,
+   "nome": "Passo indietro",
+   "ingresso": "senza direzione, sguardo a +x: [spostamento x in 11 fotogrammi, stamina, invulnerabilita]",
+   "atteso": [
+    -1.283,
+    12,
+    0.22
+   ],
+   "misurato": [
+    -1.283,
+    12,
+    0.22
+   ],
+   "ok": true
+  },
+  {
+   "n": 26,
+   "nome": "Senza fiato",
+   "ingresso": "stamina a 0, eroe fermo: secondi prima di poter agire di nuovo (30% di 101)",
+   "atteso": 1.383,
+   "misurato": 1.383,
+   "ok": true
+  },
+  {
+   "n": 27,
+   "nome": "Muro",
+   "ingresso": "muro con il bordo a x=22: x finale camminando / con la capriola",
+   "atteso": [
+    21.735,
+    21.887
+   ],
+   "misurato": [
+    21.735,
+    21.887
+   ],
+   "ok": true
+  },
+  {
+   "n": 28,
+   "nome": "Danno subito",
+   "ingresso": "[attacco, difesa] a caso 0 / 0,5 / 0,999999: [10,0] [10,20] [25,50] [1,300]",
+   "atteso": [
+    [
+     8,
+     10,
+     12
+    ],
+    [
+     6,
+     7,
+     9
+    ],
+    [
+     10,
+     13,
+     15
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "misurato": [
+    [
+     8,
+     10,
+     12
+    ],
+    [
+     6,
+     7,
+     9
+    ],
+    [
+     10,
+     13,
+     15
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 29,
+   "nome": "Attacco annunciato",
+   "ingresso": "goblin con attacco 10, difesa 0, eroe fermo: [secondi, danno, contrattacco]",
+   "atteso": [
+    0.517,
+    10,
+    false
+   ],
+   "misurato": [
+    0.517,
+    10,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "n": 30,
+   "nome": "Schivata perfetta",
+   "ingresso": "capriola 0,10 s / 0,25 s dopo l'inizio dell'avviso: [danno, contrattacco]",
+   "atteso": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ]
+   ],
+   "misurato": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 31,
+   "nome": "Contrattacco",
+   "ingresso": "Spada, due nemici nello stesso arco, contrattacco pronto: danni del primo colpo, poi ancora attivo?",
+   "atteso": [
+    200,
+    200,
+    false
+   ],
+   "misurato": [
+    200,
+    200,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "n": 32,
+   "nome": "Schivata normale",
+   "ingresso": "colpo subito con P.iv>0: [danno, secondi di critico sicuro, danno del colpo dopo]",
+   "atteso": [
+    0,
+    3,
+    180
+   ],
+   "misurato": [
+    0,
+    3,
+    180
+   ],
+   "ok": true
+  },
+  {
+   "n": 33,
+   "nome": "Parata del nemico",
+   "ingresso": "colpo da 100; caso 0,17 / 0,19 su un nemico normale",
+   "atteso": [
+    20,
+    100
+   ],
+   "misurato": [
+    20,
+    100
+   ],
+   "ok": true
+  },
+  {
+   "n": 34,
+   "nome": "Boss e corazza spezzata",
+   "ingresso": "colpo da 101: nudo, punto debole, stordito, punto debole + corazza spezzata",
+   "atteso": [
+    101,
+    202,
+    152,
+    263
+   ],
+   "misurato": [
+    101,
+    202,
+    152,
+    263
+   ],
+   "ok": true
+  },
+  {
+   "n": 35,
+   "nome": "Pozione",
+   "ingresso": "vita 10 su 75: [vita dopo, ricarica in fotogrammi]; a vita piena si consuma?",
+   "atteso": [
+    36,
+    151,
+    false
+   ],
+   "misurato": [
+    36,
+    151,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "n": 36,
+   "nome": "Livello",
+   "ingresso": "xp 31, poi +1, poi +200: [livello, xp, vita]",
+   "atteso": [
+    [
+     1,
+     31,
+     75
+    ],
+    [
+     2,
+     0,
+     90
+    ],
+    [
+     4,
+     10,
+     120
+    ]
+   ],
+   "misurato": [
+    [
+     1,
+     31,
+     75
+    ],
+    [
+     2,
+     0,
+     90
+    ],
+    [
+     4,
+     10,
+     120
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 37,
+   "nome": "Maestria",
+   "ingresso": "colpi per passare dal livello 0, 1, 2 e 9 al successivo",
+   "atteso": [
+    20,
+    57,
+    104,
+    632
+   ],
+   "misurato": [
+    20,
+    57,
+    104,
+    632
+   ],
+   "ok": true
+  },
+  {
+   "n": 38,
+   "nome": "Blocco del bersaglio",
+   "ingresso": "nemici A a 3, B a 5, C a 11,5, D a 12,5: cinque volte Tab; poi A portato a 14,9 e 15,1",
+   "atteso": [
+    "A",
+    "B",
+    "C",
+    "-",
+    "A",
+    "A",
+    "-"
+   ],
+   "misurato": [
+    "A",
+    "B",
+    "C",
+    "-",
+    "A",
+    "A",
+    "-"
+   ],
+   "ok": true
+  },
+  {
+   "n": 39,
+   "nome": "Morte",
+   "ingresso": "101 di oro nella Foresta; Facile / Normale / Difficile: [oro, vita, zona]",
+   "atteso": [
+    [
+     101,
+     75,
+     "town"
+    ],
+    [
+     85,
+     75,
+     "town"
+    ],
+    [
+     75,
+     75,
+     "town"
+    ]
+   ],
+   "misurato": [
+    [
+     101,
+     75,
+     "town"
+    ],
+    [
+     85,
+     75,
+     "town"
+    ],
+    [
+     75,
+     75,
+     "town"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "n": 40,
+   "nome": "Morte con Incubo",
+   "ingresso": "salvataggio esistente, poi morte: [partita in corso, salvataggio presente, schermata]",
+   "atteso": [
+    0,
+    false,
+    "dead"
+   ],
+   "misurato": [
+    0,
+    false,
+    "dead"
+   ],
+   "ok": true
+  },
+  {
+   "n": 41,
+   "nome": "Fermo immagine",
+   "ingresso": "colpo a segno: [ritmo, secondi] di Spada 1, Spada 3, Martello 1, dardo",
+   "atteso": [
+    [
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.085
+    ],
+    [
+     0.04,
+     0.085
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "misurato": [
+    [
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.085
+    ],
+    [
+     0.04,
+     0.085
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ]
+}

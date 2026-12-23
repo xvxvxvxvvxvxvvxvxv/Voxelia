@@ -24,7 +24,9 @@ func _init(measure: Vector2i) -> void:
 	render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	WorkshopCraft.light_up(self)
 	_build_tray()
-	camera.fov = LENS
+	# Bloccata in larghezza: se il banco si allunga si vede più legno, non un vassoio più grande.
+	camera.keep_aspect = Camera3D.KEEP_WIDTH
+	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(LENS * 0.5)) * measure.x / measure.y))
 	var away: float = TALL * 0.5 / tan(deg_to_rad(LENS * 0.5))
 	var tilt: float = deg_to_rad(TILT)
 	var aim := Vector3(0.0, 0.0, 2.6)

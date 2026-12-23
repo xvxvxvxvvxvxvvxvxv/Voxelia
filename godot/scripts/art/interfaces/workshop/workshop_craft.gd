@@ -146,9 +146,10 @@ static func light_up(frame: SubViewport) -> void:
 	var window := DirectionalLight3D.new()
 	window.rotation_degrees = Vector3(-52.0, -48.0, 0.0)
 	window.light_color = Color("ffe6c2")
-	window.light_energy = ArtDirection.lit(1.9)
+	window.light_energy = 1.9
 	window.light_angular_distance = 1.6
-	window.shadow_enabled = true
+	# Nel renderer leggero una luce con ombra si somma dopo, già in sRGB, e la betulla diventa bianca con qualunque intensità.
+	window.shadow_enabled = not ArtDirection.is_light_renderer()
 	window.shadow_blur = 1.6
 	window.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	window.directional_shadow_max_distance = 160.0

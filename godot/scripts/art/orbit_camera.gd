@@ -4,6 +4,8 @@ extends Camera3D
 
 const MIN_PITCH: float = 12.0
 const MAX_PITCH: float = 78.0
+## Le inquadrature sono decise in 16:9. Una finestra più larga mostra più mondo ai lati, senza tagliare sopra e sotto.
+const FRAMED_FOR: float = 16.0 / 9.0
 ## Quanto resta a fuoco davanti e dietro al punto guardato, e quanto è lunga la sfumatura: in parti della larghezza inquadrata.
 const SHARP_NEAR: float = 0.17
 const SHARP_FAR: float = 0.19
@@ -19,6 +21,7 @@ var span: float = 26.0
 var shift := Vector2.ZERO
 ## L'obiettivo a fuoco corto, se la direzione ne usa uno: la distanza di fuoco segue la telecamera.
 var lens: CameraAttributesPractical
+var _angle: float = 50.0
 var _home := Vector3(25.0, 42.0, 26.0)
 var _shown_focus := Vector3.ZERO
 var _shown_angles := Vector3.ZERO
@@ -27,7 +30,7 @@ var _shown_shift := Vector2.ZERO
 
 ## Il punto di partenza di una direzione: obiettivo in gradi, giro, alzo, larghezza inquadrata.
 func frame(angle: float, around: float, up: float, wide: float) -> void:
-	fov = angle
+	_angle = angle
 	keep_aspect = Camera3D.KEEP_WIDTH
 	_home = Vector3(around, up, wide)
 	go_home(focus, true)
@@ -65,7 +68,7 @@ func zoom(factor: float) -> void:
 
 ## La distanza dal punto guardato: più l'obiettivo è lungo, più ci si allontana.
 func distance() -> float:
-	return _shown_angles.z * 0.5 / tan(deg_to_rad(fov) * 0.5)
+	return _shown_angles.z * 0.5 / tan(deg_to_rad(_angle) * 0.5)
 
 
 func _process(delta: float) -> void:
@@ -79,6 +82,8 @@ func _follow(amount: float) -> void:
 	var around: float = deg_to_rad(_shown_angles.x)
 	var up: float = deg_to_rad(_shown_angles.y)
 	var away: float = distance()
+	var window: Vector2 = get_viewport().get_visible_rect().size
+	fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(_angle) * 0.5) * maxf(1.0, window.aspect() / FRAMED_FOR)))
 	look_at_from_position(_shown_focus + Vector3(sin(around) * cos(up), sin(up), cos(around) * cos(up)) * away, _shown_focus)
 	h_offset = _shown_shift.x * _shown_angles.z
 	v_offset = _shown_shift.y * _shown_angles.z

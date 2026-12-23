@@ -12,6 +12,9 @@ const PAD_ARROWS: Dictionary[int, Vector2] = {
 	JOY_BUTTON_DPAD_UP: Vector2.UP, JOY_BUTTON_DPAD_DOWN: Vector2.DOWN, JOY_BUTTON_DPAD_LEFT: Vector2.LEFT, JOY_BUTTON_DPAD_RIGHT: Vector2.RIGHT,
 }
 
+## I nomi che il motore scrive per esteso, come sono stampati sui tasti.
+const SHORT: Dictionary[Key, String] = {KEY_ESCAPE: "Esc", KEY_PAGEUP: "PgUp", KEY_PAGEDOWN: "PgDn"}
+
 @export var action: StringName = &"attack":
 	set(value):
 		action = value
@@ -60,7 +63,7 @@ static func label_of(for_action: StringName, kind: InputDevice.Kind) -> String:
 	var key := event as InputEventKey
 	if key != null:
 		var code: Key = key.keycode if key.keycode != KEY_NONE else _on_this_keyboard(key.physical_keycode)
-		return OS.get_keycode_string(code)
+		return SHORT.get(code, OS.get_keycode_string(code))
 	var button := event as InputEventJoypadButton
 	if button != null:
 		return PAD_LETTERS.get(button.button_index, "")

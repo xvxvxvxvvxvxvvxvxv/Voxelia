@@ -1,7 +1,7 @@
 class_name TapestryGround
 extends RefCounted
 ## Il telo dello zaino: rosso di robbia seminato di fiori, un'isola scura al centro per l'eroe, due alberi e il bordo.
-## Si tesse una volta sola e sempre uguale.
+## Si tesse sempre uguale. Se la finestra è più grande, il disegno sta al centro e attorno continuano i fiori.
 
 const SIZE := Vector2i(640, 318)
 const BORDER: int = 10
@@ -10,20 +10,27 @@ const RABBITS: Array[Vector2i] = [Vector2i(246, 282), Vector2i(378, 280)]
 const FLOWERS: Array[StringName] = [&"daisy", &"bell", &"pink", &"berry", &"iris", &"sprig", &"bud", &"sprig", &"bud"]
 
 
+## Di quanti punti è spostato il disegno, per stare al centro di un telo grande [param size].
+static func shift(size: Vector2i) -> Vector2i:
+	return Vector2i(floori((size.x - SIZE.x) * 0.5), floori((size.y - SIZE.y) * 0.5))
+
+
 ## [param quiet] sono i rettangoli dove non si ricama niente.
-static func weave(quiet: Array[Rect2]) -> ImageTexture:
-	var cloth: Image = Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
-	cloth.fill(Stitch.MADDER)
-	_island(cloth)
+static func weave(quiet: Array[Rect2], size: Vector2i = SIZE) -> ImageTexture:
+	var design: Image = Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
+	_island(design)
 	for tree: float in [216.0, 424.0]:
-		_tree(cloth, tree)
+		_tree(design, tree)
 	for rabbit: Vector2i in RABBITS:
 		var picture: Image = Stitch.motif_image(&"rabbit")
 		if rabbit.x > 320:
 			picture.flip_x()
-		_sew(cloth, picture, rabbit)
+		_sew(design, picture, rabbit)
+	var cloth: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
+	cloth.fill(Stitch.MADDER)
+	_sew(cloth, design, shift(size))
 	_flowers(cloth, quiet)
-	border(cloth, Rect2i(0, 0, SIZE.x, SIZE.y + BORDER))
+	border(cloth, Rect2i(0, 0, size.x, size.y + BORDER))
 	return ImageTexture.create_from_image(cloth)
 
 
@@ -66,15 +73,17 @@ static func _tree(cloth: Image, x: float) -> void:
 
 static func _flowers(cloth: Image, quiet: Array[Rect2]) -> void:
 	var step := Vector2i(13, 14)
-	for row: int in ceili(SIZE.y / float(step.y)):
-		for column: int in ceili(SIZE.x / float(step.x)):
+	var size: Vector2i = cloth.get_size()
+	var moved := Vector2(shift(size))
+	for row: int in ceili(size.y / float(step.y)):
+		for column: int in ceili(size.x / float(step.x)):
 			var picture: Image = Stitch.motif_image(FLOWERS[int(_dice(column, row, 1) * FLOWERS.size())])
 			if _dice(column, row, 2) > 0.5:
 				picture.flip_x()
-			var shift := Vector2i(int(_dice(column, row, 3) * 5.0), int(_dice(column, row, 4) * 6.0))
-			var at: Vector2i = Vector2i(column * step.x + (row % 2) * 6, row * step.y) + shift
+			var loose := Vector2i(int(_dice(column, row, 3) * 5.0), int(_dice(column, row, 4) * 6.0))
+			var at: Vector2i = Vector2i(column * step.x + (row % 2) * 6, row * step.y) + loose
 			var box := Rect2(at, picture.get_size())
-			if at.y < BORDER or quiet.any(func(area: Rect2) -> bool: return area.intersects(box)):
+			if at.y < BORDER or at.x < BORDER or box.end.x > size.x - BORDER or quiet.any(func(area: Rect2) -> bool: return Rect2(area.position + moved, area.size).intersects(box)):
 				continue
 			_sew(cloth, picture, at)
 

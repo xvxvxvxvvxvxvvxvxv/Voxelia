@@ -4,6 +4,8 @@ extends CanvasLayer
 ## L'interfaccia di una direzione: HUD e zaino. Qui sta quello che è uguale per tutte: che cosa è scelto, i filtri, i tasti,
 ## le azioni sugli oggetti. Com'è fatta, lo decide ogni direzione.
 
+## La misura su cui sono disegnate le interfacce. La finestra può essere più larga o più alta, mai più piccola.
+const DESIGN := Vector2(1920.0, 1080.0)
 const SKILLS: Array[StringName] = [&"attack", &"lunge", &"dodge", &"potion"]
 ## Il tipo mostrato da ogni linguetta, il suo testo e il suo segno.
 const FILTERS: Array[Array] = [
@@ -12,6 +14,7 @@ const FILTERS: Array[Array] = [
 ]
 const SLOT_NAMES: Dictionary[StringName, String] = {&"w": "Arma", &"h": "Elmo", &"c": "Corazza", &"s": "Scudo"}
 const SLOT_ICONS: Dictionary[StringName, StringName] = {&"w": &"attack", &"h": &"helmet", &"c": &"armor", &"s": &"shield"}
+const MOVES: Array[StringName] = [&"ui_left", &"ui_right", &"ui_up", &"ui_down"]
 const ORDERS: PackedStringArray = ["Più recenti", "Rarità", "Potenza", "Valore", "Tipo"]
 
 var hero: HeroSheet
@@ -21,6 +24,12 @@ var filter: StringName = &""
 var order := Backpack.Order.NEWEST
 var selected: GearItem
 var root := Control.new()
+## I due comandi dell'oggetto scelto. Restano gli stessi mentre la scheda attorno si rifà, e cambiano solo scritta:
+## così premerli non li fa sparire sotto le dita.
+var wear_button: Button
+var lock_button: Button
+## Dove va il focus quando resta senza posto: la casella dell'oggetto scelto o, se non si vede, la linguetta accesa.
+var _home: Control
 
 
 func _init(sheet: HeroSheet, on_stage: ArtStage) -> void:
@@ -69,6 +78,8 @@ func toggle_bag() -> void:
 	_show_bag(bag_open, false)
 	if bag_open:
 		choose(most_useful())
+	else:
+		get_viewport().gui_release_focus()
 
 
 ## L'oggetto da cui conviene cominciare: il più prezioso fra quelli che migliorano l'eroe.
@@ -124,19 +135,43 @@ func toggle_lock() -> void:
 		hero.backpack.toggle_lock(selected)
 
 
+func _name_actions() -> void:
+	wear_button.visible = selected != null
+	lock_button.visible = selected != null
+	if selected != null:
+		wear_button.text = "Togli" if is_worn(selected) else "Equipaggia"
+		lock_button.text = "bag.unlock" if selected.locked else "bag.lock"
+
+
+## Da chiamare dopo ogni cambio. Il focus resta sul comando che si sta usando; va sull'oggetto scelto [param cell] se si
+## stavano scorrendo gli oggetti, o se quello che l'aveva non c'è più.
+func _keep_focus(cell: Control, tab: Control, cells: Array) -> void:
+	_home = cell if cell != null else tab
+	var here: Control = get_viewport().gui_get_focus_owner()
+	var on_a_cell: bool = cells.any(func(one: Control) -> bool: return one == here)
+	if bag_open and (here == null or on_a_cell):
+		_home.grab_focus()
+
+
 func _on_backpack_changed() -> void:
 	_refresh_hud()
 	_refresh_bag()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"inventory") or (bag_open and event.is_action_pressed(&"ui_cancel")):
+	if bag_open and MOVES.any(func(move: StringName) -> bool: return event.is_action(move)):
+		# Sul controller la croce a sinistra apre lo zaino, ma dentro serve a muoversi: al bordo non deve richiuderlo.
+		if event.is_pressed() and get_viewport().gui_get_focus_owner() == null:
+			_home.grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"inventory") or (bag_open and event.is_action_pressed(&"ui_cancel")):
 		toggle_bag()
 		get_viewport().set_input_as_handled()
 	elif bag_open and (event.is_action_pressed(&"tab_next") or event.is_action_pressed(&"tab_previous")):
 		var here: int = FILTERS.find_custom(func(entry: Array) -> bool: return entry[0] == filter)
 		var step: int = 1 if event.is_action_pressed(&"tab_next") else -1
 		set_filter(FILTERS[posmod(here + step, FILTERS.size())][0] as StringName)
+		_home.grab_focus()
 		get_viewport().set_input_as_handled()
 
 
@@ -171,6 +206,11 @@ func clock() -> String:
 
 
 # ---------------------------------------------------------------- mattoncini
+static func empty(node: Node) -> void:
+	for child: Node in node.get_children():
+		child.free()
+
+
 static func label(text: String, variant: StringName = &"") -> Label:
 	var node := Label.new()
 	node.text = text
@@ -196,6 +236,18 @@ static func headline(title: Label, number: Label, gap: int) -> HBoxContainer:
 
 static func _ascent(node: Label) -> float:
 	return node.get_theme_font(&"font").get_ascent(node.get_theme_font_size(&"font_size"))
+
+
+## Fa di [param node] un foglio grande come il progetto, fermo a un punto della finestra: (0, 0) in alto a sinistra, (1, 1) in
+## basso a destra, (0.5, 0.5) al centro. Dentro valgono le misure di progetto, qualunque proporzione abbia la finestra.
+static func pin(node: Control, point: Vector2) -> Control:
+	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for axis: int in 2:
+		var first: Side = [SIDE_LEFT, SIDE_TOP][axis]
+		var last: Side = [SIDE_RIGHT, SIDE_BOTTOM][axis]
+		node.set_anchor_and_offset(first, point[axis], -DESIGN[axis] * point[axis], true)
+		node.set_anchor_and_offset(last, point[axis], DESIGN[axis] * (1.0 - point[axis]))
+	return node
 
 
 static func place(node: Control, box: Rect2) -> void:

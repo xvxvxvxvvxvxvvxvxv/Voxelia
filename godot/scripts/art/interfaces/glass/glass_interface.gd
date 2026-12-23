@@ -22,6 +22,8 @@ var _north: Label
 var _life_text: Label
 var _potions_text: Label
 var _bag := Control.new()
+var _left: Control
+var _middle: Control
 var _veil := ColorRect.new()
 var _rose := ColorRect.new()
 var _rose_glass := ShaderMaterial.new()
@@ -29,6 +31,7 @@ var _cells: Array[GlassCell] = []
 var _tabs: Dictionary[StringName, GlassWindow] = {}
 var _worn: Dictionary[StringName, GlassWindow] = {}
 var _sheet: GlassWindow
+var _sheet_text := Control.new()
 var _count: Label
 var _order: GlassWindow
 var _numbers := HBoxContainer.new()
@@ -69,13 +72,13 @@ func _studio_light(frame: SubViewport) -> void:
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-35.0, -40.0, 0.0)
 	key.light_color = Color("fff1d6")
-	key.light_energy = ArtDirection.lit(1.7)
+	key.light_energy = 1.7
 	frame.add_child(key)
 	# La luce che arriva da dietro, attraverso il vetro.
 	var back := DirectionalLight3D.new()
 	back.rotation_degrees = Vector3(-20.0, 150.0, 0.0)
 	back.light_color = Color("a9c4ff")
-	back.light_energy = ArtDirection.lit(2.4)
+	back.light_energy = 2.4
 	frame.add_child(back)
 	var air := Environment.new()
 	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
@@ -93,21 +96,24 @@ func _build_hud() -> void:
 	_studio = ItemStudio.new(256, _studio_light)
 	add_child(_studio)
 	_build_goal()
-	_round(_compass, "res://shaders/ui/glass_compass.gdshader", Rect2(1724.0, 26.0, 168.0, 168.0))
+	var top_right: Control = _sheet_at(Vector2(1.0, 0.0), root)
+	var low_left: Control = _sheet_at(Vector2(0.0, 1.0), root)
+	var low_right: Control = _sheet_at(Vector2(1.0, 1.0), root)
+	_round(_compass, "res://shaders/ui/glass_compass.gdshader", Rect2(1724.0, 26.0, 168.0, 168.0), top_right)
 	_north = label("compass.north", &"Strong")
 	_north.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_north.size = Vector2(40.0, 40.0)
 	_north.add_theme_color_override(&"font_color", Color("0d1030"))
-	root.add_child(_north)
-	_round(_dial, "res://shaders/ui/glass_dial.gdshader", Rect2(28.0, 846.0, 206.0, 206.0))
+	top_right.add_child(_north)
+	_round(_dial, "res://shaders/ui/glass_dial.gdshader", Rect2(28.0, 846.0, 206.0, 206.0), low_left)
 	var level: Label = label(str(hero.level), &"Level")
 	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	place(level, Rect2(71.0, 885.0, 120.0, 120.0))
-	root.add_child(level)
+	low_left.add_child(level)
 	_life_text = _shaded(label("", &"Strong"))
 	_life_text.position = Vector2(246.0, 990.0)
-	root.add_child(_life_text)
+	low_left.add_child(_life_text)
 	var tones: Array[Color] = [RUBY, SAPPHIRE, TOPAZ, EMERALD]
 	for i: int in SKILLS.size():
 		var window := GlassWindow.new(tones[i], 58.0, false, i + 3.0)
@@ -115,7 +121,7 @@ func _build_hud() -> void:
 		window.setting(&"band", 9.0)
 		window.setting(&"fill", 1.0)
 		window.stain(tones[i], Color("101430").lerp(tones[i], 0.35))
-		root.add_child(window)
+		low_right.add_child(window)
 		var sign := TextureRect.new()
 		sign.texture = Pictogram.texture(SKILLS[i], TEXT, tones[i].lightened(0.55))
 		sign.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -123,11 +129,17 @@ func _build_hud() -> void:
 		place(sign, Rect2(20.0, 50.0, 48.0, 48.0))
 		window.add_child(sign)
 		var key := InputGlyph.new(SKILLS[i], 32.0)
-		root.add_child(key)
+		low_right.add_child(key)
 		key.center_on(Vector2(1514.0 + i * 96.0 + 44.0, 1042.0))
 	_potions_text = _shaded(label("", &"Strong"))
 	_potions_text.position = Vector2(1514.0 + 3 * 96.0 + 52.0, 966.0)
-	root.add_child(_potions_text)
+	low_right.add_child(_potions_text)
+
+
+static func _sheet_at(point: Vector2, parent: Control) -> Control:
+	var node: Control = pin(Control.new(), point)
+	parent.add_child(node)
+	return node
 
 
 ## La cosa da fare: lo stemma dice di che genere è (la corona per la storia).
@@ -153,14 +165,14 @@ func _build_goal() -> void:
 	window.add_child(body)
 
 
-func _round(node: ColorRect, shader: String, box: Rect2) -> void:
+func _round(node: ColorRect, shader: String, box: Rect2, parent: Control) -> void:
 	var glass := ShaderMaterial.new()
 	glass.shader = load(shader)
 	glass.set_shader_parameter(&"side", box.size.x)
 	node.material = glass
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(node, box)
-	root.add_child(node)
+	parent.add_child(node)
 
 
 static func _shaded(node: Label) -> Label:
@@ -196,12 +208,15 @@ func _build_bag() -> void:
 	_veil.color = Color(0.015, 0.018, 0.06, 0.78)
 	_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bag.add_child(_veil)
+	_left = _sheet_at(Vector2(0.0, 0.5), _bag)
+	_middle = _sheet_at(Vector2(0.5, 0.5), _bag)
+	var right: Control = _sheet_at(Vector2(1.0, 0.5), _bag)
 	_rose_glass.shader = load("res://shaders/ui/glass_rose.gdshader")
 	_rose_glass.set_shader_parameter(&"side", ROSE.size.x)
 	_rose.material = _rose_glass
 	_rose.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(_rose, ROSE)
-	_bag.add_child(_rose)
+	_middle.add_child(_rose)
 	_build_figure()
 	for i: int in 24:
 		var first: bool = i < 8
@@ -214,21 +229,27 @@ func _build_bag() -> void:
 				choose(cell.item))
 		cell.focus_entered.connect(func() -> void: _rose_glass.set_shader_parameter(&"focused", i))
 		cell.focus_exited.connect(func() -> void: _rose_glass.set_shader_parameter(&"focused", -1))
-		_bag.add_child(cell)
+		_middle.add_child(cell)
 		_cells.append(cell)
 	_count = label("", &"Strong")
 	var heading: HBoxContainer = headline(label("Zaino", &"Title"), _count, 12)
 	heading.position = Vector2(40.0, 158.0)
-	_bag.add_child(heading)
+	_left.add_child(heading)
 	_build_worn()
 	place(_numbers, Rect2(40.0, 780.0, 400.0, 40.0))
 	_numbers.alignment = BoxContainer.ALIGNMENT_CENTER
 	_numbers.add_theme_constant_override(&"separation", 6)
-	_bag.add_child(_numbers)
+	_left.add_child(_numbers)
 	_build_tabs()
 	_sheet = GlassWindow.new(TOPAZ, 236.0, false, 14.0)
 	place(_sheet, Rect2(1494.0, 206.0, 392.0, 656.0))
-	_bag.add_child(_sheet)
+	right.add_child(_sheet)
+	_sheet_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet.add_child(_sheet_text)
+	wear_button = _button("", RUBY, Rect2(46.0, 512.0, 300.0, 54.0), wear_selected)
+	_sheet.add_child(wear_button)
+	lock_button = _button("", SAPPHIRE, Rect2(46.0, 574.0, 300.0, 54.0), toggle_lock)
+	_sheet.add_child(lock_button)
 
 
 ## L'eroe dentro la raggiera, illuminato da dietro.
@@ -254,7 +275,7 @@ func _build_figure() -> void:
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	place(view, Rect2(ROSE.get_center() - Vector2(164.0, 172.0), Vector2(328.0, 328.0)))
-	_bag.add_child(view)
+	_middle.add_child(view)
 
 
 func _build_worn() -> void:
@@ -266,7 +287,7 @@ func _build_worn() -> void:
 		window.pressed.connect(func() -> void:
 			if hero.backpack.worn.get(slot) != null:
 				choose(hero.backpack.worn[slot]))
-		_bag.add_child(window)
+		_left.add_child(window)
 		_worn[slot] = window
 
 
@@ -281,16 +302,16 @@ func _build_tabs() -> void:
 		tab.tooltip_text = tr(FILTERS[i][1] as String)
 		tab.pressed.connect(set_filter.bind(FILTERS[i][0] as StringName))
 		tab.add_child(_sign(FILTERS[i][2] as StringName, Rect2(17.0, 22.0, 32.0, 32.0), TEXT, GOLD))
-		_bag.add_child(tab)
+		_middle.add_child(tab)
 		_tabs[FILTERS[i][0] as StringName] = tab
 	_order = _button("", AMETHYST, Rect2(1236.0, 40.0, 330.0, 54.0), next_order)
-	_bag.add_child(_order)
+	_middle.add_child(_order)
 	var close: GlassWindow = _button("Chiudi", SAPPHIRE, Rect2(1290.0, 926.0, 190.0, 54.0), toggle_bag)
-	_bag.add_child(close)
-	var key := InputGlyph.new(&"inventory", 32.0)
+	_middle.add_child(close)
+	var key := InputGlyph.new(&"ui_cancel", 32.0)
 	close.add_child(key)
 	key.center_on(Vector2(0.0, 2.0))
-	_bag.add_child(_button("bag.wear_best", EMERALD, Rect2(250.0, 926.0, 300.0, 54.0), wear_best))
+	_middle.add_child(_button("bag.wear_best", EMERALD, Rect2(250.0, 926.0, 300.0, 54.0), wear_best))
 
 
 static func _sign(icon: StringName, box: Rect2, fill: Color, light: Color) -> TextureRect:
@@ -343,16 +364,13 @@ func _refresh_bag() -> void:
 	_rose_glass.set_shader_parameter(&"cells", stains)
 	var here: int = items.find(selected)
 	_rose_glass.set_shader_parameter(&"chosen", here)
-	if here >= 0 and here < _cells.size() and bag_open:
-		_cells[here].grab_focus.call_deferred()
 	for slot: StringName in _tabs:
 		_tabs[slot].stain(TOPAZ if slot == filter else AMETHYST, Color("5a3208") if slot == filter else Color("1a0f33"))
 	_count.text = tr("bag.count").format([hero.backpack.items.size(), hero.backpack.capacity])
 	_order.text = tr("bag.order").format([tr(ORDERS[order])])
 	for slot: StringName in _worn:
 		_fill_worn(slot)
-	for old: Node in _numbers.get_children():
-		old.free()
+	empty(_numbers)
 	for row: Array in numbers():
 		var sign: TextureRect = _sign(row[1] as StringName, Rect2(0.0, 0.0, 30.0, 30.0), SOFT, Color("6b6894"))
 		sign.custom_minimum_size = Vector2(30.0, 30.0)
@@ -362,6 +380,8 @@ func _refresh_bag() -> void:
 		var value: Label = label("%s  " % row[2], &"Strong")
 		_numbers.add_child(value)
 	_fill_sheet()
+	_name_actions()
+	_keep_focus(_cells[here] if here >= 0 else null, _tabs[filter], _cells)
 
 
 func _fill_worn(slot: StringName) -> void:
@@ -395,7 +415,7 @@ func _fill_worn(slot: StringName) -> void:
 
 ## La scheda dell'oggetto scelto e, sotto, i numeri dell'eroe.
 func _fill_sheet() -> void:
-	_sheet.clear()
+	empty(_sheet_text)
 	if selected == null:
 		return
 	_sheet.stain(Color(GlassCell.TONES[selected.rarity]))
@@ -404,11 +424,11 @@ func _fill_sheet() -> void:
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(picture, Rect2(121.0, 42.0, 150.0, 150.0))
-	_sheet.add_child(picture)
+	_sheet_text.add_child(picture)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 2)
 	place(column, Rect2(42.0, 186.0, 308.0, 320.0))
-	_sheet.add_child(column)
+	_sheet_text.add_child(column)
 	var title: Label = label(selected.title(), &"Heading")
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -435,8 +455,6 @@ func _fill_sheet() -> void:
 	var price: Label = label(tr("bag.arena") if selected.arena else tr("bag.sells").format([selected.price]), &"Small")
 	price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(price)
-	_sheet.add_child(_button("Togli" if is_worn(selected) else "Equipaggia", RUBY, Rect2(46.0, 512.0, 300.0, 54.0), wear_selected))
-	_sheet.add_child(_button("bag.unlock" if selected.locked else "bag.lock", SAPPHIRE, Rect2(46.0, 574.0, 300.0, 54.0), toggle_lock))
 
 
 static func _gap(tall: float) -> Control:

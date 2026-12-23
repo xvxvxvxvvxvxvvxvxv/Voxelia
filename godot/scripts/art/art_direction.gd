@@ -20,7 +20,8 @@ static func is_light_renderer() -> bool:
 	return RenderingServer.get_current_rendering_method() == "gl_compatibility"
 
 
-## La forza di una luce. Il renderer leggero somma le luci in sRGB: a pari energia brucerebbe i chiari.
+## La forza di una luce del mondo. Il renderer leggero somma in sRGB le luci con ombra: a pari energia il mondo verrebbe troppo chiaro.
+## Le piccole scene delle interfacce lì non hanno ombre, e non ne hanno bisogno.
 static func lit(energy: float) -> float:
 	return energy * (0.68 if is_light_renderer() else 1.0)
 

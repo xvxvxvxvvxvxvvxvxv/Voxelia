@@ -1,6 +1,7 @@
 class_name TapestryFrieze
 extends Control
 ## L'HUD dell'Arazzo: un fregio lungo tutto il bordo in basso. Vita e fiato sono trama tessuta; quello che manca è ordito nudo.
+## In una finestra più larga il fregio si allunga e i suoi tre gruppi (eroe, mosse, bussola) si allontanano.
 
 const BOX := Rect2(0.0, 316.0, 640.0, 44.0)
 const LIFE := Rect2(54.0, 11.0, 172.0, 13.0)
@@ -15,6 +16,8 @@ const SIGHT: float = PI * 1.1
 var hero: HeroSheet
 var stage: ArtStage
 var _loom := Loom.new(BOX)
+## Quanti punti è largo adesso.
+var _wide: float = BOX.size.x
 var _life_text: Label
 var _potions_text: Label
 var _winds: Array[Label] = []
@@ -31,33 +34,47 @@ func _init(sheet: HeroSheet, on_stage: ArtStage) -> void:
 
 func _ready() -> void:
 	_loom.weaving.connect(_weave)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_loom)
+	var left: Control = ArtInterface.pin(Control.new(), Vector2(0.0, 1.0))
+	var middle: Control = ArtInterface.pin(Control.new(), Vector2(0.5, 1.0))
+	var right: Control = ArtInterface.pin(Control.new(), Vector2(1.0, 1.0))
+	for sheet: Control in [left, middle, right]:
+		add_child(sheet)
 	var level: Label = ArtInterface.label(str(hero.level), &"Level")
 	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_put(level, Rect2(12.0, 7.0, 34.0, 34.0))
+	_put(left, level, Rect2(12.0, 7.0, 34.0, 34.0))
 	_life_text = ArtInterface.label("", &"Yarn")
 	_life_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_put(_life_text, Rect2(LIFE.position + Vector2(5.0, 0.0), LIFE.size))
+	_put(left, _life_text, Rect2(LIFE.position + Vector2(5.0, 0.0), LIFE.size))
 	for i: int in ArtInterface.SKILLS.size():
 		var key := InputGlyph.new(ArtInterface.SKILLS[i], 32.0)
-		add_child(key)
+		middle.add_child(key)
 		key.center_on((BOX.position + Vector2(FIRST_SKILL + i * SKILL_STEP + 15.0, 1.0)) * Stitch.SIDE)
 	_potions_text = ArtInterface.label("", &"Yarn")
-	_put(_potions_text, Rect2(FIRST_SKILL + 3 * SKILL_STEP + 21.0, 23.0, 12.0, 12.0))
+	_put(middle, _potions_text, Rect2(FIRST_SKILL + 3 * SKILL_STEP + 21.0, 23.0, 12.0, 12.0))
 	_sky.clip_contents = true
 	_sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_put(_sky, COMPASS.grow(-3.0))
+	_put(right, _sky, COMPASS.grow(-3.0))
 	for wind: String in ["compass.north", "compass.east", "compass.south", "compass.west"]:
 		var letter: Label = ArtInterface.label(wind, &"Wind")
 		letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		letter.size = Vector2(60.0, 60.0)
 		_sky.add_child(letter)
 		_winds.append(letter)
+	resized.connect(_fit)
+	_fit()
 
 
-func _put(node: Control, box: Rect2) -> void:
-	add_child(node)
+func _fit() -> void:
+	_wide = ceilf(size.x / Stitch.SIDE)
+	_loom.fit(Rect2(0.0, 0.0, _wide, BOX.size.y))
+	_loom.position.y = size.y - BOX.size.y * Stitch.SIDE
+
+
+func _put(sheet: Control, node: Control, box: Rect2) -> void:
+	sheet.add_child(node)
 	ArtInterface.place(node, Rect2((BOX.position + box.position) * Stitch.SIDE, box.size * Stitch.SIDE))
 
 
@@ -87,7 +104,7 @@ func _across(heading: float) -> float:
 
 
 func _weave(canvas: CanvasItem) -> void:
-	var wide: float = BOX.size.x
+	var wide: float = _wide
 	canvas.draw_rect(Rect2(0.0, 0.0, wide, 1.0), Color(0.05, 0.04, 0.05, 0.35))
 	canvas.draw_rect(Rect2(0.0, 1.0, wide, 1.0), Color(0.05, 0.04, 0.05, 0.6))
 	canvas.draw_rect(Rect2(0.0, 2.0, wide, 42.0), Stitch.INK)
@@ -104,12 +121,14 @@ func _weave(canvas: CanvasItem) -> void:
 	_medal(canvas)
 	_thread(canvas, LIFE, hero.life / float(hero.life_max()), Color("b8402f"), Color("dd7a56"))
 	_thread(canvas, STAMINA, hero.stamina / float(hero.stamina_max), Color("bd8a30"), Color("f0cf78"))
+	canvas.draw_set_transform(Vector2(floorf((wide - BOX.size.x) * 0.5), 0.0))
 	for i: int in ArtInterface.SKILLS.size():
 		var box := Rect2(FIRST_SKILL + i * SKILL_STEP, 9.0, 30.0, 32.0)
 		Stitch.shield(canvas, box, Color(TONES[i]), Stitch.LINEN)
 		canvas.draw_texture_rect(Stitch.sign(ArtInterface.SKILLS[i], Stitch.LINEN, Color(TONES[i]).lightened(0.55)), Rect2(box.position + Vector2(7.0, 6.0), Vector2(16.0, 16.0)), false)
 	for sprig: float in [240.0, 434.0]:
 		canvas.draw_texture_rect(Stitch.motif(&"iris"), Rect2(sprig, 18.0, 7.0, 11.0), false)
+	canvas.draw_set_transform(Vector2(wide - BOX.size.x, 0.0))
 	_compass(canvas)
 
 

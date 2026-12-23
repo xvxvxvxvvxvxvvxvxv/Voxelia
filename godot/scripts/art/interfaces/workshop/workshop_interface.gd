@@ -24,6 +24,7 @@ var _tags: Dictionary[StringName, KraftSheet] = {}
 var _count: Label
 var _order: Button
 var _card := KraftSheet.new()
+var _card_text := Control.new()
 var _stats := KraftSheet.new(Color("c79c66"))
 var _studio: ItemStudio
 var _slide: float = 0.0
@@ -120,7 +121,9 @@ func _build_hud() -> void:
 	_board_view.texture = _board.get_texture()
 	_board_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place(_board_view, BOARD)
-	root.add_child(_board_view)
+	var low: Control = pin(Control.new(), Vector2(0.0, 1.0))
+	root.add_child(low)
+	low.add_child(_board_view)
 	var level: Label = inked(label(str(hero.level), &"Big"), INK)
 	_center(level, _board.spot(WorkshopBoard.level_spot() + Vector3(0.0, 0.22, 0.0)))
 	var side: Vector2 = _board.spot(Vector3(-9.95, 0.3, -1.6))
@@ -161,9 +164,8 @@ func _studio_light(frame: SubViewport) -> void:
 
 # ---------------------------------------------------------------- zaino
 func _build_bag() -> void:
-	root.add_child(_threads)
-	_threads.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_threads.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# L'eroe è inquadrato rispetto al centro della finestra: i cartellini stanno fermi con lui.
+	root.add_child(pin(_threads, Vector2(0.5, 0.5)))
 	_threads.draw.connect(_draw_threads)
 	for i: int in GearItem.SLOTS.size():
 		var slot: StringName = [&"h", &"w", &"c", &"s"][i]
@@ -174,7 +176,7 @@ func _build_bag() -> void:
 		_tags[slot] = tag
 	place(_stats, Rect2(630.0, 730.0, 274.0, 176.0))
 	_threads.add_child(_stats)
-	place(_bag, BENCH)
+	_bag.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
 	root.add_child(_bag)
 	_bench = WorkshopBench.new(Vector2i(BENCH.size))
 	_bag.add_child(_bench)
@@ -183,17 +185,18 @@ func _build_bag() -> void:
 	fade.gradient = Gradient.new()
 	fade.gradient.colors = [Color(0.06, 0.03, 0.02, 0.0), Color(0.06, 0.03, 0.02, 0.6)]
 	shade.texture = fade
-	place(shade, Rect2(-46.0, 0.0, 46.0, BENCH.size.y))
 	_bag.add_child(shade)
+	_strip(shade, -46.0, 0.0)
 	var top := TextureRect.new()
 	top.texture = _bench.get_texture()
 	top.mouse_filter = Control.MOUSE_FILTER_STOP
-	place(top, Rect2(Vector2.ZERO, BENCH.size))
+	top.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_bag.add_child(top)
+	_strip(top, 0.0, BENCH.size.x)
 	var lip := ColorRect.new()
 	lip.color = Color("8a5f42")
-	place(lip, Rect2(0.0, 0.0, 5.0, BENCH.size.y))
 	_bag.add_child(lip)
+	_strip(lip, 0.0, 5.0)
 	_count = label("", &"Number")
 	var heading: HBoxContainer = headline(label("Zaino", &"Title"), _count, 28)
 	heading.position = Vector2(44.0, 18.0)
@@ -217,19 +220,34 @@ func _build_bag() -> void:
 		_tabs[entry[0] as StringName] = tab
 	for i: int in hero.backpack.capacity:
 		var well := WorkshopWell.new()
-		place(well, _bench.well_rect(i))
 		well.pressed.connect(func() -> void:
 			if well.item != null:
 				choose(well.item))
 		_bag.add_child(well)
 		_wells.append(well)
+	var low: Control = pin(Control.new(), Vector2(0.0, 1.0))
+	_bag.add_child(low)
 	place(_card, Rect2(44.0, 764.0, 892.0, 208.0))
 	_card.mouse_filter = Control.MOUSE_FILTER_STOP
-	_bag.add_child(_card)
+	low.add_child(_card)
+	_card_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_card.add_child(_card_text)
+	var actions := VBoxContainer.new()
+	actions.add_theme_constant_override(&"separation", 12)
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	place(actions, Rect2(676.0, 14.0, 196.0, 180.0))
+	_card.add_child(actions)
+	wear_button = Button.new()
+	wear_button.theme_type_variation = &"Primary"
+	wear_button.pressed.connect(wear_selected)
+	actions.add_child(wear_button)
+	lock_button = Button.new()
+	lock_button.pressed.connect(toggle_lock)
+	actions.add_child(lock_button)
 	var foot := HBoxContainer.new()
 	foot.add_theme_constant_override(&"separation", 14)
 	place(foot, Rect2(44.0, 994.0, 892.0, 60.0))
-	_bag.add_child(foot)
+	low.add_child(foot)
 	var best := Button.new()
 	best.text = "bag.wear_best"
 	best.pressed.connect(wear_best)
@@ -245,8 +263,27 @@ func _build_bag() -> void:
 	close.theme_type_variation = &"Quiet"
 	close.text = "Chiudi"
 	close.pressed.connect(toggle_bag)
-	foot.add_child(InputGlyph.new(&"inventory", 40.0))
+	var key := InputGlyph.new(&"ui_cancel", 40.0)
+	key.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(key)
 	foot.add_child(close)
+	_bag.resized.connect(_fit_bench)
+	_fit_bench()
+
+
+## Una striscia del banco alta come la finestra, da [param from] a [param to].
+static func _strip(node: Control, from: float, to: float) -> void:
+	node.set_anchor_and_offset(SIDE_LEFT, 0.0, from)
+	node.set_anchor_and_offset(SIDE_RIGHT, 0.0, to)
+	node.set_anchor_and_offset(SIDE_TOP, 0.0, 0.0)
+	node.set_anchor_and_offset(SIDE_BOTTOM, 1.0, 0.0)
+
+
+## Il banco è alto quanto la finestra, e le vaschette stanno dove le fa vedere la sua telecamera.
+func _fit_bench() -> void:
+	_bench.size = Vector2i(int(BENCH.size.x), maxi(int(BENCH.size.y), ceili(_bag.size.y)))
+	for i: int in _wells.size():
+		place(_wells[i], _bench.well_rect(i))
 
 
 func _show_bag(open: bool, at_once: bool) -> void:
@@ -256,14 +293,18 @@ func _show_bag(open: bool, at_once: bool) -> void:
 		_slide = target
 		_slid(_slide)
 		return
+	_slid(_slide)
 	var move: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	move.tween_method(_slid, _slide, target, 0.45)
 
 
 func _slid(amount: float) -> void:
 	_slide = amount
-	_bag.position.x = lerpf(BENCH.end.x + 60.0, BENCH.position.x, amount)
-	_bag.visible = amount > 0.01
+	var out: float = (BENCH.size.x + 60.0) * (1.0 - amount)
+	_bag.offset_left = out - BENCH.size.x
+	_bag.offset_right = out
+	# Visibile appena si apre, anche se è ancora fuori dallo schermo: a quello che non si vede il motore toglie il focus.
+	_bag.visible = bag_open or amount > 0.01
 	_threads.modulate.a = clampf(amount * 2.0 - 1.0, 0.0, 1.0)
 	_threads.visible = amount > 0.5
 	_bench.render_target_update_mode = SubViewport.UPDATE_ALWAYS if _bag.visible else SubViewport.UPDATE_DISABLED
@@ -276,8 +317,6 @@ func _refresh_bag() -> void:
 		var item: GearItem = items[i] if i < items.size() else null
 		_wells[i].show_item(item, hero.backpack.gain(item) if item != null else 0, item != null and item == selected)
 		_wells[i].focus_mode = Control.FOCUS_ALL if item != null else Control.FOCUS_NONE
-		if item != null and item == selected and bag_open:
-			_wells[i].grab_focus.call_deferred()
 	for slot: StringName in _tabs:
 		_tabs[slot].theme_type_variation = &"TabOn" if slot == filter else &"Tab"
 	_count.text = tr("bag.count").format([hero.backpack.items.size(), hero.backpack.capacity])
@@ -286,6 +325,9 @@ func _refresh_bag() -> void:
 		_fill_tag(slot)
 	_fill_stats()
 	_fill_card()
+	_name_actions()
+	var here: int = items.find(selected)
+	_keep_focus(_wells[here] if here >= 0 else null, _tabs[filter], _wells)
 
 
 func _clear(node: Control) -> void:
@@ -354,32 +396,32 @@ static func _icon(icon: StringName, side: float) -> TextureRect:
 
 
 func _fill_card() -> void:
-	_clear(_card)
+	empty(_card_text)
 	if selected == null:
-		var empty: Label = label("bag.nothing_here", &"Ink")
-		empty.position = Vector2(32.0, 80.0)
-		_card.add_child(empty)
+		var nothing: Label = label("bag.nothing_here", &"Ink")
+		nothing.position = Vector2(32.0, 80.0)
+		_card_text.add_child(nothing)
 		return
 	var title: Label = label(selected.title(), &"Heading")
 	title.position = Vector2(30.0, 18.0)
-	_card.add_child(title)
+	_card_text.add_child(title)
 	var kind: Label = label("%s, %s" % [tr(Rarity.NAMES[selected.rarity]), tr(SLOT_NAMES[selected.slot]).to_lower()], &"Ink")
 	kind.position = Vector2(60.0, 62.0)
-	_card.add_child(kind)
+	_card_text.add_child(kind)
 	var mark := Polygon2D.new()
 	mark.polygon = Rarity.shape(selected.rarity, Vector2(42.0, 80.0), 10.0)
 	mark.color = Color("b5661a") if selected.rarity == 3 else [Color("6b5a48"), Color("1f5f93"), Color("6f3a9c"), Color("b5661a"), Color("a52a35")][selected.rarity] as Color
-	_card.add_child(mark)
+	_card_text.add_child(mark)
 	var price: Label = label(tr("bag.arena") if selected.arena else tr("bag.sells").format([selected.price]), &"Small")
 	price.position = Vector2(32.0, 156.0)
-	_card.add_child(price)
+	_card_text.add_child(price)
 	if selected.locked:
 		var lock: TextureRect = _icon(&"lock", 28.0)
 		lock.position = Vector2(30.0, 116.0)
-		_card.add_child(lock)
+		_card_text.add_child(lock)
 		var locked: Label = label("bag.is_locked", &"Small")
 		locked.position = Vector2(66.0, 116.0)
-		_card.add_child(locked)
+		_card_text.add_child(locked)
 	var grid := GridContainer.new()
 	grid.columns = 4
 	grid.add_theme_constant_override(&"h_separation", 16)
@@ -392,21 +434,7 @@ func _fill_card() -> void:
 		var tone: Color = GOOD if gap > 0 else BAD
 		grid.add_child(TrendMark.new(gap, tone))
 		grid.add_child(inked(label("%d%s" % [absi(gap), row[3]] if gap != 0 else "", &"InkStrong"), tone))
-	_card.add_child(grid)
-	var actions := VBoxContainer.new()
-	actions.add_theme_constant_override(&"separation", 12)
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	place(actions, Rect2(676.0, 14.0, 196.0, 180.0))
-	_card.add_child(actions)
-	var wear := Button.new()
-	wear.theme_type_variation = &"Primary"
-	wear.text = "Togli" if is_worn(selected) else "Equipaggia"
-	wear.pressed.connect(wear_selected)
-	actions.add_child(wear)
-	var lock_button := Button.new()
-	lock_button.text = "bag.unlock" if selected.locked else "bag.lock"
-	lock_button.pressed.connect(toggle_lock)
-	actions.add_child(lock_button)
+	_card_text.add_child(grid)
 
 
 # ---------------------------------------------------------------- fili
@@ -423,7 +451,7 @@ func _draw_threads() -> void:
 		var part: Node3D = stage.hero.part(PARTS[slot][0] as StringName)
 		if part == null:
 			continue
-		var end: Vector2 = stage.camera.unproject_position(part.global_transform * (PARTS[slot][1] as Vector3)) / _pixel_ratio()
+		var end: Vector2 = stage.camera.unproject_position(part.global_transform * (PARTS[slot][1] as Vector3)) / _pixel_ratio() - _threads.position
 		var start: Vector2 = _tags[slot].position + Vector2(20.0, 52.0)
 		var line: PackedVector2Array = []
 		for i: int in 25:

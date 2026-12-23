@@ -3,7 +3,7 @@ extends ArtInterface
 ## L'Arazzo: lana e lino. L'HUD è un fregio lungo il bordo in basso; lo zaino è il telo che si tesse sopra di lui,
 ## con l'eroe sul prato, gli oggetti ricamati ai lati e gli scudi appesi agli alberi.
 
-const TALL: float = 954.0 ## l'altezza del telo in pixel: fino al fregio
+const BELOW: float = 126.0 ## quanto manca dal telo al fondo della finestra, in pixel: il fregio, meno l'orlo che ci finisce sotto
 const FRINGE: float = 20.0 ## quante file d'ordito si vedono sopra la trama mentre si tesse
 const LEFT: float = 17.0
 const RIGHT: float = 465.0
@@ -19,6 +19,9 @@ var _frieze: TapestryFrieze
 var _banner := Control.new()
 var _bag := Control.new()
 var _inner := Control.new()
+var _desk := Control.new() ## il disegno di progetto, al centro del telo
+var _cloth := TapestryGround.SIZE ## quanti punti è grande il telo
+var _risen: float = 0.0
 var _loom: Loom
 var _ground: ImageTexture
 var _patches: Array[WovenPatch] = []
@@ -29,8 +32,6 @@ var _mottos: Dictionary[StringName, Label] = {}
 var _figure: SubViewport
 var _count: Label
 var _order: WovenPatch
-var _wear: WovenPatch
-var _lock: WovenPatch
 var _numbers := GridContainer.new()
 var _sheet := VBoxContainer.new()
 
@@ -136,12 +137,12 @@ func _build_bag() -> void:
 	_bag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_bag)
 	root.move_child(_bag, 1)
-	place(_inner, Rect2(0.0, 0.0, 1920.0, TALL))
 	_bag.add_child(_inner)
 	_loom = Loom.new(Rect2(Vector2.ZERO, TapestryGround.SIZE), 0.05)
 	_loom.mouse_filter = Control.MOUSE_FILTER_STOP
 	_loom.weaving.connect(_weave_bag)
 	_inner.add_child(_loom)
+	_inner.add_child(pin(_desk, Vector2.ZERO))
 	_ground = TapestryGround.weave(_quiet())
 	_build_figure()
 	var title: Label = label("Zaino", &"Title")
@@ -158,7 +159,7 @@ func _build_bag() -> void:
 	_order = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT, 16.0, 104.0, 24.0), Stitch.BLUE, next_order)
 	var close: WovenPatch = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT + 108.0, 16.0, 50.0, 24.0), Stitch.NIGHT, toggle_bag)
 	close.text = "Chiudi"
-	var key := InputGlyph.new(&"inventory", 32.0)
+	var key := InputGlyph.new(&"ui_cancel", 32.0)
 	close.add_child(key)
 	key.center_on(Vector2(0.0, 2.0))
 	for i: int in 24:
@@ -178,8 +179,21 @@ func _build_bag() -> void:
 	best.text = "bag.wear_best"
 	_sheet.add_theme_constant_override(&"separation", 0)
 	_sew(_sheet, Rect2(RIGHT + 8.0, PANELS.position.y + 5.0, 142.0, 98.0))
-	_wear = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT + 8.0, 278.0, 78.0, 19.0), Stitch.MADDER, wear_selected)
-	_lock = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT + 90.0, 278.0, 60.0, 19.0), Stitch.BLUE, toggle_lock)
+	wear_button = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT + 8.0, 278.0, 78.0, 19.0), Stitch.MADDER, wear_selected)
+	lock_button = _patch(WovenPatch.Shape.BUTTON, Rect2(RIGHT + 90.0, 278.0, 60.0, 19.0), Stitch.BLUE, toggle_lock)
+	root.resized.connect(_fit_cloth)
+	_fit_cloth()
+
+
+## Il telo copre la finestra fino al fregio: se è più grande del progetto se ne tesse uno più grande.
+func _fit_cloth() -> void:
+	var size := Vector2i((Vector2(root.size.x, root.size.y - BELOW) / Stitch.SIDE).ceil())
+	if size != _cloth:
+		_cloth = size
+		_ground = TapestryGround.weave(_quiet(), _cloth)
+		_loom.fit(Rect2(Vector2.ZERO, _cloth))
+		_desk.position = Vector2(TapestryGround.shift(_cloth)) * Stitch.SIDE
+	_rise(_risen)
 
 
 ## Dove il ricamo dei fiori disturberebbe.
@@ -196,7 +210,7 @@ func _patch(kind: WovenPatch.Shape, box: Rect2, tone: Color, action: Callable = 
 	patch.changed.connect(_loom.again)
 	if action.is_valid():
 		patch.pressed.connect(action)
-	_inner.add_child(patch)
+	_desk.add_child(patch)
 	_patches.append(patch)
 	return patch
 
@@ -204,7 +218,7 @@ func _patch(kind: WovenPatch.Shape, box: Rect2, tone: Color, action: Callable = 
 func _sew(node: Control, box: Rect2) -> void:
 	place(node, Rect2(box.position * Stitch.SIDE, box.size * Stitch.SIDE))
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_inner.add_child(node)
+	_desk.add_child(node)
 
 
 func _build_figure() -> void:
@@ -262,15 +276,18 @@ func _show_bag(open: bool, at_once: bool) -> void:
 
 ## Il telo si tesse dal fregio in su, una fila dopo l'altra; in cima si vede l'ordito.
 func _rise(amount: float) -> void:
-	var line: float = floorf((1.0 - amount) * TapestryGround.SIZE.y)
+	_risen = amount
+	var line: float = floorf((1.0 - amount) * _cloth.y)
 	var top: float = maxf(0.0, line - FRINGE) * Stitch.SIDE
-	place(_bag, Rect2(0.0, top, 1920.0, TALL - top))
-	_inner.position.y = -top
+	var tall: float = root.size.y - BELOW
+	place(_bag, Rect2(0.0, top, root.size.x, tall - top))
+	_inner.position.y = tall - _cloth.y * Stitch.SIDE - top
 	_loom.glass.set_shader_parameter(&"weave_line", line)
 
 
 func _weave_bag(canvas: CanvasItem) -> void:
 	canvas.draw_texture(_ground, Vector2.ZERO)
+	canvas.draw_set_transform(Vector2(TapestryGround.shift(_cloth)))
 	Stitch.outlined(canvas, _figure.get_texture(), Rect2(232.0, 66.0, 176.0, 208.0))
 	Stitch.scroll(canvas, Rect2(252.0, 15.0, 136.0, 28.0))
 	for x: float in [LEFT, RIGHT]:
@@ -296,9 +313,6 @@ func _refresh_bag() -> void:
 		var item: GearItem = items[i] if i < items.size() else null
 		_cells[i].show_item(item, hero.backpack.gain(item) if item != null else 0, _studio.picture(item) if item != null else null)
 		_cells[i].chosen = item != null and item == selected
-	var here: int = items.find(selected)
-	if here >= 0 and here < _cells.size() and bag_open:
-		_cells[here].grab_focus.call_deferred()
 	for i: int in FILTERS.size():
 		var slot: StringName = FILTERS[i][0]
 		var tab: WovenPatch = _tabs[slot]
@@ -312,8 +326,7 @@ func _refresh_bag() -> void:
 		_worn[slot].show_item(item, 0, _studio.picture(item) if item != null else null)
 		_worn[slot].sign = null if item != null else Stitch.sign(SLOT_ICONS[slot], Color("4a6076"), Color("35495f"))
 		_mottos[slot].text = item.title() if item != null else tr("bag.empty_slot")
-	for old: Node in _numbers.get_children():
-		old.free()
+	empty(_numbers)
 	for row: Array in numbers():
 		_numbers.add_child(_mark(Stitch.sign(row[1] as StringName, Stitch.BLUE, Color("8fb9c2")), 48.0))
 		var name_text: Label = label(row[0] as String)
@@ -324,19 +337,17 @@ func _refresh_bag() -> void:
 		value.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_numbers.add_child(value)
 	_fill_sheet()
+	_name_actions()
+	var here: int = items.find(selected)
+	_keep_focus(_cells[here] if here >= 0 else null, _tabs[filter], _cells)
 	_loom.again()
 
 
 ## La scheda dell'oggetto scelto, scritta sul lino.
 func _fill_sheet() -> void:
-	for old: Node in _sheet.get_children():
-		old.free()
-	for button: WovenPatch in [_wear, _lock]:
-		button.visible = selected != null
+	empty(_sheet)
 	if selected == null:
 		return
-	_wear.text = "Togli" if is_worn(selected) else "Equipaggia"
-	_lock.text = "bag.unlock" if selected.locked else "bag.lock"
 	var head := MarginContainer.new()
 	head.add_theme_constant_override(&"margin_left", 128)
 	head.custom_minimum_size.y = 128.0

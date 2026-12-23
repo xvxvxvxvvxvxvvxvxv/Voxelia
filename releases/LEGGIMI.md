@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-173 versions, newest first.
+174 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [10.1.2](voxelia_v10.1.2.html) | December 22, 2026 | The casino sign no longer floats in the dungeons; the server clears expired arena pairs and admin sessions | 4,923 KB |
 | [10.1.1](voxelia_v10.1.1.html) | December 17, 2026 | Update Christmas decorations and tree collision live without reloading the area. | 4,922 KB |
 | [10.1.0](voxelia_v10.1.0.html) | December 17, 2026 | Christmas in Voxelia all December (snow, lights, tree, reindeer, gifts, Christmas songs with jingles, voxel-style festive menu), Santa hat in the appearance, veteran and holiday titles | 4,920 KB |
 | [10.0.3](voxelia_v10.0.3.html) | December 6, 2026 | Act III: Malakar's strike redone, and his oath to the last survivors | 4,854 KB |

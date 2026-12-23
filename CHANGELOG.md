@@ -6,6 +6,17 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.1.2 — The casino sign stays in Aldoria (December 22, 2026)
+
+- **No more casino sign in the dungeons.** Going from Aldoria into a dungeon, the lit sign of the Casino stayed in the
+  list of things to draw and floated in the dark of the dungeon (for example on floor 2 of the Forgotten Crypt). The motel
+  sign was also carried along, outside the map. Now the signs of motels and casinos appear only in areas that really have
+  those buildings.
+- **The server no longer piles up expired data.** The anti-farm pairs of the arena and the expired admin panel sessions
+  stayed in memory until the server restarted; now they are cleared every hour. Nothing changes for players or saves.
+
+---
+
 ## 10.1.1 — Christmas theme updates without reloading (December 17, 2026)
 
 - Changing the Christmas theme now adds or removes seasonal objects immediately. When the theme ends on January 1, Aldoria clears the festive objects and the tree no longer blocks its tile. Earned titles and the day’s gift stay saved.

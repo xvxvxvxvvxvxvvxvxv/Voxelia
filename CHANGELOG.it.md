@@ -5,6 +5,17 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.1.2 — L'insegna del casinò resta ad Aldoria (22 dicembre 2026)
+
+- **Niente più insegna del casinò nei dungeon.** Passando da Aldoria a un dungeon, l'insegna illuminata del Casinò restava
+  fra le cose da disegnare e galleggiava nel buio del dungeon (per esempio al piano 2 della Cripta Dimenticata). Anche quella
+  del motel veniva portata dietro, fuori dalla mappa. Ora le insegne dei motel e dei casinò compaiono solo nelle zone che
+  hanno davvero quegli edifici.
+- **Il server non accumula più dati scaduti.** Le coppie anti-farm dell'arena e le sessioni scadute del pannello admin
+  restavano in memoria fino al riavvio del server; ora si cancellano ogni ora. Per i giocatori e i salvataggi non cambia niente.
+
+---
+
 ## 10.1.1 — Tema natalizio aggiornato senza ricaricare (17 dicembre 2026)
 
 - Attivare o disattivare il tema natalizio ora aggiunge o rimuove subito gli oggetti delle feste. Al cambio d’anno Aldoria si sveste delle decorazioni e la casella dell’albero torna percorribile. I titoli ottenuti e il regalo del giorno restano salvati.

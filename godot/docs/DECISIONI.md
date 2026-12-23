@@ -28,4 +28,39 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Il generatore di riserva dell'originale non è stato portato**: in 8.640 piani provati non è mai entrato in funzione.
 - **I piani dei dungeon non cambiano più quando si torna indietro**: nell'originale falò e arredi dipendevano dalla scala da cui si arriva; qui vale sempre l'arrivo dall'alto.
 - **Le chiavi delle traduzioni dell'originale sono le frasi italiane** (`i18n/game.en.po`), quelle nuove hanno un nome: ricopiare 14.835 chiavi inventate non aggiungerebbe niente.
+- **La forza dei nemici parte da `lv0`**, il livello della zona: `lv` nei dati è già alzato dal gioco per un eroe di livello 1. La catena completa è in `data/RAPPORTO.md`.
+- **Il rapporto distingue** ciò che è già un dato, ciò di cui c'è un momento solo (scene che si muovono) e ciò che è stato tolto dal gioco: senza, si sarebbe rifatta la modalità Dimensioni, tolta nella 8.4.
+- **Le funzioni che cambiano i numeri si elencano da sole** (`tools/estrai/regole.mjs`): 241, e a ogni tappa si controlla che le sue siano state guardate.
 - **Il lanciatore salta le cartelle di `tests/` con `.gdignore`**: contengono dati di confronto, non prove.
+
+## Tappa 2 · Direzione artistica
+### Modelli e mondo
+- **I modelli si scolpiscono in Node e si cuociono in mesh** (`tools/voxel/`): sono testo, si rifanno in pochi secondi e si provano senza motore. Nel gioco arrivano come risorse `VoxelModel`.
+- **Le mesh cotte (39 MB) non stanno nel repository**: dopo averlo scaricato si lancia `node godot/tools/prepara.mjs`.
+- **Un voxel appartiene a un solo pezzo**, vince l'ultimo messo: così due facce sullo stesso piano e pezzi che si attraversano non possono esistere, invece di doverli cercare.
+- **Personaggi e oggetti partono dai blocchi dell'originale** e ricevono materia, bordi e particolari: la sagoma resta riconoscibile. Edifici, natura e terreno sono rifatti da zero.
+- **Gli edifici sono più alti dell'originale**: visti da una camera più bassa sembravano capanne. Le piante non cambiano.
+- **Terreni con doppia griglia**: le tessere guardano i quattro angoli della casella, così sentieri ed erba hanno bordi curvi senza centinaia di varianti.
+- **Il taglio della roccia è un materiale a parte** (19): ogni direzione, e domani ogni regione, decide che cosa si vede nella sezione.
+- **Le colonne e le isole che l'originale mette nei dungeon ma non disegna** non si mostrano, in attesa dell'autore.
+### Renderer
+- **Nel renderer leggero i colori sono già in sRGB**: gli shader chiedono `OUTPUT_IS_SRGB` prima di convertirli. Senza, tutto era scuro e troppo contrastato.
+- **Nel renderer leggero le luci con ombra si sommano in sRGB**: `ArtDirection.lit()` abbassa quelle del mondo, e fuochi e lanterne lì non fanno ombra.
+  Le piccole scene delle interfacce lì sono senza ombre: con un legno chiaro nessuna intensità andava bene.
+- **24 luci per oggetto** nel renderer leggero invece di 8: con 8 i pavimenti mostravano chiazze dai bordi netti.
+### Interfacce
+- **Le tre interfacce usano gli stessi pezzi** (`scripts/ui/`, `ArtInterface`): filtro, ordine, confronto e comandi sono scritti una volta sola. Cambia solo l'aspetto, e scegliere una direzione non butta via il resto.
+- **Zaino e confronto si provano su un eroe fatto dal gioco originale** (`world/sample_hero.json`): i numeri che si vedono sono i suoi.
+- **Gli oggetti nello zaino sono i modelli veri**, fotografati da `ItemStudio`: niente icone da ridisegnare quando cambia un modello.
+- **Pittogrammi 16×16 nostri** al posto delle emoji, e i tasti disegnati per il dispositivo in uso.
+- **Le misure si disegnano su 1920×1080 e si attaccano a un punto della finestra** (`ArtInterface.pin`): con 21:9 o 16:10 i pezzi seguono il loro bordo
+  senza una seconda disposizione. Banco, telo e fregio si allungano fino in fondo.
+- **La telecamera tiene l'altezza del 16:9**: una finestra più larga mostra più mondo ai lati, invece di tagliare i piedi all'eroe.
+- **I bottoni che cambiano la scheda non si ricreano**, cambiano scritta: prima «Equipaggia» spariva mentre lo si premeva e il controller restava
+  senza focus.
+- **Dentro lo zaino la croce del controller serve solo a muoversi**: si chiude con B o Esc. Prima, arrivati al bordo sinistro, si chiudeva da solo.
+- **Le interfacce si provano con tasti e clic veri** (`tests/scenes/gallery_test.gd`): chiamando le funzioni a mano questi difetti non si vedevano.
+- **Il mouse conta come «in uso» solo se si sposta di 2 pixel**: Godot manda movimenti nulli, e i simboli del controller sparivano da soli.
+- **La rarità Arena ha due spade incrociate**: lo scudetto di prima sembrava un cuore.
+- **L'HUD della Bottega è un piccolo mondo 3D** con camera senza prospettiva, quello dell'Arazzo una tela a punti di 3 pixel; le scritte restano sempre a piena risoluzione.
+- **Le foto della tappa stanno in `docs/arte/`** in formato leggero: la scelta deve restare leggibile anche fra un anno.

@@ -1,7 +1,7 @@
 class_name FrameMeter
 extends Node
 ## Misura quanto costa disegnare la scena aperta, senza sincronia verticale:
-##   node godot/tools/foto.mjs vetrata_piazza --misura=4
+##   node godot/tools/foto.mjs piazza --misura=4
 ## Stampa i fotogrammi al secondo, il fotogramma lento (l'uno per cento peggiore) e il tempo della scheda video.
 
 const WARM_UP_FRAMES: int = 60

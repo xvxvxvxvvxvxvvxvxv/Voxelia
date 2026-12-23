@@ -23,4 +23,4 @@ node --test godot/tools/voxel/voxel.test.mjs    le prove (fanno parte di prova.m
 - Ogni voxel appartiene a **un solo pezzo**: vince l'ultimo messo. Niente facce sullo stesso piano, niente pezzi che si attraversano.
 - Le parti che si muovono (`hd`, `bd`, `al`, `ar`, `ll`, `lr`) si cuociono separate, ognuna misurata dal suo perno.
 - La materia è un numero che lo shader conosce (`MATERIAL`): non si dipinge il riflesso nel colore. La 19 è il taglio della roccia, e il suo colore lo
-  decide la direzione artistica.
+  decide la regione.

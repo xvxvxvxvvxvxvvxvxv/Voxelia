@@ -1,11 +1,7 @@
 @abstract
 class_name ArtDirection
 extends RefCounted
-## Una proposta di aspetto per tutto il gioco: come si vede il mondo e come è fatta l'interfaccia.
-
-## La chiave del nome, per le traduzioni.
-@abstract func title() -> String
-
+## Come si vede il mondo e come è fatta l'interfaccia. Quella scelta è [WorkshopDirection].
 
 ## Veste il palco: materia, luce, aria, obiettivo.
 @abstract func dress(stage: ArtStage) -> void

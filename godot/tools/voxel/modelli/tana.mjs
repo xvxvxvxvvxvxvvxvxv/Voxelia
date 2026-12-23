@@ -1,6 +1,6 @@
 // La Tana dei Goblin: roccia, terra battuta e tutto quello che i goblin hanno portato dentro.
 // La roccia usa la griglia doppia del terreno: le stanze vengono scavate, non fatte a scacchi. In alto è tagliata piatta,
-// come un plastico in sezione: il taglio ha una materia sua (M.cut), che ogni direzione artistica colora a modo suo.
+// come un plastico in sezione: il taglio ha una materia sua (M.cut), che ogni regione colora a modo suo.
 import { Grid, MATERIAL as M, hash, ink, noise, pick, tones } from '../griglia.mjs';
 
 export const ROCK_HEIGHT = 46;

@@ -69,15 +69,6 @@ msgstr "E"
 msgid "compass.west"
 msgstr "W"
 
-msgid "art.workshop"
-msgstr "The Workshop"
-
-msgid "art.glass"
-msgstr "The Stained Glass"
-
-msgid "art.tapestry"
-msgstr "The Tapestry"
-
 msgid "Critico"
 msgstr "Critical"
 

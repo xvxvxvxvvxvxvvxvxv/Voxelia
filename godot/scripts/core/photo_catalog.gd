@@ -20,11 +20,8 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 	var shots: Dictionary[String, PhotoShot] = {
 		"base": PhotoShot.new("res://scenes/ui/foundation_screen.tscn"),
 		"vetrina": PhotoShot.new("res://scenes/art/showcase.tscn"),
+		"piazza": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN}),
+		"dungeon": PhotoShot.new(GALLERY, {&"place": ArtStage.DUNGEON}),
+		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
 	}
-	# Le tre direzioni artistiche della tappa 2, ognuna in tre scatti.
-	for i: int in 3:
-		var direction: String = ["bottega", "vetrata", "arazzo"][i]
-		shots[direction + "_piazza"] = PhotoShot.new(GALLERY, {&"direction": i + 1, &"place": ArtStage.TOWN})
-		shots[direction + "_dungeon"] = PhotoShot.new(GALLERY, {&"direction": i + 1, &"place": ArtStage.DUNGEON})
-		shots[direction + "_zaino"] = PhotoShot.new(GALLERY, {&"direction": i + 1, &"place": ArtStage.TOWN, &"bag_open": true})
 	return shots

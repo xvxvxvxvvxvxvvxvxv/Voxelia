@@ -42,14 +42,14 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Gli edifici sono più alti dell'originale**: visti da una camera più bassa sembravano capanne. Le piante non cambiano.
 - **Terreni con doppia griglia**: le tessere guardano i quattro angoli della casella, così sentieri ed erba hanno bordi curvi senza centinaia di varianti.
 - **Il taglio della roccia è un materiale a parte** (19): ogni direzione, e domani ogni regione, decide che cosa si vede nella sezione.
-- **Le colonne e le isole che l'originale mette nei dungeon ma non disegna** non si mostrano, in attesa dell'autore.
+- **Le colonne che l'originale mette nei dungeon ma non disegna si mostrano** (l'autore ha lasciato decidere): bloccano già il passo, quindi i percorsi restano quelli e il giocatore capisce perché si ferma. Lo stesso per le isole sospese. Da fare con la tappa 3.
 ### Renderer
 - **Nel renderer leggero i colori sono già in sRGB**: gli shader chiedono `OUTPUT_IS_SRGB` prima di convertirli. Senza, tutto era scuro e troppo contrastato.
 - **Nel renderer leggero le luci con ombra si sommano in sRGB**: `ArtDirection.lit()` abbassa quelle del mondo, e fuochi e lanterne lì non fanno ombra.
   Le piccole scene delle interfacce lì sono senza ombre: con un legno chiaro nessuna intensità andava bene.
 - **24 luci per oggetto** nel renderer leggero invece di 8: con 8 i pavimenti mostravano chiazze dai bordi netti.
 ### Interfacce
-- **Le tre interfacce usano gli stessi pezzi** (`scripts/ui/`, `ArtInterface`): filtro, ordine, confronto e comandi sono scritti una volta sola. Cambia solo l'aspetto, e scegliere una direzione non butta via il resto.
+- **Che cosa fa l'interfaccia sta in `ArtInterface` e `scripts/ui/`, com'è fatta sta in `WorkshopInterface`**: filtro, ordine, confronto e comandi si provano senza guardare la materia.
 - **Zaino e confronto si provano su un eroe fatto dal gioco originale** (`world/sample_hero.json`): i numeri che si vedono sono i suoi.
 - **Gli oggetti nello zaino sono i modelli veri**, fotografati da `ItemStudio`: niente icone da ridisegnare quando cambia un modello.
 - **Pittogrammi 16×16 nostri** al posto delle emoji, e i tasti disegnati per il dispositivo in uso.
@@ -62,5 +62,6 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Le interfacce si provano con tasti e clic veri** (`tests/scenes/gallery_test.gd`): chiamando le funzioni a mano questi difetti non si vedevano.
 - **Il mouse conta come «in uso» solo se si sposta di 2 pixel**: Godot manda movimenti nulli, e i simboli del controller sparivano da soli.
 - **La rarità Arena ha due spade incrociate**: lo scudetto di prima sembrava un cuore.
-- **L'HUD della Bottega è un piccolo mondo 3D** con camera senza prospettiva, quello dell'Arazzo una tela a punti di 3 pixel; le scritte restano sempre a piena risoluzione.
-- **Le foto della tappa stanno in `docs/arte/`** in formato leggero: la scelta deve restare leggibile anche fra un anno.
+- **L'HUD è un piccolo mondo 3D** con camera senza prospettiva; le scritte restano sempre a piena risoluzione.
+- **Le foto della direzione stanno in `docs/arte/`** in formato leggero; quelle delle due scartate restano nel commit `339eb76`.
+- **Scelta la Bottega**, su delega dell'autore («Decidi tu»). Della Vetrata resta la luce per i filmati e il Cuore della Corona; l'Arazzo per la mappa del mondo no: un secondo linguaggio con i suoi font per una schermata sola.

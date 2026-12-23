@@ -1,15 +1,14 @@
 class_name Gallery
 extends Node3D
-## Le tre direzioni artistiche dal vivo, sullo stesso mondo. Tasti: 1, 2, 3 cambiano direzione, T cambia luogo.
+## L'aspetto del gioco dal vivo, su una piazza e un dungeon veri. T cambia luogo.
 ## La camera si gira trascinando con il tasto destro e si avvicina con la rotella.
 
-@export_range(1, 3) var direction: int = 1
 @export var place: StringName = ArtStage.TOWN
 @export var bag_open: bool = false
 
 var stage: ArtStage
 var interface: ArtInterface
-var _directions: Array[ArtDirection] = [WorkshopDirection.new(), GlassDirection.new(), TapestryDirection.new()]
+var _direction := WorkshopDirection.new()
 
 
 func _ready() -> void:
@@ -21,10 +20,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
 	if key != null and key.pressed and not key.echo:
-		if key.keycode >= KEY_1 and key.keycode <= KEY_3:
-			direction = key.keycode - KEY_0
-			_dress()
-		elif key.keycode == KEY_T:
+		if key.keycode == KEY_T:
 			place = ArtStage.DUNGEON if place == ArtStage.TOWN else ArtStage.TOWN
 			_open_place()
 	var motion := event as InputEventMouseMotion
@@ -49,13 +45,12 @@ func _dress() -> void:
 	if interface != null:
 		interface.free()
 	stage.undress()
-	var now: ArtDirection = _directions[direction - 1]
-	now.dress(stage)
+	_direction.dress(stage)
 	# Per fotografare i tasti del controller: --dispositivo=controller
 	if CommandLine.of_game().text("dispositivo") == "controller":
 		InputDevice.current = InputDevice.Kind.GAMEPAD
 	if not CommandLine.of_game().has("senza-interfaccia"):
-		interface = now.interface(HeroSheet.sample(), stage)
+		interface = _direction.interface(HeroSheet.sample(), stage)
 		interface.bag_open = bag_open
 		add_child(interface)
 	# Per guardare da vicino mentre si lavora: --larghezza=6 sono sei metri da un lato all'altro.

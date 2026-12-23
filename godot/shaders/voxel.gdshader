@@ -8,7 +8,7 @@ render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 uniform vec4 look[20];
 // Per materia: usura dei bordi, macchie larghe, smusso dei bordi, giunto fra i cubetti.
 uniform vec4 wear[20];
-// Dove il plastico è tagliato (la cima delle rocce): ogni direzione artistica lo colora a modo suo.
+// Dove il plastico è tagliato (la cima delle rocce): ogni regione lo colora a modo suo.
 uniform vec3 cut_color : source_color = vec3(0.09, 0.07, 0.06);
 uniform float cut_light = 0.0;
 uniform float cut_grain = 0.0;

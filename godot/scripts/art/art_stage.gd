@@ -1,7 +1,6 @@
 class_name ArtStage
 extends Node3D
-## Il palco delle tre direzioni artistiche: lo stesso mondo, lo stesso eroe, la stessa inquadratura di partenza.
-## Ogni direzione lo veste a modo suo: luce, aria, obiettivo, materia.
+## Il palco su cui si prova l'aspetto del gioco: un luogo, l'eroe, l'inquadratura di partenza. Luce, aria e materia le mette [ArtDirection].
 
 const TOWN: StringName = &"town"
 const DUNGEON: StringName = &"dungeon"

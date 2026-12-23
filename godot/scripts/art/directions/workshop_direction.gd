@@ -3,10 +3,6 @@ extends ArtDirection
 ## La Bottega: il mondo è un plastico su un banco da lavoro. Obiettivo lungo, fuoco corto, luce di finestra.
 
 
-func title() -> String:
-	return "art.workshop"
-
-
 func dress(stage: ArtStage) -> void:
 	var is_town: bool = stage.place == ArtStage.TOWN
 	var look := VoxelLook.new()

@@ -69,15 +69,6 @@ msgstr "E"
 msgid "compass.west"
 msgstr "O"
 
-msgid "art.workshop"
-msgstr "La Bottega"
-
-msgid "art.glass"
-msgstr "La Vetrata"
-
-msgid "art.tapestry"
-msgstr "L'Arazzo"
-
 msgid "Critico"
 msgstr "Critico"
 

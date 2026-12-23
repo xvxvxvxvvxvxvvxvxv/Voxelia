@@ -1,8 +1,7 @@
 extends TestCase
-## La galleria delle tre direzioni usata come farebbe una persona: tasti e pulsanti veri, non funzioni chiamate a mano.
+## La galleria usata come farebbe una persona: tasti e pulsanti veri, non funzioni chiamate a mano.
 
 const GALLERY: String = "res://scenes/art/gallery.tscn"
-const NAMES: PackedStringArray = ["", "WorkshopInterface", "GlassInterface", "TapestryInterface"]
 
 var gallery: Gallery
 
@@ -42,54 +41,43 @@ func _send(event: InputEvent) -> void:
 	await wait_frames(1)
 
 
-func _shown() -> String:
-	return (gallery.interface.get_script() as Script).get_global_name()
-
-
-func test_i_tasti_cambiano_direzione_luogo_e_zaino() -> void:
-	assert_eq(_shown(), NAMES[1])
-	for number: int in [2, 3, 1]:
-		await _key((KEY_0 + number) as Key)
-		assert_eq(_shown(), NAMES[number])
-		await _key(KEY_I)
-		assert_true(gallery.interface.bag_open, "I apre lo zaino: %s" % NAMES[number])
-		await _key(KEY_I)
-		assert_false(gallery.interface.bag_open, "I lo richiude: %s" % NAMES[number])
-		await _key(KEY_I)
-		await _key(KEY_ESCAPE)
-		assert_false(gallery.interface.bag_open, "Esc lo richiude: %s" % NAMES[number])
+func test_i_tasti_cambiano_luogo_e_zaino() -> void:
+	await _key(KEY_I)
+	assert_true(gallery.interface.bag_open, "I apre lo zaino")
+	await _key(KEY_I)
+	assert_false(gallery.interface.bag_open, "I lo richiude")
+	await _key(KEY_I)
+	await _key(KEY_ESCAPE)
+	assert_false(gallery.interface.bag_open, "Esc lo richiude")
 	await _key(KEY_T)
 	assert_eq(gallery.place, ArtStage.TOWN)
-	assert_eq(_shown(), NAMES[1])
+	assert_false(gallery.interface.bag_open, "nel luogo nuovo si arriva con lo zaino chiuso")
 
 
 ## La croce a sinistra apre lo zaino, ma dentro serve a muoversi: arrivati al bordo non deve richiuderlo.
 func test_con_il_controller_si_gira_lo_zaino_senza_chiuderlo() -> void:
-	for number: int in [1, 2, 3]:
-		await _key((KEY_0 + number) as Key)
-		await _button(JOY_BUTTON_DPAD_LEFT)
-		assert_true(gallery.interface.bag_open, "la croce lo apre: %s" % NAMES[number])
-		await create_tween().tween_interval(0.7).finished
-		var closed_by: Array = []
-		for direction: JoyButton in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN]:
-			for step: int in 14:
-				await _button(direction)
-				if not gallery.interface.bag_open:
-					closed_by.append("%s: pulsante %d, passo %d" % [NAMES[number], direction, step + 1])
-					gallery.interface.toggle_bag()
-					break
-		assert_empty(closed_by, "la croce non deve chiudere lo zaino")
-		await _button(JOY_BUTTON_B)
-		assert_false(gallery.interface.bag_open, "B lo chiude: %s" % NAMES[number])
+	await _button(JOY_BUTTON_DPAD_LEFT)
+	assert_true(gallery.interface.bag_open, "la croce lo apre")
+	await create_tween().tween_interval(0.7).finished
+	var closed_by: Array = []
+	for direction: JoyButton in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN]:
+		for step: int in 14:
+			await _button(direction)
+			if not gallery.interface.bag_open:
+				closed_by.append("pulsante %d, passo %d" % [direction, step + 1])
+				gallery.interface.toggle_bag()
+				break
+	assert_empty(closed_by, "la croce non deve chiudere lo zaino")
+	await _button(JOY_BUTTON_B)
+	assert_false(gallery.interface.bag_open, "B lo chiude")
 
 
-func _open(number: int) -> void:
-	await _key((KEY_0 + number) as Key)
+func _open() -> void:
 	await _button(JOY_BUTTON_DPAD_LEFT)
 	await create_tween().tween_interval(0.7).finished
 
 
-## I comandi. Nella Vetrata anche i riquadri che non si premono sono finestre di vetro, e quelli non prendono il focus.
+## I comandi: i riquadri che non si premono non prendono il focus.
 func _buttons() -> Array[Button]:
 	var found: Array[Button] = []
 	for node: Node in gallery.interface.root.find_children("*", "Button", true, false):
@@ -109,57 +97,55 @@ func _button_saying(texts: PackedStringArray) -> Button:
 ## Dopo ogni azione il punto scelto c'è ancora e si vede: chi usa il controller non ha altro per orientarsi.
 func test_con_il_controller_si_filtra_si_equipaggia_e_si_blocca_senza_perdere_il_focus() -> void:
 	var lost: Array = []
-	for number: int in [1, 2, 3]:
-		await _open(number)
-		var interface: ArtInterface = gallery.interface
-		var check_focus := func(after: String) -> void:
-			var focus: Control = get_viewport().gui_get_focus_owner()
-			if focus == null or not focus.is_visible_in_tree():
-				lost.append("%s, dopo %s" % [NAMES[number], after])
-		check_focus.call("l'apertura")
-		await _button(JOY_BUTTON_RIGHT_SHOULDER)
-		assert_eq(interface.filter, &"w", "R1 passa alle armi: %s" % NAMES[number])
-		check_focus.call("il filtro")
-		await _button(JOY_BUTTON_LEFT_SHOULDER)
-		assert_eq(interface.filter, &"", "L1 torna a tutto: %s" % NAMES[number])
-		interface.choose(interface.most_useful())
-		await wait_frames(2)
-		for worn: bool in [true, false]:
-			_button_saying(["Equipaggia", "Togli"]).grab_focus()
-			await _button(JOY_BUTTON_A)
-			assert_eq(interface.is_worn(interface.selected), worn, "A equipaggia e toglie: %s" % NAMES[number])
-			check_focus.call("equipaggia" if worn else "togli")
-		var order: Button = interface.get(&"_order")
-		order.grab_focus()
-		for turn: int in 2:
-			await _button(JOY_BUTTON_A)
-			assert_eq(get_viewport().gui_get_focus_owner(), order, "«Ordina» si preme più volte di fila: %s" % NAMES[number])
-		assert_eq(interface.order, Backpack.Order.POWER, NAMES[number])
-		var locked: bool = interface.selected.locked
-		_button_saying(["bag.lock", "bag.unlock"]).grab_focus()
+	await _open()
+	var interface: ArtInterface = gallery.interface
+	var check_focus := func(after: String) -> void:
+		var focus: Control = get_viewport().gui_get_focus_owner()
+		if focus == null or not focus.is_visible_in_tree():
+			lost.append("dopo " + after)
+	check_focus.call("l'apertura")
+	await _button(JOY_BUTTON_RIGHT_SHOULDER)
+	assert_eq(interface.filter, &"w", "R1 passa alle armi")
+	check_focus.call("il filtro")
+	await _button(JOY_BUTTON_LEFT_SHOULDER)
+	assert_eq(interface.filter, &"", "L1 torna a tutto")
+	interface.choose(interface.most_useful())
+	await wait_frames(2)
+	for worn: bool in [true, false]:
+		_button_saying(["Equipaggia", "Togli"]).grab_focus()
 		await _button(JOY_BUTTON_A)
-		assert_eq(interface.selected.locked, not locked, "A blocca: %s" % NAMES[number])
-		check_focus.call("blocca")
+		assert_eq(interface.is_worn(interface.selected), worn, "A equipaggia e toglie")
+		check_focus.call("equipaggia" if worn else "togli")
+	var order: Button = interface.get(&"_order")
+	order.grab_focus()
+	for turn: int in 2:
+		await _button(JOY_BUTTON_A)
+		assert_eq(get_viewport().gui_get_focus_owner(), order, "«Ordina» si preme più volte di fila")
+	assert_eq(interface.order, Backpack.Order.POWER)
+	var locked: bool = interface.selected.locked
+	_button_saying(["bag.lock", "bag.unlock"]).grab_focus()
+	await _button(JOY_BUTTON_A)
+	assert_eq(interface.selected.locked, not locked, "A blocca")
+	check_focus.call("blocca")
 	assert_empty(lost, "il punto scelto non si perde")
 
 
 ## Il puntatore al centro di ogni bottone trova quel bottone, non qualcosa che gli sta davanti. Poi un clic vero.
 func test_con_il_mouse_si_arriva_a_ogni_bottone() -> void:
 	var problems: Array = []
-	for number: int in [1, 2, 3]:
-		await _open(number)
-		for button: Button in _buttons():
-			await _point(button)
-			var under: Control = get_viewport().gui_get_hovered_control()
-			if under != button:
-				problems.append("%s: su «%s» %s c'è %s" % [NAMES[number], button.text if button.text else button.tooltip_text, button.global_position, under])
-		var interface: ArtInterface = gallery.interface
-		interface.choose(interface.most_useful())
-		await wait_frames(2)
-		var wear: Button = _button_saying(["Equipaggia"])
-		await _point(wear)
-		await _click(wear)
-		assert_true(interface.is_worn(interface.selected), "un clic equipaggia: %s" % NAMES[number])
+	await _open()
+	for button: Button in _buttons():
+		await _point(button)
+		var under: Control = get_viewport().gui_get_hovered_control()
+		if under != button:
+			problems.append("su «%s» %s c'è %s" % [button.text if button.text else button.tooltip_text, button.global_position, under])
+	var interface: ArtInterface = gallery.interface
+	interface.choose(interface.most_useful())
+	await wait_frames(2)
+	var wear: Button = _button_saying(["Equipaggia"])
+	await _point(wear)
+	await _click(wear)
+	assert_true(interface.is_worn(interface.selected), "un clic equipaggia")
 	assert_empty(problems)
 
 

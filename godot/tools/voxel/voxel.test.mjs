@@ -1,0 +1,112 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Grid, ink, MATERIAL } from './griglia.mjs';
+import { mesh } from './mesh.mjs';
+import { pack, unpack } from './pacco.mjs';
+
+const RED = ink('#c03030', MATERIAL.paint), BLUE = ink('#3050c0', MATERIAL.paint);
+
+// Rifà le facce una per una, voxel per voxel, e controlla che la mesh copra le stesse: né buchi, né facce doppie, né facce interne.
+function checkCoverage(grid, surface, { bottom = false } = {}) {
+  const expected = new Map(), at = (x, y, z, d) => `${x},${y},${z},${d}`;
+  const N = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+  grid.each((x, y, z, v) => N.forEach(([a, b, c], d) => {
+    if (grid.get(x + a, y + b, z + c)) return;
+    if (!bottom && d === 3 && y === grid.min[1]) return;
+    expected.set(at(x, y, z, d), v);
+  }));
+  const seen = new Set();
+  for (let q = 0; q < surface.quads; q++) {
+    const p = [0, 1, 2, 3].map(k => surface.position.slice((q * 4 + k) * 3, (q * 4 + k) * 3 + 3).map(v => v / 0.05));
+    const n = [...surface.normal.slice(q * 12, q * 12 + 3)], d = N.findIndex(m => m.every((v, i) => v === n[i])), axis = n.findIndex(v => v);
+    const lo = [0, 1, 2].map(i => Math.round(Math.min(...p.map(c => c[i])))), hi = [0, 1, 2].map(i => Math.round(Math.max(...p.map(c => c[i]))));
+    if (n[axis] > 0) lo[axis] -= 1; else hi[axis] += 1;
+    for (let x = lo[0]; x < hi[0]; x++) for (let y = lo[1]; y < hi[1]; y++) for (let z = lo[2]; z < hi[2]; z++) {
+      const key = at(x, y, z, d);
+      assert.ok(expected.has(key), `faccia di troppo: ${key}`);
+      assert.ok(!seen.has(key), `faccia doppia: ${key}`);
+      seen.add(key);
+    }
+    // Il verso dei triangoli: in Godot la faccia si vede quando i vertici girano in senso orario.
+    const [a, b, c] = [0, 1, 2].map(k => p[surface.index[q * 6 + k] - q * 4]);
+    const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]);
+    const cross = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    assert.ok(cross.reduce((s, v, i) => s + v * n[i], 0) < 0, 'faccia girata al contrario');
+  }
+  assert.equal(seen.size, expected.size, 'facce mancanti');
+}
+
+test('un cubo pieno ha sei facce, una per lato, e quella appoggiata a terra si toglie', () => {
+  const g = new Grid([0, 0, 0], [8, 8, 8]);
+  g.box([0, 0, 0], [8, 8, 8], RED);
+  assert.equal(mesh(g, { bottom: true }).solid.quads, 6);
+  assert.equal(mesh(g).solid.quads, 5);
+  checkCoverage(g, mesh(g, { bottom: true }).solid, { bottom: true });
+});
+
+test('due colori vicini non si uniscono, ma fra loro non resta nessuna faccia', () => {
+  const g = new Grid([0, 0, 0], [8, 4, 4]);
+  g.box([0, 0, 0], [4, 4, 4], RED); g.box([4, 0, 0], [8, 4, 4], BLUE);
+  const s = mesh(g, { bottom: true }).solid;
+  assert.equal(s.quads, 10);
+  checkCoverage(g, s, { bottom: true });
+});
+
+test('forme a caso: ogni faccia visibile c\'è una volta sola', () => {
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let round = 0; round < 12; round++) {
+    const g = new Grid([-5, 0, -6], [6, 9, 5]);
+    for (let k = 0; k < 260; k++) g.set(-5 + Math.floor(rnd() * 11), Math.floor(rnd() * 9), -6 + Math.floor(rnd() * 11), rnd() < .5 ? RED : BLUE);
+    g.box([-3, 0, -3], [3, 5, 2], RED);
+    checkCoverage(g, mesh(g).solid);
+  }
+});
+
+test('l\'angolo fra un muro e il pavimento è più scuro del resto', () => {
+  const g = new Grid([0, 0, 0], [10, 10, 10]);
+  g.box([0, 0, 0], [10, 1, 10], RED); g.box([0, 1, 0], [1, 10, 10], RED);
+  const s = mesh(g).solid; let dark = 1, light = 0;
+  for (let v = 0; v < s.quads * 4; v++) { if (s.normal[v * 3 + 1] !== 1) continue; dark = Math.min(dark, s.color[v * 4 + 3]); light = Math.max(light, s.color[v * 4 + 3]) }
+  assert.ok(dark < light, `occlusione: ${dark} contro ${light}`);
+  assert.equal(light, 1);
+});
+
+test('i bordi sporgenti e gli angoli rientranti sono segnati per lo shader', () => {
+  const g = new Grid([0, 0, 0], [4, 4, 4]);
+  g.box([0, 0, 0], [4, 4, 4], RED);
+  const s = mesh(g).solid;
+  for (let v = 0; v < s.quads * 4; v++) assert.equal(s.custom[v * 4 + 1], 0b01010101, 'tutti e quattro i lati sporgono');
+});
+
+test('vetro e acqua stanno in una superficie a parte e non nascondono quello che c\'è dietro', () => {
+  const g = new Grid([0, 0, 0], [4, 4, 4]), glass = ink('#a0c0e0', MATERIAL.glass);
+  g.box([0, 0, 0], [4, 4, 2], RED); g.box([0, 0, 2], [4, 4, 4], glass);
+  const m = mesh(g, { bottom: true });
+  assert.ok(m.clear.quads > 0);
+  assert.equal(m.solid.quads, 6, 'la faccia dietro il vetro si vede');
+});
+
+test('un timbro girato quattro volte torna uguale', () => {
+  const a = new Grid([0, 0, 0], [6, 4, 3]); a.box([0, 0, 0], [2, 4, 1], RED); a.set(5, 2, 2, BLUE);
+  let b = a; for (let k = 0; k < 4; k++) b = b.turned(1);
+  assert.deepEqual([...b.min, ...b.max], [...a.min, ...a.max]);
+  a.each((x, y, z, v) => assert.equal(b.get(x, y, z), v));
+});
+
+test('il pacco si rilegge uguale', () => {
+  const g = new Grid([0, 0, 0], [5, 5, 5]); g.box([1, 0, 1], [4, 4, 4], RED);
+  const s = mesh(g).solid, back = unpack(pack([{ name: 'prova/cubo', parts: { all: { solid: s } }, extra: { height: 4 } }]));
+  assert.equal(back[0].name, 'prova/cubo');
+  assert.equal(back[0].extra.height, 4);
+  assert.deepEqual([...back[0].parts.all.solid.position], [...s.position]);
+  assert.deepEqual([...back[0].parts.all.solid.index], [...s.index]);
+  assert.deepEqual([...back[0].parts.all.solid.custom], [...s.custom]);
+});
+
+test('una mattonella disegna solo il suo quadrato, e i lati dove il terreno continua restano aperti', () => {
+  const g = new Grid([-4, 0, -4], [12, 6, 12]);
+  g.box([-4, 0, -4], [12, 3, 12], RED);
+  const s = mesh(g, { region: [[0, 0, 0], [8, 6, 8]] }).solid;
+  assert.equal(s.quads, 1, 'solo la faccia di sopra');
+  for (let v = 0; v < 4; v++) assert.ok(s.position[v * 3] <= .401 && s.position[v * 3] >= -.001);
+});

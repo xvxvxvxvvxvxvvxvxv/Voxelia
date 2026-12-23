@@ -1,0 +1,46 @@
+class_name VoxelLook
+extends Resource
+## Come la luce tocca i voxel: una riga per materia, nello stesso ordine di `MATERIAL` in `tools/voxel/griglia.mjs`.
+
+const NAMES: PackedStringArray = [
+	"vernice", "pietra", "intonaco", "legno", "tegola", "stoffa", "cuoio", "metallo", "oro", "foglia",
+	"erba", "pelle", "capelli", "terra", "osso", "gemma", "fuoco", "vetro", "acqua", "taglio",
+]
+static var solid_material: ShaderMaterial = preload("res://resources/voxel/materials/solid.tres")
+static var clear_material: ShaderMaterial = preload("res://resources/voxel/materials/clear.tres")
+
+## Ruvidità, metallo, riflesso, grana per voxel.
+@export var look: PackedVector4Array = [
+	Vector4(0.62, 0.0, 0.45, 0.07), Vector4(0.88, 0.0, 0.35, 0.13), Vector4(0.94, 0.0, 0.25, 0.05), Vector4(0.72, 0.0, 0.4, 0.13),
+	Vector4(0.7, 0.0, 0.45, 0.10), Vector4(0.95, 0.0, 0.2, 0.08), Vector4(0.66, 0.0, 0.45, 0.10), Vector4(0.36, 0.6, 0.6, 0.06),
+	Vector4(0.34, 0.45, 0.8, 0.06), Vector4(0.80, 0.0, 0.3, 0.17), Vector4(0.90, 0.0, 0.25, 0.15), Vector4(0.62, 0.0, 0.4, 0.035),
+	Vector4(0.75, 0.0, 0.35, 0.13), Vector4(0.96, 0.0, 0.2, 0.14), Vector4(0.7, 0.0, 0.4, 0.07), Vector4(0.10, 0.0, 0.7, 0.05),
+	Vector4(0.9, 0.0, 0.2, 0.10), Vector4(0.05, 0.0, 0.6, 0.0), Vector4(0.08, 0.0, 0.6, 0.0), Vector4(0.95, 0.0, 0.2, 0.05),
+]
+## Usura dei bordi, macchie larghe, smusso, giunto fra i cubetti.
+@export var wear: PackedVector4Array = [
+	Vector4(0.45, 0.05, 0.6, 0.05), Vector4(0.40, 0.10, 0.7, 0.05), Vector4(0.22, 0.05, 0.5, 0.03), Vector4(0.42, 0.10, 0.6, 0.05),
+	Vector4(0.42, 0.07, 0.7, 0.05), Vector4(0.18, 0.05, 0.4, 0.05), Vector4(0.40, 0.08, 0.6, 0.04), Vector4(0.55, 0.05, 0.9, 0.05),
+	Vector4(0.55, 0.05, 0.9, 0.06), Vector4(0.30, 0.10, 0.6, 0.10), Vector4(0.22, 0.12, 0.5, 0.08), Vector4(0.10, 0.02, 0.6, 0.04),
+	Vector4(0.25, 0.05, 0.6, 0.06), Vector4(0.20, 0.12, 0.5, 0.05), Vector4(0.35, 0.06, 0.6, 0.04), Vector4(0.60, 0.05, 1.0, 0.10),
+	Vector4(0.0, 0.0, 0.0, 0.0), Vector4(0.0, 0.0, 0.0, 0.0), Vector4(0.0, 0.0, 0.0, 0.0), Vector4(0.10, 0.05, 0.3, 0.02),
+]
+## Lo shader dei voxel solidi: di solito quello con la luce vera.
+@export var shader: Shader = preload("res://shaders/voxel.gdshader")
+@export var clear_shader: Shader = preload("res://shaders/voxel_clear.gdshader")
+## Altri parametri dello shader dei voxel (occlusione, bagnato, tinta…).
+@export var solid: Dictionary[StringName, Variant] = {}
+## Parametri dell'acqua e del vetro.
+@export var clear: Dictionary[StringName, Variant] = {}
+
+
+## Tutti i modelli usano gli stessi due materiali: cambiandoli cambia tutto il mondo.
+func apply() -> void:
+	solid_material.shader = shader
+	clear_material.shader = clear_shader
+	solid_material.set_shader_parameter(&"look", look)
+	solid_material.set_shader_parameter(&"wear", wear)
+	for key: StringName in solid:
+		solid_material.set_shader_parameter(key, solid[key])
+	for key: StringName in clear:
+		clear_material.set_shader_parameter(key, clear[key])

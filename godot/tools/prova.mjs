@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, REPO, engineProblems, godot, run, testGroups } from './comune/ambiente.mjs';
+import { PROJECT, REPO, engineProblems, godot, godotBin, run, testGroups } from './comune/ambiente.mjs';
 
 const args = process.argv.slice(2);
 const only = (args.find(a => a.startsWith('--solo=')) || '').slice(7);
@@ -74,10 +74,9 @@ async function cleanCopy() {
       mkdirSync(dirname(to), { recursive: true });
       cpSync(from, to);
     }
-    const r = await godot(['--headless', '--path', join(folder, 'godot'), '--import'], { timeout: 400000 });
-    const problems = engineProblems(r.output);
-    if (r.code !== 0 || r.expired) problems.push(r.expired ? 'non finisce' : `codice d'uscita ${r.code}`);
-    report('una copia pulita si apre senza errori', !problems.length, r.msec, problems.slice(0, 20));
+    const r = await run(process.execPath, [join(folder, 'godot', 'tools', 'prepara.mjs')], { timeout: 500000, env: { GODOT_BIN: godotBin() } });
+    const problems = r.code === 0 && !r.expired ? [] : [r.expired ? 'non finisce' : `codice d'uscita ${r.code}`, ...r.output.split(/\r?\n/).filter(l => l.startsWith('✗')).slice(0, 20)];
+    report('una copia pulita si prepara e si apre senza errori', !problems.length, r.msec, problems);
   } finally {
     rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   }

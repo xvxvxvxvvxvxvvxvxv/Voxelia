@@ -8,3 +8,6 @@
 /build/
 /android/
 *.translation
+# Modelli a voxel: li costruisce tools/prepara.mjs in pochi secondi, e a ogni ritocco sarebbero decine di megabyte
+/resources/voxel/*
+!/resources/voxel/materials/

@@ -143,9 +143,12 @@ function dv3Check(){const r={z:Zk,n:(ZZ&&ZZ.n)||Zk,bad:[],err:[],ents:ents.lengt
 function dv3TestHere(){if(!started||!P)return;DV3.cap=[];const pz=DV3.pause;DV3.pause=0;let r;try{for(let i=0;i<15;i++)upd(1/30);draw();r=dv3Check()}catch(e){r={z:Zk,n:Zk,bad:['ERRORE: '+e.message],err:[]}}DV3.pause=pz;r.err=[...new Set(DV3.cap)];DV3.cap=null;DV3.test={n:1,i:1,done:1,res:[r],one:1,sec:0};devRender()}
 async function dv3TestAll(){if(!DEV.sess){msg('La prova di tutte le zone si fa in una partita di prova');return}const C=devZones(),L=[];for(const c in C)for(const[k,n]of C[c])if(k!=='mare'&&!k.startsWith('dim_')&&k!=='cuore80')L.push([k,n]);
   const T=DV3.test={n:L.length,i:0,res:[],run:1,t0:performance.now()},god=DEV.god,pz=DV3.pause;DEV.god=1;DV3.pause=0;devRender();
+  // 10.1.3: durante la prova i filmati non partono. Quelli d'arrivo del Voxeliaverse (la prima volta in ogni realtà) fermavano
+  // la partita di prova (started=0) e la prova si interrompeva da sola a 30 zone su 167
+  const fp=filmPlay;filmPlay=function(id,cb){if(DV3.test===T&&T.run){if(cb)try{cb()}catch(e){}return}return fp.apply(this,arguments)};
   for(const[k,n]of L){if(!T.run||!started)break;DV3.cap=[];let r;try{try{cl();cineOff()}catch(e){}load(k,'town');for(let i=0;i<15;i++)upd(1/30);try{cl()}catch(e){}draw();r=dv3Check()}catch(e){r={z:k,n,bad:['ERRORE: '+e.message],err:[]}}
     r.n=n;r.err=[...new Set(DV3.cap)];DV3.cap=null;if(r.err.length||r.bad.length)T.res.push(r);T.i++;if(T.i%2===0){const b=$('dv3bar');if(b){b.style.width=(T.i/T.n*100)+'%';const l=$('dv3lab');if(l)l.textContent=T.i+'/'+T.n+' · '+n}await new Promise(q=>setTimeout(q,0))}}
-  T.run=0;T.done=1;T.sec=Math.round((performance.now()-T.t0)/1000);DEV.god=god;DV3.pause=pz;try{cl();cineOff();load('town');cl()}catch(e){}DEV.tab='sv3';devOpen()}
+  T.run=0;T.done=1;filmPlay=fp;T.sec=Math.round((performance.now()-T.t0)/1000);DEV.god=god;DV3.pause=pz;try{cl();cineOff();load('town');cl()}catch(e){}DEV.tab='sv3';devOpen()}
 function dv3Tests(){const L=dv3States(),T=DV3.test;
   let h=`<h4>📸 Stati della partita <span class="mu">${L.length}/8</span></h4><p class="mu">Una fotografia di eroe, zaino, missioni, storia e posizione. Quando la ricarichi parte una partita di prova, che non tocca i salvataggi veri.</p>
   <div class="dvr"><span>Dove sei adesso</span><button class="gold" onclick="dv3Save()" ${started&&P?'':'disabled'}>📸 Salva questo stato</button></div>`;

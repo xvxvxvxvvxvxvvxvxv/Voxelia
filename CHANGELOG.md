@@ -6,6 +6,15 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.1.3 — The "Test every area" check goes all the way (December 23, 2026)
+
+- **The developer panel tests every area again.** In a fresh test game, "Test every area" stopped by itself at 30 areas
+  out of 167: the arrival films of the Voxeliaverse realities (the first time in each one) paused the test game and the
+  check ended halfway, with an incomplete result. Now films don't start during the check, which tests all 167 areas.
+  Nothing changes for players: in a real game the films play as before, and saves are untouched.
+
+---
+
 ## 10.1.2 — The casino sign stays in Aldoria (December 22, 2026)
 
 - **No more casino sign in the dungeons.** Going from Aldoria into a dungeon, the lit sign of the Casino stayed in the

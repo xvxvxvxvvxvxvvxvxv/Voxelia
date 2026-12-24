@@ -5,6 +5,16 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.1.3 — La «Prova tutte le zone» arriva fino in fondo (23 dicembre 2026)
+
+- **Il pannello sviluppatore prova di nuovo tutte le zone.** In una partita di prova appena avviata, «Prova tutte le zone»
+  si fermava da sola a 30 zone su 167: i filmati d'arrivo delle realtà del Voxeliaverse (la prima volta in ognuna)
+  mettevano in pausa la partita di prova e la prova finiva a metà, con un risultato incompleto. Ora durante la prova i
+  filmati non partono e si provano tutte le 167 zone. Per i giocatori non cambia niente: nella partita vera i filmati
+  partono come prima, e i salvataggi non si toccano.
+
+---
+
 ## 10.1.2 — L'insegna del casinò resta ad Aldoria (22 dicembre 2026)
 
 - **Niente più insegna del casinò nei dungeon.** Passando da Aldoria a un dungeon, l'insegna illuminata del Casinò restava

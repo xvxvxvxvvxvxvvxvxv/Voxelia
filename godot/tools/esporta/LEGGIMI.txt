@@ -1,0 +1,41 @@
+VOXELIA – IL REGNO PERDUTO · versione di prova {versione}
+(English below)
+
+PER GIOCARE
+Estrai tutta la cartella dallo zip e apri Voxelia.exe. I file devono restare insieme.
+Windows può avvisare che il programma non è riconosciuto, perché non è firmato: «Ulteriori informazioni», poi «Esegui comunque».
+Serve Windows 10 o 11 a 64 bit. Se va a scatti: Impostazioni, Qualità, Bassa.
+Se non si apre, prova «Voxelia (grafica semplice).bat».
+
+COSA C'È
+Il menu, l'eroe nuovo, il prologo, Aldoria, il giuramento del Re, la Foresta di Elmwood e la Tana dei Goblin fino a Re Grugnak.
+Le altre strade sono chiuse apposta. La musica c'è solo nel menu, ad Aldoria e contro Grugnak.
+
+COMANDI                     Tastiera e mouse           Controller
+Muoversi                    WASD o frecce              Levetta sinistra
+Attacco (tieni: caricato)   Clic sinistro o Spazio     A
+Affondo                     F                          Y
+Capriola (tieni: corri)     Maiusc o E                 B
+Pozione                     Q                          Croce su
+Usa, parla, raccogli        R                          X
+Blocca il bersaglio         Tab                        R3
+Zaino                       I                          Croce sinistra
+Missioni, diario, mappa     J, K, M                    Croce destra, (pausa), Back
+Vista dall'alto o da dietro B
+Pausa                       Esc                        Start
+
+SE QUALCOSA NON VA
+Scrivi che cosa stavi facendo e manda i file di questa cartella (il più recente è l'ultima partita), con una foto dello schermo se puoi:
+  %APPDATA%\Voxelia\logs
+I salvataggi stanno in %APPDATA%\Voxelia\saves. Per ricominciare da zero basta cancellare quella cartella.
+
+Le domande più utili: il combattimento è divertente? Dove ti sei perso? Che cosa ti ha dato fastidio?
+
+
+ENGLISH
+Extract the whole folder and open Voxelia.exe. Windows may warn that the program is not recognised because it is not signed: choose "More info",
+then "Run anyway". Windows 10 or 11, 64-bit. If it stutters: Settings, Quality, Low. If it does not open, try "Voxelia (grafica semplice).bat".
+This test build goes from the main menu to King Grugnak in the Goblin Lair; other roads are closed on purpose, and only the menu, Aldoria and the
+Grugnak fight have music. Controls: WASD, left click attack (hold to charge), F lunge, Shift dodge (hold to run), Q potion, R use, Tab lock target,
+I backpack, J quests, K diary, M map, Esc pause; controllers work too.
+To report a problem, tell what you were doing and send the files in %APPDATA%\Voxelia\logs

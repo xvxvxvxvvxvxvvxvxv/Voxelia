@@ -30,7 +30,7 @@ Serve `npm ci` nella cartella principale (Playwright). Lanciato due volte dà gl
 
 ## I file
 
-Tutto sta in `godot/data/`, che Godot non guarda (`.gdignore`): il gioco usa le risorse in `resources/`, fatte da questi dati.
+Tutto sta in `godot/data/`. Il gioco legge direttamente `data/world` e `data/tables`; `data/models` serve solo a costruire i modelli e resta fuori dall'esportazione.
 
 | File | Che cosa c'è |
 |---|---|

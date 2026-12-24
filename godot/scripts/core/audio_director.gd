@@ -23,6 +23,8 @@ const MUTE: float = -80.0
 ## Fin dove si sente un suono nel mondo, in metri, e fin dove resta pieno.
 const HEARING: float = 48.0
 const NEAR: float = 9.0
+## Quanto aspettare, chiudendo il gioco, che il filo dell'audio lasci la musica: in millisecondi.
+const LAST_BREATH: int = 60
 
 var catalog: AudioCatalog
 ## Il brano che si sente adesso, o niente.
@@ -44,6 +46,14 @@ func _ready() -> void:
 	Settings.current.changed.connect(_on_setting_changed)
 	for channel: StringName in VOLUME_OF:
 		_set_channel(channel)
+
+
+## L'audio va avanti per conto suo: se il gioco si chiude mentre suona qualcosa, i brani restano in uso (succedeva una volta su due).
+func _exit_tree() -> void:
+	if deck != null:
+		deck.free()
+		deck = null
+	OS.delay_msec(LAST_BREATH)
 
 
 # --- musica

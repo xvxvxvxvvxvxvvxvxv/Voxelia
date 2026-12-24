@@ -11,6 +11,8 @@ const FOLDER: String = "user://saves"
 const FILE: String = "hero.json"
 const FRESH: String = "hero.json.new"
 const SPARE: String = "hero.json.bak"
+## Dove aspetta la partita di un gioco più nuovo mentre la nuova si scrive.
+const ASIDE: String = "hero.json.newer"
 const FORMAT: String = "voxelia-remake-save"
 ## Da aumentare ogni volta che cambia il significato di un campo, aggiungendo il passaggio in [member migrations].
 const VERSION: int = 1
@@ -60,6 +62,22 @@ func save(journey: Journey) -> Error:
 	if swapped == OK:
 		_since_save = 0.0
 	return swapped
+
+
+## Come [method save], ma prende il posto anche della partita di un gioco più nuovo: chi gioca ha già detto di sì. Se non si riesce a scrivere,
+## quella vecchia resta dov'era.
+func replace(journey: Journey) -> Error:
+	if _state_of(FILE) != Found.NEWER:
+		return save(journey)
+	var moved: Error = DirAccess.rename_absolute(_path(FILE), _path(ASIDE))
+	if moved != OK:
+		return moved
+	var error: Error = save(journey)
+	if error != OK:
+		DirAccess.rename_absolute(_path(ASIDE), _path(FILE))
+		return error
+	DirAccess.remove_absolute(_path(ASIDE))
+	return OK
 
 
 ## Fa passare il tempo di gioco e salva quando è ora. Vero se ha salvato.

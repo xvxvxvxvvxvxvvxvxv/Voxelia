@@ -37,11 +37,14 @@ func _init(place: String, accepted: Array[StringName] = []) -> void:
 	_sum.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_sum.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	body.add_child(_sum)
+	var answers := VBoxContainer.new()
+	answers.add_theme_constant_override(&"separation", 16)
+	body.add_child(answers)
 	for entry: Array in [[plain_button, "Entra senza maledizioni", &"Primary"], [cursed_button, "Entra maledetto", &"Button"]]:
 		var button: Button = entry[0]
 		button.text = entry[1]
 		button.theme_type_variation = entry[2]
-		body.add_child(button)
+		answers.add_child(button)
 	plain_button.pressed.connect(func() -> void: _decide(true, []))
 	cursed_button.pressed.connect(func() -> void: _decide(true, chosen()))
 	back.text = "Resta fuori"

@@ -5,7 +5,7 @@ extends RefCounted
 
 const TILE: float = VoxelModel.TILE
 const KIT: String = "tana/"
-const FLOORS: Dictionary[String, int] = {"": 4, "dirt": 3, "moss": 3, "straw": 3, "rail": 1, "rune": 1}
+const FLOORS: Dictionary[String, int] = {"": 4, "dirt": 3, "moss": 3, "straw": 3, "rail": 1, "rune": 4}
 const PROPS: Dictionary[String, Array] = {
 	",": ["campfire"], "m": ["log_", 2], "1": ["totem"], "2": ["mushrooms_3"], "3": ["cage"], "{": ["bones_", 2], "ⓑ": ["wisps"],
 	"ⓒ": ["cerchio"], "ⓔ": ["portale"], "ⓕ": ["brazier"], "ⓖ": ["hut"], "ⓗ": ["spit"], "ⓘ": ["bones_", 2], "ⓙ": ["mushrooms_", 3],

@@ -256,10 +256,7 @@ func _replace_with(reason: Phrase, yes: String, then: Callable) -> void:
 
 ## Scrive la partita. La vecchia si perde solo se la nuova è davvero sul disco.
 func _keep(journey: Journey) -> bool:
-	store.load_journey()
-	if store.found == SaveStore.Found.NEWER:
-		store.erase()
-	var error: Error = store.save(journey)
+	var error: Error = store.replace(journey)
 	if error != OK:
 		_tell(Phrase.new("menu.save.failed", [error_string(error)]))
 		return false

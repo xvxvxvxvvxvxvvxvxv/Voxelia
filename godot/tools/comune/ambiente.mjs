@@ -40,13 +40,13 @@ export function engineProblems(output) {
 }
 
 // Lancia un programma e aspetta. Allo scadere del tempo lo chiude: un test bloccato è un test fallito.
-export function run(command, args, { cwd = PROJECT, timeout = 180000, env = {} } = {}) {
+export function run(command, args, { cwd = PROJECT, timeout = 180000, env = {}, onText = null } = {}) {
   return new Promise(done => {
     const started = Date.now();
     const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, windowsHide: true });
     let output = '', expired = false;
     const timer = setTimeout(() => { expired = true; child.kill() }, timeout);
-    child.stdout.on('data', d => { output += d });
+    child.stdout.on('data', d => { output += d; if (onText) onText(String(d)) });
     child.stderr.on('data', d => { output += d });
     child.on('error', e => { clearTimeout(timer); done({ code: -1, output: output + e.message, expired, msec: Date.now() - started }) });
     child.on('close', code => { clearTimeout(timer); done({ code, output: stripAnsi(output), expired, msec: Date.now() - started }) });

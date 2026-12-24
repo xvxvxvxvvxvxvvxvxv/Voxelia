@@ -1,6 +1,7 @@
 class_name GamePreview
 extends Node
-## La partita vera da fotografare: «--foto=gioco --zona=town --ora=9 --tappa=2 --parla=marcus». Non salva niente.
+## La partita vera da fotografare: «--foto=gioco --zona=town --ora=9 --tappa=2 --parla=marcus».
+## «--posto=20,36» sposta l'eroe, «--dietro=90» lo guarda da dietro mentre è girato di tanti gradi. Non salva niente.
 
 var game: Game
 
@@ -24,6 +25,12 @@ func _ready() -> void:
 			game.trip.battle.hero.at = game.trip.watcher.at + (game.trip.battle.hero.at - game.trip.watcher.at).normalized() * 4.4
 		for i: int in 90:
 			await get_tree().process_frame
+	if line.has("posto"):
+		var place: PackedFloat64Array = line.text("posto").split_floats(",")
+		game.trip.battle.hero.at = ZoneThing.middle(game.trip.battle.grid.free_near(Vector2i(roundi(place[0]), roundi(place[1]))))
+	if line.has("dietro"):
+		game.trip.battle.hero.facing = Vector2.from_angle(deg_to_rad(line.integer("dietro", 0)))
+		game.trip.director.toggle_view()
 	if line.has("parla"):
 		await _meet(line.text("parla"))
 	remove_from_group(PhotoMode.BUSY_GROUP)

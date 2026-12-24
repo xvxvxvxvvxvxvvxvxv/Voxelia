@@ -323,12 +323,15 @@ func _watch_things() -> void:
 
 # --- interagire
 
-## La cosa più vicina con cui si può fare qualcosa, o niente. Nessun tipo passa davanti a un altro.
+## La cosa più vicina con cui si può fare qualcosa, o niente. Vale solo la distanza, come nell'originale, tranne che per il
+## frammento, che passa davanti a tutto: accanto a un oggetto che non si può raccogliere, a zaino pieno, non lo si avrebbe più.
 func nearest_thing() -> ZoneThing:
 	var best: ZoneThing = null
 	var nearest: float = REACH
 	for thing: ZoneThing in things:
 		var away: float = thing.at.distance_to(hero.at)
+		if away < REACH and thing.kind == ZoneThing.SHARD:
+			return thing
 		if away < nearest and thing.is_usable():
 			nearest = away
 			best = thing

@@ -156,6 +156,24 @@ func test_un_salvataggio_di_un_gioco_piu_nuovo_non_si_tocca() -> void:
 	assert_eq(store.save(journey), OK, "chi conferma ricomincia")
 
 
+## Chi conferma di sostituire una partita di un gioco più nuovo la perde solo se quella nuova è davvero sul disco.
+func test_sostituire_una_partita_piu_nuova() -> void:
+	store.version = 9
+	_save(500)
+	store.version = SaveStore.VERSION
+	# Qui non si può scrivere: al posto del file nuovo c'è una cartella.
+	DirAccess.make_dir_recursive_absolute(_path(SaveStore.FRESH))
+	assert_true(store.replace(journey) != OK)
+	DirAccess.remove_absolute(_path(SaveStore.FRESH))
+	store.version = 9
+	assert_eq(store.load_journey().hero.gold, 500, "quella di prima è ancora lì")
+	store.version = SaveStore.VERSION
+	journey.hero.gold = 77
+	assert_eq(store.replace(journey), OK)
+	assert_eq(store.load_journey().hero.gold, 77)
+	assert_eq(store.found, SaveStore.Found.GOOD)
+
+
 ## Tutti i passaggi fino alla versione di adesso ci sono: chi cambia [constant SaveStore.VERSION] deve scriverne uno.
 func test_nessun_passaggio_manca() -> void:
 	for from: int in range(1, SaveStore.VERSION):

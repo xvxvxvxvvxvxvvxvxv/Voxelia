@@ -197,7 +197,7 @@ func _process(delta: float) -> void:
 		residents.show_all(real, battle.hero.at)
 	_choose_target()
 	director.follow(real, stage.hero.position)
-	VoxelLook.open_view(stage.hero.position + Vector3.UP * 0.8, 0.0 if director.is_held or stage.room != null else 1.9)
+	VoxelLook.open_view(stage.hero.position + Vector3.UP * 0.8, 0.0 if director.is_held or stage.room != null else 1.9, outing.dungeon() != "")
 	stage.focus = stage.hero.position
 	day.show_all(real, stage.focus)
 	_refresh_hud()

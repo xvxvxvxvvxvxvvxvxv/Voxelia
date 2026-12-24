@@ -538,3 +538,14 @@ func test_uscendo_dal_portale_del_boss_non_c_e_nessuno_addosso() -> void:
 			if not foe.is_boss and steps[outing.battle.grid.index(Vector2i(foe.at))] <= ZonePopulation.FAR_FROM_HERO:
 				fail("un nemico nasce a %d passi (seme %d)" % [steps[outing.battle.grid.index(Vector2i(foe.at))], luck])
 				return
+
+
+## A zaino pieno un oggetto caduto accanto non si raccoglie: se prendesse lui il tasto, il frammento non si potrebbe più avere.
+func test_il_frammento_ha_la_precedenza_su_quel_che_gli_sta_accanto() -> void:
+	var outing: Outing = _calm("forest")
+	var shard := ZoneThing.new(ZoneThing.SHARD, outing.hero.at + Vector2(0.9, 0.0), "Frammento della Corona")
+	outing._drop(outing.loot.gear(3), outing.hero.at)
+	outing.things.append(shard)
+	assert_true(outing.nearest_thing() == shard, "davanti c'è il frammento")
+	shard.at = outing.hero.at + Vector2(Outing.REACH + 0.1, 0.0)
+	assert_eq(outing.nearest_thing().kind, ZoneThing.DROP, "se è lontano si raccoglie l'oggetto")

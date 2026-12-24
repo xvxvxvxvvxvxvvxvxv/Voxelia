@@ -43,7 +43,10 @@ static func tint_soil(image: Image, extent: float) -> void:
 
 
 ## Apre muri e chiome fra la telecamera e [param center], in un cerchio largo [param radius] metri. Zero richiude.
-static func open_view(center: Vector3, radius: float) -> void:
+## [param to_the_ground] toglie tutto fino al suolo, anche a un passo dall'eroe: serve con le rocce, che dentro sono vuote.
+static func open_view(center: Vector3, radius: float, to_the_ground: bool = false) -> void:
+	solid_material.set_shader_parameter(&"opening_depth", 0.74 if to_the_ground else 0.35)
+	solid_material.set_shader_parameter(&"opening_front", 0.45 if to_the_ground else 1.1)
 	solid_material.set_shader_parameter(&"opening", Vector4(center.x, center.y, center.z, radius))
 
 

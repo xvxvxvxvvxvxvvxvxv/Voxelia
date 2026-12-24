@@ -59,7 +59,7 @@ export function catalog() {
   town.entities.forEach((e, i) => { if (seen.has(e.k) || !['alv', 'alg', 'dig', 'al48', 'cls48b', 'torre43'].includes(e.k) || (e.k === 'alv' && drawn.pieces[drawn.entities[i]].length > 12)) return; seen.add(e.k); add(`aldoria/${e.k}`, () => prop({ blocks: drawn.pieces[drawn.entities[i]].map(b => { const c = [...b]; c[6] = drawn.palette[b[6]]; return c }) }, { seed: 30 + i })) });
 
   for (const mask of terreno.MASKS) many(`tana/roccia_${mask}`, mask === 15 ? 1 : 3, v => tana.rock(mask, v));
-  for (const [style, n] of [['dirt', 3], ['plain', 4], ['moss', 3], ['straw', 3], ['rail', 1], ['rune', 1]]) many(`tana/suolo_${style}`, n, v => tana.floor(style, v));
+  for (const [style, n] of [['dirt', 3], ['plain', 4], ['moss', 3], ['straw', 3], ['rail', 1], ['rune', 4]]) many(`tana/suolo_${style}`, n, v => tana.floor(style, v));
   for (const name of ['campfire', 'spit', 'hut', 'totem', 'minecart', 'brazier', 'torch', 'goldpile', 'crystals', 'wisps', 'cage', 'chest', 'lever']) add(`tana/${name}`, () => tana[name]());
   many('tana/bones', 2, tana.bones); many('tana/mushrooms', 4, tana.mushrooms); many('tana/stalagmite', 2, tana.stalagmite); many('tana/log', 2, tana.log); many('tana/column', 2, tana.column); add('tana/islet', () => tana.islet()); add('tana/fianco', () => tana.flank()); for (const [name, id] of [['cerchio', 'ⓒ'], ['portale', 'ⓔ']]) add(`tana/${name}`, () => prop(model(`tabella/PR55.${id}`), { seed: 5 }));
   add('tana/stairs_up', () => tana.stairs(true)); add('tana/stairs_down', () => tana.stairs(false));

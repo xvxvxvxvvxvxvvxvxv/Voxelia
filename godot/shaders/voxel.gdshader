@@ -32,6 +32,10 @@ instance uniform vec4 flash : source_color = vec4(0.0);
 instance uniform float vanish = 0.0;
 // Il punto da tenere in vista (l'eroe) e il raggio del foro, in metri: chiome e muri che stanno in mezzo si aprono. Zero: niente foro.
 uniform vec4 opening = vec4(0.0);
+// Fin dove scende il foro sotto quel punto, e quanto davanti all'eroe si ferma. Un tronco lascia il ceppo; di una roccia, che dentro è vuota,
+// non deve restare niente.
+uniform float opening_depth = 0.35;
+uniform float opening_front = 1.1;
 // Le tinte di chi si veste (l'eroe): i tre bit alti della materia dicono quale prende il vertice, che allora porta solo la sfumatura.
 // Sono colori sRGB così come si scrivono, uno per istanza: ogni pezzo ha i suoi e il materiale resta uno per tutto il mondo.
 instance uniform vec3 dye_skin = vec3(0.945, 0.761, 0.490);
@@ -151,7 +155,7 @@ void fragment() {
 		float along = dot(to_block, line / far);
 		float aside = length(to_block - line / far * along);
 		float rim = opening.w * (0.93 + 0.14 * hash31(floor(block * 5.0)));
-		if (aside < rim && along < far - 1.1 && block.y > opening.y - 0.35) {
+		if (aside < rim && along < far - opening_front && block.y > opening.y - opening_depth) {
 			discard;
 		}
 	}

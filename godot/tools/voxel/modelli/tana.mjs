@@ -62,7 +62,15 @@ export function floor(style, variant) {
   if (style === 'moss') { for (let x = -15; x < 15; x++) for (let z = -15; z < 15; z++) { const n = noise(x, 0, z, 5, seed + 9) * calm(x, z); if (n > .52) grid.set(x, 0, z, MOSS(n > .62 ? 1.12 : .92)) } stones(2) }
   if (style === 'straw') { spread(34, (x, z, r, k) => { const l = 3 + Math.floor(4 * r), t = tones(k % 3 ? '#cdb164' : '#a98d48', M.grass)(.85 + .3 * r); if (k % 2) grid.box([x, 0, z], [Math.min(15, x + l), 1, z + 1], t); else grid.box([x, 0, z], [x + 1, 1, Math.min(15, z + l)], t) }) }
   if (style === 'rail') { for (const x of [-13, -5, 3, 11]) grid.box([x, 0, -9], [x + 3, 1, 9], (a, y, b) => OLD(.85 + .2 * hash(a, b >> 2, x, 1))); for (const z of [-6, 5]) grid.box([-16, 1, z], [16, 2, z + 1], IRON(1.1)) }
-  if (style === 'rune') { const g = tones('#8fd0ff', M.gem, .35); for (let x = -13; x < 13; x++) for (let z = -13; z < 13; z++) { const r = Math.hypot(x + .5, z + .5), a = Math.round((Math.atan2(z + .5, x + .5) + Math.PI) * 8 / Math.PI); if (Math.abs(r - 11.5) < .8 || (Math.abs(r - 7.5) < .8 && a % 2)) grid.set(x, -1, z, g(1)) } }
+  // Lastre antiche: solo una su quattro porta un segno acceso. Un cerchio luminoso per casella si confonderebbe con quelli degli attacchi.
+  if (style === 'rune') {
+    for (let x = -16; x < 16; x++) for (let z = -16; z < 16; z++) {
+      const joint = x === -16 || z === -16 || (z < 0 ? x === 3 : x === -5) || z === 0, slab = hash((z < 0 ? x > 3 : x > -5) ? 1 : 0, z < 0 ? 0 : 1, variant, 5), crack = Math.abs(noise(x, 0, z, 9, seed + 4) - .5) < .012;
+      grid.set(x, -1, z, joint || crack ? DEEP(.9) : ROCK(1.16 + .16 * slab + .1 * (noise(x, 0, z, 4, seed) - .5)));
+    }
+    const glyph = variant === 3 ? ['..#..', '.#.#.', '#.#.#', '.#.#.', '..#..', '..#..', '.###.'] : [];
+    glyph.forEach((row, j) => [...row].forEach((c, i) => { if (c === '#') grid.set(-11 + i, -1, -12 + j, tones('#8fd0ff', M.gem, .25)(1)) }));
+  }
   return { grid, options: { region: [[-HALF, -3, -HALF], [HALF, 8, HALF]] } };
 }
 

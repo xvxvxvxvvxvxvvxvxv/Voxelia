@@ -254,3 +254,24 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Caricamento: il castello si monta in proporzione ai lavori fatti e la barra è di cubetti, perché non deve esserci una barra finta.
 - Aggiunta l'opzione `--scritte=` alle foto: serve a controllare ogni schermata con il testo ingrandito.
 - *Provvisorio*: file di sistema dell'importazione mai provato a mano; quinte apposta per quartiere vecchio, deserto e ghiacci; filmati muti finché non ci sono le loro musiche.
+
+### La partita intera
+- `Game` tiene insieme partita, zona, finestre e filmati; ogni zona è una `Expedition` nuova. Così il gioco da solo non sa niente di rete e le prove possono aprire una zona qualunque.
+- Fra una zona e l'altra si chiude un'iride sull'eroe: è l'obiettivo di chi fotografa il plastico, e copre il primo fotogramma, che è il più lento.
+- Filmati e pagine aspettano in fila (`Herald`): un frammento, il suo ricordo e la sua pagina non si coprono mai.
+- La figura incappucciata è reale nella zona, si allontana se ci si avvicina e non si può raggiungere. Per ora c'è solo quella che «guarda»; gli oggetti del culto arrivano con la tappa 4.
+- I numeri dell'eroe esportato hanno 15 cifre: con 17, tra l'1 e il 4% dei file era rifiutato dall'originale, che ricalcola il codice di controllo con le cifre di JavaScript. Su 60.000 numeri riscritti da JavaScript, zero differenze.
+- Il Pugnale con cui si comincia non si toglie e torna in mano a chi toglie un'altra arma, come nell'originale: senza arma l'attacco non ha senso.
+- Se la vita massima scende (si toglie un pezzo) scende anche quella che si ha; curarsi non può mai toglierne.
+- A mezzanotte la finestra di una bottega aperta si aggiorna: prezzi e merce sono quelli del giorno nuovo.
+- Il punto esclamativo sopra la testa sparisce mentre si parla: si sta già facendo quello che chiede.
+- Chi dorme ha gli occhi chiusi, anche nel ritratto.
+- Zaino più grande del vassoio: si scorre una fila alla volta, come nelle botteghe, invece di rimpicciolire le vaschette.
+- «Distruggi» è un segno piccolo accanto a «Getta» e chiede conferma sullo stesso bottone; cambiando oggetto o spostandosi ricomincia da capo.
+- Nello zaino le scritte si adattano al loro riquadro: con i nomi delle armi fuse («Cotta di maglia-corazza del Gemello Storto +5») uscivano anche al 100%. Dove non basta sparisce la figurina, perché il pezzo si vede già addosso all'eroe.
+- Sostituire una partita di un gioco più nuovo la mette da parte finché quella nuova non è sul disco.
+- `tools/giocata.mjs` gioca la fetta con un controller simulato: legge dove sono le cose e preme i pulsanti, senza toccare lo stato. Un fotogramma vale sempre un sessantesimo di secondo, quindi un quarto d'ora di gioco si prova in un minuto e mezzo.
+- Il frammento prende il tasto prima di tutto il resto: con lo zaino pieno, un oggetto caduto lì accanto lo rendeva irraggiungibile. L'ha trovato la giocata automatica.
+- Nei dungeon il foro intorno all'eroe arriva fino al suolo: le rocce dentro sono vuote e lo zoccolo si vedeva come un guscio. All'aperto resta il ceppo degli alberi.
+- Le sale antiche della Tana hanno lastre incise, non un cerchio luminoso per casella: si confondeva con i cerchi degli attacchi.
+- La finestra di `giocata.mjs` non prende tastiera e mouse, e la giocata è riuscita solo se lo scrive lei: chiusa a mano usciva senza errori e sembrava finita bene.

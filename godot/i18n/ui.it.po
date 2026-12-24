@@ -1082,3 +1082,66 @@ msgstr "esperienza"
 
 msgid "menu.new.fresh"
 msgstr "Un eroe nuovo, dal prologo."
+
+msgid "game.not_built"
+msgstr "Questo luogo non è ancora pronto: nel remake arriva con una delle prossime tappe."
+
+msgid "game.over"
+msgstr "La storia finisce qui"
+
+msgid "game.over_nightmare"
+msgstr "Con Incubo non si torna indietro. {0}, livello {1}, resterà nei racconti di Nonno Remo."
+
+msgid "game.save_failed"
+msgstr "Non riesco a salvare la partita: {0}"
+
+msgid "outing.things_left"
+msgstr "{0} cose da raccogliere"
+
+msgid "notice.floor"
+msgstr "Piano {0}"
+
+msgid "notice.open_chest"
+msgstr "Apri il forziere"
+
+msgid "notice.pick_up"
+msgstr "Raccogli {0}"
+
+msgid "notice.pull_lever"
+msgstr "Tira la leva"
+
+msgid "notice.read_page"
+msgstr "Leggi la pagina di diario"
+
+msgid "notice.take_shard"
+msgstr "Raccogli il frammento della Corona"
+
+msgid "notice.dig"
+msgstr "Scava"
+
+msgid "notice.decide_fate"
+msgstr "Decidi la sorte di {0}"
+
+msgid "notice.look_closer"
+msgstr "Guarda da vicino"
+
+msgid "notice.open_stash"
+msgstr "Apri il baule"
+
+msgid "curses.intro"
+msgstr "Puoi entrare maledetto: il dungeon sarà più duro, ma oro, esperienza e oggetti aumentano. Le maledizioni valgono finché resti nel dungeon."
+
+msgid "curses.title"
+msgstr "Entrare maledetto?"
+
+msgid "curses.bonus"
+msgstr "Bottino +{0}%"
+
+msgid "curses.rich"
+msgstr "Il boss lascerà anche un oggetto epico."
+
+msgid "Entra maledetto"
+msgstr "Entra maledetto"
+
+msgid "loading.work.world"
+msgstr "Si apre Aldoria"

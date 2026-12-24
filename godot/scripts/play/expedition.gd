@@ -91,6 +91,7 @@ func _open_zone() -> void:
 	stage = ArtStage.live(zone, outing.plan)
 	add_child(stage)
 	stage.hero = HeroFigure.new(7)
+	stage.hero.set_look(journey.look)
 	stage.hero.wear(sheet.backpack)
 	stage.world.add_child(stage.hero)
 	hero_view = HeroView.new(battle.hero, stage.hero)

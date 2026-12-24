@@ -1082,3 +1082,66 @@ msgstr "experience"
 
 msgid "menu.new.fresh"
 msgstr "A new hero, from the prologue."
+
+msgid "game.not_built"
+msgstr "This place isn't ready yet: it arrives in one of the remake's next stages."
+
+msgid "game.over"
+msgstr "The story ends here"
+
+msgid "game.over_nightmare"
+msgstr "On Nightmare there is no way back. {0}, level {1}, will live on in Grandpa Remo's tales."
+
+msgid "game.save_failed"
+msgstr "The game could not be saved: {0}"
+
+msgid "outing.things_left"
+msgstr "{0} things to pick up"
+
+msgid "notice.floor"
+msgstr "Floor {0}"
+
+msgid "notice.open_chest"
+msgstr "Open the chest"
+
+msgid "notice.pick_up"
+msgstr "Pick up {0}"
+
+msgid "notice.pull_lever"
+msgstr "Pull the lever"
+
+msgid "notice.read_page"
+msgstr "Read the diary page"
+
+msgid "notice.take_shard"
+msgstr "Take the Crown shard"
+
+msgid "notice.dig"
+msgstr "Dig"
+
+msgid "notice.decide_fate"
+msgstr "Decide the fate of {0}"
+
+msgid "notice.look_closer"
+msgstr "Take a closer look"
+
+msgid "notice.open_stash"
+msgstr "Open the trunk"
+
+msgid "curses.intro"
+msgstr "You can enter cursed: the dungeon will be harder, but gold, experience and items increase. Curses last as long as you stay in the dungeon."
+
+msgid "curses.title"
+msgstr "Enter cursed?"
+
+msgid "curses.bonus"
+msgstr "Loot +{0}%"
+
+msgid "curses.rich"
+msgstr "The boss will also drop an epic item."
+
+msgid "Entra maledetto"
+msgstr "Enter cursed"
+
+msgid "loading.work.world"
+msgstr "Opening Aldoria"

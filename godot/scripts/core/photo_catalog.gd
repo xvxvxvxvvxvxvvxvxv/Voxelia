@@ -30,6 +30,7 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"dungeon": PhotoShot.new(GALLERY, {&"place": ArtStage.DUNGEON}),
 		"tana": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "tana@1"}),
 		"bosco": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "forest"}),
+		"gioco": PhotoShot.new("res://scenes/play/game_preview.tscn"),
 		"menu": PhotoShot.new(MENU),
 		"storia": PhotoShot.new("res://scenes/menu/menu_preview.tscn"),
 		"impostazioni": PhotoShot.new(MENU, {&"first_page": SettingsPage}),

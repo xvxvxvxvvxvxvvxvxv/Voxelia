@@ -34,7 +34,6 @@ func _init(film: Film, journey: Journey) -> void:
 	audio_listener_enable_3d = false
 	gui_disable_input = true
 	render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	_remember_materials()
 	add_child(_world)
 	_world.add_child(air)
 	_world.add_child(camera)
@@ -50,6 +49,10 @@ func _init(film: Film, journey: Journey) -> void:
 	for i: int in film.scenes.size():
 		_casts.append({})
 		_effects.append([])
+
+
+func _enter_tree() -> void:
+	_remember_materials()
 
 
 ## I lavori da fare prima di cominciare, uno per fotogramma: un luogo alla volta, poi chi recita.
@@ -80,6 +83,7 @@ func _places() -> PackedStringArray:
 
 
 func _build_place(place: String) -> void:
+	_remember_materials()
 	if sets.has(place):
 		return
 	var built := FilmSet.new(place)
@@ -277,8 +281,11 @@ func _tremble(time: float) -> void:
 
 
 # ---------------------------------------------------------------- la materia è di tutti
-## I materiali dei voxel sono uno per tutto il gioco: finito il filmato devono tornare com'erano.
+## I materiali dei voxel sono uno per tutto il gioco: finito il filmato devono tornare com'erano. Si guardano al primo lavoro e non alla
+## nascita: nel frattempo può essersi aperta la zona da ritrovare dopo.
 func _remember_materials() -> void:
+	if not _materials.is_empty():
+		return
 	for material: ShaderMaterial in [VoxelLook.solid_material, VoxelLook.figure_material, VoxelLook.clear_material] as Array[ShaderMaterial]:
 		var kept: Dictionary = {}
 		for uniform: Dictionary in material.shader.get_shader_uniform_list():
@@ -289,6 +296,6 @@ func _remember_materials() -> void:
 
 func give_back_materials() -> void:
 	var all: Array[ShaderMaterial] = [VoxelLook.solid_material, VoxelLook.figure_material, VoxelLook.clear_material]
-	for i: int in all.size():
+	for i: int in _materials.size():
 		for key: StringName in _materials[i]:
 			all[i].set_shader_parameter(key, _materials[i][key])

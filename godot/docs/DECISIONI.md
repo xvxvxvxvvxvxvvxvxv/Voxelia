@@ -84,3 +84,19 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Ogni casella che ferma il passo ha sopra qualcosa che si vede**: lo controlla una prova su tutta la mappa.
 ### Regole
 - **Le regole dell'originale stanno in `docs/regole/`**, misurate sul gioco in esecuzione; i loro casi diventano prove in `tests/data/`.
+### Combattimento
+- **La battaglia è logica pura a passo fisso di 1/60** (`Battle`) e racconta quello che succede con eventi: chi disegna e chi suona ascolta soltanto.
+- **Quando un colpo ferma il tempo si usa `Engine.time_scale`**; camera, numeri e scosse contano il tempo vero, altrimenti si fermerebbero anche loro.
+- **Con lo zaino aperto il gioco si ferma.** Nell'originale l'orologio andava avanti.
+- **Impatto tardivo di 12 armi recenti lasciato com'è**: nell'originale non seguono la regola delle altre (`max(0,26; h·0,62)`). Sembra una svista; decide l'autore.
+- **I nemici si tengono a distanza fra loro** con una spinta leggera: nell'originale finivano uno dentro l'altro.
+- **Chi è a tiro si gira verso l'eroe anche mentre aspetta**, ma non quando ha già cominciato a caricare il colpo.
+- **La carica del boss è annunciata** da una corsia rossa e non parte mai a metà di un altro colpo.
+- **Chi tira da lontano non ha il cerchio rosso, ma tende l'arco 0,45 s prima**: l'avviso è nel corpo.
+- **Colpire Grugnak dopo che si è arreso non dà niente**, e si muore una volta sola.
+- **Chi combatte ha un materiale a parte**: può lampeggiare senza cambiare il mondo. Il lampo schiarisce ma non cancella la figura.
+- **Il cerchio rosso sta sotto i corpi e sopra l'erba bassa**, spostando solo la profondità: disegnato sopra a tutto tingeva i personaggi.
+- **Chiome e muri davanti all'eroe si aprono con un foro a voxel interi**, e le ombre restano: il bosco è ancora lì.
+- **Il lupo è disegnato mezzo metro indietro** rispetto al suo cerchio nelle regole: è lungo, e il muso entrava nell'eroe. Ha i suoi gesti per dolore e morte.
+- **La stessa parola non si ripete entro 0,7 s** (due parate insieme sono una parata).
+- **Nella visuale da dietro il mouse è catturato** e gira lo sguardo; nel diorama mira.

@@ -24,6 +24,8 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"piazza": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN}),
 		"foresta": PhotoShot.new(GALLERY, {&"place": ArtStage.FOREST}),
 		"dungeon": PhotoShot.new(GALLERY, {&"place": ArtStage.DUNGEON}),
+		"tana": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "tana@1"}),
+		"bosco": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "forest"}),
 		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
 	}
 	return shots

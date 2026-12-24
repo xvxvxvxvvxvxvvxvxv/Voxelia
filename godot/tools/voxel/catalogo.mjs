@@ -25,6 +25,7 @@ import { chamberlain, king, watchman } from './modelli/corte.mjs';
 import * as eroe from './modelli/eroe.mjs';
 import * as merce from './modelli/merce.mjs';
 import { ARMORS, HELMETS, armor, helmet, helmetGrid, wholeArmor } from './modelli/guardaroba.mjs';
+import { CHAPTERS } from './capitoli/indice.mjs';
 import { SHIELDS, UNIQUES, WEAPONS, shield, weapon, wholeWeapon } from './modelli/armi.mjs';
 
 // Chi ha qualcosa di suo oltre al corpo dei dati.
@@ -111,6 +112,8 @@ export function catalog() {
     for (const type of types) if (!ITEM_TYPES.includes(type)) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => wornItem(grid(type), r));
   for (const type of UNIQUES) add(`oggetti/${type}_3`, () => wornItem(wholeWeapon(type).turned(3), 3)); // le armi dei capi sono sempre leggendarie
   films(add, many);
+  // Dopo tutto il resto: chi c'era già non deve cambiare faccia. `make` sono i costruttori comuni.
+  for (const chapter of CHAPTERS) chapter.models({ add, many, data, model, make: { building, character, prop, FIGURE } });
   return list;
 }
 

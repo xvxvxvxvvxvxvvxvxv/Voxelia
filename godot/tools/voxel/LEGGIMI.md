@@ -18,6 +18,7 @@ node --test godot/tools/voxel/voxel.test.mjs    le prove (fanno parte di prova.m
 | `modelli/` | Quello che è rifatto da zero: edifici, borgo, natura, arredi, terreno, oggetti, goblin, Tana; `eroe` (corpo, capelli, barbe, mantello, zaini), `guardaroba` (elmi e corazze) e `armi` (armi in mano e scudi) |
 | `mesh.mjs` | Solo le facce che si vedono, quelle uguali unite, occlusione nei vertici |
 | `pacco.mjs`, `importa_mesh.gd` | Il passaggio a Godot: risorse `VoxelModel` in `resources/voxel/` (fuori dal repository) |
+| `capitoli/` | I modelli della storia, un file per luogo (`models({ add, many, data, model, make })`), elencati in `indice.mjs` |
 | `catalogo.mjs` | L'elenco: nome del modello e funzione che lo costruisce |
 
 **Aggiungere un modello**: una funzione in `modelli/` che riempie una griglia, una riga in `catalogo.mjs`, `cuoci.mjs`, poi una foto da vicino.

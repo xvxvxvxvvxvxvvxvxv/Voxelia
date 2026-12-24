@@ -1,9 +1,7 @@
 class_name MenuPage
-extends Control
+extends GameWindow
 ## Un foglio grande appoggiato sul banco: titolo, contenuto che scorre se non ci sta, una riga di spiegazione e «Indietro». La usano il
 ## menu principale e la pausa.
-
-signal closed
 
 const BOX := Rect2(96.0, 70.0, 960.0, 940.0)
 const MARGIN: float = 48.0
@@ -14,10 +12,10 @@ var scroll := ScrollContainer.new()
 var back := Button.new()
 var _sheet := KraftSheet.new()
 var _hint: Label = ArtInterface.label("", &"Small")
-var _is_leaving: bool = false
 
 
 func _init(title: String) -> void:
+	super()
 	ArtInterface.pin(self, Vector2(0.0, 0.5))
 	ArtInterface.place(_sheet, BOX)
 	add_child(_sheet)
@@ -75,23 +73,11 @@ func explain(text: String) -> void:
 	_hint.text = text
 
 
-## Che cosa fare prima di togliere il foglio: salvare, di solito.
-func _on_leave() -> void:
-	pass
-
-
-func leave() -> void:
+func _unhandled_input(event: InputEvent) -> void:
+	super(event)
 	if _is_leaving:
 		return
-	_is_leaving = true
-	_on_leave()
-	closed.emit()
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		leave()
-	elif event.is_action_pressed(&"ui_down", true):
+	if event.is_action_pressed(&"ui_down", true):
 		scroll.scroll_vertical += SCROLL_STEP
 	elif event.is_action_pressed(&"ui_up", true):
 		scroll.scroll_vertical -= SCROLL_STEP

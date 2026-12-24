@@ -282,6 +282,7 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Eseguibile e pacchetto separati: un solo file che contiene tutto insospettisce di più gli antivirus, e non è firmato.
 - La memoria per le tinte e le ombre di ogni figura (`global_shader_variables/buffer_size`) è quattro volte quella di partenza: con Aldoria intera non bastava, e il motore riempiva il registro di errori.
 - Mai rimandare una lambda (`(func…).call_deferred()`, `CONNECT_DEFERRED`): Godot tiene un puntatore nudo a chi l'ha creata e, se intanto se n'è andato, il gioco si chiude di colpo. Si rimanda un metodo. Lo controlla una prova.
+- Gli shader non si preparano nell'esportazione: si guadagnano 2 secondi al primo avvio e basta, ma servirebbe aprire la finestra dell'editor a ogni copia.
 - Se la finestra perde il primo piano si apre la pausa. Nelle foto e nelle giocate automatiche no.
 - La qualità del primo avvio guarda il nome della scheda: con Direct3D 12 le grafiche integrate si dichiarano dedicate e partivano in alta, a 17 fotogrammi al secondo.
 - La finestra all'avvio si misura sullo schermo: 1600×900 usciva dai portatili piccoli e sul 4K era un francobollo.

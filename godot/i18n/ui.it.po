@@ -1160,3 +1160,69 @@ msgstr "Mazzi secchi e mazzi freschi, legati con un nastro rosso. Nessuno li fir
 
 msgid "smith.changed"
 msgstr "È passata la mezzanotte: i prezzi sono cambiati."
+
+msgid "settings.music_style"
+msgstr "Musiche"
+
+msgid "settings.music_style.help"
+msgstr "Quelle rifatte per questa versione, o quelle del gioco di prima."
+
+msgid "settings.music.new"
+msgstr "Nuove"
+
+msgid "settings.music.original"
+msgstr "Originali"
+
+msgid "settings.master_volume"
+msgstr "Volume generale"
+
+msgid "settings.master_volume.help"
+msgstr "Alza e abbassa tutto insieme."
+
+msgid "settings.music_volume"
+msgstr "Volume della musica"
+
+msgid "settings.music_volume.help"
+msgstr "Solo le musiche."
+
+msgid "settings.effects_volume"
+msgstr "Volume degli effetti"
+
+msgid "settings.effects_volume.help"
+msgstr "Colpi, passi, incantesimi, oggetti."
+
+msgid "settings.ambience_volume"
+msgstr "Volume dell'ambiente"
+
+msgid "settings.ambience_volume.help"
+msgstr "Vento, uccelli, acqua, fuoco."
+
+msgid "settings.voices_volume"
+msgstr "Volume delle voci"
+
+msgid "settings.voices_volume.help"
+msgstr "I versi dei nemici e di chi incontri."
+
+msgid "settings.interface_volume"
+msgstr "Volume dell'interfaccia"
+
+msgid "settings.interface_volume.help"
+msgstr "Bottoni e finestre."
+
+msgid "bag.drop"
+msgstr "Getta"
+
+msgid "bag.drop.help"
+msgstr "Lo lasci a terra: resta lì dieci minuti."
+
+msgid "bag.drop.arena"
+msgstr "Gli oggetti dell'arena sono vincolati: puoi solo distruggerli"
+
+msgid "bag.destroy.help"
+msgstr "Lo elimini per sempre"
+
+msgid "bag.destroy.sure"
+msgstr "Distruggi?"
+
+msgid "bag.unlock_first"
+msgstr "Sblocca prima l'oggetto"

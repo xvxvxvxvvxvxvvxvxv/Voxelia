@@ -146,6 +146,7 @@ func _open_zone() -> void:
 
 func _build_interface() -> void:
 	interface = _direction.interface(sheet, stage)
+	interface.throw_down = func(item: GearItem) -> void: outing.throw_away(item)
 	add_child(interface)
 	interface.visible = not CommandLine.of_game().has("senza-interfaccia")
 	interface.bag_toggled.connect(_on_bag_toggled)

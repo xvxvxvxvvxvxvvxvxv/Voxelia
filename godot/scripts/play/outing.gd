@@ -433,7 +433,7 @@ func _pick_up(drop: ZoneThing) -> void:
 
 ## Butta a terra un pezzo dello zaino: resta lì dieci minuti veri, anche uscendo dalla zona. Falso se è bloccato o non c'è.
 func throw_away(item: GearItem) -> bool:
-	if item.locked or not item in sheet.backpack.items:
+	if item.locked or item.arena or not item in sheet.backpack.items:
 		return false
 	sheet.backpack.items.erase(item)
 	sheet.backpack.emit_changed()

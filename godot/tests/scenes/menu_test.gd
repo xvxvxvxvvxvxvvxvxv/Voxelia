@@ -106,6 +106,23 @@ func test_con_il_mouse_si_scelgono_qualita_e_cubetti() -> void:
 	assert_almost_eq(Settings.current.shake, 0.0, 0.001, "sul primo già acceso si torna a zero")
 
 
+func test_dalle_impostazioni_si_regolano_musica_e_volumi() -> void:
+	await hand.click(_button("Impostazioni"))
+	var music: ChoiceRow = _row(&"music_style")
+	music.grab_focus()
+	await hand.key(KEY_RIGHT)
+	assert_eq(Settings.current.music_style, PlayerSettings.MusicStyle.ORIGINAL)
+	for key: StringName in PlayerSettings.VOLUMES:
+		var before: float = Settings.current.get(key)
+		await hand.key(KEY_DOWN)
+		assert_eq(_focus(), _row(key) as Control)
+		await hand.key(KEY_LEFT)
+		assert_almost_eq(Settings.current.get(key) as float, before - 0.1, 0.001, key)
+	await hand.key(KEY_ESCAPE)
+	await wait_frames(2)
+	assert_almost_eq(PlayerSettings.load_from(Settings.path).interface_volume, 0.7, 0.001, "chiudendo si salva")
+
+
 ## Con le scritte al massimo la pagina si scorre, e la riga scelta si vede sempre per intero.
 func test_con_le_scritte_grandi_la_riga_scelta_si_vede() -> void:
 	Settings.current.text_scale = PlayerSettings.MAX_TEXT_SCALE

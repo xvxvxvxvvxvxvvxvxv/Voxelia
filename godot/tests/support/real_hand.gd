@@ -55,6 +55,16 @@ func click_at(target: Control, spot: Vector2) -> void:
 		await send(event)
 
 
+## Uno scatto della rotella sopra [param target].
+func wheel(target: Control, down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_WHEEL_DOWN if down else MOUSE_BUTTON_WHEEL_UP
+	event.pressed = true
+	event.position = get_viewport().get_final_transform() * target.get_global_transform_with_canvas() * (target.size * 0.5)
+	event.global_position = event.position
+	await send(event)
+
+
 func send(event: InputEvent) -> void:
 	Input.parse_input_event(event)
 	Input.flush_buffered_events()

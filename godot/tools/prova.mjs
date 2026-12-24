@@ -32,7 +32,7 @@ async function importProject() {
 }
 
 // In quanti processi si divide un gruppo: le prove di scena aspettano tempi veri, quindi in fila durano troppo.
-const PARTS = { scenes: 4, unit: 2 };
+const PARTS = { scenes: 6, unit: 3 };
 
 // Un gruppo di prove GDScript (una cartella dentro tests/), o una sua parte.
 async function group(name, part = '') {

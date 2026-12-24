@@ -33,6 +33,17 @@ var root := Control.new()
 ## così premerli non li fa sparire sotto le dita.
 var wear_button: Button
 var lock_button: Button
+var drop_button: Button
+var destroy_button: Button
+## Chi mette a terra quello che si getta. Senza, il comando non c'è.
+var throw_down: Callable
+## Vero dopo il primo tocco su «Distruggi»: il secondo lo fa davvero.
+var is_destroying: bool = false:
+	set(value):
+		is_destroying = value
+		_name_actions()
+## Il posto di quello scelto nell'elenco: se sparisce, si passa al vicino.
+var _place: int = 0
 ## Dove va il focus quando resta senza posto: la casella dell'oggetto scelto o, se non si vede, la linguetta accesa.
 var _home: Control
 
@@ -104,6 +115,7 @@ func most_useful() -> GearItem:
 
 func choose(item: GearItem) -> void:
 	selected = item
+	is_destroying = false
 	_refresh_bag()
 
 
@@ -112,6 +124,7 @@ func set_filter(slot: StringName) -> void:
 	var list: Array[GearItem] = shown_items()
 	if selected not in list:
 		selected = list[0] if not list.is_empty() else null
+	is_destroying = false
 	_refresh_bag()
 
 
@@ -146,12 +159,35 @@ func toggle_lock() -> void:
 		hero.backpack.toggle_lock(selected)
 
 
+func drop_selected() -> void:
+	if selected != null and throw_down.is_valid():
+		throw_down.call(selected)
+
+
+## La prima volta chiede soltanto: quello che si distrugge non torna.
+func destroy_selected() -> void:
+	if selected == null:
+		return
+	if is_destroying:
+		hero.backpack.destroy(selected)
+	else:
+		is_destroying = true
+
+
 func _name_actions() -> void:
 	wear_button.visible = selected != null and not (is_worn(selected) and Backpack.is_basic(selected))
 	lock_button.visible = selected != null
+	var is_inside: bool = selected != null and not is_worn(selected)
+	drop_button.visible = is_inside and throw_down.is_valid() and not is_destroying
+	destroy_button.visible = is_inside
 	if selected != null:
 		wear_button.text = "Togli" if is_worn(selected) else "Equipaggia"
 		lock_button.text = "bag.unlock" if selected.locked else "bag.lock"
+		drop_button.disabled = selected.locked or selected.arena
+		destroy_button.disabled = selected.locked
+		var why: String = "bag.unlock_first" if selected.locked else ""
+		drop_button.tooltip_text = "bag.drop.arena" if selected.arena else (why if why else "bag.drop.help")
+		destroy_button.tooltip_text = why if why else "bag.destroy.help"
 
 
 ## Da chiamare dopo ogni cambio. Il focus resta sul comando che si sta usando; va sull'oggetto scelto [param cell] se si
@@ -165,6 +201,10 @@ func _keep_focus(cell: Control, tab: Control, cells: Array) -> void:
 
 
 func _on_backpack_changed() -> void:
+	is_destroying = false
+	if selected != null and not is_worn(selected) and selected not in hero.backpack.items:
+		var list: Array[GearItem] = shown_items()
+		selected = list[mini(_place, list.size() - 1)] if not list.is_empty() else null
 	_refresh_hud()
 	_refresh_bag()
 
@@ -251,6 +291,44 @@ static func pin(node: Control, point: Vector2) -> Control:
 static func place(node: Control, box: Rect2) -> void:
 	node.position = box.position
 	node.size = box.size
+
+
+## Quanto rimpicciolire una scritta perché, andando a capo, stia in [param box]: 1 se ci sta così com'è. Il nodo dev'essere già nell'albero.
+static func fitting(node: Label, box: Vector2, least: float = 0.5) -> float:
+	var font: Font = node.get_theme_font(&"font")
+	var high: int = node.get_theme_font_size(&"font_size")
+	var words: String = node.atr(node.text)
+	var longest: float = 0.0
+	for word: String in words.split(" "):
+		longest = maxf(longest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, high).x)
+	var ratio: float = 1.0
+	while ratio > least:
+		var room: Vector2 = box / ratio
+		var need: Vector2 = font.get_multiline_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, room.x, high)
+		var lines: int = roundi(need.y / font.get_height(high))
+		if longest <= room.x and need.y + (lines - 1) * node.get_theme_constant(&"line_spacing") <= room.y:
+			break
+		ratio -= 0.05
+	return maxf(ratio, least)
+
+
+## Mette una scritta in un riquadro: va a capo e, se non basta, si rimpicciolisce.
+static func fit(node: Label, box: Rect2) -> void:
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	node.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var ratio: float = fitting(node, box.size)
+	node.scale = Vector2.ONE * ratio
+	# Prima la larghezza: finché non la conosce, la scritta crede di aver bisogno di una riga per parola e non scende di altezza.
+	node.update_minimum_size()
+	node.size = Vector2(box.size.x / ratio, 0.0)
+	node.update_minimum_size()
+	place(node, Rect2(box.position, box.size / ratio))
+
+
+## Rimpicciolisce un gruppo di pezzi finché sta in [param room].
+static func squeeze(node: Control, room: Vector2) -> void:
+	var need: Vector2 = node.get_combined_minimum_size()
+	node.scale = Vector2.ONE * minf(1.0, minf(room.x / need.x, room.y / need.y))
 
 
 ## Un colore di testo diverso, senza toccare la misura (quella è del tema).

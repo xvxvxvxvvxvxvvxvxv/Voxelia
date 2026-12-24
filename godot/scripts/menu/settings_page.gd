@@ -4,6 +4,7 @@ extends MenuPage
 
 const LANGUAGE_NAMES: PackedStringArray = ["English", "Italiano"]
 const VISIONS: PackedStringArray = ["Normale", "settings.vision.protan", "settings.vision.deutan", "settings.vision.tritan"]
+const MUSICS: PackedStringArray = ["settings.music.new", "settings.music.original"]
 const QUALITIES: PackedStringArray = ["Bassa", "Media", "Alta"]
 
 var rows: Dictionary[StringName, OptionRow] = {}
@@ -18,6 +19,9 @@ func _init() -> void:
 	_choice(&"quality", "Qualità", QUALITIES, now.quality, func(i: int) -> void: now.quality = i as PlayerSettings.Quality)
 	_choice(&"fullscreen", "settings.fullscreen", ["settings.off", "settings.on"], int(now.fullscreen), func(i: int) -> void: now.fullscreen = i == 1)
 	_amount(&"shake", 0.0, 1.0, 0.2, WorkshopCraft.RED)
+	_choice(&"music_style", "settings.music_style", MUSICS, now.music_style, func(i: int) -> void: now.music_style = i as PlayerSettings.MusicStyle)
+	for key: StringName in PlayerSettings.VOLUMES:
+		_amount(key, 0.0, 1.0, 0.1, WorkshopCraft.BLUE)
 
 
 func _choice(key: StringName, text: String, options: PackedStringArray, current: int, apply: Callable, is_own_name: bool = false) -> void:

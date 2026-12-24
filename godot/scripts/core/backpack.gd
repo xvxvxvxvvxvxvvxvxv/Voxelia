@@ -116,6 +116,15 @@ func take_off(slot: StringName) -> bool:
 	return true
 
 
+## Lo elimina per sempre. Falso se è bloccato o non è nello zaino.
+func destroy(item: GearItem) -> bool:
+	if item.locked or not item in items:
+		return false
+	items.erase(item)
+	emit_changed()
+	return true
+
+
 ## Un oggetto bloccato non si vende, non si getta e non si distrugge per sbaglio.
 func toggle_lock(item: GearItem) -> void:
 	item.locked = not item.locked

@@ -40,6 +40,19 @@ func test_il_giuramento_mostra_il_filmato_e_poi_la_pagina() -> void:
 	assert_eq(int(saved().story.stage), 1)
 
 
+func test_dallo_zaino_si_getta_a_terra() -> void:
+	await start()
+	var item: GearItem = trip().outing.loot.gear(3)
+	trip().sheet.backpack.items.append(item)
+	trip().sheet.backpack.emit_changed()
+	trip().interface.toggle_bag()
+	trip().interface.choose(item)
+	await create_tween().tween_interval(0.6).finished
+	await hand.click((trip().interface as WorkshopInterface).drop_button)
+	assert_false(item in trip().sheet.backpack.items)
+	assert_true(trip().outing.of_kind(ZoneThing.DROP).any(func(drop: ZoneThing) -> bool: return drop.item == item), "è per terra")
+
+
 func test_due_pagine_si_leggono_una_dopo_l_altra() -> void:
 	await start()
 	journey.panel_opened.emit(Phrase.new("prima"), null, Phrase.new("uno"))

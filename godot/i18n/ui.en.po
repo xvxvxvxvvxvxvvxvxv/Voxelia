@@ -1160,3 +1160,69 @@ msgstr "Dry bunches and fresh bunches, tied with a red ribbon. Nobody signs them
 
 msgid "smith.changed"
 msgstr "Midnight has passed: the prices have changed."
+
+msgid "settings.music_style"
+msgstr "Soundtrack"
+
+msgid "settings.music_style.help"
+msgstr "The ones remade for this version, or the ones from the earlier game."
+
+msgid "settings.music.new"
+msgstr "New"
+
+msgid "settings.music.original"
+msgstr "Original"
+
+msgid "settings.master_volume"
+msgstr "Master volume"
+
+msgid "settings.master_volume.help"
+msgstr "Turns everything up or down together."
+
+msgid "settings.music_volume"
+msgstr "Music volume"
+
+msgid "settings.music_volume.help"
+msgstr "Music only."
+
+msgid "settings.effects_volume"
+msgstr "Effects volume"
+
+msgid "settings.effects_volume.help"
+msgstr "Hits, footsteps, spells, items."
+
+msgid "settings.ambience_volume"
+msgstr "Ambience volume"
+
+msgid "settings.ambience_volume.help"
+msgstr "Wind, birds, water, fire."
+
+msgid "settings.voices_volume"
+msgstr "Voices volume"
+
+msgid "settings.voices_volume.help"
+msgstr "The sounds made by enemies and people you meet."
+
+msgid "settings.interface_volume"
+msgstr "Interface volume"
+
+msgid "settings.interface_volume.help"
+msgstr "Buttons and windows."
+
+msgid "bag.drop"
+msgstr "Drop"
+
+msgid "bag.drop.help"
+msgstr "Leaves it on the ground for ten minutes."
+
+msgid "bag.drop.arena"
+msgstr "Arena items are bound: you can only destroy them"
+
+msgid "bag.destroy.help"
+msgstr "Destroys it for good"
+
+msgid "bag.destroy.sure"
+msgstr "Destroy?"
+
+msgid "bag.unlock_first"
+msgstr "Unlock the item first"

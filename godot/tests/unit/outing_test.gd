@@ -221,6 +221,9 @@ func test_quello_che_si_butta_resta_dieci_minuti() -> void:
 	item.locked = true
 	assert_false(outing.throw_away(item), "è bloccato")
 	item.locked = false
+	item.arena = true
+	assert_false(outing.throw_away(item), "è vinto nell'arena")
+	item.arena = false
 	assert_true(outing.throw_away(item) and bag.items.is_empty())
 	assert_eq(_count(&"dropped"), 1)
 	clock += 599.0

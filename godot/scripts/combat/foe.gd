@@ -159,9 +159,10 @@ func _act(battle: Battle, delta: float) -> void:
 		return
 	if away > reach * NEAR:
 		_chase(battle, hero, away, delta)
-	elif pause_rest <= 0.0:
+		return
+	facing = (hero - at).normalized() if away > 0.0 else facing
+	if pause_rest <= 0.0:
 		pause_rest = pause
-		facing = (hero - at).normalized() if away > 0.0 else facing
 		if is_ranged:
 			battle.shoot(self, facing * SHOT_SPEED, SHOT_LIFE, attack)
 		else:

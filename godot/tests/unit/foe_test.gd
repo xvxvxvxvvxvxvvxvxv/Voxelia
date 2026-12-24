@@ -269,3 +269,26 @@ func test_la_carica_non_parte_a_meta_di_un_colpo() -> void:
 			fail("carica e colpo insieme al passo %d" % i)
 			return
 	assert_true(arena.of(&"boss_move").any(func(event: BattleEvent) -> bool: return event.what == "charge"))
+
+
+## Chi è già a tiro non cammina: deve girarsi lo stesso, anche mentre aspetta di colpire.
+func test_a_tiro_guarda_l_eroe() -> void:
+	var arena := Arena.new()
+	var wolf: Foe = arena.foe("lupo", 0.9)
+	wolf.facing = Vector2.RIGHT
+	wolf.pause_rest = 5.0
+	arena.run(3)
+	assert_almost_eq(wolf.facing.x, -1.0, 0.01, "guarda verso l'eroe")
+	arena.hero.at = wolf.at + Vector2(0.0, 0.9)
+	arena.run(1)
+	assert_almost_eq(wolf.facing.y, 1.0, 0.01, "e lo segue se gli gira attorno")
+
+
+## Mentre prepara il colpo la direzione è decisa.
+func test_mentre_carica_non_si_gira() -> void:
+	var arena := Arena.new()
+	var goblin: Foe = arena.foe("goblin", 0.9)
+	assert_true(arena.until(&"windup") > 0)
+	arena.hero.at = goblin.at + Vector2(0.0, 0.9)
+	arena.run(2)
+	assert_almost_eq(goblin.facing.x, -1.0, 0.01)

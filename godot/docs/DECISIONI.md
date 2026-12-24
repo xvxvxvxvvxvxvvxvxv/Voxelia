@@ -100,3 +100,35 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Il lupo è disegnato mezzo metro indietro** rispetto al suo cerchio nelle regole: è lungo, e il muso entrava nell'eroe. Ha i suoi gesti per dolore e morte.
 - **La stessa parola non si ripete entro 0,7 s** (due parate insieme sono una parata).
 - **Nella visuale da dietro il mouse è catturato** e gira lo sguardo; nel diorama mira.
+### Una visita: premi, bauli, leve, resa
+- Outing è una visita sola: per cambiare zona se ne crea un'altra e si passa la stessa Memory, così non resta stato vecchio in giro.
+- Chi nasce entro 6 passi dall'arrivo in un dungeon passa nel posto più vicino da cui non vede l'eroe: l'originale misurava dal centro della stanza e lasciava uno sciamano accanto alla scala. Nessun nemico viene tolto.
+- In Foresta i nemici non nascono sopra le altre cose né entro 6 passi da dove compare l'eroe: nell'originale poteva succedere uscendo dalla Tana.
+- La terra smossa non dipende dai nemici sparsi a caso e una buca scavata tiene il suo posto: così i punti restano fermi tutto il giorno.
+- La terra smossa segue il giorno vero, come nell'originale; data e ora si passano da fuori per poterle provare.
+- Le grate aperte valgono per la sessione e per quella corsa, non si salvano: come nell'originale.
+- Un oggetto che cadrebbe in un muro passa nella casella libera accanto: altrimenti nessuno potrebbe raccoglierlo.
+- Il boss arreso diventa una cosa con cui parlare: chi chiude la domanda senza rispondere può riaprirla.
+- L'uscita dopo il boss chiede sempre conferma e si apre ad almeno 3 caselle, fuori dal bottino: un tasto premuto per sbaglio non fa perdere il frammento.
+- La caduta si racconta una volta con l'oro che costerà; oro e vita cambiano solo con wake(), così la scena può finire prima.
+- L'elemento di un'arma sta nel suo campo e non come emoji nel nome: le interfacce non usano emoji.
+- Le frasi su uscita e terra smossa sono riscritte con chiavi nuove: quelle dell'originale contenevano un'emoji o un tasto scritto a mano.
+- Le maledizioni stanno in curse.gd, con numeri presi dalla tabella MAL43: servono sia ai premi sia al pannello d'ingresso.
+### Aldoria viva: orologio, abitanti, negozi
+- Le caselle si prenotano: chi cammina occupa quella dove mette il piede, così due abitanti non si sovrappongono mai (nell'originale si attraversavano).
+- Al massimo una ricerca di strada per passo: nessun fotogramma ne paga dieci insieme al cambio di turno.
+- Gli abitanti a passeggio non si fermano davanti a porte e cancelli, sui posti degli altri, sugli arredi o sull'eroe: non devono dare intralcio.
+- La ronda esce e rientra dalla Caserma invece di comparire in piazza: nessuno appare o sparisce in mezzo alla strada.
+- Chi non ha una porta raggiungibile resta fuori anche di notte: meglio che sparire per strada.
+- Chi sta parlando finisce il discorso prima di rientrare: l'originale chiudeva il dialogo in faccia al giocatore.
+- I cancelli si aprono con la stessa velocità a ogni frequenza di fotogrammi: nell'originale dipendeva dal passo.
+- Il raggio per usare una cosa è 1,7 meno un centomillesimo: i Vector2 a 32 bit facevano passare la distanza di 1,70 esatta, che nell'originale non basta.
+- La Callable gear riceve anche i dadi: la vetrina di un giorno deve rinascere uguale dal suo seme.
+- I prezzi stanno in Market, separati da Shop: li usano anche fabbro e motel.
+- I pezzi in vetrina restano quelli del livello che si aveva al primo sguardo, e il livello si salva: ricaricando la partita la merce non cambia.
+- Se passa la mezzanotte col negozio aperto la vecchia offerta viene rifiutata con un avviso: nell'originale si comprava il pezzo nuovo nello stesso posto.
+- I pezzi dei set di Borin non sono mai chimere: nome e sagoma devono dire la stessa cosa.
+- I venduti usano le sigle dell'originale (st#giorno#ugo0): un solo elenco va bene per tutti i mercanti e per il salvataggio.
+- Il numero della stanza del motel dipende solo dal nome dell'eroe: l'originale ci aggiungeva l'identificativo di rete, che da soli è vuoto.
+- I segni della mappa sono dati divisi in quattro gruppi: i passaggi si rifanno di rado, chi si muove più spesso.
+- ZoneData.Entity tiene la voce grezza dei dati in source: ogni sistema ci legge i campi suoi senza allungare ZoneData.

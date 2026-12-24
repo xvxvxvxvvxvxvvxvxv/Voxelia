@@ -331,3 +331,42 @@ func test_ci_sta_tutto() -> void:
 			problems.append_array(crowded(one))
 			one.leave()
 	assert_empty(problems)
+
+
+# ---------------------------------------------------------------- passa la mezzanotte
+## Un minuto prima di un giorno in cui il prezzo di [param key] cambia.
+func _before_midnight(price: Callable) -> void:
+	for day: int in range(2, 30):
+		journey.clock.minutes = day * 1440.0 - 1.0
+		var today: int = price.call()
+		journey.clock.minutes = day * 1440.0
+		if price.call() != today:
+			journey.clock.minutes = day * 1440.0 - 1.0
+			return
+	fail("il prezzo non cambia mai")
+
+
+func _pass_midnight() -> void:
+	journey.clock.step(3.0)
+	await wait_frames(2)
+
+
+func test_a_mezzanotte_l_incudine_dice_il_prezzo_nuovo() -> void:
+	var sword: GearItem = journey.hero.backpack.worn[&"w"]
+	sword.base = 100
+	_before_midnight(func() -> int: return desk.services.upgrade_price(sword))
+	await _meet("borin")
+	await _pick(&"upgrade")
+	var anvil := stack.top() as ForgeWindow
+	await _pass_midnight()
+	var wanted: String = PriceMark.grouped(desk.services.upgrade_price(sword))
+	var shown: Array = anvil.card.find_children("*", "Label", true, false).map(func(one: Label) -> String: return one.text)
+	assert_true(wanted in shown, "%s non è in %s" % [wanted, shown])
+	assert_true(anvil._said.visible, "e lo dice")
+
+
+func test_a_mezzanotte_chi_affitta_dice_il_prezzo_nuovo() -> void:
+	_before_midnight(func() -> int: return desk.services.room_price())
+	var talking: TalkWindow = await _meet("portiere")
+	await _pass_midnight()
+	assert_eq(talking.conversation.option(&"motel").cost, desk.services.room_price())

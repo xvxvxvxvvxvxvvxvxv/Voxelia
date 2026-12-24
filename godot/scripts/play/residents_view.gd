@@ -67,6 +67,11 @@ func mark_of(who: Resident) -> StringName:
 	return _bodies[who].sign_name if _bodies.has(who) else StoryMarks.NONE
 
 
+## Il segno si toglie mentre si parla con quella persona: ha già tutta l'attenzione, e coprirebbe il viso.
+func is_mark_shown(who: Resident) -> bool:
+	return _bodies.has(who) and _bodies[who].sign_node != null and _bodies[who].sign_node.visible
+
+
 func has_torch(who: Resident) -> bool:
 	return _bodies.has(who) and _bodies[who].torch != null
 
@@ -132,6 +137,8 @@ func _make(who: Resident) -> Body:
 		body.torch.light_energy = ArtDirection.lit(light[3] as float)
 		body.torch.omni_range = light[1] as float
 		body.torch.omni_attenuation = 1.4
+		# Come le lampade: il riflesso pieno nella fontana è una macchia bianca.
+		body.torch.light_specular = LampPool.SHINE
 		var hand: Node3D = body.figure.part(FigurePose.Part.HELD_LEFT)
 		body.torch.position = (light[0] as Vector3) - (model.pivots[&"wl"] as Vector3) if hand != null else light[0] as Vector3
 		(hand if hand != null else body.figure as Node3D).add_child(body.torch)
@@ -175,7 +182,9 @@ func _show(body: Body, delta: float, hero_at: Vector2) -> void:
 		body.figure.play(&"talk", 1.1, 2.2)
 	if body.torch != null:
 		body.torch.light_energy = ArtDirection.lit(1.4) * (1.0 + 0.10 * sin(_time * 11.0 + who.home.x) + 0.06 * sin(_time * 23.0))
+	body.figure.close_eyes(who.is_asleep)
 	if body.sign_node != null:
+		body.sign_node.visible = not who.is_talking
 		body.sign_node.position = place + Vector3.UP * (body.figure.height() + 0.16 + 0.05 * sin(_time * 2.6))
 		body.sign_node.rotation.y = 0.45 * sin(_time * 1.3)
 

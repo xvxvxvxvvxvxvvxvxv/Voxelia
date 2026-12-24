@@ -18,6 +18,12 @@ func _ready() -> void:
 	add_child(game)
 	while game.is_travelling:
 		await get_tree().process_frame
+	if line.has("figura"):
+		game.trip.watcher.step(1.0, game.trip.battle.hero.at)
+		if game.trip.watcher.is_here():
+			game.trip.battle.hero.at = game.trip.watcher.at + (game.trip.battle.hero.at - game.trip.watcher.at).normalized() * 4.4
+		for i: int in 90:
+			await get_tree().process_frame
 	if line.has("parla"):
 		await _meet(line.text("parla"))
 	remove_from_group(PhotoMode.BUSY_GROUP)
@@ -27,8 +33,10 @@ func _ready() -> void:
 func _meet(id: String) -> void:
 	for thing: ZoneThing in game.trip.outing.things:
 		if thing.id == id or thing.to == id:
-			game.trip.battle.hero.at = Vector2(game.trip.battle.grid.free_near(Vector2i(thing.at))) + Vector2(0.5, 0.5)
-			await get_tree().process_frame
+			var front: Vector2 = thing.at + (Vector2(1.2, 1.2) if thing.kind == ZoneThing.NPC else Vector2.ZERO)
+			game.trip.battle.hero.at = ZoneThing.middle(game.trip.battle.grid.free_near(Vector2i(front)))
+			for i: int in 20:
+				await get_tree().process_frame
 			game.trip.outing.interact(thing)
 			break
 	for i: int in 60:

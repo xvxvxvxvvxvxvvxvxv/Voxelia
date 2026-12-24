@@ -166,6 +166,8 @@ func aim_at(direction: Vector2) -> void:
 func press_attack() -> void:
 	if is_down or dash != null:
 		return
+	if blow == null and _is_tired():
+		return
 	_is_held = true
 	if blow != null:
 		if not has_queued():
@@ -220,7 +222,7 @@ func drink() -> void:
 
 func heal(amount: int) -> void:
 	var before: int = _sheet.life
-	_sheet.life = mini(_sheet.life_max(), _sheet.life + amount)
+	_sheet.life = maxi(before, mini(_sheet.life_max(), before + amount))
 	if _sheet.life > before:
 		_battle.say(&"healed", at).amount = amount
 
@@ -398,12 +400,28 @@ func spend(amount: float) -> void:
 
 
 func _is_tired() -> bool:
-	if is_breathless and _sheet.stamina >= _sheet.stamina_max() * BREATH_BACK:
+	if _has_breath():
 		is_breathless = false
-	if not is_breathless and _sheet.stamina > 0.0:
 		return false
 	_battle.say(&"tired", at)
 	return true
+
+
+func _has_breath() -> bool:
+	return _sheet.stamina > 0.0 and (not is_breathless or _sheet.stamina >= _sheet.stamina_max() * BREATH_BACK)
+
+
+## L'eroe cade: quello che stava per colpire non colpisce più.
+func collapse() -> void:
+	is_down = true
+	_drop_blow()
+	late.clear()
+	bolts.clear()
+	dash = null
+	charging_since = -1.0
+	charge = 0.0
+	_is_held = false
+	_wants_dodge = false
 
 
 # --- a ogni passo
@@ -453,6 +471,9 @@ func _slide_dash(delta: float) -> void:
 	at = _battle.grid.slide(at, dash.direction * dash.speed * delta)
 	if dash.factor > 0.0:
 		for foe: Foe in _battle.foes.duplicate():
+			# Un nemico che scoppia può far cadere l'eroe a metà dello scatto.
+			if dash == null:
+				return
 			if foe in dash.struck or foe.at.distance_to(at) >= 1.4:
 				continue
 			dash.struck.append(foe)
@@ -460,13 +481,14 @@ func _slide_dash(delta: float) -> void:
 				_battle.freeze(0.05, dash.direction, true)
 			var roll: CombatRules.Roll = _roll(dash.factor)
 			var dealt: int = _battle.hurt_foe(foe, roll.damage, roll.is_critical, true, &"", dash.direction)
-			if not foe in _battle.foes:
+			if dash == null or not foe in _battle.foes:
 				continue
 			if not foe.is_boss:
 				foe.shove(dash.direction * (0.5 + (dash.heavy.blow.push if dash.heavy != null else 0.0)), _battle.frame)
 			if dash.heavy != null:
-				_leave_marks(foe, dash.heavy.blow, roll.damage, dealt)
-	if dash.left <= 0.0:
+				# Lo stato passa con un colpo da zero, come nell'originale: il sangue vale 1 a battito.
+				_leave_marks(foe, dash.heavy.blow, 0, dealt)
+	if dash != null and dash.left <= 0.0:
 		dash = null
 
 
@@ -626,7 +648,7 @@ func _leave_marks(foe: Foe, move: WeaponMoves.Blow, rolled: int, dealt: int) -> 
 func _advance_charge() -> void:
 	var now: float = _battle.now()
 	var held: float = now - _pressed_at
-	if not is_charging() and _is_held and held > CHARGE_AFTER + 1e-9 and held < 2.0 and dash == null and heavy_rest <= 0.0 and not is_down:
+	if not is_charging() and _is_held and held > CHARGE_AFTER + 1e-9 and held < 2.0 and dash == null and heavy_rest <= 0.0 and not is_down and _has_breath():
 		charging_since = now
 		charge = 0.0
 		_queued_at = -1.0

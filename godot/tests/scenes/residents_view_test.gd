@@ -56,6 +56,48 @@ func test_il_segno_dice_chi_ti_cerca() -> void:
 	assert_eq(view.mark_of(king), StoryMarks.of(journey, "re"))
 
 
+func test_mentre_si_parla_il_segno_non_copre_il_viso() -> void:
+	journey = Journey.new()
+	people = Population.new(ZoneData.from_file("in_castle"), journey.clock, SeededRandom.new(3))
+	view = ResidentsView.new(people, journey)
+	add_child(view)
+	_run(0.5, Vector2(5.0, 5.0))
+	var king: Resident = people.find(&"re")
+	assert_true(view.is_mark_shown(king))
+	people.talk_to(king)
+	_run(0.1, Vector2(5.0, 5.0))
+	assert_false(view.is_mark_shown(king))
+	people.let_go(king)
+	_run(0.1, Vector2(5.0, 5.0))
+	assert_true(view.is_mark_shown(king))
+
+
+func test_la_torcia_non_fa_un_faro_nell_acqua() -> void:
+	_town(23.0)
+	_run(1.0, Vector2(35.5, 43.5))
+	var guard: Resident = people.find(&"ronda")
+	var torch := view.body_of(guard).find_children("*", "OmniLight3D", true, false)[0] as OmniLight3D
+	assert_true(torch.light_specular <= 0.1, str(torch.light_specular))
+
+
+func test_chi_dorme_ha_gli_occhi_chiusi_e_li_riapre() -> void:
+	_town(10.0)
+	_run(0.2, Vector2(35.5, 43.5))
+	var who: Resident = people.present.filter(func(one: Resident) -> bool: return not one.is_animal and _head(one) != null and ClosedEyes.of(_head(one)) != _head(one))[0]
+	var open_head: Mesh = _head(who)
+	who.is_asleep = true
+	view.show_all(0.05, Vector2(35.5, 43.5))
+	assert_true(_head(who) == ClosedEyes.of(open_head as ArrayMesh), "dorme a occhi aperti")
+	who.is_asleep = false
+	view.show_all(0.05, Vector2(35.5, 43.5))
+	assert_true(_head(who) == open_head, "non li riapre")
+
+
+func _head(who: Resident) -> ArrayMesh:
+	var part := view.body_of(who).part(FigurePose.Part.HEAD) as MeshInstance3D
+	return part.mesh as ArrayMesh if part != null else null
+
+
 func test_ognuno_fa_il_suo_mestiere_e_smette_per_parlare() -> void:
 	journey = Journey.new()
 	people = Population.new(ZoneData.from_file("in_smith"), journey.clock, SeededRandom.new(3))

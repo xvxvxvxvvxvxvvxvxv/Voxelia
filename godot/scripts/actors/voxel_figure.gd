@@ -45,6 +45,8 @@ var _is_held: bool = false
 var _fade: float = 0.0
 var _fade_length: float = 1.0
 var _fade_parts: int = 0
+## La testa com'è di solito, finché gli occhi sono chiusi.
+var _open_head: Mesh
 
 
 func _init(model: VoxelModel, random_seed: int = 0) -> void:
@@ -82,6 +84,20 @@ func has_part(part: FigurePose.Part) -> bool:
 ## La mesh di una parte, o niente se il modello non ce l'ha.
 func part(which: FigurePose.Part) -> Node3D:
 	return _nodes[which]
+
+
+## Chiude gli occhi o li riapre. Chi non li ha, o porta l'elmo, resta com'è.
+func close_eyes(closed: bool) -> void:
+	var head := part(FigurePose.Part.HEAD) as MeshInstance3D
+	if head == null or closed == (_open_head != null) or not head.mesh is ArrayMesh:
+		return
+	if closed:
+		_open_head = head.mesh
+		head.mesh = ClosedEyes.of(head.mesh as ArrayMesh)
+	else:
+		head.mesh = _open_head
+		_open_head = null
+	_paint(head)
 
 
 ## Un lampo di colore su tutto il corpo: bianco per chi viene colpito. L'alfa è la forza.

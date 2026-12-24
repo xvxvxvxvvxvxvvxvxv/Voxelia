@@ -4,6 +4,8 @@ extends Resource
 
 enum Order { NEWEST, RARITY, POWER, VALUE, KIND }
 
+const BASIC_POWER: int = 3
+
 @export var capacity: int = 24
 ## In ordine di arrivo: l'ultimo è il più recente.
 @export var items: Array[GearItem] = []
@@ -88,12 +90,27 @@ func wear_best() -> int:
 	return count
 
 
-## Falso se non c'è posto nello zaino, o se non si indossa niente lì.
+## Il pugnale con cui si comincia: vale niente, e senza un'arma si torna a lui.
+static func basic_weapon() -> GearItem:
+	var dagger := GearItem.new()
+	dagger.name = "Pugnale"
+	dagger.type = &"dag"
+	dagger.base = BASIC_POWER
+	return dagger
+
+
+static func is_basic(item: GearItem) -> bool:
+	return item.slot == GearItem.WEAPON and item.name == "Pugnale" and item.price == 0 and item.upgrade == 0 and item.mastery == 0 and item.base <= BASIC_POWER
+
+
+## Falso se non c'è posto nello zaino, se non si indossa niente lì, o se è il pugnale di base. Chi toglie un'altra arma lo impugna.
 func take_off(slot: StringName) -> bool:
 	var item: GearItem = worn.get(slot)
-	if item == null or is_full():
+	if item == null or is_full() or is_basic(item):
 		return false
 	worn.erase(slot)
+	if slot == GearItem.WEAPON:
+		worn[slot] = basic_weapon()
 	items.append(item)
 	emit_changed()
 	return true

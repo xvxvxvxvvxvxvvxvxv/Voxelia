@@ -269,3 +269,18 @@ func test_ci_sta_tutto() -> void:
 						problems.append(where + ": " + cut)
 			window.leave()
 	assert_empty(problems)
+
+
+## La domanda «che pezzo vuoi?» resta aperta oltre la mezzanotte: non si paga un prezzo che non si è visto.
+func test_a_mezzanotte_la_forgia_non_cambia_prezzo_di_nascosto() -> void:
+	await _visit(Shop.BORIN)
+	journey.hero.gold = 100000
+	await _reach(Shop.FORGE)
+	await confirm()
+	assert_true(stack.top() is AskWindow)
+	journey.clock.step(1000.0)
+	await wait_frames(2)
+	await confirm()
+	assert_eq(stack.top(), window as GameWindow)
+	assert_eq([journey.hero.gold, journey.hero.backpack.items.size()], [100000, 0])
+	assert_eq(window._said.text, tr(Shop.CHANGED))

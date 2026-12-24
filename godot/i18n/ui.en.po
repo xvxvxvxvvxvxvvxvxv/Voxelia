@@ -1145,3 +1145,18 @@ msgstr "Enter cursed"
 
 msgid "loading.work.world"
 msgstr "Opening Aldoria"
+
+msgid "town.poster.title"
+msgstr "Poster: WANTED"
+
+msgid "town.poster.text"
+msgstr "WANTED · MALAKAR, called the Lich King. He betrayed his brother, the King. He broke the Voxel Crown out of greed and set Old Aldoria on fire. Anyone who sees him must warn the Guard. By order of His Majesty Aldric."
+
+msgid "town.flowers.title"
+msgstr "Flowers by the wall"
+
+msgid "town.flowers.text"
+msgstr "Dry bunches and fresh bunches, tied with a red ribbon. Nobody signs them. A guard throws them away every morning, and every evening someone puts them back. Behind the wall lies Old Aldoria."
+
+msgid "smith.changed"
+msgstr "Midnight has passed: the prices have changed."

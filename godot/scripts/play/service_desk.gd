@@ -28,6 +28,8 @@ var services: Services
 var teaches: bool = false
 var _shops: Dictionary[StringName, Shop] = {}
 var _dice: SeededRandom
+## La conversazione in corso, se c'è: un riferimento debole.
+var _talking: WeakRef = weakref(null)
 
 
 func _init(whose: Journey, windows: WindowStack, dice: SeededRandom) -> void:
@@ -38,12 +40,20 @@ func _init(whose: Journey, windows: WindowStack, dice: SeededRandom) -> void:
 	services = Services.new(market, dice, journey)
 	_follow_story()
 	journey.milestone.connect(_follow_story)
+	journey.clock.day_began.connect(_on_day_began)
 
 
 ## I prezzi seguono la storia e la scelta fatta con il Re.
 func _follow_story() -> void:
 	market.stage = journey.story.stage
 	market.path = journey.deeds.path()
+
+
+## A mezzanotte i prezzi cambiano anche per chi sta parlando.
+func _on_day_began(_day: int) -> void:
+	var conversation := _talking.get_ref() as Conversation
+	if conversation != null:
+		conversation.refresh()
 
 
 ## Il negozio di qualcuno, con la vetrina di oggi com'era l'ultima volta che si è vista.
@@ -67,6 +77,7 @@ func attend(conversation: Conversation) -> void:
 	conversation.clerk = _prepare.bind(conversation.npc_id)
 	# Un riferimento debole: la conversazione non deve tenere viva se stessa.
 	conversation.service_wanted.connect(_on_service_wanted.bind(weakref(conversation)))
+	_talking = weakref(conversation)
 	conversation.refresh()
 
 

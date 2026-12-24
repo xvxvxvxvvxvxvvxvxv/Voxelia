@@ -128,10 +128,7 @@ func sleep() -> void:
 	_air.ambient_light_energy *= 0.7
 	if figure != null:
 		figure.gaze = figure.position + Vector3(0.6, 0.6, 2.0)
-		var head := figure.part(FigurePose.Part.HEAD) as MeshInstance3D
-		if head != null and head.mesh is ArrayMesh:
-			head.mesh = ClosedEyes.of(head.mesh as ArrayMesh)
-			VoxelFigure._paint(head)
+		figure.close_eyes(true)
 
 
 func _process(delta: float) -> void:

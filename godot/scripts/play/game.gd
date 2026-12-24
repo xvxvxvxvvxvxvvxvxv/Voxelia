@@ -20,6 +20,11 @@ const PROMPTS: Dictionary[StringName, String] = {
 	ZoneThing.NPC: "notice.talk_to", ZoneThing.CHEST: "notice.open_chest", ZoneThing.DROP: "notice.pick_up", ZoneThing.LEVER: "notice.pull_lever",
 	ZoneThing.LORE: "notice.read_page", ZoneThing.SHARD: "notice.take_shard", ZoneThing.HERB: "notice.pick_up", ZoneThing.DIG: "notice.dig",
 	ZoneThing.FATE: "notice.decide_fate", ZoneThing.SECRET: "notice.look_closer", ZoneThing.BED: "Dormi", ZoneThing.STASH: "notice.open_stash",
+	ZoneThing.NOTICE: "notice.look_closer",
+}
+## I fogli e i fiori che si leggono per strada: titolo e testo.
+const NOTICES: Dictionary[String, Array] = {
+	"manifesto": ["town.poster.title", "town.poster.text", &"story"], "fiori": ["town.flowers.title", "town.flowers.text", &"grave"],
 }
 ## I fatti che racconta già la [Journey], con le sue parole.
 const TOLD_BY_JOURNEY: Array[StringName] = [&"lore", &"shard", &"spared", &"finished", &"cleared", &"hero_fell"]
@@ -284,6 +289,9 @@ func _use(thing: ZoneThing) -> void:
 			_sleep()
 		ZoneThing.STASH:
 			desk.open_stash()
+		ZoneThing.NOTICE when NOTICES.has(thing.id):
+			var sheet: Array = NOTICES[thing.id]
+			trip.windows.open(PageWindow.new(sheet[0] as String, sheet[1] as String, sheet[2] as StringName))
 		_:
 			notices.tell(tr("game.not_built"))
 
@@ -293,6 +301,8 @@ func _talk(thing: ZoneThing) -> void:
 	if who == null or trip.windows.is_open():
 		return
 	_talking_to = who
+	if who.at.distance_to(trip.battle.hero.at) > 0.1:
+		trip.battle.hero.facing = trip.battle.hero.at.direction_to(who.at)
 	trip.people.talk_to(who)
 	trip.director.is_held = true
 	Audio.set_ducked(true)

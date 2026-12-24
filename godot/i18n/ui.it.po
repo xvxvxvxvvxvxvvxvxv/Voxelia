@@ -1145,3 +1145,18 @@ msgstr "Entra maledetto"
 
 msgid "loading.work.world"
 msgstr "Si apre Aldoria"
+
+msgid "town.poster.title"
+msgstr "Manifesto: RICERCATO"
+
+msgid "town.poster.text"
+msgstr "RICERCATO · MALAKAR, detto il Re Lich. Ha tradito il fratello, il Re. Ha spezzato la Corona di Voxel per avidità e ha dato fuoco ad Aldoria Vecchia. Chi lo vede avvisi la Guardia. Per ordine di Sua Maestà Aldric."
+
+msgid "town.flowers.title"
+msgstr "Fiori al muro"
+
+msgid "town.flowers.text"
+msgstr "Mazzi secchi e mazzi freschi, legati con un nastro rosso. Nessuno li firma. Una guardia li butta via ogni mattina, e ogni sera qualcuno li rimette. Dietro il muro c'è Aldoria Vecchia."
+
+msgid "smith.changed"
+msgstr "È passata la mezzanotte: i prezzi sono cambiati."

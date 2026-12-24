@@ -147,7 +147,7 @@ func toggle_lock() -> void:
 
 
 func _name_actions() -> void:
-	wear_button.visible = selected != null
+	wear_button.visible = selected != null and not (is_worn(selected) and Backpack.is_basic(selected))
 	lock_button.visible = selected != null
 	if selected != null:
 		wear_button.text = "Togli" if is_worn(selected) else "Equipaggia"

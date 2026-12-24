@@ -38,6 +38,15 @@ var day: int:
 		return floori(clock_minutes / DAY) + 1
 
 
+func _init() -> void:
+	# Cambiando quello che si indossa la vita non resta mai sopra il massimo.
+	backpack.changed.connect(_fit_life)
+
+
+func _fit_life() -> void:
+	life = mini(life, life_max())
+
+
 ## L'eroe di una partita nuova: un pugnale comune e nient'altro.
 static func newborn() -> HeroSheet:
 	var hero := HeroSheet.new()
@@ -46,11 +55,7 @@ static func newborn() -> HeroSheet:
 
 
 func wear_starting_gear() -> void:
-	var dagger := GearItem.new()
-	dagger.name = "Pugnale"
-	dagger.type = &"dag"
-	dagger.base = 3
-	backpack.worn[GearItem.WEAPON] = dagger
+	backpack.worn[GearItem.WEAPON] = Backpack.basic_weapon()
 
 
 static func sample() -> HeroSheet:

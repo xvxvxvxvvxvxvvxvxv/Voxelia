@@ -102,6 +102,25 @@ export function bundle() {
   return { grid: g, options: BOTTOM };
 }
 
+// Chi guarda da lontano: un mantello scuro fino a terra e un cappuccio senza volto. È una sagoma, non una persona: niente gambe né mani.
+export function hooded() {
+  const g = new Grid([-14, 0, -14], [14, 44, 16]), cloak = tones('#4b3a4e', M.cloth), edge = tones('#705468', M.cloth), wax = tones('#b02a2a', M.paint), empty = ink('#0b080a', M.earth);
+  const ring = (y, rx, rz, cz, fill) => { for (let z = -13; z < 15; z++) for (let x = -13; x < 13; x++) if (((x + .5) / rx) ** 2 + ((z + .5 - cz) / rz) ** 2 <= 1) g.put(x, y, z, fill) };
+  // Le pieghe scendono dritte: dodici teli, uno chiaro e uno scuro.
+  const fold = (x, z, n = 12) => Math.floor((Math.atan2(z + .5, x + .5) / Math.PI + 1) * n / 2) & 1 ? .86 : 1.04;
+  for (let y = 0; y < 21; y++) { const k = y / 20; ring(y, 9.6 - 3 * k, 8.4 - 2.8 * k, 0, (x, Y, z) => y === 0 && hash(x >> 1, 0, z >> 1, 4) < .3 ? 0 : y < 2 ? edge(.72) : cloak(fold(x, z) - .08 * (1 - k))) }
+  // Una mantellina sulle spalle, con l'orlo più chiaro: da dietro è lei che dice «una persona».
+  for (let y = 13; y < 22; y++) { const k = Math.max(0, y - 17) / 4; ring(y, 10.4 - 4 * k * k, 7.6 - 2 * k * k, 0, (x, Y, z) => y === 13 ? edge(1.04) : cloak(fold(x, z, 8) + .14)) }
+  // Il cappuccio: stretto sul collo, tondo, con una punta bassa che ricade dietro.
+  for (let y = 21; y < 36; y++) { const k = (y - 28) / 8, r = 7.6 * Math.sqrt(Math.max(.05, 1 - k * k)); ring(y, y < 25 ? Math.max(r, 6.4) : r, y < 25 ? Math.max(r, 6.4) : r, .6, (x, Y, z) => cloak((Math.abs(x + .5) < 1.2 ? .94 : 1.16) - .02 * (36 - y) / 3)) }
+  for (let k = 0; k < 6; k++) g.box([-3 + (k >> 1), 34 - k * 2, -6 - (k >> 1)], [3 - (k >> 1), 36 - k * 2, -3], cloak(1.1));
+  for (let y = 23; y < 33; y++) { const w = y < 25 || y > 31 ? 3 : 4; g.box([-w, y, 4], [w, y + 1, 14], 0); g.box([-w, y, 3], [w, y + 1, 4], empty); for (const x of [-w - 1, w]) g.box([x, y, 5], [x + 1, y + 1, 9], edge(1.2)) }
+  g.box([-3, 33, 5], [3, 34, 9], edge(1.28));
+  // Un fermaglio di cera rossa: l'occhio del culto, chiuso.
+  g.box([-2, 20, 5], [2, 22, 8], wax(1)); g.box([-1, 20, 8], [1, 21, 9], wax(.6));
+  return { grid: g.trimmed(), options: BOTTOM };
+}
+
 // I segni sopra la testa di chi ha qualcosa per l'eroe: ritagliati nel legno e dipinti. Diversi per forma, non solo per colore.
 const SIGNS = {
   novita: ['#c23b2c', ['.###.', '.###.', '.###.', '.###.', '..#..', '.....', '..#..', '..#..']],

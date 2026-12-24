@@ -388,7 +388,12 @@ func _ask_forge(offer: Shop.Offer) -> void:
 			return
 		for one: Shop.Offer in shop.offers():
 			if one.kind == Shop.FORGE and one.rarity == offer.rarity and one.slot == GearItem.SLOTS[index]:
-				_buy(one)
+				if one.stamp != offer.stamp or one.price != offer.price:
+					# È passata la mezzanotte mentre si sceglieva: il prezzo che si è letto non c'è più.
+					say(tr(Shop.CHANGED), true)
+					_refresh()
+				else:
+					_buy(one)
 				return)
 	stack.open(question)
 

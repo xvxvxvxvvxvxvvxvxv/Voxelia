@@ -98,3 +98,24 @@ func test_l_arazzo_prima_e_un_segreto_e_poi_un_passaggio() -> void:
 	await take_way("cas_passaggio")
 	await settle()
 	assert_eq(trip().zone, "cas_passaggio")
+
+
+func test_i_manifesti_e_i_fiori_si_leggono() -> void:
+	await start()
+	for id: String in ["manifesto", "fiori"]:
+		var sheet: ZoneThing = trip().outing.of_kind(ZoneThing.NOTICE).filter(func(thing: ZoneThing) -> bool: return thing.id == id)[0]
+		await stand_by(sheet)
+		await hand.key(KEY_R)
+		await wait_frames(2)
+		assert_true(top() is PageWindow, "«%s» non si legge" % id)
+		top().leave()
+		await wait_frames(3)
+
+
+func test_la_figura_incappucciata_e_nella_partita() -> void:
+	reach(1)
+	journey.clock.minutes = 18.0 * 60.0
+	await start()
+	assert_true(await until(func() -> bool: return trip().watcher.is_here(), "non compare"))
+	trip().battle.hero.at = trip().watcher.at + Vector2(1.0, 0.0)
+	assert_true(await until(func() -> bool: return "cu1" in journey.story.figures, "non sparisce"))

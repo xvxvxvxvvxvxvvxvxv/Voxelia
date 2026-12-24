@@ -120,3 +120,34 @@ func _named(wanted: String) -> GearItem:
 
 func _names(items: Array[GearItem]) -> Array:
 	return items.map(func(item: GearItem) -> String: return item.name)
+
+
+## Come il recalc() dell'originale: chi toglie un pezzo che dà vita non si tiene i punti in più.
+func test_la_vita_non_resta_sopra_il_massimo() -> void:
+	var fresh: HeroSheet = HeroSheet.newborn()
+	var helmet := GearItem.new()
+	helmet.slot = GearItem.HELMET
+	helmet.name = "Elmo"
+	helmet.life = 40
+	fresh.backpack.wear(helmet)
+	fresh.life = fresh.life_max()
+	assert_eq(fresh.life, 115)
+	fresh.backpack.take_off(GearItem.HELMET)
+	assert_eq([fresh.life, fresh.life_max()], [75, 75])
+
+
+## Regola della 7.10 dell'originale: chi toglie un'arma resta con il pugnale di base, e quello non si toglie.
+func test_senza_arma_non_si_resta() -> void:
+	var fresh: HeroSheet = HeroSheet.newborn()
+	assert_false(fresh.backpack.take_off(GearItem.WEAPON), "il pugnale di base non si toglie")
+	assert_eq(fresh.backpack.items.size(), 0)
+	var sword := GearItem.new()
+	sword.slot = GearItem.WEAPON
+	sword.name = "Spada"
+	sword.base = 9
+	fresh.backpack.wear(sword)
+	fresh.backpack.items.clear()
+	assert_true(fresh.backpack.take_off(GearItem.WEAPON))
+	assert_true(Backpack.is_basic(fresh.backpack.worn[GearItem.WEAPON]))
+	assert_eq(fresh.backpack.items, [sword] as Array[GearItem])
+	assert_eq(HeroSheet.from_data(fresh.to_data()).backpack.items.size(), 1, "ricaricando non nascono pugnali")

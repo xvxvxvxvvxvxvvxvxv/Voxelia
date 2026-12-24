@@ -38,6 +38,17 @@ func _stock_up() -> void:
 		for i: int in Services.UPGRADES:
 			tray.add_child(WorkshopCraft.block(Vector3(CUBE + 0.1, 0.04, CUBE + 0.1), _spot(slot, i), WorkshopCraft.painted(Color("6b4a2e")), 0.01))
 	_set_table()
+	journey.clock.day_began.connect(_on_day_began)
+
+
+func _on_leave() -> void:
+	journey.clock.day_began.disconnect(_on_day_began)
+
+
+## A mezzanotte cambia il prezzo: la scheda si rilegge e lo si dice.
+func _on_day_began(_day: int) -> void:
+	say(tr("smith.changed"))
+	_refresh()
 
 
 ## Sul banco, sopra il vassoio: il martello con i lingotti e i cubetti pronti da mettere.

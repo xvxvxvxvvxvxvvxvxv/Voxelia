@@ -1,10 +1,15 @@
 class_name ThingsSheet
 extends Node3D
 ## Il foglio delle cose che si muovono: davanti com'erano, dietro dopo averle usate. Serve a guardare forzieri, leve, grate, oggetti a terra.
+## Con «--modello=cose/pagina» si guarda da vicino un modello solo, da tre lati, accanto a un eroe.
 
 
 func _ready() -> void:
 	WorkshopDirection.paint_voxels(true)
+	($Sun as Node3D).rotation_degrees = Vector3(-42.0, 32.0, 0.0)
+	if CommandLine.of_game().has("modello"):
+		_show_one(VoxelModel.named(CommandLine.of_game().text("modello")))
+		return
 	var row: Array[ZoneThing] = []
 	for is_rich: bool in [false, true]:
 		var chest := ZoneThing.new(ZoneThing.CHEST, Vector2.ZERO)
@@ -35,10 +40,24 @@ func _ready() -> void:
 			for frame: int in 120:
 				view.show_thing(1.0 / 60.0, 0.0, thing.at)
 			thing.is_open = false
-	($Sun as Node3D).rotation_degrees = Vector3(-42.0, 32.0, 0.0)
 	var camera: Camera3D = $Camera
 	camera.position = Vector3(0.0, 9.0, 12.0) * 1.25
 	camera.look_at(Vector3(0.0, 0.5, -1.6))
+
+
+func _show_one(model: VoxelModel) -> void:
+	var wide: float = maxf(1.0, model.height)
+	for i: int in 3:
+		var body: Node3D = model.build()
+		body.position.x = (i - 1.5) * wide
+		body.rotation.y = [0.0, 0.9, PI][i]
+		add_child(body)
+	var hero := VoxelFigure.new(VoxelModel.named("personaggi/eroe"))
+	hero.position.x = 1.5 * wide
+	add_child(hero)
+	var camera: Camera3D = $Camera
+	camera.position = Vector3(0.0, 4.6, 7.0) * wide
+	camera.look_at(Vector3(0.0, 0.75 * wide, 0.0))
 
 
 static func _drop(slot: StringName, type: StringName, rarity: int) -> ZoneThing:

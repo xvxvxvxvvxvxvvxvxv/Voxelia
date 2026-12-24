@@ -7,6 +7,8 @@ const FADE: float = 2.2
 ## Ogni quanto si sceglie di nuovo.
 const LOOK_AGAIN: float = 0.2
 const SHADOW_FADE: float = 1.6
+## Nell'acqua il riflesso pieno di una lampada è una macchia bianca.
+const SHINE: float = 0.08
 
 
 class Slot extends RefCounted:
@@ -36,8 +38,7 @@ func _init(lights: Array[Array], count: int, energy: float, reach: float = 1.0, 
 		var slot := Slot.new()
 		slot.lamp.omni_attenuation = 1.4
 		slot.lamp.light_size = 0.12
-		# Nell'acqua il riflesso pieno di una lampada è una macchia bianca.
-		slot.lamp.light_specular = 0.08
+		slot.lamp.light_specular = SHINE
 		slot.lamp.visible = false
 		_slots.append(slot)
 		add_child(slot.lamp)

@@ -430,3 +430,49 @@ func test_41_fermo_immagine() -> void:
 		var slows: Array[BattleEvent] = arena.of(&"slow")
 		got.append([slows[0].scale, slows[0].seconds] if not slows.is_empty() else [1.0, 0.0])
 	_same(41, got)
+
+
+func test_una_cura_non_toglie_vita() -> void:
+	var arena := Arena.new()
+	arena.sheet.life = arena.sheet.life_max() + 30
+	arena.hero.heal(1)
+	assert_eq(arena.sheet.life, arena.sheet.life_max() + 30)
+
+
+## combattimento.md §4: senza fiato non ci sono né colpi né caricati, e intanto il fiato torna.
+func test_senza_fiato_tenere_premuto_non_carica() -> void:
+	var arena := Arena.new()
+	arena.hero.spend(1000.0)
+	arena.hero.press_attack()
+	arena.run(300)
+	assert_eq([arena.count(&"charge_start"), arena.count(&"tired")], [0, 1])
+	assert_true(arena.sheet.stamina > 50.0, "la stamina è tornata: %.0f" % arena.sheet.stamina)
+	arena.hero.release_attack()
+	assert_eq(arena.count(&"heavy"), 0)
+
+
+func test_chi_cade_smette_di_colpire() -> void:
+	for weapon: StringName in [&"swd", &"ham", &"bow", &"stf"]:
+		var arena := Arena.new(weapon)
+		arena.dummy(1.2)
+		arena.hero.press_attack()
+		arena.hero.heavy(1.0)
+		arena.hero.start_blow(0)
+		arena.battle.hurt_hero(5000.0)
+		var before: int = arena.count(&"hit")
+		arena.run(120)
+		assert_eq(arena.count(&"hit"), before, str(weapon))
+
+
+## combattimento.md §16: nell'originale lo stato di questi caricati passa con un colpo da zero, quindi vale 1 a battito.
+func test_il_caricato_che_scatta_fa_sanguinare_di_uno() -> void:
+	for weapon: StringName in [&"dag", &"kat"]:
+		var arena := Arena.new(weapon)
+		var foe: Foe = arena.dummy(2.0)
+		arena.hero.heavy(1.0)
+		arena.run(30)
+		var after_blow: int = foe.life
+		var beats: int = arena.count(&"state")
+		assert_true(beats > 0, "%s non fa sanguinare" % weapon)
+		arena.run(300)
+		assert_true(after_blow - foe.life in range(1, 12), "%s: il sangue toglie %d" % [weapon, after_blow - foe.life])

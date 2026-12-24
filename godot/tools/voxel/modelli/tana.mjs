@@ -144,7 +144,7 @@ export function stairs(up) {
   const grid = new Grid([-20, 0, -20], [20, 60, 20]), t = tones('#7a6a5a', M.stone);
   for (let k = 0; k < 7; k++) { const z = 13 - k * 4, h = up ? (k + 1) * 4 : 28 - k * 4; grid.box([-13, 0, z - 4], [13, h, z], (x, y) => t(y === h - 1 ? 1.12 : .74 + .2 * hash(x >> 3, y >> 2, k, 5))) }
   for (const x of [-18, 13]) grid.box([x, 0, -18], [x + 5, 40, 14], (a, y, b) => t(y % 8 === 7 || (b + 40 + (y >> 3) % 2 * 6) % 12 === 0 ? .6 : .82 + .2 * hash(b >> 3, y >> 3, x, 4)));
-  grid.box([-18, 0, -20], [18, 46, -17], (x, y) => up && Math.abs(x + .5) < 11 && y >= 28 && y < 46 ? ink('#dff0ff', M.fire, .55) : t(.7)); grid.box([-18, 40, -18], [18, 46, 14], (x, y, z) => Math.abs(x + .5) > 12 ? t(1) : undefined);
-  return { grid, lights: [lamp(0, 2, 0, 4.5, up ? '#bfe0ff' : '#5a6aff', up ? 1.6 : .8)] };
+  grid.box([-18, 0, -20], [18, 46, -17], (x, y) => up && Math.abs(x + .5) < 11 && y >= 28 && y < 40 ? ink('#dff0ff', M.fire, .55) : t(.7)); grid.box([-18, 40, -18], [18, 46, 14], (x, y, z) => Math.abs(x + .5) > 12 ? t(1) : undefined);
+  return { grid, lights: [lamp(0, 2.1, .1, 4.5, up ? '#bfe0ff' : '#5a6aff', up ? .5 : .4)] };
 }
 void pick; void HIDE;

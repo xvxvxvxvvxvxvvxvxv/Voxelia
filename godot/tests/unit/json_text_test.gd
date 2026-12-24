@@ -44,3 +44,14 @@ func test_il_pezzo_di_testo_esatto() -> void:
 	assert_eq(JsonText.member("{\"altro\":\"dati\"}", "dati"), "")
 	assert_eq(JsonText.member("", "dati"), "")
 	assert_eq(JsonText.member("{\"dati\":\"mai chiusa", "dati"), "")
+
+
+## JavaScript rifà il codice di controllo sul testo che scriverebbe lui: con quindici cifre al massimo il testo torna identico.
+## Prima questi orologi (misurati in Node) uscivano con l'ultima cifra diversa, e l'originale rifiutava l'eroe.
+func test_i_decimali_lunghi_non_cambiano_in_javascript() -> void:
+	var wanted: Dictionary[float, String] = {
+		513.0171333333305: "513.017133333331", 512.6128395851701: "512.61283958517", 494.4581867515694: "494.458186751569", 0.1 + 0.2: "0.3",
+		0.00008016129136085: "0.00008016129136085", -2.5: "-2.5", 999999.9999999999: "1000000", 1.0 / 3.0: "0.333333333333333", 0.000001: "0.000001", 0.0000005: "5e-7", 1.5e21: "1.5e+21",
+	}
+	for number: float in wanted:
+		assert_eq(JsonText.write(number, JsonText.SAFE), wanted[number])

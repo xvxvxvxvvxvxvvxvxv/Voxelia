@@ -517,3 +517,21 @@ func test_si_puo_rispondere_mentre_si_ascolta() -> void:
 			outing.spare())
 	_run(outing, 0.7)
 	assert_eq([_count(&"ask_fate"), _count(&"spared"), _count(&"cleared")], [1, 1, 1])
+
+
+## Dal portale che si apre dopo Grugnak (ultimo piano) si esce accanto alla Tana, e i nemici non nascono addosso all'eroe.
+func test_uscendo_dal_portale_del_boss_non_c_e_nessuno_addosso() -> void:
+	var forest: ZoneData = ZoneData.from_file("forest")
+	var there: Vector2 = ZoneLinks.of_zone(forest).arrival("tana@2")
+	for luck: int in 40:
+		var visit: Outing.Visit = _visit()
+		visit.from = "tana@2"
+		visit.dice = SeededRandom.new(luck)
+		assert_true(Outing.new("forest", HeroSheet.newborn(), visit).hero.at.distance_to(there) < 3.0, "si compare lontano dalla Tana")
+		visit.at = there
+		var outing := Outing.new("forest", HeroSheet.newborn(), visit)
+		var steps: PackedInt32Array = outing.battle.grid.distances(Vector2i(there))
+		for foe: Foe in outing.battle.foes:
+			if not foe.is_boss and steps[outing.battle.grid.index(Vector2i(foe.at))] <= ZonePopulation.FAR_FROM_HERO:
+				fail("un nemico nasce a %d passi (seme %d)" % [steps[outing.battle.grid.index(Vector2i(foe.at))], luck])
+				return

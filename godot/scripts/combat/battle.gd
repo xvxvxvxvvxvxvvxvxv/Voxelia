@@ -217,7 +217,7 @@ func hurt_hero(attack: float, foe: Foe = null) -> void:
 	event.foe = foe
 	event.direction = (hero.at - foe.at).normalized() if foe != null else Vector2.ZERO
 	if sheet.life <= 0:
-		hero.is_down = true
+		hero.collapse()
 		tell(&"hero_died", null)
 
 

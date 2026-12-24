@@ -78,7 +78,7 @@ export function catalog() {
   for (const [fn, name] of Object.entries({ greatOak: 'grande_quercia', stakePost: 'palo', stakeHalf: 'palizzata', bridgeRail: 'parapetto', bridgeEnd: 'soglia', tent: 'tenda', bonePile: 'ossa', moonAltar: 'altare', woodpile: 'legna', hideRack: 'pelli', signpost: 'cartello', moonHerb: 'erba_lunare' })) add(`bosco/${name}`, () => bosco[fn]());
 
   add('cose/forziere', () => cose.chest(false)); add('cose/forziere_ricco', () => cose.chest(true));
-  for (const [fn, name] of Object.entries({ lever: 'leva', grate: 'grata', exitPortal: 'uscita', page: 'pagina', shard: 'frammento', cutHerb: 'erba_colta', hole: 'buca', bundle: 'fagotto' })) add(`cose/${name}`, () => cose[fn]());
+  for (const [fn, name] of Object.entries({ lever: 'leva', grate: 'grata', exitPortal: 'uscita', page: 'pagina', shard: 'frammento', cutHerb: 'erba_colta', hole: 'buca', bundle: 'fagotto', hooded: 'incappucciato' })) add(`cose/${name}`, () => cose[fn]());
 
   for (const name of cose.SIGN_NAMES) add(`cose/segno_${name}`, () => cose.sign(name));
 

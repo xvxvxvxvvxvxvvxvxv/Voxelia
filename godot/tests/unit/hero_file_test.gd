@@ -283,3 +283,12 @@ func test_un_nome_con_mezzo_emoji_si_legge() -> void:
 	var file: HeroFile = HeroFile.read(text)
 	assert_true(file.error == null)
 	assert_eq(file.hero_name, "1234567890123")
+
+
+## L'originale scrive l'emoji dell'elemento nel nome dell'arma. Qui l'elemento ha il suo campo: il nome resta la chiave della traduzione e
+## della forma, e tornando all'originale l'emoji c'è di nuovo.
+func test_un_arma_con_un_elemento_tiene_il_suo_nome() -> void:
+	var source: Dictionary = {"u": 5.0, "s": "w", "r": 3.0, "v": 40.0, "n": "Mannaia di Grugnak 🔥", "p": 900.0, "el": "fuoco", "elv": 2.0}
+	var item: GearItem = GearRecord.from_original(source)
+	assert_eq([item.name, str(item.element), item.model_name()], ["Mannaia di Grugnak", "fuoco", "oggetti/re_goblin_3"])
+	assert_eq(GearRecord.to_original(item)["n"], "Mannaia di Grugnak 🔥")

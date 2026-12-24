@@ -23,6 +23,8 @@ var outing: Outing
 var people: Population
 var residents: ResidentsView
 var things: ThingsView
+## Chi guarda da lontano, dove c'è la gente.
+var watcher: Watcher
 var day: DayLight
 var stage: ArtStage
 var flow := TimeFlow.new()
@@ -115,6 +117,9 @@ func _open_zone() -> void:
 		residents = ResidentsView.new(people, journey)
 		residents.said.connect(_on_said)
 		stage.world.add_child(residents)
+		watcher = Watcher.new(journey, zone, battle.grid, visit.dice)
+		watcher.chips = battle_view.chips
+		stage.world.add_child(watcher)
 	var plates := FoePlates.new(stage.camera, battle_view)
 	interface.root.add_child(plates)
 	interface.root.move_child(plates, 0)
@@ -181,6 +186,11 @@ func _process(delta: float) -> void:
 	if not is_waiting():
 		Engine.time_scale = flow.pace
 		battle_view.show_all(flow.between(), delta)
+	elif not is_frozen and windows.is_open():
+		# Chi parla con qualcuno si gira a guardarlo.
+		hero_view.show(1.0, battle.hero.facing, Vector2.ZERO, real)
+	if watcher != null and not is_waiting():
+		watcher.step(real, battle.hero.at)
 	things.show_all(delta)
 	if residents != null:
 		residents.show_all(real, battle.hero.at)

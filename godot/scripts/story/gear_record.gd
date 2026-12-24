@@ -76,7 +76,8 @@ static func to_original(item: GearItem) -> Dictionary:
 	if extras.has("u"):
 		data["u"] = extras["u"]
 	data["s"] = str(item.slot)
-	data["n"] = item.name
+	# L'originale tiene il simbolo dell'elemento nel nome, così si vede in ogni elenco.
+	data["n"] = item.name if item.element.is_empty() else "%s %s" % [item.name, _symbol(item.element)]
 	for field: String in NUMBERS:
 		var value: int = item.get(NUMBERS[field][0])
 		if (value != 0 and field != "elv") or field in ALWAYS:
@@ -110,6 +111,7 @@ static func from_original(source: Variant) -> GearItem:
 	var element: String = Record.text(data, "el")
 	if item.slot == GearItem.WEAPON and GameTables.table("combattimento", "EL55").has(element):
 		item.element = element
+		item.name = item.name.trim_suffix(_symbol(element)).strip_edges()
 	item.arena = Record.number(data, "ar") != 0.0
 	item.locked = Record.number(data, "lk") != 0.0
 	var extras: Dictionary = {}
@@ -120,6 +122,10 @@ static func from_original(source: Variant) -> GearItem:
 	if not extras.is_empty():
 		item.set_meta(EXTRAS, extras)
 	return item
+
+
+static func _symbol(element: StringName) -> String:
+	return GameTables.table("combattimento", "EL55")[str(element)]["i"]
 
 
 ## I pezzi dell'originale hanno solo numeri e parole corte: il resto non ce l'ha messo il gioco.

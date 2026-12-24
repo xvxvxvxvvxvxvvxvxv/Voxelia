@@ -8,9 +8,13 @@ const MASK: int = 0xFFFFFFFF
 const FIRST: int = 2166136261
 const SECOND: int = 0x811C9DC5 ^ 0x5BD1E995
 const ESCAPES: Dictionary[int, String] = {8: "\\b", 9: "\\t", 10: "\\n", 12: "\\f", 13: "\\r", 34: "\\\"", 92: "\\\\"}
-## Da qui in su, e sotto un milionesimo, JavaScript passa alla scrittura con l'esponente.
-const EXPONENT_FROM: float = 1e21
-const DECIMALS: int = 17
+## Sopra ventuno cifre intere, e sotto un milionesimo, JavaScript passa alla scrittura con l'esponente.
+const EXPONENT_FROM: int = 21
+const EXPONENT_UNDER: int = -5
+## Quante cifre servono per ridare lo stesso numero, e quante al massimo perché JavaScript, rileggendo il testo, lo riscriva identico. Il più
+## corto che ridà lo stesso numero lo sanno trovare tutti e due, ma una volta su duemila non è lo stesso.
+const EXACT: int = 17
+const SAFE: int = 15
 
 
 ## Sedici cifre esadecimali: due passate FNV-1a sulle unità UTF-16 del testo.
@@ -27,7 +31,8 @@ static func checksum(text: String) -> String:
 
 ## Lo stesso testo di [code]JSON.stringify[/code] in JavaScript: niente spazi, 3 e non 3.0, accenti e / come sono, e le chiavi che
 ## sono numeri interi prima delle altre.
-static func write(value: Variant) -> String:
+## Con [param digits] a [constant SAFE] il codice di controllo di quello che si scrive torna sempre anche all'originale.
+static func write(value: Variant, digits: int = EXACT) -> String:
 	match typeof(value):
 		TYPE_NIL:
 			return "null"
@@ -36,37 +41,46 @@ static func write(value: Variant) -> String:
 		TYPE_INT:
 			return str(value)
 		TYPE_FLOAT:
-			return _number(value)
+			return _number(value, digits)
 		TYPE_STRING, TYPE_STRING_NAME:
 			return _quoted(str(value))
 		TYPE_ARRAY:
-			return "[%s]" % ",".join((value as Array).map(write))
+			return "[%s]" % ",".join((value as Array).map(func(one: Variant) -> String: return write(one, digits)))
 		TYPE_DICTIONARY:
 			var members: PackedStringArray = []
 			for key: String in _in_order(value):
-				members.append(_quoted(key) + ":" + write(value[key]))
+				members.append(_quoted(key) + ":" + write(value[key], digits))
 			return "{%s}" % ",".join(members)
 	push_error("JsonText: %s non è un valore JSON" % type_string(typeof(value)))
 	return "null"
 
 
-static func _number(value: float) -> String:
+static func _number(value: float, limit: int) -> String:
 	if not is_finite(value):
 		return "null"
 	if value == floorf(value) and absf(value) < 9.2e18:
 		return str(int(value))
-	var parts: PackedStringArray = String.num_scientific(value).split("e")
-	if value == floorf(value) and absf(value) < EXPONENT_FROM:
-		# Troppo grande per un intero: le sue cifre, poi zeri.
-		var digits: String = parts[0].replace(".", "").trim_prefix("-")
-		return ("-" if value < 0.0 else "") + digits.rpad(int(parts[1]) + 1, "0")
-	if absf(value) >= 1e-6 and absf(value) < EXPONENT_FROM:
-		# Il più corto che riletto dà lo stesso numero.
-		for decimals: int in range(1, DECIMALS + 1):
-			var short: String = String.num(value, decimals)
-			if short.to_float() == value:
-				return short
-	return "%se%+d" % [parts[0], int(parts[1])] if parts.size() == 2 else parts[0]
+	# Il numero è 0,CIFRE per dieci alla [point].
+	var parts: PackedStringArray = String.num_scientific(absf(value)).split("e")
+	var whole: String = parts[0].get_slice(".", 0)
+	var digits: String = parts[0].replace(".", "")
+	var point: int = whole.length() + (int(parts[1]) if parts.size() == 2 else 0)
+	point -= digits.length() - digits.lstrip("0").length()
+	digits = digits.lstrip("0")
+	if digits.length() > limit:
+		var rounded: String = str(int(digits.left(limit)) + (1 if digits[limit] >= "5" else 0))
+		point += rounded.length() - limit
+		digits = rounded
+	digits = digits.rstrip("0")
+	return ("-" if value < 0.0 else "") + _as_javascript(digits, point)
+
+
+static func _as_javascript(digits: String, point: int) -> String:
+	if point > EXPONENT_FROM or point < EXPONENT_UNDER:
+		return "%s%se%+d" % [digits[0], "." + digits.substr(1) if digits.length() > 1 else "", point - 1]
+	if point <= 0:
+		return "0." + "0".repeat(-point) + digits
+	return digits.rpad(point, "0") if digits.length() <= point else digits.left(point) + "." + digits.substr(point)
 
 
 ## Con le sostituzioni e non lettera per lettera: un file gonfiato apposta fermerebbe il gioco.

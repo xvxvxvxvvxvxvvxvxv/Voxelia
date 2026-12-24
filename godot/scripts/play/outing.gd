@@ -169,7 +169,7 @@ func _init(where: String, hero_sheet: HeroSheet, visit: Visit) -> void:
 	else:
 		zone = ZoneData.from_file(where)
 		ground = zone.grid
-		arrival = _arrival_in_zone()
+		arrival = _arrival_in_zone() if visit.at == Vector2.INF else Vector2i(visit.at)
 		_population = ZonePopulation.of_zone(zone, setting, visit.dice, arrival)
 		level = setting.level if _has_foes() else maxi(1, sheet.level - 1)
 	things = _population.things
@@ -235,6 +235,9 @@ func _arrival_in_zone() -> Vector2i:
 				own = door
 		elif entity.kind == "npc":
 			doors.append(ZoneThing.new(ZoneThing.NPC, entity.at))
+	if own == null and FoeSetting.DUNGEON_MARK in _visit.from:
+		# Dal portale del boss: nessun passaggio porta all'ultimo piano, si esce accanto all'ingresso.
+		return Vector2i(ZoneLinks.of_zone(zone).arrival(_visit.from))
 	return ZonePopulation.beside(zone.grid, own.cell(), doors) if own != null else zone.spawn
 
 

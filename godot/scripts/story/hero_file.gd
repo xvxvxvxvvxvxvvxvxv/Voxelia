@@ -177,7 +177,7 @@ static func write(from: Journey, now: float) -> String:
 		return ""
 	var hero: HeroSheet = from.hero
 	var save: Dictionary = {"v": SAVE_VERSION, "name": from.hero_name, "code": "", "df": hero.difficulty, "t": int(now * 1000.0), "gnd": {}, "p": _hero(from)}
-	var text: String = JsonText.write(save)
+	var text: String = JsonText.write(save, JsonText.SAFE)
 	var head: Dictionary = {
 		"formato": FORMAT, "v": FILE_VERSION, "gioco": GAME, "modo": "story", "esportato": Time.get_datetime_string_from_unix_time(int(now)) + ".000Z",
 		"eroe": {"nome": from.hero_name, "livello": hero.level, "difficolta": GameTables.list("combattimento", "DFS")[hero.difficulty]["n"]},

@@ -37,7 +37,9 @@ func _init(color: Color = KRAFT, with_hole: bool = false) -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	add_child(_sheet)
-	resized.connect(func() -> void: paper.set_shader_parameter(&"sheet", size))
+	# Anche appena arrivato: chi prende la misura prima di entrare nella scena non avvisa.
+	for moment: Signal in [resized, ready]:
+		moment.connect(func() -> void: paper.set_shader_parameter(&"sheet", size))
 
 
 func _draw() -> void:

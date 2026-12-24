@@ -33,6 +33,25 @@ func test_i_passaggi_di_aldoria() -> void:
 	assert_false(map.nearest(links.to_zone("rovine").at).is_barred)
 
 
+func test_le_uscite_puntano_fuori() -> void:
+	var town := ZoneData.from_file("town")
+	var map := ZoneMap.new(town)
+	var links: ZoneLinks = ZoneLinks.of_zone(town)
+	map.show_passages(links, _all)
+	var problems: Array = []
+	for want: Array in [["forest", Vector2.UP], ["peaks", Vector2.LEFT], ["desert", Vector2.RIGHT], ["porto", Vector2.DOWN], ["campi", Vector2.RIGHT], ["rovine", Vector2.LEFT]]:
+		var way: Vector2 = map.nearest(links.to_zone(want[0] as String).at).toward
+		if way != want[1]:
+			problems.append("%s: %s" % [want[0], way])
+	assert_empty(problems)
+	# La Tana sta in mezzo al bosco: di fuori non ce n'è uno.
+	var forest := ZoneData.from_file("forest")
+	var woods := ZoneMap.new(forest)
+	woods.show_passages(ZoneLinks.of_zone(forest), _all)
+	var lair: Array = woods.marks.filter(func(mark: ZoneMap.Mark) -> bool: return mark.to.begins_with("tana"))
+	assert_eq((lair[0] as ZoneMap.Mark).toward, Vector2.ZERO)
+
+
 func test_gli_abitanti_con_il_loro_segno() -> void:
 	var people := Population.new(ZoneData.from_file("town"), WorldClock.at(1, 10.0), SeededRandom.new(1))
 	var map: ZoneMap = _town()

@@ -17,6 +17,8 @@ class Building extends RefCounted:
 	var footprint: Rect2i
 	var door_x: int = -1
 	var leads_to: String = ""
+	## Il colore del tetto, o dei muri se un tetto non ce l'ha.
+	var tint := Color("a06a4a")
 
 
 ## Un personaggio o una cosa con cui si interagisce, al suo posto in caselle (il centro di una casella ha la virgola).
@@ -99,6 +101,7 @@ static func _building(entry: Dictionary) -> Building:
 	var building := Building.new()
 	building.footprint = Rect2i(_int(entry, "x"), _int(entry, "y"), _int(entry, "w"), _int(entry, "h"))
 	building.leads_to = entry.get("to", "")
+	building.tint = Color(entry.get("roof", entry.get("wall", building.tint.to_html())) as String)
 	building.door_x = _int(entry, "dx") if entry.has("dx") else -1
 	return building
 

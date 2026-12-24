@@ -10,6 +10,8 @@ const GOOD := Color("2f6b2c")
 const BAD := Color("a5301f")
 const BOARD := Rect2(24.0, 884.0, 900.0, 190.0)
 
+## La cosa da fare e l'ora: chi tiene la partita li aggiorna con [method ObjectiveTag.show_goal] e [method ObjectiveTag.show_time].
+var objective_tag := ObjectiveTag.new()
 var _board: WorkshopBoard
 var _board_view := TextureRect.new()
 var _compass := WorkshopCompass.new(176)
@@ -49,21 +51,11 @@ func _build_hud() -> void:
 	dial.texture = _compass.get_texture()
 	place(dial, Rect2(28.0, 22.0, 176.0, 176.0))
 	root.add_child(dial)
-	var goal: PackedStringArray = objective()
-	var tag := KraftSheet.new(KraftSheet.KRAFT, true)
-	place(tag, Rect2(214.0, 52.0, 500.0, 116.0))
-	tag.rotation = deg_to_rad(-0.8)
-	root.add_child(tag)
-	var lines := VBoxContainer.new()
-	lines.add_theme_constant_override(&"separation", -1)
-	place(lines, Rect2(44.0, 10.0, 440.0, 96.0))
-	lines.alignment = BoxContainer.ALIGNMENT_CENTER
-	tag.add_child(lines)
-	lines.add_child(label(goal[0], &"Small"))
-	var body: Label = label(goal[1], &"Ink")
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_theme_constant_override(&"line_spacing", -3)
-	lines.add_child(body)
+	root.add_child(objective_tag)
+	# In partita l'obiettivo lo dice la storia; l'eroe d'esempio ne ha uno scritto sulla scheda.
+	if hero.objective != "":
+		var goal: PackedStringArray = hero.objective.split(ObjectiveTag.SPLIT, true, 1)
+		objective_tag.show_goal(Phrase.new(ObjectiveTag.SPLIT.join(["{0}", "{1}"]), [Phrase.new(goal[0]), Phrase.new(goal[1])]) if goal.size() > 1 else Phrase.new(goal[0]))
 	_board = WorkshopBoard.new(Vector2i(BOARD.size))
 	root.add_child(_board)
 	_board_view.texture = _board.get_texture()

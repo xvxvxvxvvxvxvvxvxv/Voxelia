@@ -18,6 +18,7 @@ static func shot(shot_name: String) -> PhotoShot:
 static func _shots() -> Dictionary[String, PhotoShot]:
 	const GALLERY: String = "res://scenes/art/gallery.tscn"
 	const MENU: String = "res://scenes/menu/main_menu.tscn"
+	const WINDOWS: String = "res://scenes/art/window_showcase.tscn"
 	var shots: Dictionary[String, PhotoShot] = {
 		"base": PhotoShot.new("res://scenes/ui/foundation_screen.tscn"),
 		"vetrina": PhotoShot.new("res://scenes/art/showcase.tscn"),
@@ -35,6 +36,19 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
 		"confronto": PhotoShot.new("res://scenes/audio/confronto.tscn"),
 		"confronto_boss": PhotoShot.new("res://scenes/audio/confronto.tscn", {&"opening": &"grugnak"}),
+		"avvisi": PhotoShot.new(WINDOWS),
+		"avvisi_bosco": PhotoShot.new(WINDOWS, {&"zone": "forest"}),
+		"avvisi_tana": PhotoShot.new(WINDOWS, {&"zone": "tana@1"}),
+		"mappa": PhotoShot.new(WINDOWS, {&"first": &"map"}),
+		"mappa_bosco": PhotoShot.new(WINDOWS, {&"first": &"map", &"zone": "forest"}),
+		"mappa_tana": PhotoShot.new(WINDOWS, {&"first": &"map", &"zone": "tana@1"}),
+		"pausa": PhotoShot.new(WINDOWS, {&"first": &"pause"}),
+		"missioni": PhotoShot.new(WINDOWS, {&"first": &"quests", &"is_late": false}),
+		"missioni_abbandona": PhotoShot.new(WINDOWS, {&"first": &"quests", &"is_late": false, &"is_asking": true}),
+		"diario": PhotoShot.new(WINDOWS, {&"first": &"diary"}),
+		"diario_pagine": PhotoShot.new(WINDOWS, {&"first": &"diary", &"diary_tab": 1}),
+		"diario_segreti": PhotoShot.new(WINDOWS, {&"first": &"diary", &"diary_tab": 2}),
+		"diario_cronaca": PhotoShot.new(WINDOWS, {&"first": &"diary", &"diary_tab": 3}),
 	}
 	# Ogni interno si fotografa con il suo id: «--foto=in_castle,in_smith».
 	for zone_id: String in InteriorBuilder.ids():

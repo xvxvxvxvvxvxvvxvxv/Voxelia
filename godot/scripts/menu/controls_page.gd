@@ -8,7 +8,7 @@ const PAD := InputDevice.Kind.GAMEPAD
 const GROUPS: Array[Array] = [
 	["Movimento", [["Muoviti", "move_up/move_left/move_down/move_right", "move_up"], ["Schivata", "dodge", "dodge"], ["controls.camera", "camera_drag", "camera_up"], ["controls.zoom", "zoom_in", ""], ["controls.view", "toggle_view", ""]]],
 	["Combattimento", [["Attacco", "attack", "attack"], ["controls.charged", "attack", "attack"], ["Affondo", "lunge", "lunge"], ["Pozione", "potion", "potion"], ["Abilità", "skill_1/skill_2/skill_3/skill_4", "skill_1/skill_2/skill_3/skill_4"], ["controls.lock", "lock_target", "lock_target"]]],
-	["Gioco", [["Interagisci", "interact", "interact"], ["Zaino", "inventory", "inventory"], ["Missioni", "quests", "quests"], ["Mappa", "map", "map"], ["Pausa", "pause", "pause"]]],
+	["Gioco", [["Interagisci", "interact", "interact"], ["Zaino", "inventory", "inventory"], ["Missioni", "quests", "quests"], ["Diario", "diary", ""], ["Mappa", "map", "map"], ["Pausa", "pause", "pause"]]],
 ]
 
 

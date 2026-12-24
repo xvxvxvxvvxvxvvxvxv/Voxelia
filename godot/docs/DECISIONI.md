@@ -193,3 +193,20 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Chi spara con armi da fuoco resta muto finché non c'è il suo suono: una freccia al posto di uno sparo sarebbe sbagliata.
 - Accanto alle note del canto trovate c'è il controllo con le note sbagliate di un semitono, perché si veda quanto vale quella misura.
 - *Provvisorio*: tre brani e venti suoni da far giudicare all'autore; il resto si rifà dopo il suo giudizio.
+
+### Avvisi, mappa, pausa, missioni e diario
+- La minimappa gira con la telecamera (nell'originale è fissa e mostra tutta la zona): «su» è sempre dove porta la levetta; il nord è segnato da una lettera, come sulla bussola.
+- La minimappa sta nell'angolo in alto a destra e la bussola resta a sinistra: così l'angolo dell'obiettivo non si affolla.
+- La minimappa si ridisegna un fotogramma sì e uno no, come nell'originale: a occhio non si nota e costa la metà.
+- Nessuna nebbia da esplorare, dungeon compresi: l'originale mostra subito tutto (mondo.md §13).
+- Sulla mappa grande il nord è sempre in alto; i nomi delle uscite stanno fuori dalla zona, sul legno, per non coprire case e persone.
+- Le uscite sul bordo hanno la freccia verso l'esterno: si capisce da che parte si va senza leggere.
+- Ogni segno della mappa ha una forma sua oltre al colore: si distingue anche senza vedere bene i colori.
+- Chi ha una missione resta visibile sul bordo della minimappa anche da lontano: è quello che si cerca più spesso.
+- L'abbandono di una missione chiede conferma sul cartellino stesso, con il focus su «Tienila»: due Invio per sbaglio non buttano via niente.
+- I passi futuri della storia e le pagine mancanti si vedono come posti vuoti, senza titolo: si capisce quanto manca senza anticipare niente.
+- La Corona del diario è un modello in sei spicchi: quelli mancanti sono sagome di legno grezzo al loro posto.
+- Il cartellino dell'obiettivo cresce solo in altezza, e con le scritte grandi l'insegna scende sotto: prima si coprivano.
+- Con una finestra aperta l'HUD sparisce e le insegne aspettano: a pezzi dietro i fogli sarebbe solo confusione.
+- Un avviso ripetuto si conta («×3») e un conto che avanza («3/8») aggiorna il suo cartellino, invece di impilarne altri.
+- *Provvisorio*: manca la mappa del regno; il diario dal controller si apre solo dalla pausa; touch non provato.

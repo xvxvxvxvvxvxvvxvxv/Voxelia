@@ -58,3 +58,18 @@ export function crown(gems) {
   parts.all = g.trimmed(); pivots.all = [0, 0, 0];
   return { parts, pivots, height: 62 * .05 };
 }
+
+// La Corona del diario: sei spicchi, uno per frammento, e il globo che li tiene insieme. Niente velluto: è ancora da ricomporre.
+export function brokenCrown(colors) {
+  const whole = crown(colors.map(color => ({ color }))), parts = { globo: canvas() }, pivots = { globo: [0, 0, 0] };
+  for (let k = 0; k < 6; k++) { parts[`f${k}`] = canvas(); pivots[`f${k}`] = [0, 0, 0] }
+  const spread = g => g.each((x, y, z, v) => {
+    const r = Math.hypot(x + .5, z + .5);
+    if (r < 20.6 && y < 31) return;
+    if (r < 6.5 && y > 42) return void parts.globo.set(x, y, z, v);
+    parts[`f${(Math.round(Math.atan2(z + .5, x + .5) / STEP) + 6) % 6}`].set(x, y, z, v);
+  });
+  for (const part of ['all', 'g0', 'g1', 'g2', 'g3', 'g4', 'g5']) spread(whole.parts[part]);
+  for (const part in parts) parts[part] = parts[part].trimmed();
+  return { parts, pivots, height: 62 * .05 };
+}

@@ -16,7 +16,7 @@ static func make() -> Theme:
 	theme.default_font_size = 26
 	theme.set_color(&"font_color", &"Label", WorkshopCraft.CHALK)
 	for variant: Array in [[&"Title", wood_type, 58, WorkshopCraft.CHALK], [&"Heading", wood_type, 33, INK], [&"Number", heavy, 30, WorkshopCraft.CHALK], [&"Big", wood_type, 40, INK], [&"PageTitle", wood_type, 50, INK],
-			[&"Small", plain, 22, SOFT_INK], [&"Hit", heavy, 34, Color.WHITE], [&"HitStrong", heavy, 50, Color.WHITE], [&"HitWord", wood_type, 30, Color.WHITE], [&"BossName", wood_type, 40, WorkshopCraft.CHALK], [&"Ink", plain, 26, INK], [&"InkStrong", heavy, 28, INK]]:
+			[&"Small", plain, 22, SOFT_INK], [&"Hit", heavy, 34, Color.WHITE], [&"HitStrong", heavy, 50, Color.WHITE], [&"HitWord", wood_type, 30, Color.WHITE], [&"BossName", wood_type, 40, WorkshopCraft.CHALK], [&"Ink", plain, 26, INK], [&"Reading", plain, 31, INK], [&"InkStrong", heavy, 28, INK]]:
 		var type: StringName = variant[0]
 		theme.set_type_variation(type, &"Label")
 		theme.set_font(&"font", type, variant[1] as Font)

@@ -515,3 +515,168 @@ msgstr "An arrow leaving the bow."
 
 msgid "audio.about.magia"
 msgstr "A magic bolt leaving the staff."
+
+msgid "map.way"
+msgstr "Way through"
+
+msgid "map.barred"
+msgstr "Closed door"
+
+msgid "map.person"
+msgstr "Resident"
+
+msgid "map.news"
+msgstr "Has a quest"
+
+msgid "map.reward"
+msgstr "Quest ready"
+
+msgid "map.expected"
+msgstr "Expecting you"
+
+msgid "map.star"
+msgstr "Something to read"
+
+msgid "map.harvest"
+msgstr "Harvest"
+
+msgid "map.other"
+msgstr "Other"
+
+msgid "map.hero"
+msgstr "You"
+
+msgid "map.move"
+msgstr "Move"
+
+msgid "map.zoom"
+msgstr "Zoom"
+
+msgid "map.next"
+msgstr "Next sign"
+
+msgid "map.where"
+msgstr "Where am I"
+
+msgid "map.whole"
+msgstr "Whole area"
+
+msgid "notice.talk_to"
+msgstr "Talk to {0}"
+
+msgid "pause.save_quit"
+msgstr "Save and quit"
+
+msgid "pause.playtime"
+msgstr "You have played {0}"
+
+msgid "pause.resume.help"
+msgstr "Back to the game, right where you were."
+
+msgid "pause.quests.help"
+msgstr "The story, and what people asked of you."
+
+msgid "pause.diary.help"
+msgstr "Shards, pages, secrets and choices."
+
+msgid "pause.map.help"
+msgstr "The area seen from above."
+
+msgid "pause.settings.help"
+msgstr "Language, graphics, text and colors."
+
+msgid "pause.controls.help"
+msgstr "The controls of the device in your hands."
+
+msgid "pause.quit.help"
+msgstr "The game is saved and you go back to the menu."
+
+msgid "quests.side"
+msgstr "Current quests"
+
+msgid "quests.from"
+msgstr "From {0}"
+
+msgid "quests.ready"
+msgstr "Ready: go back to {0}"
+
+msgid "quests.reward"
+msgstr "{0} gold, {1} XP"
+
+msgid "quests.keep"
+msgstr "Keep it"
+
+msgid "quests.abandon_ask"
+msgstr "What you have done so far will be lost."
+
+msgid "quests.abandon_yes"
+msgstr "Yes, abandon"
+
+msgid "quests.none"
+msgstr "No quests. Look for people with a ! above their head."
+
+msgid "quests.chapter"
+msgstr "Chapter {0} of {1}"
+
+msgid "diary.shards"
+msgstr "Shards"
+
+msgid "diary.pages"
+msgstr "Pages"
+
+msgid "diary.secrets"
+msgstr "Secrets"
+
+msgid "diary.chronicle"
+msgstr "Chronicle"
+
+msgid "diary.malakar_pages"
+msgstr "Malakar's diary"
+
+msgid "diary.shard_found"
+msgstr "Recovered"
+
+msgid "diary.shard_missing"
+msgstr "Yet to be found"
+
+msgid "diary.page_missing"
+msgstr "This page is missing. You will find it here: {0}."
+
+msgid "diary.secrets_left"
+msgstr "There are {0} more to discover."
+
+msgid "diary.no_secrets"
+msgstr "The kingdom hides {0} secrets. Look behind paintings, under rugs, among books."
+
+msgid "diary.lords"
+msgstr "The dungeon lords"
+
+msgid "diary.no_lords"
+msgstr "None has surrendered to you yet."
+
+msgid "diary.spared"
+msgstr "Spared"
+
+msgid "diary.finished"
+msgstr "Slain"
+
+msgid "diary.dilemmas"
+msgstr "The Wanderer's dilemmas"
+
+msgid "diary.dilemmas_kind"
+msgstr "Kind choices"
+
+msgid "diary.dilemmas_hard"
+msgstr "Hard choices"
+
+msgid "diary.journey"
+msgstr "The journey"
+
+msgid "diary.playtime"
+msgstr "Time played"
+
+msgid "diary.days"
+msgstr "Days in the kingdom"
+
+msgid "diary.quests_done"
+msgstr "Quests completed"

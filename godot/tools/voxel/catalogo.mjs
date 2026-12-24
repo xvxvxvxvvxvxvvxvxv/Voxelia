@@ -15,7 +15,7 @@ import * as bosco from './modelli/bosco.mjs';
 import * as cose from './modelli/cose.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
 import * as bestie from './modelli/bestie.mjs';
-import { crown } from './modelli/corona.mjs';
+import { brokenCrown, crown } from './modelli/corona.mjs';
 import { ROOMS, room } from './modelli/stanze.mjs';
 import * as mobili from './modelli/mobili.mjs';
 import * as botteghe from './modelli/botteghe.mjs';
@@ -90,6 +90,8 @@ export function catalog() {
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
   add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);
+  // Un colore per frammento, nell'ordine di SHARDS: gli stessi di ShardCrown.COLORS.
+  add('diario/corona', () => brokenCrown(['#4fb84a', '#8d58cc', '#e3a12c', '#8fd4ef', '#e2532a', '#1f9a93']), FIGURE);
 
   // Il guardaroba: un modello per forma; pelle, stoffe e rarità sono tinte che mette HeroFigure.
   const layer = (grid, pivots) => () => ({ parts: { all: grid().trimmed() }, pivots: { all: pivots }, height: 1 }), { hd, bd } = eroe.PIVOTS;

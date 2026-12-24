@@ -208,12 +208,6 @@ func numbers() -> Array[Array]:
 		["Critico", &"target", "%d%%" % hero.critical()], ["Vita", &"heart", str(hero.life_max())]]
 
 
-## Il capitolo e la cosa da fare, tradotti a pezzi come nell'originale.
-func objective() -> PackedStringArray:
-	var parts: PackedStringArray = hero.objective.split(" · ", true, 1)
-	return PackedStringArray([tr(parts[0]) if parts.size() > 1 else "", tr(parts[-1])])
-
-
 func clock() -> String:
 	return "%d:%02d" % [hero.minutes / 60, hero.minutes % 60]
 

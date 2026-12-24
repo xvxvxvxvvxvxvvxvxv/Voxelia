@@ -26,6 +26,8 @@ const DOT: float = 3.0
 const WIDE_DOT: float = 4.0
 const WIDE: Array[StringName] = [DOOR, EXIT, BOSS]
 const LARGEST_HOUSE: int = 24
+## Quante caselle dal bordo della zona è ancora «sul bordo».
+const BORDER: float = 3.0
 
 
 class Mark extends RefCounted:
@@ -40,6 +42,8 @@ class Mark extends RefCounted:
 	## Per un passaggio: dove porta, e se è chiuso.
 	var to: String = ""
 	var is_barred: bool = false
+	## Da che parte porta fuori: una delle quattro direzioni, o zero se è in mezzo alla zona.
+	var toward := Vector2.ZERO
 
 	func _init(what: StringName, where: Vector2, name: String = "") -> void:
 		kind = what
@@ -64,6 +68,8 @@ static var _places: Dictionary[String, Place] = {}
 
 var zone_id: String
 var grid: TileGrid
+## Gli edifici della zona, per colorarne i tetti.
+var buildings: Array[ZoneData.Building] = []
 ## Tutti i segni, dal basso verso l'alto: cose, passaggi, persone, nemici.
 var marks: Array[Mark]:
 	get:
@@ -79,6 +85,7 @@ func _init(zone: ZoneData = null) -> void:
 	if zone != null:
 		zone_id = zone.id
 		grid = zone.grid
+		buildings = zone.buildings
 
 
 ## La mappa di un piano di dungeon.
@@ -100,7 +107,17 @@ func show_passages(links: ZoneLinks, can_open: Callable) -> void:
 			mark.title_args = passage.title_args
 		mark.to = passage.to
 		mark.is_barred = passage.is_barred(can_open)
+		if mark.kind == EXIT:
+			mark.toward = _way_out(passage.at)
 		_passages.append(mark)
+
+
+## Un'uscita sul bordo della zona porta fuori da quel bordo.
+func _way_out(at: Vector2) -> Vector2:
+	var side: float = minf(minf(at.x, at.y), minf(grid.size - at.x, grid.size - at.y))
+	if side > BORDER:
+		return Vector2.ZERO
+	return Vector2.LEFT if side == at.x else Vector2.UP if side == at.y else Vector2.RIGHT if side == grid.size - at.x else Vector2.DOWN
 
 
 ## Chi si vede adesso. [param signs] dice che segno ha sopra la testa ognuno, per id; chi non c'è non ne ha.

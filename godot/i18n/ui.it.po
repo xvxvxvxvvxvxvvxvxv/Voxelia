@@ -515,3 +515,168 @@ msgstr "Una freccia che parte."
 
 msgid "audio.about.magia"
 msgstr "Un proiettile magico che parte."
+
+msgid "map.way"
+msgstr "Passaggio"
+
+msgid "map.barred"
+msgstr "Porta chiusa"
+
+msgid "map.person"
+msgstr "Abitante"
+
+msgid "map.news"
+msgstr "Ha una missione"
+
+msgid "map.reward"
+msgstr "Aspetta la consegna"
+
+msgid "map.expected"
+msgstr "Ti aspetta"
+
+msgid "map.star"
+msgstr "Da leggere"
+
+msgid "map.harvest"
+msgstr "Raccolto"
+
+msgid "map.other"
+msgstr "Altro"
+
+msgid "map.hero"
+msgstr "Tu"
+
+msgid "map.move"
+msgstr "Sposta"
+
+msgid "map.zoom"
+msgstr "Ingrandisci"
+
+msgid "map.next"
+msgstr "Prossimo segno"
+
+msgid "map.where"
+msgstr "Dove sono"
+
+msgid "map.whole"
+msgstr "Tutta la zona"
+
+msgid "notice.talk_to"
+msgstr "Parla con {0}"
+
+msgid "pause.save_quit"
+msgstr "Salva ed esci"
+
+msgid "pause.playtime"
+msgstr "Hai giocato {0}"
+
+msgid "pause.resume.help"
+msgstr "Si torna a giocare da dove si era."
+
+msgid "pause.quests.help"
+msgstr "La storia e quello che ti hanno chiesto."
+
+msgid "pause.diary.help"
+msgstr "Frammenti, pagine, segreti e scelte."
+
+msgid "pause.map.help"
+msgstr "La zona vista dall'alto."
+
+msgid "pause.settings.help"
+msgstr "Lingua, grafica, scritte e colori."
+
+msgid "pause.controls.help"
+msgstr "I comandi del dispositivo che stai usando."
+
+msgid "pause.quit.help"
+msgstr "La partita si salva e si torna al menu."
+
+msgid "quests.side"
+msgstr "Missioni in corso"
+
+msgid "quests.from"
+msgstr "Da {0}"
+
+msgid "quests.ready"
+msgstr "Pronta: torna da {0}"
+
+msgid "quests.reward"
+msgstr "{0} oro, {1} XP"
+
+msgid "quests.keep"
+msgstr "Tienila"
+
+msgid "quests.abandon_ask"
+msgstr "Quello che hai fatto finora si perde."
+
+msgid "quests.abandon_yes"
+msgstr "Sì, abbandona"
+
+msgid "quests.none"
+msgstr "Nessuna missione. Cerca chi ha un ! sopra la testa."
+
+msgid "quests.chapter"
+msgstr "Capitolo {0} di {1}"
+
+msgid "diary.shards"
+msgstr "Frammenti"
+
+msgid "diary.pages"
+msgstr "Pagine"
+
+msgid "diary.secrets"
+msgstr "Segreti"
+
+msgid "diary.chronicle"
+msgstr "Cronaca"
+
+msgid "diary.malakar_pages"
+msgstr "Il diario di Malakar"
+
+msgid "diary.shard_found"
+msgstr "Recuperato"
+
+msgid "diary.shard_missing"
+msgstr "Ancora da trovare"
+
+msgid "diary.page_missing"
+msgstr "Questa pagina manca. Si trova qui: {0}."
+
+msgid "diary.secrets_left"
+msgstr "Ce ne sono altri {0} da scoprire."
+
+msgid "diary.no_secrets"
+msgstr "Il regno nasconde {0} segreti. Guarda dietro i quadri, sotto i tappeti, fra i libri."
+
+msgid "diary.lords"
+msgstr "I signori dei dungeon"
+
+msgid "diary.no_lords"
+msgstr "Nessuno si è ancora arreso a te."
+
+msgid "diary.spared"
+msgstr "Risparmiato"
+
+msgid "diary.finished"
+msgstr "Finito"
+
+msgid "diary.dilemmas"
+msgstr "I dilemmi del Viandante"
+
+msgid "diary.dilemmas_kind"
+msgstr "Scelte generose"
+
+msgid "diary.dilemmas_hard"
+msgstr "Scelte dure"
+
+msgid "diary.journey"
+msgstr "Il viaggio"
+
+msgid "diary.playtime"
+msgstr "Tempo di gioco"
+
+msgid "diary.days"
+msgstr "Giorni nel regno"
+
+msgid "diary.quests_done"
+msgstr "Missioni completate"

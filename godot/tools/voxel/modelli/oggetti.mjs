@@ -1,11 +1,11 @@
 // Gli oggetti da vicino: per il riquadro dello zaino, per terra e nei negozi. Stesse forme e stessi colori dell'originale
 // (la rarità tinge il materiale prezioso), con filo, scanalature, borchie e pietre. In piedi sull'origine, il davanti verso +z.
-import { Grid, MATERIAL as M, hash, ink, light, mix, tones } from '../griglia.mjs';
+import { DYE, Grid, MATERIAL as M, hash, hex, ink, inkOf, light, mix, rgb, tones } from '../griglia.mjs';
 
 const RARITY = ['#c8ccd4', '#4aa3ff', '#b866ff', '#ffae2b', '#ff4d6d'];
 const steel = tones('#bfc7d0', M.metal), iron = tones('#565b66', M.metal), gold = tones('#eeb040', M.gold), hide = tones('#6b4428', M.leather), wood = tones('#7a5230', M.wood), dark = tones('#2a2730', M.leather);
 // Il materiale prezioso: metallo tinto, oro vero per il leggendario.
-const precious = r => tones(r === 0 ? '#c4cad2' : mix(RARITY[r], r === 3 ? '#e89a20' : '#dfe6ee', r === 3 ? .4 : .12), r === 3 ? M.gold : M.metal);
+const metal = r => r === 0 ? '#c4cad2' : mix(RARITY[r], r === 3 ? '#e89a20' : '#dfe6ee', r === 3 ? .4 : .12), precious = r => tones(metal(r), r === 3 ? M.gold : M.metal);
 const jewel = r => ink(r === 0 ? '#8fa3b5' : light(RARITY[r], 1.05), M.gem, r ? .16 : 0);
 const canvas = (w = 26, h = 74) => new Grid([-w, -2, -w], [w, h, w]);
 
@@ -60,3 +60,15 @@ function shield(r, half, height, more) {
 
 export const ITEM_TYPES = Object.keys(DRAW);
 export function item(type, rarity) { const grid = DRAW[type](rarity).trimmed(); return { grid, height: grid.max[1] * .05, options: { bottom: true } } }
+
+// Come dyed() nello shader: un colore troppo chiaro va verso il bianco, non verso un'altra tinta.
+const full = c => { const over = Math.max(...c, 255) / 255; return hex(c.map(v => v / over + 255 * (1 - 1 / over))) };
+
+/* Un pezzo del guardaroba come oggetto: le tinte diventano colori veri (la rarità; la stoffa scelta dal giocatore resta neutra) e un
+   voxel vale due, perché nella scala degli oggetti da vicino è grande la metà. */
+export function wornItem(whole, rarity) {
+  const worn = whole.trimmed();
+  const color = { [DYE.rarity]: rgb(metal(rarity)) }, lift = worn.min[1], grid = new Grid(worn.min.map((v, i) => i === 1 ? 0 : v), worn.max.map((v, i) => i === 1 ? v - lift : v));
+  worn.each((x, y, z, v) => { const k = inkOf(v), c = color[k.dye] ?? [138, 132, 124]; grid.set(x, y - lift, z, k.dye ? ink(full(c.map((n, i) => n * k.rgb[i] / 128)), k.material, k.glow) : v) });
+  return { grid, height: grid.max[1] * .1, options: { bottom: true, scale: 2 } };
+}

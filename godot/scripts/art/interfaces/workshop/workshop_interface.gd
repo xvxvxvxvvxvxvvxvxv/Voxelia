@@ -390,7 +390,7 @@ func _process(_delta: float) -> void:
 
 ## Un filo rosso da ogni cartellino al pezzo che descrive, con uno spillo d'ottone in fondo.
 func _draw_threads() -> void:
-	const PARTS: Dictionary[StringName, Array] = {&"h": [FigurePose.Part.HEAD, Vector3(0.12, 0.42, 0.0)], &"c": [FigurePose.Part.BODY, Vector3(0.16, 0.3, 0.16)], &"w": [FigurePose.Part.ARM_RIGHT, Vector3(0.0, -0.1, 0.1)], &"s": [FigurePose.Part.ARM_LEFT, Vector3(0.0, -0.2, 0.1)]}
+	const PARTS: Dictionary[StringName, Array] = {&"h": [FigurePose.Part.HEAD, Vector3(0.12, 0.42, 0.0)], &"c": [FigurePose.Part.BODY, Vector3(0.16, 0.3, 0.16)], &"w": [FigurePose.Part.HELD_RIGHT, Vector3(0.0, 0.3, 0.0)], &"s": [FigurePose.Part.HELD_LEFT, Vector3(0.1, 0.1, 0.16)]}
 	for slot: StringName in _tags:
 		var part: Node3D = stage.hero.part(PARTS[slot][0] as FigurePose.Part)
 		if part == null:

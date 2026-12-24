@@ -56,6 +56,11 @@ func test_i_tasti_cambiano_luogo_e_zaino() -> void:
 		assert_false(gallery.interface.bag_open, "nel luogo nuovo si arriva con lo zaino chiuso")
 
 
+func test_l_eroe_in_scena_indossa_l_equipaggiamento_dello_zaino() -> void:
+	assert_true(gallery.stage.hero is HeroFigure)
+	assert_true((gallery.stage.hero as HeroFigure).has_weapon())
+
+
 ## La croce a sinistra apre lo zaino, ma dentro serve a muoversi: arrivati al bordo non deve richiuderlo.
 func test_con_il_controller_si_gira_lo_zaino_senza_chiuderlo() -> void:
 	await _button(JOY_BUTTON_DPAD_LEFT)

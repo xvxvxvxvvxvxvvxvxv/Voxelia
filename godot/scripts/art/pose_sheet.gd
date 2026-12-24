@@ -4,6 +4,7 @@ extends Node3D
 ## [codeblock]
 ## node godot/tools/foto.mjs pose --gesto=slash_1,slash_3 --modello=personaggi/eroe
 ## node godot/tools/foto.mjs pose --gesto=cammina,corre
+## node godot/tools/foto.mjs pose --gesto=charge,whirl --eroe=w:hal:2+c:robe   (l'eroe vestito, scritto come in WardrobeSheet)
 ## [/codeblock]
 
 const BEATS: Array[float] = [0.0, 0.55, 0.85, 1.0, 1.3, 1.7]
@@ -14,11 +15,12 @@ func _ready() -> void:
 	WorkshopDirection.paint_voxels(true)
 	var line := CommandLine.of_game()
 	var model: VoxelModel = VoxelModel.named(line.text("modello", "personaggi/eroe"))
+	var dressed: String = line.text("eroe", "")
 	var row: int = 0
 	var gestures: PackedStringArray = line.text("gesto", "slash_1,slash_2,slash_3").split(",", false)
 	for gesture: String in gestures:
 		for i: int in BEATS.size():
-			var figure := VoxelFigure.new(model, 3)
+			var figure: VoxelFigure = VoxelFigure.new(model, 3) if dressed.is_empty() else WardrobeSheet.hero(dressed)
 			figure.position = Vector3((i - 2.5) * maxf(1.75, model.height), 0.0, (row - (gestures.size() - 1) * 0.5) * 2.3)
 			figure.rotation.y = 0.6
 			add_child(figure)
@@ -27,7 +29,7 @@ func _ready() -> void:
 		row += 1
 	($Sun as Node3D).rotation_degrees = Vector3(-42.0, 32.0, 0.0)
 	var camera: Camera3D = $Camera
-	var wide: float = maxf(11.5 * maxf(1.0, model.height / 1.75), gestures.size() * 4.0)
+	var wide: float = maxf(11.5 * maxf(1.0, model.height / 1.75), gestures.size() * 4.0) * 100.0 / line.integer("zoom", 100)
 	camera.position = Vector3(0.0, 0.8, 0.0) + Vector3(0.0, 0.45, 1.0).normalized() * wide * 1.2
 	camera.look_at(Vector3(0.0, 0.8, 0.0))
 

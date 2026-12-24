@@ -2,8 +2,8 @@ class_name HeroView
 extends FighterView
 ## L'eroe che si vede: a ogni mossa delle regole il suo gesto, e la scia della lama.
 
-## Di quanto la lama esce dalla mano, in metri: da dove comincia la scia a dove finisce.
-const BLADE := Vector2(0.3, 1.3)
+## Da che punto dell'arma comincia la scia, dal pugno alla punta: il manico non lascia segno.
+const BLADE_FROM: float = 0.35
 
 ## I gesti dell'originale e i nostri: fendente, rovescio, doppia punta, punta, dall'alto, giro, magia.
 const GESTURES: Dictionary[String, StringName] = {
@@ -12,12 +12,14 @@ const GESTURES: Dictionary[String, StringName] = {
 
 var trail := BladeTrail.new()
 var _hero: HeroFighter
+var _body: HeroFigure
 var _swinging: float = 0.0
 
 
-func _init(fighter: HeroFighter, body: VoxelFigure) -> void:
+func _init(fighter: HeroFighter, body: HeroFigure) -> void:
 	super(body, fighter.at, fighter.facing)
 	_hero = fighter
+	_body = body
 	body.is_armed = true
 
 
@@ -77,9 +79,8 @@ func show(between: float, facing: Vector2, velocity: Vector2, delta: float) -> v
 		figure.stop()
 	if _swinging > 0.0:
 		_swinging -= delta
-		var hand: Node3D = figure.part(FigurePose.Part.HELD_RIGHT)
-		if hand != null and _swinging > 0.0:
-			var grip: Transform3D = hand.global_transform
-			trail.add(grip * (Vector3.UP * BLADE.x), grip * (Vector3.UP * BLADE.y), figure.global_position)
+		var blade: PackedVector3Array = _body.weapon_line()
+		if not blade.is_empty() and _swinging > 0.0:
+			trail.add(blade[0].lerp(blade[1], BLADE_FROM), blade[1], figure.global_position)
 		else:
 			trail.end()

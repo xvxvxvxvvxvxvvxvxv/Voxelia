@@ -82,6 +82,30 @@ func test_il_tasto_destro_porta_a_destra_sullo_schermo() -> void:
 	assert_true(moved.normalized().dot(right) > 0.99, "direzione %s, era in %s" % [moved, before])
 
 
+func test_l_eroe_ha_addosso_quello_che_indossa() -> void:
+	var hero: HeroFigure = trip.stage.hero
+	assert_true(hero.has_weapon(), "il pugnale di partenza si vede in mano")
+	var hammer := GearItem.new()
+	hammer.name = "Martello"
+	hammer.type = &"ham"
+	var before: float = hero.weapon_line()[0].distance_to(hero.weapon_line()[1])
+	trip.sheet.backpack.items.append(hammer)
+	trip.sheet.backpack.wear(hammer)
+	await wait_frames(2)
+	assert_true(hero.weapon_line()[0].distance_to(hero.weapon_line()[1]) > before + 0.1, "il martello è più lungo del pugnale")
+
+
+## La scia parte dalla lama vera: con un'arma corta è corta.
+func test_la_scia_e_lunga_quanto_l_arma() -> void:
+	await _tap(KEY_SPACE)
+	await _play(0.08)
+	var samples: Array[BladeTrail.Sample] = trip.hero_view.trail._samples
+	assert_false(samples.is_empty(), "nessuna scia")
+	if not samples.is_empty():
+		var blade: PackedVector3Array = trip.stage.hero.weapon_line()
+		assert_true(samples[-1].low.distance_to(samples[-1].high) < blade[0].distance_to(blade[1]) + 0.01)
+
+
 func test_il_corpo_segue_le_regole() -> void:
 	await _key(KEY_S, true)
 	await _play(0.5)

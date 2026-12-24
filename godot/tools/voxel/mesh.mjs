@@ -16,7 +16,7 @@ class Surface {
 /* Ogni vertice porta:
    color   colore (rgb, sRGB) e occlusione (a: 1 aperto, 0 in un angolo)
    uv      posto nella faccia, in voxel;  size  misure della faccia, in voxel
-   custom  materia · bordi (2 bit per lato −u +u −v +v: 1 sporge, 2 rientra) · bagliore · peso del vento */
+   custom  materia, con la tinta nei tre bit alti · bordi (2 bit per lato −u +u −v +v: 1 sporge, 2 rientra) · bagliore · peso del vento */
 // `scale`: quanti voxel è larga una cella (le chiome sono fatte a ciuffi); la grana per voxel la mette comunque lo shader.
 // `region` [da, a]: si disegna solo quello che sta dentro; il resto della griglia serve per le ombre e per non chiudere i lati.
 export function mesh(grid, { bottom = false, sway = null, sides = null, region = null, scale = 1 } = {}) {
@@ -81,7 +81,7 @@ export function mesh(grid, { bottom = false, sway = null, sides = null, region =
       to.normal.push(axis === 0 ? sign : 0, axis === 1 ? sign : 0, axis === 2 ? sign : 0);
       to.color.push(k.rgb[0] / 255, k.rgb[1] / 255, k.rgb[2] / 255, ao[c] / 3);
       to.uv.push(x * scale, y * scale); to.size.push(w * scale, h * scale);
-      to.custom.push(k.material, border, Math.round(k.glow * 255), sway ? Math.round(255 * Math.max(0, Math.min(1, sway(p[0] / VOXEL, p[1] / VOXEL, p[2] / VOXEL, k)))) : 0);
+      to.custom.push(k.material | k.dye << 5, border, Math.round(k.glow * 255), sway ? Math.round(255 * Math.max(0, Math.min(1, sway(p[0] / VOXEL, p[1] / VOXEL, p[2] / VOXEL, k)))) : 0);
     }
     // La diagonale unisce gli angoli più chiari, altrimenti l'ombra negli angoli viene storta. Senso orario: è il davanti di Godot.
     if (ao[0] + ao[2] >= ao[1] + ao[3]) to.index.push(at, at + 2, at + 1, at, at + 3, at + 2);

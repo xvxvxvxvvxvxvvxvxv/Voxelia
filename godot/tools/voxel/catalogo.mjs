@@ -7,7 +7,7 @@ import { Grid } from './griglia.mjs';
 import { building } from './modelli/edifici.mjs';
 import * as natura from './modelli/natura.mjs';
 import * as arredi from './modelli/arredi.mjs';
-import { ITEM_TYPES, item } from './modelli/oggetti.mjs';
+import { ITEM_TYPES, item, wornItem } from './modelli/oggetti.mjs';
 import * as terreno from './modelli/terreno.mjs';
 import * as borgo from './modelli/borgo.mjs';
 import * as tana from './modelli/tana.mjs';
@@ -20,6 +20,9 @@ import * as mobili from './modelli/mobili.mjs';
 import * as botteghe from './modelli/botteghe.mjs';
 import * as palazzo from './modelli/palazzo.mjs';
 import { chamberlain, king } from './modelli/corte.mjs';
+import * as eroe from './modelli/eroe.mjs';
+import { ARMORS, HELMETS, armor, helmet, helmetGrid, wholeArmor } from './modelli/guardaroba.mjs';
+import { SHIELDS, UNIQUES, WEAPONS, shield, weapon, wholeWeapon } from './modelli/armi.mjs';
 
 // Chi ha qualcosa di suo oltre al corpo dei dati.
 const COURT = { 'personaggio/re@in_castle': king, 'personaggio/ciambellano@in_castle': chamberlain };
@@ -79,6 +82,19 @@ export function catalog() {
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
   add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);
+
+  // Il guardaroba: un modello per forma; pelle, stoffe e rarità sono tinte che mette HeroFigure.
+  const layer = (grid, pivots) => () => ({ parts: { all: grid().trimmed() }, pivots: { all: pivots }, height: 1 }), { hd, bd } = eroe.PIVOTS;
+  add('eroe/corpo', () => eroe.body(), FIGURE); add('eroe/viso', () => eroe.face(), FIGURE);
+  for (let k = 1; k < eroe.HAIRCUTS; k++) for (const under of Object.keys(eroe.HAIR_UNDER)) add(`eroe/capelli_${k}_${under}`, layer(() => eroe.hair(k, under), hd), FIGURE);
+  for (let k = 1; k < 4; k++) add(`eroe/barba_${k}`, layer(() => eroe.beard(k), hd), FIGURE); add('eroe/barba_lunga', layer(eroe.longBeard, bd), FIGURE); for (let k = 0; k < 4; k++) add(`eroe/zaino_${k}`, layer(() => eroe.bag(k), bd), FIGURE);
+  add('eroe/mantello', () => { const { top, tail } = eroe.cape(); return { parts: { all: top.trimmed(), coda: tail.trimmed() }, pivots: { all: bd, coda: [0, 11, -5] } } }, FIGURE);
+  for (const type of [...HELMETS, 'natale']) add(`eroe/elmo_${type}`, () => helmet(type)); for (const type of ARMORS) add(`eroe/corazza_${type}`, () => armor(type));
+  for (const type of [...WEAPONS, ...UNIQUES]) add(`eroe/arma_${type}`, () => weapon(type)); for (const type of SHIELDS) add(`eroe/scudo_${type}`, () => shield(type));
+  // Quello che non ha ancora un modello da vicino (l'armeria) nello zaino e per terra si mostra com'è addosso, con i colori veri.
+  for (const [types, grid] of [[WEAPONS, t => wholeWeapon(t).turned(3)], [HELMETS, helmetGrid], [ARMORS, wholeArmor], [SHIELDS, t => shield(t).parts.all]])
+    for (const type of types) if (!ITEM_TYPES.includes(type)) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => wornItem(grid(type), r));
+  for (const type of UNIQUES) add(`oggetti/${type}_3`, () => wornItem(wholeWeapon(type).turned(3), 3)); // le armi dei capi sono sempre leggendarie
   return list;
 }
 

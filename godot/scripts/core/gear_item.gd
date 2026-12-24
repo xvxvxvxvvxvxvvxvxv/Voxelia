@@ -93,5 +93,16 @@ func title() -> String:
 	return text
 
 
+## La forma che si vede: le armi dei capi ne hanno una loro e si riconoscono dal nome, che è anche la loro chiave; le altre quella del tipo.
+func shape() -> String:
+	if slot == WEAPON:
+		var bosses: Dictionary = GameTables.table("oggetti", "UQ")
+		for boss: String in bosses:
+			if (bosses[boss] as Array)[1] == name and ResourceLoader.exists(VoxelModel.path_of("eroe/arma_" + boss)):
+				return boss
+	return type
+
+
 func model_name() -> String:
-	return "oggetti/%s_%d" % [type, rarity]
+	var own: String = "oggetti/%s_%d" % [shape(), rarity]
+	return own if ResourceLoader.exists(VoxelModel.path_of(own)) else "oggetti/%s_%d" % [type, rarity]

@@ -1,7 +1,8 @@
 class_name FigureMotions
 extends RefCounted
 ## Tutti i gesti. Ogni colpo ha anticipo (il corpo si carica dalla parte opposta), scatto e peso che continua dopo l'impatto.
-## L'arma a riposo punta in alto: il polso (HELD_RIGHT) a 90 la mette in avanti, a 170 la allunga sul braccio.
+## L'arma a riposo punta in alto, con il filo in avanti: il polso (HELD_RIGHT) a 90 la mette in avanti, a 170 la allunga sul braccio.
+## Il secondo numero del polso gira l'arma intorno al manico: a -90 il filo va verso la mano sinistra, a 90 torna indietro.
 
 const ROOT := FigurePose.Part.ROOT
 const BODY := FigurePose.Part.BODY
@@ -36,16 +37,16 @@ static func _make() -> void:
 	# --- la catena dei tre colpi: fuori-dentro, dentro-fuori, dall'alto
 	_made[&"slash_1"] = FigureMotion.new([
 		[0.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0]}],
-		[0.62, SNAP, {BODY: [2, 48, 0], HEAD: [0, -38, 0], RIGHT: [-78, 62, 14], LEFT: [-38, -20, -14], HELD: [128, 0, 0], ROOT: [0, 0, 0, 0, -0.03, -0.05]}],
-		[1.0, FALL, {BODY: [8, -18, 0], HEAD: [0, 12, 0], RIGHT: [-88, -8, 0], LEFT: [18, 0, -22], HELD: [172, 0, 0], ROOT: [0, 0, 0, 0, -0.05, 0.12]}],
-		[1.3, SNAP, {BODY: [10, -46, 0], HEAD: [0, 36, 0], RIGHT: [-74, -62, 0], LEFT: [30, 0, -26], HELD: [176, 0, 0], ROOT: [0, 0, 0, 0, -0.05, 0.14]}],
+		[0.62, SNAP, {BODY: [2, 48, 0], HEAD: [0, -38, 0], RIGHT: [-78, 62, 14], LEFT: [-38, -20, -14], HELD: [128, -90, 0], ROOT: [0, 0, 0, 0, -0.03, -0.05]}],
+		[1.0, FALL, {BODY: [8, -18, 0], HEAD: [0, 12, 0], RIGHT: [-88, -8, 0], LEFT: [18, 0, -22], HELD: [172, -90, 0], ROOT: [0, 0, 0, 0, -0.05, 0.12]}],
+		[1.3, SNAP, {BODY: [10, -46, 0], HEAD: [0, 36, 0], RIGHT: [-78, -40, 0], LEFT: [30, 0, -26], HELD: [176, -90, 0], ROOT: [0, 0, 0, 0, -0.05, 0.14]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0]}],
 	])
 	_made[&"slash_2"] = FigureMotion.new([
-		[0.0, SMOOTH, {BODY: [6, -30, 0], HEAD: [0, 24, 0], RIGHT: [-74, -50, 0], LEFT: [20, 0, -20], HELD: [170, 0, 0], ROOT: [0, 0, 0]}],
-		[0.55, SNAP, {BODY: [4, -52, 0], HEAD: [0, 42, 0], RIGHT: [-82, -66, 0], LEFT: [34, 0, -20], HELD: [150, 0, 0], ROOT: [0, 0, 0, 0, -0.04, -0.03]}],
-		[1.0, FALL, {BODY: [6, 14, 0], HEAD: [0, -10, 0], RIGHT: [-90, 10, 6], LEFT: [-24, 0, -30], HELD: [174, 0, 0], ROOT: [0, 0, 0, 0, -0.05, 0.12]}],
-		[1.3, SNAP, {BODY: [4, 50, 0], HEAD: [0, -40, 0], RIGHT: [-80, 62, 16], LEFT: [-40, 0, -26], HELD: [166, 0, 0], ROOT: [0, 0, 0, 0, -0.04, 0.14]}],
+		[0.0, SMOOTH, {BODY: [6, -30, 0], HEAD: [0, 24, 0], RIGHT: [-78, -36, 0], LEFT: [20, 0, -20], HELD: [170, -90, 0], ROOT: [0, 0, 0]}],
+		[0.55, SNAP, {BODY: [4, -52, 0], HEAD: [0, 42, 0], RIGHT: [-82, -44, 0], LEFT: [34, 0, -20], HELD: [150, 90, 0], ROOT: [0, 0, 0, 0, -0.04, -0.03]}],
+		[1.0, FALL, {BODY: [6, 14, 0], HEAD: [0, -10, 0], RIGHT: [-90, 10, 6], LEFT: [-24, 0, -30], HELD: [174, 90, 0], ROOT: [0, 0, 0, 0, -0.05, 0.12]}],
+		[1.3, SNAP, {BODY: [4, 50, 0], HEAD: [0, -40, 0], RIGHT: [-80, 62, 16], LEFT: [-40, 0, -26], HELD: [166, 90, 0], ROOT: [0, 0, 0, 0, -0.04, 0.14]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0]}],
 	])
 	_made[&"slash_3"] = FigureMotion.new([
@@ -58,13 +59,13 @@ static func _make() -> void:
 	# --- colpo caricato: si raccoglie (fermo, trema) e poi gira su se stesso
 	_made[&"charge"] = FigureMotion.new([
 		[0.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0]}],
-		[1.0, SNAP, {BODY: [14, 64, 0], HEAD: [-6, -56, 0], RIGHT: [-58, 84, 20], LEFT: [-70, -30, -8], HELD: [120, 0, 0], ROOT: [0, 0, 0, 0, -0.10, -0.06]}],
-		[2.0, SMOOTH, {BODY: [16, 68, 0], HEAD: [-6, -60, 0], RIGHT: [-58, 88, 20], LEFT: [-72, -30, -8], HELD: [120, 0, 0], ROOT: [0, 0, 0, 0, -0.11, -0.07]}],
+		[1.0, SNAP, {BODY: [14, 64, 0], HEAD: [-6, -56, 0], RIGHT: [-58, 84, 20], LEFT: [-70, -30, -8], HELD: [120, -90, 0], ROOT: [0, 0, 0, 0, -0.10, -0.06]}],
+		[2.0, SMOOTH, {BODY: [16, 68, 0], HEAD: [-6, -60, 0], RIGHT: [-58, 88, 20], LEFT: [-72, -30, -8], HELD: [120, -90, 0], ROOT: [0, 0, 0, 0, -0.11, -0.07]}],
 	])
 	_made[&"whirl"] = FigureMotion.new([
-		[0.0, SMOOTH, {BODY: [16, 60, 0], HEAD: [-6, -50, 0], RIGHT: [-70, 80, 14], LEFT: [-60, -30, -10], HELD: [140, 0, 0], ROOT: [0, 0, 0, 0, -0.10, 0]}],
-		[1.0, FALL, {BODY: [10, 0, 0], HEAD: [0, 0, 0], RIGHT: [-92, 10, 0], LEFT: [-80, -10, -40], HELD: [174, 0, 0], ROOT: [0, -180, 0, 0, 0.06, 0.05]}],
-		[1.5, EVEN, {BODY: [10, -40, 0], HEAD: [0, 20, 0], RIGHT: [-86, -50, 0], LEFT: [10, 0, -60], HELD: [176, 0, 0], ROOT: [0, -360, 0, 0, -0.04, 0.05]}],
+		[0.0, SMOOTH, {BODY: [16, 60, 0], HEAD: [-6, -50, 0], RIGHT: [-70, 80, 14], LEFT: [-60, -30, -10], HELD: [140, -90, 0], ROOT: [0, 0, 0, 0, -0.10, 0]}],
+		[1.0, FALL, {BODY: [10, 0, 0], HEAD: [0, 0, 0], RIGHT: [-92, 10, 0], LEFT: [-80, -10, -40], HELD: [174, -90, 0], ROOT: [0, -180, 0, 0, 0.06, 0.05]}],
+		[1.5, EVEN, {BODY: [10, -40, 0], HEAD: [0, 20, 0], RIGHT: [-86, -36, 0], LEFT: [10, 0, -60], HELD: [176, -90, 0], ROOT: [0, -360, 0, 0, -0.04, 0.05]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, -360, 0]}],
 	])
 	# --- affondo: tutto il corpo dietro la punta
@@ -87,7 +88,7 @@ static func _make() -> void:
 	_made[&"stab_twice"] = FigureMotion.new([
 		[0.0, SMOOTH, {BODY: [0, 20, 0], HEAD: [0, -16, 0], RIGHT: [-10, 20, 10], LEFT: [-20, 0, -8], HELD: [90, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
 		[0.4, SNAP, {BODY: [12, -20, 0], HEAD: [-8, 16, 0], RIGHT: [-84, 14, 0], HELD: [172, 0, 0], ROOT: [0, 0, 0, 0, -0.05, 0.06], LEG_L: [-24, 0, 0], LEG_R: [18, 0, 0]}],
-		[0.7, SNAP, {BODY: [8, 30, 0], HEAD: [-4, -24, 0], RIGHT: [0, 26, 10], HELD: [92, 0, 0], ROOT: [0, 0, 0, 0, -0.06, 0.02]}],
+		[0.7, SNAP, {BODY: [8, 30, 0], HEAD: [-4, -24, 0], RIGHT: [0, 12, 12], HELD: [92, 0, 0], ROOT: [0, 0, 0, 0, -0.06, 0.02]}],
 		[1.0, FALL, {BODY: [20, -34, 0], HEAD: [-14, 28, 0], RIGHT: [-90, 20, 0], LEFT: [44, 0, -26], HELD: [176, 0, 0], ROOT: [0, 0, 0, 0, -0.08, 0.16], LEG_L: [-44, 0, 0], LEG_R: [34, 0, 0]}],
 		[1.35, SMOOTH, {ROOT: [0, 0, 0, 0, -0.08, 0.16]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
@@ -185,7 +186,7 @@ static func _make() -> void:
 	])
 	_made[&"kneel"] = FigureMotion.new([
 		[0.0, SMOOTH, {ROOT: [0, 0, 0], BODY: [0, 0, 0], HEAD: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0]}],
-		[1.0, SMOOTH, {ROOT: [0, 0, 0, 0, -0.22, 0], BODY: [16, 0, 0], HEAD: [26, 0, 0], LEG_L: [-84, 0, 0], LEG_R: [62, 0, 0], RIGHT: [-52, 0, 0], LEFT: [-44, 24, 0], HELD: [232, 0, 0]}],
+		[1.0, SMOOTH, {ROOT: [0, 0, 0, 0, -0.22, 0], BODY: [16, 0, 0], HEAD: [26, 0, 0], LEG_L: [-84, 0, 0], LEG_R: [62, 0, 0], RIGHT: [-52, 0, 0], LEFT: [-44, 16, 0], HELD: [232, 0, 0]}],
 		[2.0, SMOOTH, {}],
 	])
 	_made[&"cheer"] = FigureMotion.new([

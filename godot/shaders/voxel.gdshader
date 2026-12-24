@@ -28,11 +28,31 @@ uniform float soil_extent = 0.0;
 instance uniform vec4 flash : source_color = vec4(0.0);
 // Il punto da tenere in vista (l'eroe) e il raggio del foro, in metri: chiome e muri che stanno in mezzo si aprono. Zero: niente foro.
 uniform vec4 opening = vec4(0.0);
+// Le tinte di chi si veste (l'eroe): i tre bit alti della materia dicono quale prende il vertice, che allora porta solo la sfumatura.
+// Sono colori sRGB così come si scrivono, uno per istanza: ogni pezzo ha i suoi e il materiale resta uno per tutto il mondo.
+instance uniform vec3 dye_skin = vec3(0.945, 0.761, 0.490);
+instance uniform vec3 dye_hair = vec3(0.353, 0.227, 0.118);
+instance uniform vec3 dye_eyes = vec3(0.165, 0.165, 0.196);
+instance uniform vec3 dye_tunic = vec3(0.227, 0.431, 0.647);
+instance uniform vec3 dye_trousers = vec3(0.200, 0.200, 0.267);
+instance uniform vec3 dye_cape = vec3(0.659, 0.188, 0.227);
+instance uniform vec3 dye_rarity = vec3(0.784, 0.800, 0.831);
 
 varying vec3 v_world;
 
+vec3 dyed(int slot, vec3 tone) {
+	vec3 dye = slot == 1 ? dye_skin : slot == 2 ? dye_hair : slot == 3 ? dye_eyes : slot == 4 ? dye_tunic : slot == 5 ? dye_trousers : slot == 6 ? dye_cape : dye_rarity;
+	vec3 color = dye * tone * 2.0; // 0,5 nel vertice è il colore pieno
+	float over = max(max(color.r, color.g), max(color.b, 1.0));
+	return mix(color / over, vec3(1.0), 1.0 - 1.0 / over); // troppo chiaro va verso il bianco, non verso un'altra tinta
+}
+
 void vertex() {
 	v_material = int(CUSTOM0.r * 255.0 + 0.5);
+	if (v_material > 31) {
+		COLOR.rgb = dyed(v_material >> 5, COLOR.rgb);
+		v_material &= 31;
+	}
 	v_edges = int(CUSTOM0.g * 255.0 + 0.5);
 	v_glow = CUSTOM0.b;
 	v_cell = VERTEX * 20.0;

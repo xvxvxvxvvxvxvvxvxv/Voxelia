@@ -46,7 +46,8 @@ func _open_zone() -> void:
 	battle.is_dungeon = plan != null
 	battle.setting = FoeSetting.new(zone, sheet.level, 0, sheet.difficulty)
 	_populate(plan)
-	stage.hero = VoxelFigure.new(VoxelModel.named("personaggi/eroe"), 7)
+	stage.hero = HeroFigure.new(7)
+	stage.hero.wear(sheet.backpack)
 	stage.world.add_child(stage.hero)
 	hero_view = HeroView.new(battle.hero, stage.hero)
 	stage.focus = stage.hero.position

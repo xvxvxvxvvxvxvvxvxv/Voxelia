@@ -95,6 +95,21 @@ func test_ogni_oggetto_ha_il_suo_modello() -> void:
 			assert_true(ResourceLoader.exists(VoxelModel.path_of(item.model_name())), item.model_name())
 
 
+## Le armi dei capi si riconoscono dal nome, addosso e nello zaino.
+func test_le_armi_dei_capi_hanno_il_loro_modello() -> void:
+	for boss: Array in [["Mannaia di Grugnak", &"axe", "re_goblin"], ["Clava del Troll", &"ham", "troll"]]:
+		var item := GearItem.new()
+		item.name = boss[0]
+		item.type = boss[1]
+		item.rarity = 3
+		assert_eq(item.shape(), boss[2])
+		assert_eq(item.model_name(), "oggetti/%s_3" % boss[2])
+	var plain := GearItem.new()
+	plain.name = "Ascia di Ferro"
+	plain.type = &"axe"
+	assert_eq(plain.model_name(), "oggetti/axe_0")
+
+
 func _named(wanted: String) -> GearItem:
 	for item: GearItem in bag.items:
 		if item.name == wanted:

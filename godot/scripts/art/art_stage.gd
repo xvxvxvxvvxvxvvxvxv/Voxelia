@@ -19,7 +19,7 @@ var extras := Node3D.new()
 var camera := OrbitCamera.new()
 var sun := DirectionalLight3D.new()
 var air := WorldEnvironment.new()
-var hero: VoxelFigure
+var hero: HeroFigure
 ## Il punto che si guarda, in metri.
 var focus := Vector3.ZERO
 ## Dove manda la missione: ci punta la bussola.
@@ -161,7 +161,7 @@ func room_width(yaw: float, pitch: float) -> float:
 
 
 func _add_hero(at: Vector3, turn: float) -> void:
-	hero = VoxelFigure.new(VoxelModel.named("personaggi/eroe"), 7)
+	hero = HeroFigure.new(7)
 	hero.position = at
 	hero.rotation.y = turn
 	world.add_child(hero)

@@ -166,3 +166,14 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Le gemme di re e ciambellano non brillano più** come nei dati: il bagliore è di magia e fuoco.
 - **Orsino ha un bastone di corte e un collare** che nell'originale non ci sono: senza, non si capiva che è il ciambellano.
 - *Provvisorio*: la luce delle stanze non segue l'ora; velocità misurata solo nella sala del trono.
+
+### L'eroe vestito
+- **`HeroFigure` segue lo zaino da solo**: ogni pezzo è uno strato con la sua mesh. Cambiare vestito non crea nodi e non tocca le regole.
+- **I colori (pelle, capelli, tunica, rarità) sono tinte per istanza** nello shader, scelte dai tre bit alti della materia: un materiale solo per tutto il mondo e niente modelli doppi.
+- **Una tinta troppo chiara va verso il bianco**, non verso un altro colore.
+- **Pugno, lama, scudo e vesti non attraversano il corpo**: lo calcola `HeroFigure` a ogni fotogramma (spalla in avanti, polso guidato, falde scostate), così vale per ogni gesto con ogni arma. Le gambe seguono l'85% del busto.
+- **Con lo zaino sulla schiena si cade in avanti.**
+- **I corpi usano il materiale dei corpi, vestiti compresi**: il foro che apre muri e chiome davanti all'eroe non deve bucarlo.
+- **La scia di un colpo nasce dalla lama vera** (`weapon_line`): un pugnale lascia un segno corto, una lancia lungo.
+- **Le armi dei capi si riconoscono dal nome** (`GearItem.shape`), nello zaino e in mano.
+- *Provvisorio*: in ginocchio l'arma passa dietro la schiena; nella capriola alabarda, falcione e katana sfiorano il pavimento.

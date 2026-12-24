@@ -15,22 +15,30 @@ const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
 export const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 export const hex = c => '#' + c.map(v => clamp(v).toString(16).padStart(2, '0')).join('');
 
-export function ink(color, material = 0, glow = 0) {
-  const c = (typeof color === 'string' ? hex(rgb(color)) : hex(color)), key = `${c}|${material}|${glow}`;
+export function ink(color, material = 0, glow = 0, dye = 0) {
+  const c = (typeof color === 'string' ? hex(rgb(color)) : hex(color)), key = `${c}|${material}|${glow}|${dye}`;
   let id = inkIds.get(key);
-  if (!id) { id = inks.length; if (id > 65535) throw new Error('troppi inchiostri'); inks.push({ hex: c, rgb: rgb(c), material, glow }); inkIds.set(key, id) }
+  if (!id) { id = inks.length; if (id > 65535) throw new Error('troppi inchiostri'); inks.push({ hex: c, rgb: rgb(c), material, glow, dye }); inkIds.set(key, id) }
   return id;
 }
 
 export const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
 export const light = (color, f) => hex(rgb(color).map(v => v * f));
 // Lo stesso inchiostro più chiaro o più scuro; a passi, così le facce vicine si possono ancora unire.
-export function shade(id, f) { const k = inks[id]; return f === 1 ? id : ink(k.rgb.map(v => v * f), k.material, k.glow) }
+export function shade(id, f) { const k = inks[id]; return f === 1 ? id : ink(k.rgb.map(v => v * f), k.material, k.glow, k.dye) }
 
 // Le sfumature di un colore, a passi del 6%: poche, così le facce si uniscono, e pronte, così non si ricalcolano.
 export function tones(color, material = 0, glow = 0) {
   const made = [];
   return f => { const k = Math.round(f / .06); return made[k] ??= ink(light(color, k * .06), material, glow) };
+}
+
+// Le tinte: colori che si decidono nel gioco. Il voxel porta solo la sfumatura (128 = colore pieno) e il numero della tinta, che
+// lo shader (dye_skin, dye_hair…) sostituisce: un modello solo per tutte le pelli, le stoffe e le rarità.
+export const DYE = { skin: 1, hair: 2, eyes: 3, tunic: 4, trousers: 5, cape: 6, rarity: 7 };
+export function dyed(dye, material = 0, glow = 0, hue = [1, 1, 1]) {
+  const made = [];
+  return f => { const k = Math.round(f / .06); return made[k] ??= ink(hue.map(v => 128 * k * .06 * v), material, glow, dye) };
 }
 
 // Numeri fissi per ogni posto: lo stesso modello viene sempre uguale.

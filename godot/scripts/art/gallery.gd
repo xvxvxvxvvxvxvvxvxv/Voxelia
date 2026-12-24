@@ -47,11 +47,13 @@ func _dress() -> void:
 		interface.free()
 	stage.undress()
 	_direction.dress(stage)
+	var sheet: HeroSheet = HeroSheet.sample()
+	stage.hero.wear(sheet.backpack)
 	# Per fotografare i tasti del controller: --dispositivo=controller
 	if CommandLine.of_game().text("dispositivo") == "controller":
 		InputDevice.current = InputDevice.Kind.GAMEPAD
 	if not CommandLine.of_game().has("senza-interfaccia"):
-		interface = _direction.interface(HeroSheet.sample(), stage)
+		interface = _direction.interface(sheet, stage)
 		interface.bag_open = bag_open
 		add_child(interface)
 	# Per guardare da vicino mentre si lavora: --larghezza=6 sono sei metri da un lato all'altro, --casella=7x2 il punto (se manca, l'eroe).

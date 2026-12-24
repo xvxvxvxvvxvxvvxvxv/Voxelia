@@ -58,9 +58,7 @@ func _init(model: VoxelModel, random_seed: int = 0) -> void:
 		var node := MeshInstance3D.new()
 		node.name = name
 		node.mesh = model.parts[name]
-		for surface: int in node.mesh.get_surface_count():
-			if node.mesh.surface_get_material(surface) == VoxelLook.solid_material:
-				node.set_surface_override_material(surface, VoxelLook.figure_material)
+		_paint(node)
 		_nodes[part] = node
 		_rest[part] = model.pivots.get(name, Vector3.ZERO)
 		add_child(node)
@@ -88,9 +86,26 @@ func part(which: FigurePose.Part) -> Node3D:
 
 ## Un lampo di colore su tutto il corpo: bianco per chi viene colpito. L'alfa è la forza.
 func flash(color: Color) -> void:
+	for node: MeshInstance3D in _shown_nodes():
+		node.set_instance_shader_parameter(&"flash", color)
+
+
+## Tutto quello che si vede di questo corpo.
+func _shown_nodes() -> Array[MeshInstance3D]:
+	var all: Array[MeshInstance3D] = []
 	for node: Node3D in _nodes:
 		if node != null:
-			(node as MeshInstance3D).set_instance_shader_parameter(&"flash", color)
+			all.append(node as MeshInstance3D)
+	return all
+
+
+## I corpi usano il materiale dei corpi. Va ridato quando cambia la mesh.
+static func _paint(node: MeshInstance3D) -> void:
+	if node.mesh == null:
+		return
+	for surface: int in node.mesh.get_surface_count():
+		if node.mesh.surface_get_material(surface) == VoxelLook.solid_material:
+			node.set_surface_override_material(surface, VoxelLook.figure_material)
 
 
 func height() -> float:
@@ -247,7 +262,11 @@ func _show() -> void:
 ## Il giro di una parte intorno al suo perno, scritto nelle misure del modello fermo.
 func _turned(part: FigurePose.Part, pivot: Vector3) -> Transform3D:
 	var turn: Vector3 = _pose.turn[part] * (PI / 180.0)
-	return Transform3D(Basis.IDENTITY, pivot + _pose.shift[part]) * Transform3D(Basis.from_euler(turn), Vector3.ZERO) * Transform3D(Basis.IDENTITY, -pivot)
+	var basis_now: Basis = Basis.from_euler(turn)
+	if part >= FigurePose.Part.HELD_RIGHT:
+		# Chi impugna fa girare l'arma prima intorno al suo manico (Y), poi col polso (X): così il filo va dalla parte del colpo.
+		basis_now = Basis(Vector3.RIGHT, turn.x) * Basis(Vector3.UP, turn.y) * Basis(Vector3.BACK, turn.z)
+	return Transform3D(Basis.IDENTITY, pivot + _pose.shift[part]) * Transform3D(basis_now, Vector3.ZERO) * Transform3D(Basis.IDENTITY, -pivot)
 
 
 func _glance_angles() -> Vector2:

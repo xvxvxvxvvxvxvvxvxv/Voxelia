@@ -34,6 +34,7 @@ func open_menu() -> void:
 	var menu: MainMenu = (load(MENU) as PackedScene).instantiate()
 	menu.store = store
 	menu.journey_chosen.connect(_play)
+	menu.quit_wanted.connect(get_tree().quit)
 	_show(menu)
 	Audio.play_music(MENU_MUSIC)
 

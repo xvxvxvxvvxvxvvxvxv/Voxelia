@@ -21,7 +21,7 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 ## Tappa 1 · Dati
 - **Si estrae dal gioco in esecuzione**, non dai sorgenti: molte tabelle vengono corrette all'avvio e da file successivi, e il valore giusto è quello che il giocatore vede.
 - **Data ferma (15 giugno 2026, ore 10), caso con seme fisso, niente Natale**: l'estrazione lanciata due volte dà gli stessi file, quindi una differenza è sempre un cambiamento vero.
-- **I JSON stanno in una cartella con `.gdignore`**: 17 MB che Godot non deve importare. Il gioco userà le risorse in `resources/`.
+- **I JSON di `data/` li legge il gioco**: niente `.gdignore`, altrimenti nel gioco esportato non ci sarebbero né zone né tabelle. Fuori dal pacchetto solo `data/models` e i rapporti.
 - **I contenuti scritti dentro le funzioni non spariscono**: il campo resta con un segno (`$code`) e una riga nel rapporto. Se manca la spiegazione l'estrazione si ferma.
 - **Dungeon: algoritmo portato identico**, compreso l'ordine dei numeri casuali. Così lo stesso seme dà la stessa mappa dell'originale e le stanze a codice restano condivisibili. Una prova confronta 36 piani casella per casella e altri 180 con un'impronta.
 - **La generazione usa numeri a 64 bit**, mai `Vector2`: i 32 bit di `Vector2` bastano a cambiare un piano.
@@ -275,3 +275,13 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Nei dungeon il foro intorno all'eroe arriva fino al suolo: le rocce dentro sono vuote e lo zoccolo si vedeva come un guscio. All'aperto resta il ceppo degli alberi.
 - Le sale antiche della Tana hanno lastre incise, non un cerchio luminoso per casella: si confondeva con i cerchi degli attacchi.
 - La finestra di `giocata.mjs` non prende tastiera e mouse, e la giocata è riuscita solo se lo scrive lei: chiusa a mano usciva senza errori e sembrava finita bene.
+
+### Copia da provare
+- `tools/esporta.mjs` fa lo zip per Windows; con `--verifica` la fetta si gioca dentro il gioco esportato, con i file del pacchetto. Quello che manca lì nell'editor non si vede.
+- Chi prova riceve la copia «debug»: un errore in uno script finisce nel registro con la riga, invece di passare in silenzio.
+- Eseguibile e pacchetto separati: un solo file che contiene tutto insospettisce di più gli antivirus, e non è firmato.
+- La memoria per le tinte e le ombre di ogni figura (`global_shader_variables/buffer_size`) è quattro volte quella di partenza: con Aldoria intera non bastava, e il motore riempiva il registro di errori.
+- Mai rimandare una lambda (`(func…).call_deferred()`, `CONNECT_DEFERRED`): Godot tiene un puntatore nudo a chi l'ha creata e, se intanto se n'è andato, il gioco si chiude di colpo. Si rimanda un metodo. Lo controlla una prova.
+- Se la finestra perde il primo piano si apre la pausa. Nelle foto e nelle giocate automatiche no.
+- La qualità del primo avvio guarda il nome della scheda: con Direct3D 12 le grafiche integrate si dichiarano dedicate e partivano in alta, a 17 fotogrammi al secondo.
+- La finestra all'avvio si misura sullo schermo: 1600×900 usciva dai portatili piccoli e sul 4K era un francobollo.

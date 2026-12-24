@@ -64,3 +64,16 @@ func _files(folder: String, extensions: PackedStringArray) -> PackedStringArray:
 		if not sub.begins_with("."):
 			found.append_array(_files(folder.path_join(sub), extensions))
 	return found
+
+
+## Godot tiene un puntatore nudo a chi ha creato una lambda: se la si rimanda a fine fotogramma e lui intanto se ne va, il gioco
+## si chiude di colpo. Un metodo rimandato, invece, viene solo saltato.
+func test_nessuna_lambda_si_rimanda_a_fine_fotogramma() -> void:
+	var found: Array[String] = []
+	var late := RegEx.create_from_string("\\)\\s*\\.call_deferred\\(|func\\([^\\n]*CONNECT_DEFERRED|^\\s*[^\\n(]*\\), CONNECT_DEFERRED")
+	for path: String in _files("res://scripts", ["gd"]):
+		var lines: PackedStringArray = FileAccess.get_file_as_string(path).split("\n")
+		for i: int in lines.size():
+			if late.search(lines[i]) != null:
+				found.append("%s:%d" % [path, i + 1])
+	assert_empty(found)

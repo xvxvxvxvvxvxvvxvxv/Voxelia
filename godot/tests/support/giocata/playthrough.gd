@@ -56,6 +56,7 @@ func _ready() -> void:
 	# La finestra di prova non ruba la tastiera a chi sta usando il computer, e non ne prende né i tasti né il mouse.
 	get_window().unfocusable = true
 	get_window().mouse_passthrough = true
+	Game.pauses_alone = false
 	main = Main.new()
 	main.store = SaveStore.new(folder)
 	add_child(main)

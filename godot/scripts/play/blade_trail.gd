@@ -71,7 +71,8 @@ func _process(delta: float) -> void:
 	while not _samples.is_empty() and _samples[0].age > LIFE:
 		_samples.remove_at(0)
 	_drawing.clear_surfaces()
-	if _samples.size() < 2:
+	# Ogni colpo comincia con un punto da solo: se ci sono solo quelli non c'è niente da disegnare.
+	if _samples.slice(1).all(func(one: Sample) -> bool: return one.is_start):
 		return
 	_drawing.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in range(1, _samples.size()):

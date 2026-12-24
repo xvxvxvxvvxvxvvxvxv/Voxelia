@@ -132,3 +132,19 @@ func test_la_figura_incappucciata_e_nella_partita() -> void:
 	assert_true(await until(func() -> bool: return trip().watcher.is_here(), "non compare"))
 	trip().battle.hero.at = trip().watcher.at + Vector2(1.0, 0.0)
 	assert_true(await until(func() -> bool: return "cu1" in journey.story.figures, "non sparisce"))
+
+
+## Chi passa a un altro programma nel mezzo di uno scontro non deve ritrovarsi l'eroe a terra.
+func test_se_la_finestra_perde_il_primo_piano_il_gioco_va_in_pausa() -> void:
+	await start("forest")
+	game.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await wait_frames(2)
+	assert_true(top() is PauseWindow, "si apre la pausa")
+	game.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	assert_eq(trip().windows.get_child_count(), 1, "una volta sola")
+	trip().windows.close_all()
+	await wait_frames(2)
+	Game.pauses_alone = false
+	game.notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	Game.pauses_alone = true
+	assert_true(top() == null, "nelle foto e nelle giocate automatiche no")

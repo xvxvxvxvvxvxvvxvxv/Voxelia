@@ -14,9 +14,20 @@ const EFFECTS: Dictionary[StringName, int] = {&"ssao_enabled": Quality.MEDIUM, &
 const LENS: Dictionary[StringName, int] = {&"dof_blur_far_enabled": Quality.MEDIUM, &"dof_blur_near_enabled": Quality.MEDIUM}
 
 
+## Le grafiche integrate dal nome: con Direct3D 12 quelle con un po' di memoria riservata si dichiarano dedicate. Le Radeon integrate
+## finiscono con «Graphics»; le Intel dedicate sono le Arc A e B con il numero.
+const INTEGRATED: String = "(?i)radeon(?!.*\\bpro\\b).*graphics\\s*$|intel(?!.*\\barc\\b.*\\b(a\\d{3}|b[5-9]\\d{2}))|adreno|qualcomm|microsoft basic"
+
+
 ## Al primo avvio: una grafica integrata parte leggera, il resto parte bene.
 static func suggested() -> Quality:
-	match RenderingServer.get_video_adapter_type():
+	return suggested_for(RenderingServer.get_video_adapter_type(), RenderingServer.get_video_adapter_name())
+
+
+static func suggested_for(type: RenderingDevice.DeviceType, adapter: String) -> Quality:
+	if RegEx.create_from_string(INTEGRATED).search(adapter) != null:
+		return Quality.LOW
+	match type:
 		RenderingDevice.DEVICE_TYPE_DISCRETE_GPU:
 			return Quality.HIGH
 		RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:

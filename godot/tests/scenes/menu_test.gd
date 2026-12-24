@@ -151,3 +151,15 @@ func test_la_pagina_dei_comandi_mostra_i_tasti_del_dispositivo() -> void:
 	await hand.pad(JOY_BUTTON_B)
 	await wait_frames(2)
 	assert_true(menu.page == null)
+
+
+## A schermo intero non c'è la X della finestra: dal menu si deve poter uscire.
+func test_dal_menu_si_esce_dal_gioco() -> void:
+	var asked: Array[bool] = []
+	menu.quit_wanted.connect(func() -> void: asked.append(true))
+	await hand.key(KEY_DOWN)
+	await hand.key(KEY_RIGHT)
+	await hand.key(KEY_RIGHT)
+	assert_eq(_focus(), _button("menu.quit") as Control, "la freccia arriva all'uscita")
+	await hand.key(KEY_ENTER)
+	assert_eq(asked.size(), 1)

@@ -18,6 +18,9 @@ var _failed: bool = false
 func run(line: CommandLine) -> void:
 	var folder: String = line.text("cartella", ProjectSettings.globalize_path(DEFAULT_FOLDER))
 	DirAccess.make_dir_recursive_absolute(folder)
+	# Le preferenze cambiate per una foto non sono quelle di chi gioca.
+	Settings.path = "user://impostazioni_foto.cfg"
+	Game.pauses_alone = false
 	get_window().size = line.size("dimensioni", get_window().size)
 	if line.has("qualita"):
 		Settings.current.quality = line.integer("qualita", 2) as PlayerSettings.Quality

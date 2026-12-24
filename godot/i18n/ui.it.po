@@ -1226,3 +1226,6 @@ msgstr "Distruggi?"
 
 msgid "bag.unlock_first"
 msgstr "Sblocca prima l'oggetto"
+
+msgid "menu.quit"
+msgstr "Esci dal gioco"

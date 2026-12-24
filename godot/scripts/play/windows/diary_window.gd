@@ -366,11 +366,18 @@ func _write_chronicle() -> void:
 			var level: String = tr("Livello {0}").format([int(all[id]["lv"]) + cycle * 3])
 			right.add_child(_row(_dungeon(id).text(), level if cycle + wins == 0 else "%s · %s" % [level, tr("ciclo {0} · vittorie {1}").format([cycle + 1, wins])], &"" if wins == 0 else &"check"))
 	for scroll: ReadingScroll in [left.get_parent().get_parent(), right.get_parent().get_parent()]:
-		# Le misure si sanno dal fotogramma dopo: se qualcosa non ci sta, le frecce devono poterlo scorrere.
-		(func() -> void:
-			if is_instance_valid(scroll) and scroll.is_long() and get_viewport().gui_get_focus_owner() == null:
-				scroll.focus_mode = Control.FOCUS_ALL
-				scroll.grab_focus()).call_deferred()
+		# Le misure si sanno dal fotogramma dopo.
+		_let_scroll.call_deferred(scroll)
+
+
+## Se qualcosa non ci sta, le frecce devono poterlo scorrere. Quando arriva la chiamata il foglio può non esserci più.
+func _let_scroll(node: Variant) -> void:
+	if not is_instance_valid(node) or not is_inside_tree():
+		return
+	var scroll := node as ReadingScroll
+	if scroll.is_long() and get_viewport().gui_get_focus_owner() == null:
+		scroll.focus_mode = Control.FOCUS_ALL
+		scroll.grab_focus()
 
 
 ## Bilancia fra misericordia e spada: un cubetto che scorre su una riga, con le due soglie che cambiano la via.

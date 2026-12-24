@@ -106,6 +106,19 @@ func test_la_scia_e_lunga_quanto_l_arma() -> void:
 		assert_true(samples[-1].low.distance_to(samples[-1].high) < blade[0].distance_to(blade[1]) + 0.01)
 
 
+## Due colpi cominciati e subito finiti, uno dietro l'altro: due punti, ma nessun tratto da disegnare.
+func test_due_scie_appena_cominciate_non_disegnano_niente() -> void:
+	var trail := BladeTrail.new()
+	add_child(trail)
+	for i: int in 2:
+		trail.begin(Color.WHITE)
+		trail.add(Vector3.ZERO, Vector3.UP, Vector3.LEFT)
+		trail.end()
+	trail._process(0.01)
+	assert_eq(trail.mesh.get_surface_count(), 0)
+	trail.queue_free()
+
+
 func test_il_corpo_segue_le_regole() -> void:
 	await _key(KEY_S, true)
 	await _play(0.5)

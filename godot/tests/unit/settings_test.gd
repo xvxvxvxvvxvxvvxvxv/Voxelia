@@ -143,3 +143,37 @@ func test_volumi_rovinati_nel_file_tornano_a_quelli_di_partenza() -> void:
 	assert_eq(loaded.music_style, PlayerSettings.MusicStyle.NEW)
 	assert_almost_eq(loaded.music_volume, PlayerSettings.new().music_volume, 0.0001)
 	assert_almost_eq(loaded.effects_volume, 1.0, 0.0001)
+
+
+## Con Direct3D 12 anche una grafica integrata si presenta come dedicata: conta il nome.
+func test_la_qualita_del_primo_avvio_guarda_il_nome_della_scheda() -> void:
+	const DISCRETE := RenderingDevice.DEVICE_TYPE_DISCRETE_GPU
+	for adapter: String in ["AMD Radeon(TM) 860M Graphics", "AMD Radeon(TM) Graphics", "AMD Radeon(TM) RX Vega 11 Graphics", "Intel(R) UHD Graphics 620", "Intel(R) Iris(R) Xe Graphics", "Intel(R) Arc(TM) Graphics", "Microsoft Basic Render Driver"]:
+		assert_eq(QualityLevel.suggested_for(DISCRETE, adapter), PlayerSettings.Quality.LOW, adapter)
+	for adapter: String in ["NVIDIA GeForce RTX 5060 Laptop GPU", "AMD Radeon RX 6600", "AMD Radeon RX Vega 64", "Radeon Pro W6800", "Intel(R) Arc(TM) A770 Graphics", "Intel(R) Arc(TM) B580 Graphics"]:
+		assert_eq(QualityLevel.suggested_for(DISCRETE, adapter), PlayerSettings.Quality.HIGH, adapter)
+	assert_eq(QualityLevel.suggested_for(RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, "Scheda sconosciuta"), PlayerSettings.Quality.LOW)
+	assert_eq(QualityLevel.suggested_for(RenderingDevice.DEVICE_TYPE_OTHER, "Scheda sconosciuta"), PlayerSettings.Quality.MEDIUM)
+
+
+func test_la_finestra_sta_nello_schermo_con_la_sua_barra() -> void:
+	for screen: Vector2i in [Vector2i(1280, 672), Vector2i(1366, 728), Vector2i(1440, 852), Vector2i(1920, 1032), Vector2i(3440, 1392), Vector2i(3840, 2112), Vector2i(1080, 1872)]:
+		var usable := Rect2i(Vector2i(0, 48), screen)
+		var place: Rect2i = Settings.window_for(usable)
+		assert_true(usable.grow_individual(-8, -40, -8, -8).encloses(place), "%s in %s" % [place, usable])
+		assert_almost_eq(place.size.x / float(place.size.y), 16.0 / 9.0, 0.01)
+	assert_true(Settings.window_for(Rect2i(0, 0, 3840, 2112)).size.x > 3000, "su uno schermo 4K non è un francobollo")
+
+
+func test_chiudendo_la_finestra_si_salvano_anche_le_preferenze() -> void:
+	var path_before: String = Settings.path
+	var before: PlayerSettings = Settings.current
+	Settings.path = "user://prove_chiusura_%d.cfg" % Time.get_ticks_usec()
+	Settings.restore(PlayerSettings.new())
+	Settings.current.music_volume = 0.25
+	Settings.notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	assert_almost_eq(PlayerSettings.load_from(Settings.path).music_volume, 0.25, 0.001)
+	if FileAccess.file_exists(Settings.path):
+		DirAccess.remove_absolute(Settings.path)
+	Settings.path = path_before
+	Settings.restore(before)

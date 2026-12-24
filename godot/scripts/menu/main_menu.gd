@@ -5,6 +5,8 @@ extends Node
 
 ## La partita da giocare, già scritta su disco. [param is_new]: è appena nata, e comincia dal prologo.
 signal journey_chosen(journey: Journey, is_new: bool)
+## Si vuole chiudere il gioco: a schermo intero la finestra non ha la sua X.
+signal quit_wanted
 
 ## Quanto gira l'eroe per ogni pixel trascinato.
 const DRAG_TURN: float = 0.011
@@ -141,11 +143,15 @@ func _build_foot() -> void:
 	row.add_theme_constant_override(&"separation", 14)
 	ArtInterface.place(row, Rect2(96.0, 948.0, 900.0, 60.0))
 	low.add_child(row)
-	for entry: Array in [["Impostazioni", SettingsPage], ["Comandi", ControlsPage]]:
+	var entries: Dictionary[String, Callable] = {
+		"Impostazioni": func() -> void: open_page(SettingsPage.new()), "Comandi": func() -> void: open_page(ControlsPage.new()),
+		"menu.quit": quit_wanted.emit,
+	}
+	for title: String in entries:
 		var button := Button.new()
 		button.theme_type_variation = &"Quiet"
-		button.text = entry[0]
-		button.pressed.connect(func() -> void: open_page((entry[1] as GDScript).new() as MenuPage))
+		button.text = title
+		button.pressed.connect(entries[title])
 		button.ready.connect(func() -> void:
 			button.focus_neighbor_top = button.get_path_to(enter_button)
 			if enter_button.focus_neighbor_bottom.is_empty():

@@ -27,6 +27,8 @@ Musiche e suoni nuovi si confrontano con gli originali aprendo `scenes/audio/con
 - `node godot/tools/prova.mjs`: tutte le prove, in circa un minuto e un quarto.
 - `node godot/tools/giocata.mjs`: un controller simulato gioca la fetta dal menu all'uscita della Tana.
 - `node godot/tools/foto.mjs nome`: fotografa una scena.
+- `node godot/tools/esporta.mjs --verifica`: prepara lo zip per chi prova, in `godot/build/` (Windows a 64 bit, con le istruzioni dentro), e gioca la fetta nel gioco
+  esportato. Lo zip porta nel nome il commit da cui nasce. Non è firmato: Windows avvisa al primo avvio. Usa la stessa cartella dei salvataggi dell'editor.
 
 ## Misure
 Partita vera a 1080p con abitanti e interfaccia, caricabatterie attaccato (`foto.mjs gioco --zona=town --ora=9 --tappa=2 --qualita=2 --misura=3`),
@@ -85,5 +87,5 @@ elencati in `audio/LICENZE.md`. Nessun addon di Godot.
 ## Prossimo passo
 Aspettare il giudizio dell'autore su fetta e campione audio. Poi la tappa 4, la storia.
 
-## Mancano sul PC
-I modelli di esportazione di Godot (tappa 8).
+## Sul PC dell'autore
+I modelli di esportazione di Godot 4.8 ci sono solo per Windows a 64 bit. Quelli per web, Linux e telefoni si scaricano alla tappa 8.

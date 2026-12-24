@@ -17,8 +17,16 @@ var _filter := CanvasLayer.new()
 var _filter_paint := ShaderMaterial.new()
 
 
+## Quanta parte dello schermo prende la finestra, e quanto spazio lasciarle intorno per la barra del titolo e i bordi.
+const WINDOW_SHARE: float = 0.94
+const TITLE_BAR: int = 48
+const WINDOW_EDGE: int = 8
+const WINDOW_SHAPE: float = 16.0 / 9.0
+
+
 func _ready() -> void:
 	_build_filter()
+	_fit_window()
 	var is_first_time: bool = not FileAccess.file_exists(path)
 	current = PlayerSettings.load_from(path)
 	if is_first_time:
@@ -39,6 +47,31 @@ func restore(settings: PlayerSettings) -> void:
 		_apply(key)
 	if current.fullscreen != was_fullscreen:
 		_apply(&"fullscreen")
+
+
+## Chi chiude la finestra con il foglio delle impostazioni aperto le ritrova come le aveva messe.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save()
+
+
+## La finestra 16:9 più grande che sta comoda in questa parte di schermo, con la sua barra.
+static func window_for(usable: Rect2i) -> Rect2i:
+	var room: Rect2i = usable.grow_individual(-WINDOW_EDGE, -TITLE_BAR, -WINDOW_EDGE, -WINDOW_EDGE)
+	var width: float = minf(room.size.x, room.size.y * WINDOW_SHAPE) * WINDOW_SHARE
+	var size := Vector2i(roundi(width), roundi(width / WINDOW_SHAPE))
+	return Rect2i(room.position + (room.size - size) / 2, size)
+
+
+## Dentro l'editor, o senza schermo, la finestra non è nostra; e chi l'ha chiesta di una misura («--resolution») la tiene.
+func _fit_window() -> void:
+	var window: Window = get_window()
+	var standard := Vector2i(ProjectSettings.get_setting("display/window/size/window_width_override") as int, ProjectSettings.get_setting("display/window/size/window_height_override") as int)
+	if window.size != standard or DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor() or window.mode != Window.MODE_WINDOWED:
+		return
+	var place: Rect2i = window_for(DisplayServer.screen_get_usable_rect(window.current_screen))
+	window.size = place.size
+	window.position = place.position
 
 
 func save() -> void:

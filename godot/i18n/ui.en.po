@@ -1226,3 +1226,6 @@ msgstr "Destroy?"
 
 msgid "bag.unlock_first"
 msgstr "Unlock the item first"
+
+msgid "menu.quit"
+msgstr "Quit game"

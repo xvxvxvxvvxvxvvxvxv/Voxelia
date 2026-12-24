@@ -30,6 +30,9 @@ const NOTICES: Dictionary[String, Array] = {
 const TOLD_BY_JOURNEY: Array[StringName] = [&"lore", &"shard", &"spared", &"finished", &"cleared", &"hero_fell"]
 const BIG_NEWS: Array[StringName] = [&"level_up", &"boss_slain"]
 
+## Se la finestra perde il primo piano il gioco si ferma. Le foto e le giocate automatiche vanno avanti lo stesso.
+static var pauses_alone: bool = true
+
 var journey: Journey
 ## Dove si salva. Null: la partita non resta.
 var store: SaveStore
@@ -106,6 +109,8 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready():
 		_save_now()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and pauses_alone and is_node_ready() and _can_open_windows():
+		open_window(&"pause")
 
 
 # ---------------------------------------------------------------- da una zona all'altra
@@ -407,8 +412,12 @@ func open_window(id: StringName) -> void:
 			trip.windows.open(PauseWindow.sheet_for(id, journey))
 
 
+func _can_open_windows() -> bool:
+	return not (is_travelling or trip.is_waiting() or trip.outing.is_over)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if is_travelling or trip.is_waiting() or trip.outing.is_over or event.is_echo():
+	if event.is_echo() or not _can_open_windows():
 		return
 	for id: StringName in WINDOW_KEYS:
 		if event.is_action_pressed(id):

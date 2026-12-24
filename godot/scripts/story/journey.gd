@@ -77,6 +77,8 @@ var bag: int = 0:
 		hero.backpack.capacity = PLAIN_BAG + int(_bags()[bag]["s"])
 ## Le merci uniche già comprate.
 var sold: Array[String] = []
+## Che cosa ricorda ogni mercante della sua vetrina di oggi (vedi [method Shop.to_data]): con [member sold], ricaricando non si trova merce diversa.
+var shops: Dictionary = {}
 ## Quello che un eroe importato dall'originale porta con sé e il remake non usa ancora: torna uguale quando lo si esporta.
 var carried: Dictionary = {}
 var manuel := Grump.new()
@@ -151,6 +153,7 @@ static func from_data(data: Dictionary) -> Journey:
 			journey.stash.append(item)
 	journey.bag = Record.whole(data, "bag")
 	journey.sold = Record.names(data, "sold")
+	journey.shops = _clean_shops(Record.table(data, "shops"))
 	journey.carried = Record.table(data, "carried")
 	journey._follow_path()
 	return journey
@@ -164,8 +167,19 @@ func to_data() -> Dictionary:
 		"name": hero_name, "look": looks, "hero": hero.to_data(), "story": story.to_data(), "quests": quests.to_data(), "deeds": deeds.to_data(),
 		"playtime": playtime, "kills": kills, "runs": runs.duplicate(), "wins": wins.duplicate(), "lore": lore.duplicate(),
 		"secrets": secrets.duplicate(), "herbs": herbs.duplicate(), "films_seen": films_seen.duplicate(), "skills": skills.duplicate(),
-		"room": room, "nights": nights, "has_dreamt": has_dreamt, "memory": memory.to_data(), "stash": stash.map(GearRecord.to_data), "bag": bag, "sold": sold.duplicate(), "carried": carried.duplicate(true),
+		"room": room, "nights": nights, "has_dreamt": has_dreamt, "memory": memory.to_data(), "stash": stash.map(GearRecord.to_data), "bag": bag, "sold": sold.duplicate(),
+		"shops": shops.duplicate(true), "carried": carried.duplicate(true),
 	}
+
+
+## Un mercante sconosciuto o una riga rovinata si lasciano perdere: al peggio la vetrina si rifà.
+static func _clean_shops(saved: Dictionary) -> Dictionary:
+	var kept: Dictionary = {}
+	for keeper: StringName in [Shop.UGO, Shop.BORIN]:
+		var one: Dictionary = Record.table(saved, str(keeper))
+		if one.get("stamp") is String:
+			kept[str(keeper)] = {"stamp": one["stamp"], "stock_level": maxi(1, Record.whole(one, "stock_level", 1))}
+	return kept
 
 
 ## Toglie i nomi che nelle tabelle non ci sono.

@@ -1,6 +1,7 @@
 shader_type spatial;
 // Panno da falegname: fibre corte in tutte le direzioni, bordi chiari contro luce.
 uniform vec3 tone : source_color = vec3(0.12, 0.22, 0.16);
+uniform float grain = 1.0; // di quanto infittire le fibre: il banco si misura in cubetti, altre scene in metri
 varying vec3 v_world;
 
 float hash21(vec2 p) {
@@ -21,7 +22,10 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 p = v_world.xz;
+	// Sul banco le fibre corrono in piano, su un fondale in piedi.
+	vec3 n = abs((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec2 p = n.y > 0.5 ? v_world.xz : (n.x > 0.5 ? v_world.zy : v_world.xy);
+	p *= grain;
 	float turn = noise2(p * 3.0) * 6.2831;
 	vec2 lean = vec2(cos(turn), sin(turn));
 	float fibre = noise2(vec2(dot(p, lean) * 9.0, dot(p, vec2(-lean.y, lean.x)) * 42.0));

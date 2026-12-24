@@ -22,6 +22,7 @@ import * as botteghe from './modelli/botteghe.mjs';
 import * as palazzo from './modelli/palazzo.mjs';
 import { chamberlain, king, watchman } from './modelli/corte.mjs';
 import * as eroe from './modelli/eroe.mjs';
+import * as merce from './modelli/merce.mjs';
 import { ARMORS, HELMETS, armor, helmet, helmetGrid, wholeArmor } from './modelli/guardaroba.mjs';
 import { SHIELDS, UNIQUES, WEAPONS, shield, weapon, wholeWeapon } from './modelli/armi.mjs';
 
@@ -89,6 +90,9 @@ export function catalog() {
   ['', '_2', '_3', '_4'].forEach((end, i) => add(`personaggi/ronda_town${end}`, () => watchman(model(`personaggio/guardia@town.${i + 6}`), 200 + i), FIGURE));
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
+  // Quello che sta sui banchi dei mercanti e non si indossa.
+  for (const [name, build] of Object.entries({ pozione: () => merce.potion(), pozioni: merce.potionCrate, elisir_forza: () => merce.potion('#e0742a'), elisir_pietra: () => merce.potion('#7f8fa3', 'square'), sorpresa: merce.mystery, piccone: merce.pickaxe, forgia_1: () => merce.forging('#5fa8dc'), forgia_2: () => merce.forging('#a878d8') })) add(`merce/${name}`, () => build(), FIGURE);
+  for (const id of merce.HARVESTS) add(`merce/raccolto_${id}`, () => merce.harvest(id), FIGURE);
   add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);
   // Un colore per frammento, nell'ordine di SHARDS: gli stessi di ShardCrown.COLORS.
   add('diario/corona', () => brokenCrown(['#4fb84a', '#8d58cc', '#e3a12c', '#8fd4ef', '#e2532a', '#1f9a93']), FIGURE);

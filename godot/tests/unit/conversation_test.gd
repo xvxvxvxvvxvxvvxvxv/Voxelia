@@ -302,6 +302,18 @@ func test_nessun_mestiere_dimenticato() -> void:
 	assert_empty(problems)
 
 
+## Borin fa due mestieri, e sono due scelte.
+func test_borin_vende_e_potenzia() -> void:
+	assert_eq(_kinds(talk("borin")).filter(func(kind: StringName) -> bool: return kind in Conversation.SERVICES), [&"smith", &"upgrade"])
+
+
+func test_la_risposta_a_un_mestiere() -> void:
+	var talking: Conversation = talk("lia")
+	talking.service_wanted.connect(func(_option: TalkOption) -> void: talking.answer(Phrase.new("Fatto")))
+	talking.choose(talking.option(&"heal"))
+	assert_eq(talking.line.text(), "Fatto")
+
+
 func test_la_stanza_del_motel() -> void:
 	journey.room = 4
 	var talking: Conversation = talk("portiere")

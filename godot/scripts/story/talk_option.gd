@@ -5,7 +5,7 @@ extends RefCounted
 ## Che cosa succede scegliendola. Le usa [Conversation]:
 ## [code]listen next[/code] le pagine della storia · [code]oath[/code] il giuramento · [code]question drink[/code] le domande ·
 ## [code]quest_accept quest_deliver[/code] le missioni · [code]tale[/code] una storia da ascoltare · [code]goodbye[/code] ·
-## e i mestieri, che fa chi sta fuori: [code]shop smith alchemist heal inn song sell motel learn journal[/code].
+## e i mestieri, che fa chi sta fuori: [code]shop smith upgrade alchemist heal inn song sell motel learn journal[/code].
 var kind: StringName
 var label: Phrase
 ## Di che cosa si parla: la missione, la leggenda, la tecnica, la risorsa. Vuoto se non serve.

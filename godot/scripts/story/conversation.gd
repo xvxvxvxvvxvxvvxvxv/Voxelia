@@ -35,9 +35,12 @@ const SAGE_AFTER: String = "La Corona è quasi salva. Ricorda: ogni dungeon rina
 const CAT_LINE: String = "Miao! Briciola fa le fusa e si struscia contro le tue gambe."
 ## Il mestiere di chi parla → l'opzione che apre e la sua scritta. Quelli che chiedono di più stanno in [method _trade_options].
 const TRADES: Dictionary[String, Array] = {
-	"shop": [&"shop", "talk.trade"], "smith": [&"smith", "talk.forge"], "alch": [&"alchemist", "talk.potions"],
+	"shop": [&"shop", "talk.trade"], "smith": [&"smith", "talk.browse"], "alch": [&"alchemist", "talk.potions"],
 	"heal": [&"heal", "talk.heal"], "bard": [&"song", "talk.song"], "sage": [&"journal", "talk.journal"],
 }
+
+## Le opzioni che fa qualcun altro, con [signal service_wanted].
+const SERVICES: Array[StringName] = [&"shop", &"smith", &"upgrade", &"alchemist", &"heal", &"inn", &"song", &"sell", &"motel", &"learn", &"journal"]
 
 
 ## La missione di chi parla, com'è adesso.
@@ -70,6 +73,9 @@ var quest: QuestCard
 ## Un avviso senza pulsanti: troppe missioni, la stanza già affittata, le regole del Maestro. Può mancare.
 var notice: Phrase
 var options: Array[TalkOption] = []
+## Chi fa i mestieri, se c'è: [code](option: TalkOption) -> bool[/code]. Riceve ogni mestiere prima che si veda, ci mette il prezzo di oggi e
+## risponde se si può davvero fare; quello che non si può non compare. Dopo averlo dato va chiamato [method refresh].
+var clerk := Callable()
 
 var _journey: Journey
 var _dice: SeededRandom
@@ -140,6 +146,17 @@ func refresh() -> void:
 	changed.emit()
 
 
+## Quello che risponde chi ha appena fatto un mestiere. Vale fino alla prossima domanda; la finestra si rifà con [method refresh].
+func answer(words: Phrase) -> void:
+	_question = -1
+	_answer = words
+
+
+## Le monete in tasca: servono a mostrare che cosa ci si può permettere.
+func purse() -> int:
+	return _journey.hero.gold
+
+
 ## La prima opzione di un tipo, o null.
 func option(kind: StringName, id: String = "") -> TalkOption:
 	for one: TalkOption in options:
@@ -171,7 +188,18 @@ func _refresh() -> void:
 		_add_questions()
 		_add_quest()
 		_add_trade()
+	_ask_clerk()
 	_add(&"goodbye", Phrase.new("Arrivederci"))
+
+
+## I mestieri passano da chi li fa. Senza più lezioni, le regole del Maestro non servono.
+func _ask_clerk() -> void:
+	if not clerk.is_valid():
+		return
+	var had_lessons: bool = option(&"learn") != null
+	options.assign(options.filter(func(one: TalkOption) -> bool: return one.kind not in SERVICES or clerk.call(one)))
+	if had_lessons and option(&"learn") == null:
+		notice = null
 
 
 func _show_page() -> void:
@@ -225,6 +253,8 @@ func _add_trade() -> void:
 	if TRADES.has(role):
 		_add(TRADES[role][0], Phrase.new(TRADES[role][1]))
 	match role:
+		"smith":
+			_add(&"upgrade", Phrase.new("talk.upgrade"))
 		"inn":
 			_add(&"inn", Phrase.new("talk.rest"), "", INN_PRICE)
 		"buyer":

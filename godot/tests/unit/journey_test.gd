@@ -232,3 +232,10 @@ func test_l_aspetto() -> void:
 
 func _reloaded(one: Journey) -> Journey:
 	return Journey.from_data(JSON.parse_string(JSON.stringify(one.to_data(), "", false, true)))
+
+
+func test_le_vetrine_rovinate_si_lasciano_perdere() -> void:
+	assert_eq(Journey.from_data({"shops": {"borin": {"stamp": 4}, "ugo": "rotto", "nessuno": {"stamp": "x"}}}).shops, {})
+	assert_eq(Journey.from_data({"shops": [1]}).shops, {})
+	assert_eq(Journey.from_data({"shops": {"ugo": {"stamp": "a", "stock_level": -3}}}).shops, {"ugo": {"stamp": "a", "stock_level": 1}})
+	assert_eq(Journey.from_data({}).shops, {}, "le partite di prima non ce l'hanno")

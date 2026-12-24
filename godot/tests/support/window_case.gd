@@ -1,31 +1,97 @@
 class_name WindowCase
 extends StoryCase
-## Base delle prove sulle finestre del diario: una pila, il tema vero, una partita d'esempio e le mani di chi gioca.
+## Base delle prove sulle finestre di gioco: una pila col tema vero e le mani di chi gioca. Le stesse prove valgono da tastiera e da controller.
 
 var hand: RealHand
-var root: Control
-var stack: WindowStack
+var stack := WindowStack.new()
+var root := Control.new()
+## Vero: tutto quello che si preme passa dal controller.
+var is_pad: bool = false
 
 
 func before_each() -> void:
-	super()
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	root = Control.new()
-	root.theme = WorkshopTheme.make()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(root)
-	add_child(InputDevice.new())
-	stack = WindowStack.new()
-	root.add_child(stack)
+	await super()
 	hand = RealHand.new()
 	add_child(hand)
+	add_child(InputDevice.new())
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.theme = ThemeScaler.scaled(WorkshopTheme.make(), 1.0)
+	add_child(root)
+	root.add_child(stack)
 
 
 func after_each() -> void:
 	InputDevice.current = InputDevice.Kind.KEYBOARD
-	super()
+	await super()
+
+
+func focus() -> Control:
+	return get_viewport().gui_get_focus_owner()
+
+
+func confirm() -> void:
+	await _press(KEY_ENTER, JOY_BUTTON_A)
+
+
+func back() -> void:
+	await _press(KEY_ESCAPE, JOY_BUTTON_B)
+
+
+func down() -> void:
+	await _press(KEY_DOWN, JOY_BUTTON_DPAD_DOWN)
+
+
+func up() -> void:
+	await _press(KEY_UP, JOY_BUTTON_DPAD_UP)
+
+
+func right() -> void:
+	await _press(KEY_RIGHT, JOY_BUTTON_DPAD_RIGHT)
+
+
+func left() -> void:
+	await _press(KEY_LEFT, JOY_BUTTON_DPAD_LEFT)
+
+
+func _press(key: Key, button: JoyButton) -> void:
+	if is_pad:
+		await hand.pad(button)
+	else:
+		await hand.key(key)
+
+
+## Preme [param move] finché il focus arriva dove dice [param is_there]. Falso se non ci arriva: è un comando irraggiungibile.
+func walk(move: Callable, is_there: Callable, most: int = 30) -> bool:
+	for i: int in most:
+		if focus() != null and is_there.call(focus()):
+			return true
+		await move.call()
+	return focus() != null and is_there.call(focus())
+
+
+## Chi non si vede per intero, fra i nodi dati, rispetto a [param frame].
+static func cut_off(nodes: Array, frame: Rect2) -> Array[String]:
+	var cut: Array[String] = []
+	for node: Control in nodes:
+		if node.is_visible_in_tree() and not frame.grow(1.5).encloses(node.get_global_rect()):
+			cut.append("%s %s fuori da %s" % [node, node.get_global_rect(), frame])
+	return cut
+
+
+## Che cosa non sta al suo posto in una finestra col banco: titolo, linguette, scheda, comandi, targhetta.
+static func crowded(stall: StallWindow) -> Array[String]:
+	var bad: Array[String] = cut_off([stall.card, stall.close_button, stall.tabs, stall._head] + stall.foot.get_children(), stall.desk.get_global_rect())
+	bad.append_array(cut_off(stall.card._words.get_children() + stall.card.actions.get_children() + [stall.card._facts], stall.card.get_global_rect()))
+	bad.append_array(cut_off([stall._plate], Rect2(0.0, 0.0, stall._panel.global_position.x, 4000.0)))
+	var below: float = (stall.tabs if stall.tabs.visible else stall.counter.trays[0].wells[0] as Control).global_position.y
+	if stall._title.global_position.y + stall._title.size.y * 0.9 > below:
+		bad.append("il titolo copre quello che ha sotto")
+	if stall._title.get_theme_font(&"font").get_string_size(stall._title.atr(stall._title.text), HORIZONTAL_ALIGNMENT_LEFT, -1, stall._title.get_theme_font_size(&"font_size")).x > stall._title.size.x + 1.0:
+		bad.append("il titolo è tagliato: " + stall._title.text)
+	var low: GoodsWell = stall.counter.trays[-1].wells[-1]
+	if stall.card.get_global_rect().position.y < low.global_position.y + low.hollow.y:
+		bad.append("la scheda copre la merce")
+	return bad
 
 
 func show_window(window: GameWindow) -> void:
@@ -33,10 +99,6 @@ func show_window(window: GameWindow) -> void:
 	await wait_frames(2)
 	# Il foglio finisce di scivolare: chi clicca aspetta di vederlo fermo.
 	await get_tree().create_timer(0.35).timeout
-
-
-func focus() -> Control:
-	return get_viewport().gui_get_focus_owner()
 
 
 func enlarge(scale: float) -> void:

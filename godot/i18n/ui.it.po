@@ -680,3 +680,210 @@ msgstr "Giorni nel regno"
 
 msgid "diary.quests_done"
 msgstr "Missioni completate"
+
+msgid "quest.active"
+msgstr "In corso"
+
+msgid "quest.ready"
+msgstr "Pronta da consegnare"
+
+msgid "quest.so_far"
+msgstr "A che punto sei: {0}"
+
+msgid "quest.reward"
+msgstr "Paga"
+
+msgid "page.done"
+msgstr "Ho letto"
+
+msgid "ask.surrender"
+msgstr "{0} si arrende"
+
+msgid "talk.upgrade"
+msgstr "Potenzia il tuo equipaggiamento"
+
+msgid "talk.browse"
+msgstr "Guarda la merce"
+
+msgid "shop.name.ugo"
+msgstr "Il banco di Ugo"
+
+msgid "shop.name.borin"
+msgstr "La fucina di Borin"
+
+msgid "shop.name.mira"
+msgstr "La bottega di Mira"
+
+msgid "shop.name.cacciatore"
+msgstr "Il banco di Ulrico"
+
+msgid "shop.tab_buy"
+msgstr "Compra"
+
+msgid "shop.tab_sell"
+msgstr "Vendi"
+
+msgid "shop.buy"
+msgstr "Compra"
+
+msgid "shop.sell"
+msgstr "Vendi"
+
+msgid "shop.sell_one"
+msgstr "Vendine uno"
+
+msgid "shop.sell_these"
+msgstr "Vendili tutti"
+
+msgid "shop.sell_all_ask"
+msgstr "Vendere tutto lo zaino?"
+
+msgid "shop.sell_all_text"
+msgstr "Quello che vendi non si ricompra. Oggetti: {0}, per {1} monete in tutto. Quelli bloccati restano con te."
+
+msgid "shop.sell_all_yes"
+msgstr "Vendi tutto"
+
+msgid "shop.sell_all_no"
+msgstr "Tieni lo zaino"
+
+msgid "shop.day"
+msgstr "Giorno {0}, ore {1}"
+
+msgid "shop.sale"
+msgstr "Saldi di stagione: tutto costa il 20% in meno."
+
+msgid "shop.rise"
+msgstr "Mercato in rialzo: tutto costa il 20% in più."
+
+msgid "shop.dearer"
+msgstr "Oggi si spende di più: in media +{0}% da ieri."
+
+msgid "shop.cheaper"
+msgstr "Oggi si spende di meno: in media −{0}% da ieri."
+
+msgid "shop.deal"
+msgstr "Affare del giorno"
+
+msgid "shop.up"
+msgstr "{0}% in più di ieri"
+
+msgid "shop.down"
+msgstr "{0}% in meno di ieri"
+
+msgid "shop.sold_out"
+msgstr "Venduto: domani c'è merce nuova."
+
+msgid "shop.potion_note"
+msgstr "Restituisce il {0}% della vita. Ne hai {1}."
+
+msgid "shop.mystery_note"
+msgstr "Un pezzo di livello {0}. Che cosa sia, lo sai quando apri il pacco."
+
+msgid "shop.bag_note"
+msgstr "Porta lo zaino da {0} a {1} posti."
+
+msgid "shop.pickaxe_note"
+msgstr "Per scavare dove la pietra si sbriciola. Basta averlo."
+
+msgid "shop.forge_note"
+msgstr "Un pezzo nuovo di livello {0}, almeno {1}. Il tipo lo scegli tu."
+
+msgid "shop.forge"
+msgstr "Forgia"
+
+msgid "shop.forge_ask"
+msgstr "Che cosa forgio?"
+
+msgid "shop.forge_text"
+msgstr "{0} monete. Il pezzo sarà almeno {1}."
+
+msgid "shop.forge_no"
+msgstr "Ci penso ancora"
+
+msgid "shop.bought"
+msgstr "Comprato: {0}"
+
+msgid "shop.opened"
+msgstr "Nel pacco c'era: {0}"
+
+msgid "shop.forged"
+msgstr "Forgiato: {0}"
+
+msgid "shop.sold_one"
+msgstr "Venduto: {0}, {1} monete"
+
+msgid "shop.sold_many"
+msgstr "Oggetti venduti: {0}. Hai guadagnato {1} monete."
+
+msgid "shop.nothing_to_sell"
+msgstr "Lo zaino è vuoto: non c'è niente da vendere."
+
+msgid "shop.nothing_gathered"
+msgstr "Non hai raccolti da vendere: la legna, le erbe e i minerali si trovano in giro per il regno."
+
+msgid "shop.locked"
+msgstr "Bloccato: non si vende per sbaglio."
+
+msgid "shop.arena_item"
+msgstr "Vinto nell'arena: non si può vendere."
+
+msgid "shop.you_have"
+msgstr "Ne hai {0}"
+
+msgid "smith.name"
+msgstr "L'incudine di Borin"
+
+msgid "smith.upgrade"
+msgstr "Potenzia"
+
+msgid "smith.steps"
+msgstr "Potenziamenti: {0} di {1}"
+
+msgid "smith.worth"
+msgstr "Valore"
+
+msgid "smith.done"
+msgstr "{0}: ora è a +{1}"
+
+msgid "smith.wear_first"
+msgstr "Qui non indossi niente. Si potenzia solo quello che hai addosso."
+
+msgid "smith.note"
+msgstr "Ogni potenziamento aggiunge il 12% di forza. Il prezzo sale con il pezzo."
+
+msgid "stash.name"
+msgstr "Baule della stanza {0}"
+
+msgid "stash.backpack"
+msgstr "Zaino"
+
+msgid "stash.count"
+msgstr "{0} di {1}"
+
+msgid "stash.empty"
+msgstr "Il baule è vuoto. Quello che ci metti resta qui al sicuro, anche se cadi."
+
+msgid "stash.put"
+msgstr "Metti nel baule"
+
+msgid "stash.take"
+msgstr "Riprendi"
+
+msgid "service.room_rented"
+msgstr "La stanza {0} è tua: sali al primo piano. Dentro c'è il baule."
+
+msgid "service.learned"
+msgstr "Tecnica imparata: {0}"
+
+msgid "shop.short_of"
+msgstr "Ti mancano {0} monete"
+
+msgid "stash.chest"
+msgstr "Nel baule"
+
+msgid "stash.nothing"
+msgstr "Non c'è niente da spostare: il baule e lo zaino sono vuoti."
+
+msgid "shop.harvest_note"
+msgstr "Compra tutto quello che si raccoglie. Il prezzo cambia ogni giorno."

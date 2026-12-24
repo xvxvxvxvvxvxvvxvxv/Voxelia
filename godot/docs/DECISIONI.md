@@ -210,3 +210,23 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Con una finestra aperta l'HUD sparisce e le insegne aspettano: a pezzi dietro i fogli sarebbe solo confusione.
 - Un avviso ripetuto si conta («×3») e un conto che avanza («3/8») aggiorna il suo cartellino, invece di impilarne altri.
 - *Provvisorio*: manca la mappa del regno; il diario dal controller si apre solo dalla pausa; touch non provato.
+
+### Dialoghi e botteghe
+- Botteghe, forgia e baule sono la stessa finestra (`StallWindow`): un banco 3D a destra, il negoziante e il mondo a sinistra, così si impara una volta sola.
+- Borin ha due scelte separate, «Guarda la merce» e «Potenzia il tuo equipaggiamento», perché nell'originale stavano in un pannello solo troppo lungo.
+- Le otto forge di Borin diventano due (rara, epica) e il pezzo si sceglie dopo, perché le quattro di una rarità costano uguale.
+- Dopo aver comprato un pezzo il focus va su «Equipaggia», perché scendendo con le frecce si passerebbe su altra merce e la scheda cambierebbe.
+- Vendere tutto lo zaino chiede conferma e parte dalla risposta prudente, perché quello che si vende non si ricompra.
+- Col mouse un clic guarda e due comprano; da tastiera e controller si compra premendo, perché lì ci si è già sopra.
+- Un prezzo che non ci si può permettere è rosso con la moneta vuota, e non sbarrato: una riga sopra sembra uno sconto. La scheda dice quante monete mancano.
+- Un'opzione a pagamento senza abbastanza monete (locanda, stanza, lezione) si vede spenta con quante ne mancano, invece di rifiutare dopo.
+- Da Ulrico un prezzo salito è verde e l'offerta del giorno non si segna, perché lì è chi gioca a incassare.
+- Quello che il gioco non sa ancora fare non compare, e lo decide solo `ServiceDesk`: così si accende in un punto.
+- La risposta a un mestiere la dà chi parla, sul foglio; `told` serve solo dove non c'è una conversazione, per non dire due volte la stessa cosa.
+- `Journey.shops` tiene solo giorno e livello della vetrina: la merce si rigenera uguale dal seme e i pezzi venduti stanno già in `sold`.
+- Il piccone resta in `carried.pick`, così un eroe esportato lo ha ancora anche nell'originale.
+- La locanda costa sempre 10 monete e la stanza segue il prezzo del giorno, come le regole misurate.
+- Con le scritte ingrandite il titolo del banco si ferma a 60 e si restringe se serve: è l'unica dimensione calcolata, ed è già la scritta più grande.
+- Gli occhi chiusi si ottengono ricolorando la riga alta degli occhi nella mesh già cotta: funziona con le teste cotte da `blocchi.mjs` senza rifare i modelli.
+- Le finestre col banco dichiarano `ASIDE`, lo spostamento della telecamera, perché altrimenti il negoziante finirebbe dietro il banco.
+- *Provvisorio*: elisir di Mira nascosti e lezioni di Maestro Dino spente finché il combattimento non li conosce; niente suoni nelle finestre.

@@ -680,3 +680,210 @@ msgstr "Days in the kingdom"
 
 msgid "diary.quests_done"
 msgstr "Quests completed"
+
+msgid "quest.active"
+msgstr "In progress"
+
+msgid "quest.ready"
+msgstr "Ready to turn in"
+
+msgid "quest.so_far"
+msgstr "So far: {0}"
+
+msgid "quest.reward"
+msgstr "Pays"
+
+msgid "page.done"
+msgstr "Done reading"
+
+msgid "ask.surrender"
+msgstr "{0} surrenders"
+
+msgid "talk.upgrade"
+msgstr "Upgrade your gear"
+
+msgid "talk.browse"
+msgstr "Browse the goods"
+
+msgid "shop.name.ugo"
+msgstr "Ugo's stall"
+
+msgid "shop.name.borin"
+msgstr "Borin's forge"
+
+msgid "shop.name.mira"
+msgstr "Mira's shop"
+
+msgid "shop.name.cacciatore"
+msgstr "Ulrico's trading post"
+
+msgid "shop.tab_buy"
+msgstr "Buy"
+
+msgid "shop.tab_sell"
+msgstr "Sell"
+
+msgid "shop.buy"
+msgstr "Buy"
+
+msgid "shop.sell"
+msgstr "Sell"
+
+msgid "shop.sell_one"
+msgstr "Sell one"
+
+msgid "shop.sell_these"
+msgstr "Sell them all"
+
+msgid "shop.sell_all_ask"
+msgstr "Sell the whole backpack?"
+
+msgid "shop.sell_all_text"
+msgstr "You can't buy back what you sell. Items: {0}, for {1} coins in all. Locked items stay with you."
+
+msgid "shop.sell_all_yes"
+msgstr "Sell everything"
+
+msgid "shop.sell_all_no"
+msgstr "Keep the backpack"
+
+msgid "shop.day"
+msgstr "Day {0}, {1}"
+
+msgid "shop.sale"
+msgstr "Seasonal sale: everything costs 20% less."
+
+msgid "shop.rise"
+msgstr "Prices are up: everything costs 20% more."
+
+msgid "shop.dearer"
+msgstr "Dearer today: {0}% up on yesterday, on average."
+
+msgid "shop.cheaper"
+msgstr "Cheaper today: {0}% down on yesterday, on average."
+
+msgid "shop.deal"
+msgstr "Deal of the day"
+
+msgid "shop.up"
+msgstr "{0}% up on yesterday"
+
+msgid "shop.down"
+msgstr "{0}% down on yesterday"
+
+msgid "shop.sold_out"
+msgstr "Sold: there'll be new stock tomorrow."
+
+msgid "shop.potion_note"
+msgstr "Restores {0}% of your health. You have {1}."
+
+msgid "shop.mystery_note"
+msgstr "A level {0} piece. You'll know what it is when you open it."
+
+msgid "shop.bag_note"
+msgstr "Takes your backpack from {0} to {1} slots."
+
+msgid "shop.pickaxe_note"
+msgstr "For digging where the stone crumbles. You just need to own it."
+
+msgid "shop.forge_note"
+msgstr "A new level {0} piece, at least {1}. You pick the kind."
+
+msgid "shop.forge"
+msgstr "Forge"
+
+msgid "shop.forge_ask"
+msgstr "What shall I forge?"
+
+msgid "shop.forge_text"
+msgstr "{0} coins. The piece will be at least {1}."
+
+msgid "shop.forge_no"
+msgstr "Not now"
+
+msgid "shop.bought"
+msgstr "Bought: {0}"
+
+msgid "shop.opened"
+msgstr "Inside the parcel: {0}"
+
+msgid "shop.forged"
+msgstr "Forged: {0}"
+
+msgid "shop.sold_one"
+msgstr "Sold: {0}, {1} coins"
+
+msgid "shop.sold_many"
+msgstr "Items sold: {0}. You made {1} coins."
+
+msgid "shop.nothing_to_sell"
+msgstr "Your backpack is empty: there's nothing to sell."
+
+msgid "shop.nothing_gathered"
+msgstr "You have nothing gathered to sell: wood, herbs and ore are found all over the realm."
+
+msgid "shop.locked"
+msgstr "Locked, so you can't sell it by mistake."
+
+msgid "shop.arena_item"
+msgstr "Won in the arena: it can't be sold."
+
+msgid "shop.you_have"
+msgstr "You have {0}"
+
+msgid "smith.name"
+msgstr "Borin's anvil"
+
+msgid "smith.upgrade"
+msgstr "Upgrade"
+
+msgid "smith.steps"
+msgstr "Upgrades: {0} of {1}"
+
+msgid "smith.worth"
+msgstr "Value"
+
+msgid "smith.done"
+msgstr "{0}: now at +{1}"
+
+msgid "smith.wear_first"
+msgstr "You're not wearing anything here. Only worn gear can be upgraded."
+
+msgid "smith.note"
+msgstr "Each upgrade adds 12% strength. The price grows with the piece."
+
+msgid "stash.name"
+msgstr "Room {0} chest"
+
+msgid "stash.backpack"
+msgstr "Backpack"
+
+msgid "stash.count"
+msgstr "{0} of {1}"
+
+msgid "stash.empty"
+msgstr "The chest is empty. What you put here stays safe, even if you fall."
+
+msgid "stash.put"
+msgstr "Put in the chest"
+
+msgid "stash.take"
+msgstr "Take back"
+
+msgid "service.room_rented"
+msgstr "Room {0} is yours: go up to the first floor. The chest is inside."
+
+msgid "service.learned"
+msgstr "Technique learned: {0}"
+
+msgid "shop.short_of"
+msgstr "You are {0} coins short"
+
+msgid "stash.chest"
+msgstr "In the chest"
+
+msgid "stash.nothing"
+msgstr "There's nothing to move: the chest and your backpack are both empty."
+
+msgid "shop.harvest_note"
+msgstr "Buys anything you gather. Prices change every day."

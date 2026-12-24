@@ -48,6 +48,20 @@ func gain(item: GearItem) -> int:
 	return item.power() - (current.power() if current != null else 0)
 
 
+## Le differenze con quello che si indossa: [chiave del numero, valore dell'oggetto, differenza, unità].
+func comparison(item: GearItem) -> Array[Array]:
+	var current: GearItem = worn.get(item.slot)
+	var same: bool = current == item
+	var rows: Array[Array] = [["Attacco" if item.slot == GearItem.WEAPON else "Difesa", item.power(), 0 if same else gain(item), ""]]
+	var critical: int = 0 if same or current == null else current.critical
+	var life: int = 0 if same or current == null else current.life
+	if item.critical > 0 or critical > 0:
+		rows.append(["Critico", item.critical, 0 if same else item.critical - critical, "%"])
+	if item.life > 0 or life > 0:
+		rows.append(["Vita", item.life, 0 if same else item.life - life, ""])
+	return rows
+
+
 func wear(item: GearItem) -> void:
 	_swap(item)
 	emit_changed()

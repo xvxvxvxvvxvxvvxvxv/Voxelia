@@ -50,6 +50,9 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"diario_segreti": PhotoShot.new(WINDOWS, {&"first": &"diary", &"diary_tab": 2}),
 		"diario_cronaca": PhotoShot.new(WINDOWS, {&"first": &"diary", &"diary_tab": 3}),
 	}
+	# Ogni finestra davanti al suo posto: «--foto=finestra_re».
+	for window: StringName in TalkShowcase.SCENES:
+		shots["finestra_" + window] = PhotoShot.new("res://scenes/play/talk_showcase.tscn", {&"window": window})
 	# Ogni interno si fotografa con il suo id: «--foto=in_castle,in_smith».
 	for zone_id: String in InteriorBuilder.ids():
 		shots[zone_id] = PhotoShot.new(GALLERY, {&"place": StringName(zone_id)})

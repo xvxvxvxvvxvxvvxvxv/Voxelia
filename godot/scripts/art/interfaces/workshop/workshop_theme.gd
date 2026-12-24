@@ -4,6 +4,8 @@ extends RefCounted
 
 const INK := Color("2e1d13")
 const SOFT_INK := Color("6b4a31")
+## L'inchiostro dei timbri, più scuro della matita: si legge sulla carta anche in piccolo.
+const STAMP := Color("9c2c1d")
 
 
 ## Font, colori e bottoni della Bottega: un tema solo per tutte le schermate.
@@ -16,7 +18,9 @@ static func make() -> Theme:
 	theme.default_font_size = 26
 	theme.set_color(&"font_color", &"Label", WorkshopCraft.CHALK)
 	for variant: Array in [[&"Title", wood_type, 58, WorkshopCraft.CHALK], [&"Heading", wood_type, 33, INK], [&"Number", heavy, 30, WorkshopCraft.CHALK], [&"Big", wood_type, 40, INK], [&"PageTitle", wood_type, 50, INK],
-			[&"Small", plain, 22, SOFT_INK], [&"Hit", heavy, 34, Color.WHITE], [&"HitStrong", heavy, 50, Color.WHITE], [&"HitWord", wood_type, 30, Color.WHITE], [&"BossName", wood_type, 40, WorkshopCraft.CHALK], [&"Ink", plain, 26, INK], [&"Reading", plain, 31, INK], [&"InkStrong", heavy, 28, INK]]:
+			[&"Small", plain, 22, SOFT_INK], [&"Hit", heavy, 34, Color.WHITE], [&"HitStrong", heavy, 50, Color.WHITE], [&"HitWord", wood_type, 30, Color.WHITE], [&"BossName", wood_type, 40, WorkshopCraft.CHALK], [&"Ink", plain, 26, INK], [&"InkStrong", heavy, 28, INK],
+			[&"Speech", plain, 33, INK], [&"Reading", plain, 31, INK], [&"PlankText", heavy, 25, INK], [&"PlankTextLight", heavy, 25, WorkshopCraft.CHALK],
+			[&"PlankNote", plain, 21, SOFT_INK], [&"PlankNoteLight", plain, 21, Color("f3d9c4")], [&"StampText", heavy, 21, STAMP], [&"PriceText", heavy, 24, INK], [&"PriceBig", heavy, 34, INK], [&"SoldText", heavy, 25, Color("ffe9e0")], [&"PlainLight", plain, 24, Color("e6d3b8")]]:
 		var type: StringName = variant[0]
 		theme.set_type_variation(type, &"Label")
 		theme.set_font(&"font", type, variant[1] as Font)
@@ -40,6 +44,17 @@ static func make() -> Theme:
 		theme.set_constant(&"icon_max_width", type, 48)
 	theme.set_type_variation(&"PlaqueOn", &"Button")
 	_key_style(theme, &"PlaqueOn", WorkshopCraft.BIRCH_LIGHT, WorkshopCraft.BIRCH_DARK, INK, 16.0)
+	for plank: Array in [[&"Plank", WorkshopCraft.BIRCH_LIGHT, WorkshopCraft.BIRCH_DARK], [&"PlankMain", WorkshopCraft.RED, Color("7d2118")], [&"PlankQuiet", Color("c69c66"), Color("8a6238")]]:
+		var type: StringName = plank[0]
+		theme.set_type_variation(type, &"Button")
+		_key_style(theme, type, plank[1] as Color, plank[2] as Color, INK, 16.0)
+	theme.set_constant(&"line_spacing", &"Speech", 5)
+	theme.set_constant(&"line_spacing", &"Reading", 6)
+	theme.set_constant(&"line_spacing", &"PlankText", -2)
+	theme.set_constant(&"line_spacing", &"PlankTextLight", -2)
+	theme.set_constant(&"line_spacing", &"PlankNote", -3)
+	theme.set_constant(&"line_spacing", &"PlankNoteLight", -3)
+	_plate_style(theme)
 	_plaque_style(theme)
 	_row_style(theme)
 	_scroll_style(theme)
@@ -49,6 +64,42 @@ static func make() -> Theme:
 	theme.set_color(&"edge", &"InputGlyph", Color("4a3123"))
 	theme.set_color(&"letter", &"InputGlyph", INK)
 	return theme
+
+
+## La targhetta con un nome, avvitata sul foglio, e il timbro.
+static func _plate_style(theme: Theme) -> void:
+	theme.set_type_variation(&"NamePlate", &"PanelContainer")
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = WorkshopCraft.BIRCH_LIGHT
+	plate.border_color = WorkshopCraft.BIRCH_DARK
+	plate.border_width_bottom = 7
+	plate.set_corner_radius_all(6)
+	plate.shadow_color = Color(0.08, 0.04, 0.02, 0.35)
+	plate.shadow_size = 8
+	plate.shadow_offset = Vector2(2.0, 5.0)
+	plate.content_margin_left = 40.0
+	plate.content_margin_right = 40.0
+	plate.content_margin_top = 6.0
+	plate.content_margin_bottom = 12.0
+	theme.set_stylebox(&"panel", &"NamePlate", plate)
+	theme.set_type_variation(&"Stamp", &"PanelContainer")
+	var stamp := StyleBoxFlat.new()
+	stamp.draw_center = false
+	stamp.border_color = Color(STAMP, 0.85)
+	stamp.set_border_width_all(3)
+	stamp.set_corner_radius_all(5)
+	stamp.content_margin_left = 12.0
+	stamp.content_margin_right = 12.0
+	stamp.content_margin_top = 1.0
+	stamp.content_margin_bottom = 3.0
+	theme.set_stylebox(&"panel", &"Stamp", stamp)
+	# «Venduto» sta sul panno verde: un timbro pieno, che si legge anche lì.
+	theme.set_type_variation(&"SoldStamp", &"PanelContainer")
+	var sold := stamp.duplicate() as StyleBoxFlat
+	sold.draw_center = true
+	sold.bg_color = Color(STAMP, 0.94)
+	sold.border_color = Color("e9a491")
+	theme.set_stylebox(&"panel", &"SoldStamp", sold)
 
 
 ## La voce non scelta: lo stesso posto di quella scelta, ma senza spessore.

@@ -159,10 +159,11 @@ func test_s29_i_campi_di_quello_che_si_esporta() -> void:
 func test_una_partita_piena_torna_uguale() -> void:
 	var full: Journey = full_journey()
 	var again: Journey = HeroFile.read(HeroFile.write(full, NOW)).journey
-	# Quello che l'originale non sa: i secondi giocati e la stamina. I bauli delle case e gli oggetti a terra durano dieci minuti e non viaggiano.
+	# Quello che l'originale non sa: i secondi giocati, la stamina e le vetrine del remake (rifatte al primo ingresso). I bauli delle case e gli oggetti a terra durano dieci minuti e non viaggiano.
 	again.memory.house_chests = full.memory.house_chests
 	again.memory.left = full.memory.left
 	again.playtime = full.playtime
+	again.shops = full.shops
 	again.hero.stamina = full.hero.stamina
 	_assert_same(again.to_data(), full.to_data())
 

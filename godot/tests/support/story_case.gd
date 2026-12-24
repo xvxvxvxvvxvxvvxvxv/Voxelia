@@ -153,6 +153,7 @@ static func full_journey() -> Journey:
 	full.bag = 2
 	full.skills.append(GameTables.list("combattimento", "SKL")[0]["id"])
 	full.sold.append("mappa")
+	full.shops = {"borin": {"stamp": "borin#1#2#1", "stock_level": 7}}
 	full.carried = {"cb19": 1.0, "fish": {"trota": 2.0}}
 	var sword := GearItem.new()
 	sword.name = "Mannaia di Grugnak"

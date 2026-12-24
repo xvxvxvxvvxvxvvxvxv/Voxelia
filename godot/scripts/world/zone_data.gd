@@ -7,6 +7,9 @@ const INDEX: String = "res://data/world/index.json"
 ## Dove finiscono i modelli di ogni raccolta dell'originale.
 const MODEL_FOLDERS: Dictionary[String, String] = {"personaggio": "personaggi/", "nemico": "nemici/"}
 const ENEMY: String = "en"
+## Un passaggio verso un'altra zona, e lo stato di quello che porta fuori.
+const PASSAGE: String = "po"
+const EXIT: String = "exit"
 
 
 ## Un edificio: la pianta in caselle e dove porta la sua porta.
@@ -27,6 +30,12 @@ class Entity extends RefCounted:
 	var model: String = ""
 	## La voce intera com'è nei dati: dove porta un passaggio, che cosa si raccoglie, se un forziere è ricco.
 	var data: Dictionary = {}
+	## Dei passaggi: che cosa è («exit», «door», «up», «down», «tap»), da che parte sta («n», «s», «e», «w») e in che zona porta.
+	var state: String = ""
+	var face: String = ""
+	var leads_to: String = ""
+	## Che cosa si vede di un segreto: «note», «book», «box».
+	var look: String = ""
 
 
 @export var id: String = ""
@@ -101,6 +110,11 @@ static func _entity(entry: Dictionary) -> Entity:
 	entity.data = entry
 	entity.title = entry.get("n", "")
 	entity.at = Vector2(entry["px"] as float, entry["py"] as float)
+	entity.state = _text(entry, "st")
+	# Chi esce esce verso chi guarda: nei dati l'uscita non dice da che parte sta.
+	entity.face = _text(entry, "face") if entry.has("face") else ("s" if entity.state == EXIT else "")
+	entity.leads_to = _text(entry, "to")
+	entity.look = _text(entry, "look")
 	var look: Dictionary = entry.get("m", {}) if entry.get("m") is Dictionary else {}
 	if look.has("$model"):
 		var model_id: String = look["$model"]
@@ -111,3 +125,8 @@ static func _entity(entry: Dictionary) -> Entity:
 
 static func _int(entry: Dictionary, key: String) -> int:
 	return roundi(entry.get(key, 0) as float)
+
+
+static func _text(entry: Dictionary, key: String) -> String:
+	var value: Variant = entry.get(key)
+	return value if value is String else ""

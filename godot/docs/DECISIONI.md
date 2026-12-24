@@ -156,3 +156,13 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **I campi dell'originale che il remake non usa restano in `Journey.carried`**, con un limite di grandezza: si riesporta senza perdere niente.
 - **Nel file dell'originale non passano** stamina, secondi giocati, bauli delle case e oggetti a terra (questi due durano dieci minuti).
 - *Provvisorio*: premio finale del Re, settimo cuore, Serraglio, Ryan e gli eroi di Tomorrow arrivano con le loro tappe.
+
+### Interni di Aldoria
+- **Case di bambola**: muri alti a nord e a ovest, bassi a sud e a est, perché la camera guarda da lì (28°).
+- **Il guscio di ogni stanza è un modello solo e gli arredi si posano dai codici dell'originale**: pianta e collisioni restano quelle dei dati. Caselle vicine con lo stesso codice diventano un mobile solo.
+- **Fra casella e muro ci sono 4 voxel riservati** a zoccoli, tende e mensole; ci entrano solo i pezzi murati, e lì il muro fa posto. Così nessun arredo si attraversa.
+- **Lo stesso zerbino davanti a ogni passaggio**, tranne quelli nascosti: una porta si riconosce anche nel muro basso.
+- **Chi abita una stanza non si gira più di 42° dalla camera**: oltre, la faccia non si vede.
+- **Le gemme di re e ciambellano non brillano più** come nei dati: il bagliore è di magia e fuoco.
+- **Orsino ha un bastone di corte e un collare** che nell'originale non ci sono: senza, non si capiva che è il ciambellano.
+- *Provvisorio*: la luce delle stanze non segue l'ora; velocità misurata solo nella sala del trono.

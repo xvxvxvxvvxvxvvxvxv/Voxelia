@@ -26,6 +26,12 @@ var focus := Vector3.ZERO
 var goal := Vector3.ZERO
 ## La misura della mappa, in metri.
 var extent: float = 0.0
+## La luce della stanza, se il luogo è un interno; null all'aperto e nel dungeon.
+var room: RoomLight
+## La pianta di un interno, in metri: ci sta sotto la base di legno.
+var footprint := Rect2()
+## Quanto sono alti i suoi muri di fondo, in metri.
+var wall_height: float = 0.0
 var _lights: Array[Array] = []
 
 
@@ -57,8 +63,10 @@ func _ready() -> void:
 			_build_town()
 		FOREST:
 			_build_forest()
-		_:
+		DUNGEON:
 			_build_dungeon()
+		_:
+			_build_interior(place)
 	camera.focus = focus
 
 
@@ -119,6 +127,37 @@ func _build_dungeon() -> void:
 	focus = _tile(38.2, 31.4)
 	goal = _tile(plan.way_down.x + 0.5, plan.way_down.y + 0.5)
 	_add_hero(_tile(38.4, 30.6), 2.5)
+
+
+## Una zona interna qualunque, per id («in_castle»): l'eroe è appena entrato e si inquadra tutta la stanza.
+func _build_interior(zone_id: String) -> void:
+	var zone: ZoneData = ZoneData.from_file(zone_id)
+	var builder := ZoneBuilder.of(zone) as InteriorBuilder
+	builder.build(world)
+	_lights = builder.lights
+	room = builder.light
+	extent = zone.grid.size * VoxelModel.TILE
+	footprint = Rect2(Vector2(builder.floor_area.position) * VoxelModel.TILE, Vector2(builder.floor_area.size) * VoxelModel.TILE)
+	var middle: Vector2 = footprint.get_center()
+	wall_height = builder.wall_height
+	focus = Vector3(middle.x + 0.2, wall_height * 0.2, middle.y + 0.2)
+	# Si entra dal primo passaggio dei dati.
+	goal = _tile(zone.spawn.x + 0.5, zone.spawn.y + 0.5)
+	for who: ZoneData.Entity in zone.entities:
+		if who.kind == ZoneData.PASSAGE:
+			var step: Vector2 = builder.threshold_of(who)
+			goal = _tile(step.x, step.y)
+			break
+	var inwards: Vector2 = middle - Vector2(goal.x, goal.z)
+	_add_hero(goal, atan2(inwards.x, inwards.y))
+
+
+## Quanti metri servono da un lato all'altro perché una stanza ci stia tutta, vista dalla Bottega in 16:9.
+func room_width(yaw: float, pitch: float) -> float:
+	var turn: float = deg_to_rad(yaw)
+	var across: float = footprint.size.x * cos(turn) + footprint.size.y * sin(turn)
+	var deep: float = (footprint.size.x * sin(turn) + footprint.size.y * cos(turn)) * sin(deg_to_rad(pitch)) + (wall_height + 1.6) * cos(deg_to_rad(pitch))
+	return maxf(across, deep * 16.0 / 9.0) + 2.5
 
 
 func _add_hero(at: Vector3, turn: float) -> void:

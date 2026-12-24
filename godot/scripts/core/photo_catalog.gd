@@ -32,4 +32,7 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"comandi": PhotoShot.new(MENU, {&"first_page": ControlsPage}),
 		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
 	}
+	# Ogni interno si fotografa con il suo id: «--foto=in_castle,in_smith».
+	for zone_id: String in InteriorBuilder.ids():
+		shots[zone_id] = PhotoShot.new(GALLERY, {&"place": StringName(zone_id)})
 	return shots

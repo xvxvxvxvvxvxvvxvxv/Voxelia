@@ -42,8 +42,24 @@ func dress(stage: ArtStage) -> void:
 	stage.sun.directional_shadow_max_distance = stage.camera.distance() + 70.0
 	_set_lens(stage)
 	_put_on_the_bench(stage)
-	if not is_open_air:
+	if stage.room != null:
+		_dress_room(stage, air)
+	elif not is_open_air:
 		stage.light_lamps(30, 2.6, 1.15, 4)
+
+
+## Una stanza: il sole entra di taglio dalle finestre a ovest, il resto lo fanno le fiamme.
+static func _dress_room(stage: ArtStage, air: Environment) -> void:
+	var room: RoomLight = stage.room
+	air.ambient_light_color = room.ambient_color
+	air.ambient_light_energy = room.ambient_energy
+	stage.sun.light_color = room.sun_color
+	stage.sun.light_energy = lit(room.sun_energy)
+	stage.sun.rotation_degrees = Vector3(-46.0, -52.0, 0.0)
+	stage.sun.light_angular_distance = 1.2
+	stage.camera.frame(17.0, 28.0, 41.0, stage.room_width(28.0, 41.0))
+	stage.sun.directional_shadow_max_distance = stage.camera.distance() + 40.0
+	stage.light_lamps(24, 1.5 * room.lamps, 1.2, 3)
 
 
 ## La materia dei voxel: di giorno la luce entra, sotto terra i pezzi che brillano contano di più.
@@ -91,6 +107,13 @@ func _put_on_the_bench(stage: ArtStage) -> void:
 	plinth.set_shader_parameter(&"light_tone", Color("c79a63"))
 	plinth.set_shader_parameter(&"dark_tone", Color("9c7040"))
 	plinth.set_shader_parameter(&"plank", 400.0)
+	if stage.room != null:
+		# Sotto una stanza la base segue la pianta, con un margine per i gradini.
+		var base: Rect2 = stage.footprint.grow(2.9)
+		var centre := Vector3(base.get_center().x, 0.0, base.get_center().y)
+		stage.extras.add_child(box(Vector3(base.size.x, 1.0, base.size.y), centre + Vector3.DOWN * 1.2, plinth))
+		stage.extras.add_child(box(Vector3(700.0, 2.0, 700.0), centre + Vector3.DOWN * 2.7, wood))
+		return
 	var is_open_air: bool = stage.place != ArtStage.DUNGEON
 	var top: float = -1.05 if is_open_air else -0.42
 	if is_open_air:

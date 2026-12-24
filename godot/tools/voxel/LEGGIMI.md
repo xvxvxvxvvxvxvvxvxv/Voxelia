@@ -4,7 +4,7 @@ Qui i modelli si scolpiscono in JavaScript e si cuociono in mesh per Godot. Un v
 `z` a sud.
 
 ```
-node godot/tools/voxel/cuoci.mjs                tutti i modelli (331, pochi secondi)
+node godot/tools/voxel/cuoci.mjs                tutti i modelli (696, mezzo minuto)
 node godot/tools/voxel/cuoci.mjs casa,fontana   solo quelli con una di queste parole nel nome
 node --test godot/tools/voxel/voxel.test.mjs    le prove (fanno parte di prova.mjs)
 ```
@@ -14,6 +14,8 @@ node --test godot/tools/voxel/voxel.test.mjs    le prove (fanno parte di prova.m
 | `griglia.mjs` | La griglia, gli inchiostri (colore + materia + bagliore) e i numeri dei materiali |
 | `blocchi.mjs` | Dai blocchi dell'originale ai voxel: stessa sagoma, con materia, bordi e particolari |
 | `modelli/` | Quello che è rifatto da zero: edifici, borgo, natura, arredi, terreno, oggetti, goblin, Tana |
+| `modelli/stanze.mjs` | I gusci degli interni: stile (`STYLES`), che cosa sta sui muri alti (`ROOMS`, una lettera per casella), passaggi |
+| `modelli/{mobili,botteghe,palazzo,pezzi,corte}.mjs` | Gli arredi degli interni, i pezzi con cui si fanno, il re e il ciambellano |
 | `mesh.mjs` | Solo le facce che si vedono, quelle uguali unite, occlusione nei vertici |
 | `pacco.mjs`, `importa_mesh.gd` | Il passaggio a Godot: risorse `VoxelModel` in `resources/voxel/` (fuori dal repository) |
 | `catalogo.mjs` | L'elenco: nome del modello e funzione che lo costruisce |
@@ -24,3 +26,7 @@ node --test godot/tools/voxel/voxel.test.mjs    le prove (fanno parte di prova.m
 - Le parti che si muovono (`hd`, `bd`, `al`, `ar`, `ll`, `lr`) si cuociono separate, ognuna misurata dal suo perno.
 - La materia è un numero che lo shader conosce (`MATERIAL`): non si dipinge il riflesso nel colore. La 19 è il taglio della roccia, e il suo colore lo
   decide la regione.
+- **Interni**: un arredo sta intorno all'origine, il davanti a sud, dentro le sue caselle (`piece(larghezza, profondità)`); quale codice dell'originale vuole
+  quale arredo lo dice `scripts/world/interior_builder.gd`. Tra la casella e il muro ci sono 4 voxel per zoccoli, tende e mensole: ci entrano solo i pezzi
+  murati (`BUILT_IN` nel catalogo: camini, forgia, troni, altare), e lì il muro gli fa posto.
+  Per guardarli: `foto.mjs in_castle --senza-interfaccia --larghezza=9 --casella=7x2`.

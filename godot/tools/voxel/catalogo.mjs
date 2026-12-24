@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROJECT } from '../comune/ambiente.mjs';
 import { character, hero, prop } from './blocchi.mjs';
+import { Grid } from './griglia.mjs';
 import { building } from './modelli/edifici.mjs';
 import * as natura from './modelli/natura.mjs';
 import * as arredi from './modelli/arredi.mjs';
@@ -14,6 +15,14 @@ import * as bosco from './modelli/bosco.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
 import * as bestie from './modelli/bestie.mjs';
 import { crown } from './modelli/corona.mjs';
+import { ROOMS, room } from './modelli/stanze.mjs';
+import * as mobili from './modelli/mobili.mjs';
+import * as botteghe from './modelli/botteghe.mjs';
+import * as palazzo from './modelli/palazzo.mjs';
+import { chamberlain, king } from './modelli/corte.mjs';
+
+// Chi ha qualcosa di suo oltre al corpo dei dati.
+const COURT = { 'personaggio/re@in_castle': king, 'personaggio/ciambellano@in_castle': chamberlain };
 
 const cache = new Map();
 export const data = path => { if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync(join(PROJECT, 'data', path), 'utf8'))); return cache.get(path) };
@@ -62,10 +71,49 @@ export function catalog() {
   for (const [fn, [name, n]] of Object.entries(woods)) many(`bosco/${name}`, n, bosco[fn], fn === 'bridgeDeck' ? FIGURE : undefined);
   for (const [fn, name] of Object.entries({ greatOak: 'grande_quercia', stakePost: 'palo', stakeHalf: 'palizzata', bridgeRail: 'parapetto', bridgeEnd: 'soglia', tent: 'tenda', bonePile: 'ossa', moonAltar: 'altare', woodpile: 'legna', hideRack: 'pelli', signpost: 'cartello', moonHerb: 'erba_lunare' })) add(`bosco/${name}`, () => bosco[fn]());
 
-  const people = new Set(town.entities.filter(e => (e.k === 'npc' || e.k === 'dil48') && e.m?.$model).map(e => e.m.$model)); let seed = 1;
-  for (const id of people) { const m = model(id), n = seed++; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }
+  interiors(add);
+  // Chi sta in città, poi chi sta nelle stanze: l'ordine decide il seme, e i primi non devono cambiare faccia.
+  const motel = [2, 3, 4, 5, 6].map(k => `in_stanza${k}`), rooms = [...Object.keys(ROOMS), ...motel].map(id => data(`world/zones/${id}.json`));
+  const people = new Set([town, ...rooms].flatMap(zone => zone.entities.filter(e => (e.k === 'npc' || e.k === 'dil48') && e.m?.$model).map(e => e.m.$model))); let seed = 1;
+  for (const id of people) { const m = model(id), n = seed++, made = COURT[id]; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => made ? made(m, n) : m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
   add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);
   return list;
+}
+
+// Gli arredi murati toccano il muro (stanze.mjs gli fa posto); gli altri si fermano al bordo della loro casella, così zoccoli, tende e mensole non ci finiscono dentro.
+const BUILT_IN = new Set(['fucina/forgia', 'castello/troni', 'tempio/altare', 'mobili/camino_0', 'mobili/camino_1']);
+function settled(made) {
+  const back = made.grid.min[2] + 4; let first = Infinity; made.grid.each((x, y, z) => { if (z < first) first = z }); const by = back - first; // le griglie degli arredi hanno 4 voxel oltre la casella
+  if (by <= 0) return made;
+  const grid = new Grid(made.grid.min, made.grid.max.map((v, i) => v + (i === 2 ? by : 0))).stamp(made.grid, 0, 0, by);
+  return { ...made, grid, lights: (made.lights ?? []).map(l => ({ ...l, at: [l.at[0], l.at[1], l.at[2] + by] })) };
+}
+
+// Gli interni: un guscio per stanza e gli arredi. Le misure nei nomi sono in caselle, larghezza × profondità.
+function interiors(raw) {
+  const add = (name, build, options) => raw(name, name.startsWith('stanze/') || BUILT_IN.has(name) ? build : () => settled(build()), options), many = (name, n, fn, options) => { for (let k = 0; k < n; k++) add(`${name}_${k}`, () => fn(k), options) };
+  for (const id of Object.keys(ROOMS)) add(`stanze/${id}`, () => room(data(`world/zones/${id}.json`)));
+  const sized = (name, sizes, fn) => { for (const w of sizes) add(`${name}_${w}`, () => fn(w)) }, all = (folder, from, names) => { for (const [fn, name] of Object.entries(names)) add(`${folder}/${name}`, () => from[fn]()) };
+  const m = mobili, b = botteghe, p = palazzo;
+  many('mobili/letto_1x1', 4, m.shortBed); many('mobili/letto_1x2', 4, m.longBed); many('mobili/letto_2x1', 4, m.daybed); many('mobili/castello', 2, m.bunk); add('mobili/letto_reale', () => m.royalBed());
+  sized('mobili/libreria', [1, 2, 3, 4], w => m.bookcase(w)); sized('mobili/libreria_reale', [1, 2], w => m.bookcase(w, true)); for (const w of [1, 2, 3]) many(`mobili/scaffale_${w}`, 2, k => m.lowShelf(w, k)); sized('mobili/credenza', [1, 2], m.hutch); sized('mobili/armadio', [1, 2], m.wardrobe);
+  many('mobili/tavolino', 3, m.smallTable); many('mobili/lettura', 2, m.readingTable); sized('mobili/mensa', [9], m.messTable); sized('mobili/scrittoio', [1, 2], m.desk); many('mobili/camino', 2, m.hearth); many('mobili/pianta', 3, m.plant); sized('mobili/panca', [2, 3], m.bench); sized('mobili/rastrelliera', [1, 2], m.weaponRack); many('mobili/armatura', 2, m.armour); many('mobili/busto', 2, m.bust); many('mobili/telo', 3, m.sheeted);
+  add('mobili/cassettone_basso', () => m.dresser(false)); add('mobili/poltrona', () => m.sofa(1, '#7a2434')); add('mobili/divano', () => m.sofa(2)); add('mobili/stendardo', () => m.banner()); add('mobili/stendardo_verde', () => m.banner('#2f6148')); for (const [k, name] of ['nota', 'libro', 'cassetta'].entries()) add(`segreti/${name}`, () => m.note(k));
+  all('mobili', m, { brokenShelf: 'scaffale_rotto', dresser: 'cassettone', footlocker: 'baule', familyTable: 'tavolo_famiglia', ruinedTable: 'tavolo_rotto', mapTable: 'mappe', lectern: 'leggio', scrolls: 'rotoli', flowerBox: 'fioriera', candelabrum: 'candelabro', floorCandles: 'candele', clock: 'pendola', stoolModel: 'sgabello' });
+  all('fucina', b, { forge: 'forgia', anvilBlock: 'incudine', quench: 'tempra', coal: 'carbone', smithBench: 'banco' });
+  all('taverna', b, { tavernBar: 'bancone', cardTable: 'carte' }); sized('taverna/botti', [1, 2, 3], b.caskRack); many('taverna/tavolo', 3, b.tavernTable);
+  all('erbe', b, { apothecary: 'scaffale', herbCounter: 'bancone', cauldron: 'calderone' });
+  all('forno', b, { breadOven: 'forno', doughTable: 'impasto' }); sized('forno/scaffale', [1, 2], b.breadShelf); sized('forno/bancone', [2, 3], b.breadCounter); many('forno/farina', 2, b.flourSacks);
+  all('cucina', b, { stove: 'stufa', herbPot: 'erbe' }); add('cucina/piano_4', () => b.worktop(4, true)); add('cucina/piano_2', () => b.worktop(2, false)); many('cucina/tavolo', 2, b.kitchenTable);
+  many('sartoria/manichino', 4, b.mannequin); many('sartoria/macchina', 2, b.sewingTable); all('sartoria', b, { clothShelf: 'stoffe', clothCounter: 'bancone' });
+  all('gazzetta', b, { press: 'pressa', newsShelf: 'scaffale', newsPiles: 'pile' }); many('gazzetta/tavolo_2', 2, b.typeCase); many('gazzetta/tavolo_1', 2, b.newsTable); many('gazzetta/foglio', 2, b.looseNews);
+  all('motel', b, { reception: 'reception', lowTable: 'tavolino' }); many('motel/divani', 2, b.lounge); sized('stalla/divisorio', [2, 3], b.stallDivider); all('stalla', b, { manger: 'mangiatoia', saddleRack: 'selle' }); many('stalla/fieno', 2, b.hayPile);
+  many('serraglio/scaffale', 2, b.elementShelf); many('serraglio/nido', 2, b.nest); all('serraglio', b, { flaskCounter: 'banco', mutationAltar: 'altare', elementPool: 'vasca', trainingPole: 'palo', pen: 'paletto', penRail: 'staccionata' });
+  many('casino/slot', 3, b.slotMachine); all('casino', b, { roulette: 'roulette', gamingTable: 'carte', diceTable: 'dadi', casinoBar: 'bar' });
+  add('castello/colonna', () => p.pillar(true)); add('castello/colonna_segata', () => p.pillar(false)); many('castello/ritratto', 4, p.portrait); all('castello', p, { thrones: 'troni', console: 'consolle', councilTable: 'consiglio', armouryTable: 'tavolo_armi' }); sized('castello/seggi', [8], p.chairRow);
+  add('tempio/altare', () => p.altar(3)); all('tempio', p, { pew: 'panca', lilies: 'gigli' }); add('cripta/altare', () => p.altar(2, true)); many('cripta/tomba', 3, p.tomb); all('cripta', p, { longTomb: 'tomba_lunga', royalTomb: 'sarcofago', sentinel: 'guardiana' });
+  all('cella', p, { straw: 'pagliericcio', bars: 'sbarre', barsPost: 'stipite', barsDoor: 'porta' }); many('cella/macerie', 2, p.rubble); all('municipio', p, { mayorSeat: 'seggio', councilDesk: 'banco' }); many('municipio/sportello', 2, p.counterDesk);
+  add('cielo/telescopio', () => p.telescope(false)); add('cielo/telescopio_grande', () => p.telescope(true)); all('cielo', p, { globe: 'globo', armillary: 'armillare' });
 }

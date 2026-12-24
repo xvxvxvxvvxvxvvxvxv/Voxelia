@@ -152,3 +152,54 @@ test('una griglia a ciuffi dà le stesse facce della griglia fine, ma unite', ()
   checkCoverage(fine, mesh(wide, { bottom: true, scale: 4 }).solid, { bottom: true });
   assert.ok(wide.at(-1, 3, 2) && !wide.at(-5, 3, 2));
 });
+
+// ---- interni -------------------------------------------------------------------------------------------------------------------
+
+const interiors = async () => { const { catalog, data } = await import('./catalogo.mjs'), stanze = await import('./modelli/stanze.mjs'); return { ...stanze, data, list: catalog(), ids: Object.keys(stanze.ROOMS) } };
+const FURNITURE = ['mobili', 'fucina', 'taverna', 'erbe', 'forno', 'cucina', 'sartoria', 'gazzetta', 'motel', 'stalla', 'serraglio', 'casino', 'castello', 'tempio', 'cripta', 'cella', 'municipio', 'cielo'];
+const BUILT_IN = ['fucina/forgia', 'castello/troni', 'tempio/altare', 'mobili/camino_0', 'mobili/camino_1'];
+
+test('gli arredi poggiano a terra, stanno nella loro casella e non pesano', async () => {
+  const { list } = await interiors(), pieces = list.filter(e => FURNITURE.includes(e.name.split('/')[0]));
+  assert.ok(pieces.length > 120, `solo ${pieces.length} arredi`);
+  for (const { name, build, options } of pieces) {
+    const made = build(), { grid } = made; let first = Infinity, lowest = Infinity, touching = 0;
+    grid.each((x, y, z) => { first = Math.min(first, z); lowest = Math.min(lowest, y); if (y === 0) touching++ });
+    if (name !== 'serraglio/staccionata') { assert.equal(lowest, 0, `${name} non poggia a terra`); assert.ok(touching > 3, `${name} sta su un punto`) } // la staccionata la reggono i paletti
+    if (!BUILT_IN.includes(name)) assert.ok(first >= grid.min[2] + 4, `${name} entra nel muro: comincia a ${first}`);
+    const quads = mesh(grid, { ...options, ...made.options }).solid.quads, cells = Math.round(grid.size[0] / 32) * Math.round((grid.size[2] - 8) / 32); assert.ok(quads < 3000 * Math.max(1, cells), `${name}: ${quads} facce su ${cells} caselle`);
+  }
+});
+
+test('dietro un mobile alto il muro è libero, e quello che sporge basso non entra in nessun arredo', async () => {
+  const { ids, data, room, plan, TALL } = await interiors(), wrong = [];
+  for (const id of ids) {
+    const zone = data(`world/zones/${id}.json`), p = plan(zone), { parts } = room(zone), hits = new Set();
+    for (const part of ['nord', 'ovest']) parts[part].each((x, y, z) => {
+      const X = Math.floor(x / 32), Z = Math.floor(z / 32); if (y < 0 || !p.floor(X, Z)) return;
+      const code = p.code(X, Z); if (code && (TALL.includes(code) ? y < 44 : y < 30)) hits.add(`${id} ${X},${Z} «${code}»`);
+    });
+    wrong.push(...hits);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test('ogni passaggio di una stanza è un varco nel muro, con lo zerbino davanti', async () => {
+  const { ids, data, room, plan } = await interiors();
+  for (const id of ids) {
+    const zone = data(`world/zones/${id}.json`), p = plan(zone), { parts } = room(zone);
+    for (const q of p.doors.filter(d => d.face === 's' || d.face === 'e')) {
+      const edge = (q.face === 's' ? p.box[3] : p.box[2]) * 32 + 8; // dentro lo spessore del muro
+      const at = q.face === 's' ? [q.at, 6, edge] : [edge, 6, q.at]; if (q.kind !== 'up') assert.equal(parts.basso.get(...at), 0, `${id}: ${q.title} è murato`);
+      assert.ok(parts.basso.get(...(q.face === 's' ? [q.at + 15, 6, edge] : [edge, 6, q.at + 15])), `${id}: ${q.title} non ha lo stipite`);
+    }
+  }
+});
+
+test('la corte porta i suoi segni: corona, scettro e bastone stanno nelle parti che si muovono', async () => {
+  const { list } = await interiors(), get = n => list.find(e => e.name === `personaggi/${n}`).build();
+  const king = get('re_in_castle'), chamberlain = get('ciambellano_in_castle');
+  assert.ok(king.parts.wp, 'lo scettro nella destra'); assert.ok(king.height > 1.85, `la corona si alza sulla testa: ${king.height}`);
+  assert.ok(chamberlain.parts.wl, 'il bastone nella sinistra'); assert.ok(chamberlain.parts.wp, 'la pergamena nella destra');
+  const { inkOf } = await import('./griglia.mjs'); for (const made of [king, chamberlain]) for (const g of Object.values(made.parts)) g.each((x, y, z, v) => assert.ok(!inkOf(v).glow, 'né il re né il ciambellano fanno luce'));
+});

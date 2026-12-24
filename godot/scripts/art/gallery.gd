@@ -54,7 +54,11 @@ func _dress() -> void:
 		interface = _direction.interface(HeroSheet.sample(), stage)
 		interface.bag_open = bag_open
 		add_child(interface)
-	# Per guardare da vicino mentre si lavora: --larghezza=6 sono sei metri da un lato all'altro.
+	# Per guardare da vicino mentre si lavora: --larghezza=6 sono sei metri da un lato all'altro, --casella=7x2 il punto (se manca, l'eroe).
 	var wide: int = CommandLine.of_game().integer("larghezza", 0)
 	if wide > 0:
-		stage.camera.go_to(stage.hero.position + Vector3.UP * 0.9, stage.camera.yaw, stage.camera.pitch, wide, Vector2.ZERO, true)
+		var point: Vector3 = stage.hero.position
+		if CommandLine.of_game().has("casella"):
+			var cell: Vector2i = CommandLine.of_game().size("casella", Vector2i.ZERO)
+			point = Vector3(cell.x + 0.5, 0.0, cell.y + 0.5) * VoxelModel.TILE
+		stage.camera.go_to(point + Vector3.UP * 0.9, stage.camera.yaw, stage.camera.pitch, wide, Vector2.ZERO, true)

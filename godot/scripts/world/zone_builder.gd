@@ -1,7 +1,7 @@
 @abstract
 class_name ZoneBuilder
 extends RefCounted
-## Monta una zona all'aperto dai suoi dati: terreno, edifici, decorazioni, personaggi, luci.
+## Monta una zona dai suoi dati: terreno, edifici, decorazioni, personaggi, luci.
 ## Ogni luogo ha il suo costruttore, che riempie [method _compose]. Le regioni che mancano arrivano con la tappa 4.
 
 const TILE: float = VoxelModel.TILE
@@ -26,6 +26,8 @@ static func of(zone: ZoneData) -> ZoneBuilder:
 			return TownBuilder.new(zone)
 		"forest":
 			return ForestBuilder.new(zone)
+	if InteriorBuilder.knows(zone.id):
+		return InteriorBuilder.new(zone)
 	push_error("la zona «%s» non ha ancora un costruttore" % zone.id)
 	return null
 

@@ -116,7 +116,7 @@ func _notification(what: int) -> void:
 # ---------------------------------------------------------------- da una zona all'altra
 ## Le zone che il remake ha già: le altre porte lo dicono, invece di aprirsi sul vuoto.
 static func is_built(zone: String) -> bool:
-	return zone in ["town", "forest", "tana@1", "tana@2"] or InteriorBuilder.knows(zone)
+	return DungeonKit.is_built(zone.get_slice("@", 0)) if "@" in zone else ZoneBuilder.knows(zone)
 
 
 func can_open(lock: StringName) -> bool:

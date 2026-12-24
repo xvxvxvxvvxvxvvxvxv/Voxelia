@@ -1,24 +1,16 @@
 class_name DungeonBuilder
 extends RefCounted
 ## Monta un piano di dungeon come un plastico scavato: suolo, roccia tagliata in alto, arredi, abitanti, luci.
-## Per ora ha i pezzi della Tana dei Goblin; gli altri undici temi arrivano con la tappa 4.
+## I pezzi vengono dal [DungeonKit] del suo tema.
 
 const TILE: float = VoxelModel.TILE
-const KIT: String = "tana/"
-const FLOORS: Dictionary[String, int] = {"": 4, "dirt": 3, "moss": 3, "straw": 3, "rail": 1, "rune": 4}
-const PROPS: Dictionary[String, Array] = {
-	",": ["campfire"], "m": ["log_", 2], "1": ["totem"], "2": ["mushrooms_3"], "3": ["cage"], "{": ["bones_", 2], "ⓑ": ["wisps"],
-	"ⓒ": ["cerchio"], "ⓔ": ["portale"], "ⓕ": ["brazier"], "ⓖ": ["hut"], "ⓗ": ["spit"], "ⓘ": ["bones_", 2], "ⓙ": ["mushrooms_", 3],
-	"ⓚ": ["minecart"], "ⓛ": ["stalagmite_", 2], "ⓥ": ["goldpile"], "ⓩ": ["crystals"],
-	"ⓐ": ["column_", 2], "ⓓ": ["islet"],
-	"b": ["../arredi/barrel_", 2], "k": ["../arredi/crate_", 3],
-}
-## Le colonne ⓐ e gli isolotti ⓓ nell'originale ci sono ma non si vedono: qui sì.
-const ANY_TURN: String = "ⓐⓓm2{ⓘⓙⓛⓥⓩbk"
+## Il pavimento che ha un verso, e non si gira a caso.
+const RAIL: String = "rail"
 
 var plan: DungeonFloor
 var lights: Array[Array] = []
 var _grid: TileGrid
+var _kit: DungeonKit
 var _batch := ModelBatch.new()
 ## Forzieri e leve: nella partita li disegna [ThingsView], perché si muovono.
 var _loose := ModelBatch.new()
@@ -27,6 +19,7 @@ var _loose := ModelBatch.new()
 func _init(dungeon_floor: DungeonFloor) -> void:
 	plan = dungeon_floor
 	_grid = plan.grid
+	_kit = DungeonKit.of(DungeonData.from_tables(plan.dungeon).theme)
 	_carve_rock()
 	_lay_floor()
 	_place_props()
@@ -73,8 +66,9 @@ static func _dice(x: int, y: int, faces: int, salt: int = 0) -> int:
 	return posmod(hash(Vector3i(x, y, salt)), faces)
 
 
-func _put(piece: String, x: float, y: float, quarters: int = 0, batch: ModelBatch = _batch) -> void:
-	batch.add((KIT + piece).simplify_path(), Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), Vector3(x * TILE, 0.0, y * TILE)))
+## [param number] sceglie fra le varianti del pezzo.
+func _put(piece: String, x: float, y: float, quarters: int = 0, batch: ModelBatch = _batch, number: int = 0) -> void:
+	batch.add(_kit.pick(piece, number), Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), Vector3(x * TILE, 0.0, y * TILE)))
 
 
 func _is_wall(x: int, y: int) -> bool:
@@ -106,7 +100,7 @@ func _carve_rock() -> void:
 			if mask == 0:
 				continue
 			var piece: Vector2i = CornerTiles.piece_for(mask)
-			_batch.add("tana/roccia_%d_%d" % [piece.x, 0 if piece.x == CornerTiles.FULL else _dice(x, y, 3)], CornerTiles.place(x, y, piece.y))
+			_batch.add(_kit.pick("roccia_%d" % piece.x, _dice(x, y, 3)), CornerTiles.place(x, y, piece.y))
 			if mask != CornerTiles.FULL:
 				continue
 			for quarters: int in 4:
@@ -121,18 +115,15 @@ func _lay_floor() -> void:
 			if _is_wall(x, y) and not _is_open_near(x - 1, y - 1, x + 1, y + 1):
 				continue
 			var style: String = plan.floor_styles[y * _grid.size + x] if not _is_wall(x, y) else ""
-			var kind: String = style if style in FLOORS else ""
-			_put("suolo_%s_%d" % ["plain" if kind == "" else kind, _dice(x, y, FLOORS[kind])], x + 0.5, y + 0.5, 0 if kind == "rail" else _dice(x, y, 4, 2))
+			var piece: String = "suolo_" + ("plain" if style == "" else style)
+			_put(piece, x + 0.5, y + 0.5, 0 if style == RAIL else _dice(x, y, 4, 2), _batch, _dice(x, y, _kit.variants(piece).size()))
 
 
 func _place_props() -> void:
 	for y: int in _grid.size:
 		for x: int in _grid.size:
 			var code: String = _grid.decor[y * _grid.size + x]
-			if code == "" or not PROPS.has(code):
+			if code == "" or not DungeonKit.PIECES.has(code):
 				continue
-			var entry: Array = PROPS[code]
-			var piece: String = entry[0]
-			if entry.size() > 1:
-				piece += str(_dice(x, y, entry[1] as int))
-			_put(piece, x + 0.5, y + 0.5, _dice(x, y, 4, 1) if code in ANY_TURN else 0)
+			var piece: String = DungeonKit.PIECES[code]
+			_put(piece, x + 0.5, y + 0.5, _dice(x, y, 4, 1) if code in DungeonKit.ANY_TURN else 0, _batch, _dice(x, y, _kit.variants(piece).size()))

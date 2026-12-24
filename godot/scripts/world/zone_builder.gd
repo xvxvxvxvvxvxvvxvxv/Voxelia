@@ -23,6 +23,11 @@ func _init(zone: ZoneData) -> void:
 	_compose()
 
 
+## Vero se la zona ha già un costruttore.
+static func knows(zone_id: String) -> bool:
+	return zone_id in ["town", "forest"] or InteriorBuilder.knows(zone_id)
+
+
 ## Il costruttore giusto per una zona.
 static func of(zone: ZoneData) -> ZoneBuilder:
 	match zone.id:

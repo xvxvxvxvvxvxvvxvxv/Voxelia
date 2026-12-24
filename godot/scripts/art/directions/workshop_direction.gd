@@ -5,14 +5,14 @@ extends ArtDirection
 
 func dress(stage: ArtStage) -> void:
 	var is_open_air: bool = stage.place != ArtStage.DUNGEON
-	paint_voxels(is_open_air)
+	paint_voxels(is_open_air, stage.cave)
 
 	var air := Environment.new()
 	air.background_mode = Environment.BG_COLOR
 	air.background_color = Color("2a1f18")
 	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	air.ambient_light_color = Color("b9c4d8") if is_open_air else Color("8d8aa0")
-	air.ambient_light_energy = 0.62 if is_open_air else 0.5
+	air.ambient_light_color = Color("b9c4d8") if is_open_air else stage.cave.ambient_color
+	air.ambient_light_energy = 0.62 if is_open_air else stage.cave.ambient_energy
 	air.tonemap_mode = Environment.TONE_MAPPER_AGX
 	air.tonemap_exposure = 1.18
 	air.ssao_enabled = true
@@ -29,8 +29,8 @@ func dress(stage: ArtStage) -> void:
 	air.adjustment_saturation = 1.14
 	stage.air.environment = air
 
-	stage.sun.light_color = Color("ffe2b8")
-	stage.sun.light_energy = lit(2.5 if is_open_air else 0.55)
+	stage.sun.light_color = Color("ffe2b8") if is_open_air else stage.cave.sun_color
+	stage.sun.light_energy = lit(2.5 if is_open_air else stage.cave.sun_energy)
 	stage.sun.rotation_degrees = Vector3(-46.0, -38.0, 0.0)
 	stage.sun.light_angular_distance = 2.2
 	stage.sun.shadow_blur = 1.4
@@ -45,7 +45,7 @@ func dress(stage: ArtStage) -> void:
 	if stage.room != null:
 		_dress_room(stage, air)
 	elif not is_open_air:
-		stage.light_lamps(30, 2.6, 1.15, 4)
+		stage.light_lamps(30, 2.6 * stage.cave.lamps, 1.15, 4)
 
 
 ## Una stanza: il sole entra di taglio dalle finestre a ovest, il resto lo fanno le fiamme.
@@ -63,9 +63,11 @@ static func _dress_room(stage: ArtStage, air: Environment) -> void:
 
 
 ## La materia dei voxel: di giorno la luce entra, sotto terra i pezzi che brillano contano di più.
-static func paint_voxels(is_open_air: bool) -> void:
+## Con [param cave] la roccia tagliata prende il colore di quel dungeon.
+static func paint_voxels(is_open_air: bool, cave: DungeonLight = null) -> void:
 	var look := VoxelLook.new()
-	look.solid = {&"occlusion": 0.7, &"saturation": 1.04, &"tint": Color(1.0, 0.985, 0.95), &"wetness": 0.0, &"glow": 1.0 if is_open_air else 1.5, &"wind": 0.6, &"cut_color": Color("c39a68"), &"cut_grain": 0.4, &"cut_light": 0.0 if is_open_air else 0.16}
+	var cut: Color = cave.cut_color if cave != null else Color("c39a68")
+	look.solid = {&"occlusion": 0.7, &"saturation": 1.04, &"tint": Color(1.0, 0.985, 0.95), &"wetness": 0.0, &"glow": 1.0 if is_open_air else 1.5, &"wind": 0.6, &"cut_color": cut, &"cut_grain": 0.4, &"cut_light": 0.0 if is_open_air else 0.16}
 	look.clear = {&"clarity": 0.5, &"flow": 0.7, &"deep": Color("1c5a73"), &"foam": Color("eef6f2")}
 	look.apply()
 

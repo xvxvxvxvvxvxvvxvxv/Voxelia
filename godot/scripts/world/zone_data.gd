@@ -66,6 +66,11 @@ static func is_interior(zone_id: String) -> bool:
 	return _entry(zone_id).get("interior", false)
 
 
+## Il livello da cui partono i nemici di una zona aperta, prima di tenere conto dell'eroe. Zero dove non se ne incontrano.
+static func start_level(zone_id: String) -> int:
+	return roundi(_entry(zone_id).get("level", 0) as float)
+
+
 static func _entry(zone_id: String) -> Dictionary:
 	if _index.is_empty():
 		_index = JSON.parse_string(FileAccess.get_file_as_string(INDEX))
@@ -102,7 +107,8 @@ static func _building(entry: Dictionary) -> Building:
 	building.footprint = Rect2i(_int(entry, "x"), _int(entry, "y"), _int(entry, "w"), _int(entry, "h"))
 	building.leads_to = entry.get("to", "")
 	building.tint = Color(entry.get("roof", entry.get("wall", building.tint.to_html())) as String)
-	building.door_x = _int(entry, "dx") if entry.has("dx") else -1
+	# In qualche copia della città nei ricordi la porta non c'è: nei dati è nulla.
+	building.door_x = _int(entry, "dx") if entry.get("dx") != null else -1
 	return building
 
 

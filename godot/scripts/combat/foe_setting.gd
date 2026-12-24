@@ -4,8 +4,9 @@ extends RefCounted
 ## Le formule sono in docs/regole/nemici.md, §1.
 
 const DUNGEON_MARK: String = "@"
-## I livelli di partenza delle zone aperte; quelli dei dungeon dipendono da corsa e piano.
-const OPEN_LEVELS: Dictionary[String, int] = {"forest": 1, "town": 1}
+const LEVELS_PER_RUN: int = 3
+## Come cominciano i nomi dei posti di livello fisso, che non inseguono l'eroe: Cuore della Corona, campi di battaglia, Torre, cava.
+const FIXED: Array[String] = ["cuore80", "bat_", "torre", "cava43"]
 const CHAMPIONS_OUTSIDE: float = 0.04
 
 var zone: String
@@ -28,9 +29,18 @@ func _init(where: String, hero: int, story_stage: int, difficult: int, dungeon_r
 	run = dungeon_run
 	is_dungeon = DUNGEON_MARK in where
 	floor_number = where.get_slice(DUNGEON_MARK, 1).to_int() if is_dungeon else 0
-	var start: int = 2 + 3 * run + floor_number - 1 if is_dungeon else OPEN_LEVELS.get(where, 1)
+	level = _level_for(hero)
+
+
+func _level_for(hero: int) -> int:
+	var start: int = ZoneData.start_level(zone)
+	if is_dungeon:
+		var table: Dictionary = GameTables.table("dungeon", "DG")[zone.get_slice(DUNGEON_MARK, 0)]
+		start = roundi(table["lv"] as float) + LEVELS_PER_RUN * run + floor_number - 1
+	elif start == 0 or FIXED.any(zone.begins_with):
+		return start
 	var base: int = start + 2
-	level = roundi(base + (hero - base) * 0.6) if hero > base else base
+	return roundi(base + (hero - base) * 0.6) if hero > base else base
 
 
 func make(kind: String) -> Foe:

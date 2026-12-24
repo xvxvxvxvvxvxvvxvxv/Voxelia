@@ -33,7 +33,7 @@ func _init(on_stage: ArtStage, world_clock: WorldClock) -> void:
 	stage = on_stage
 	clock = world_clock
 	if stage.plan != null:
-		lamps = LampPool.new(stage.lights(), 30, 2.6, 1.15, 4)
+		lamps = LampPool.new(stage.lights(), 30, 2.6 * stage.cave.lamps, 1.15, 4)
 	elif stage.room != null:
 		lamps = LampPool.new(stage.lights(), 24, 1.5 * stage.room.lamps, 1.2, 3)
 	else:

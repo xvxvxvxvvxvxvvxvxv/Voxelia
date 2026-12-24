@@ -19,6 +19,22 @@ func test_livello_della_zona() -> void:
 			assert_eq(float(_setting(zone, entry[1] as int).level), wanted[zone], zone)
 
 
+## I dati sono stati estratti con un eroe di livello 1: il livello scritto in ogni zona è quello che deve uscire.
+func test_livello_di_ogni_zona() -> void:
+	for file: String in DirAccess.get_files_at(ZoneData.FOLDER):
+		var zone: String = file.get_basename()
+		assert_eq(float(_setting(zone).level), ZoneData.from_file(zone).definition["lv"], zone)
+	assert_eq(_setting("cuore80", 40).level, 20, "un posto di livello fisso non insegue l'eroe")
+
+
+func test_livello_di_ogni_dungeon() -> void:
+	var table: Dictionary = GameTables.table("dungeon", "DG")
+	for id: String in table:
+		var start: int = roundi(table[id]["lv"] as float)
+		assert_eq(_setting(id + "@1").level, start + 2, id)
+		assert_eq(FoeSetting.new(id + "@2", 1, 1, 1, 2).level, start + 9, id + " alla terza corsa")
+
+
 func _numbers(kind: String, setting: FoeSetting) -> Array:
 	var foe: Foe = setting.make(kind)
 	return [float(foe.life_max), snappedf(foe.attack, 0.001), snappedf(foe.xp, 0.001)]

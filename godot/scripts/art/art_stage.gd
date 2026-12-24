@@ -28,6 +28,8 @@ var goal := Vector3.ZERO
 var extent: float = 0.0
 ## La luce della stanza, se il luogo è un interno; null all'aperto e nel dungeon.
 var room: RoomLight
+## La luce del dungeon, se il luogo è un piano; null altrove.
+var cave: DungeonLight
 ## La pianta di un interno, in metri: ci sta sotto la base di legno.
 var footprint := Rect2()
 ## Quanto sono alti i suoi muri di fondo, in metri.
@@ -74,6 +76,7 @@ func _ready() -> void:
 
 func _build_live() -> void:
 	if plan != null:
+		cave = DungeonLight.of(DungeonData.from_tables(plan.dungeon).theme)
 		var caves := DungeonBuilder.new(plan)
 		caves.build(world, false)
 		_lights = caves.lights
@@ -125,6 +128,7 @@ func _build_forest() -> void:
 
 func _build_dungeon() -> void:
 	plan = DungeonGenerator.new(DungeonData.from_tables("tana")).generate(1, DUNGEON_RUN)
+	cave = DungeonLight.of("cave")
 	var builder := DungeonBuilder.new(plan)
 	builder.build(world)
 	_lights = builder.lights

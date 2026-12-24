@@ -17,6 +17,7 @@ static func shot(shot_name: String) -> PhotoShot:
 
 static func _shots() -> Dictionary[String, PhotoShot]:
 	const GALLERY: String = "res://scenes/art/gallery.tscn"
+	const MENU: String = "res://scenes/menu/main_menu.tscn"
 	var shots: Dictionary[String, PhotoShot] = {
 		"base": PhotoShot.new("res://scenes/ui/foundation_screen.tscn"),
 		"vetrina": PhotoShot.new("res://scenes/art/showcase.tscn"),
@@ -26,6 +27,9 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"dungeon": PhotoShot.new(GALLERY, {&"place": ArtStage.DUNGEON}),
 		"tana": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "tana@1"}),
 		"bosco": PhotoShot.new("res://scenes/play/expedition.tscn", {&"zone": "forest"}),
+		"menu": PhotoShot.new(MENU),
+		"impostazioni": PhotoShot.new(MENU, {&"first_page": SettingsPage}),
+		"comandi": PhotoShot.new(MENU, {&"first_page": ControlsPage}),
 		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
 	}
 	return shots

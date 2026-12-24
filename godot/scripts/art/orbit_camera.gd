@@ -69,7 +69,7 @@ func kick(amount: Vector3) -> void:
 
 
 func shake(strength: float) -> void:
-	_shake = maxf(_shake, strength)
+	_shake = maxf(_shake, strength * Settings.current.shake)
 
 
 func go_to(point: Vector3, around: float, up: float, wide: float, sideways: Vector2 = Vector2.ZERO, at_once: bool = false) -> void:

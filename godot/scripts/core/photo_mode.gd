@@ -19,6 +19,10 @@ func run(line: CommandLine) -> void:
 	var folder: String = line.text("cartella", ProjectSettings.globalize_path(DEFAULT_FOLDER))
 	DirAccess.make_dir_recursive_absolute(folder)
 	get_window().size = line.size("dimensioni", get_window().size)
+	if line.has("qualita"):
+		Settings.current.quality = line.integer("qualita", 2) as PlayerSettings.Quality
+	if line.has("visione"):
+		Settings.current.color_vision = line.integer("visione", 0) as PlayerSettings.ColorVision
 	for shot_name: String in line.text("foto").split(",", false):
 		await _take(shot_name, folder, line.integer("attesa", DEFAULT_WAIT_FRAMES), line.integer("misura", 0))
 	get_tree().quit(1 if _failed else 0)

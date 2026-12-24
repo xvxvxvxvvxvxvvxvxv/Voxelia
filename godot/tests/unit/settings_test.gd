@@ -64,3 +64,37 @@ func test_ogni_cambio_avvisa_una_volta_sola() -> void:
 	settings.text_scale = 1.1
 	settings.text_scale = 1.1
 	assert_eq(seen, [&"text_scale"] as Array[StringName])
+
+
+func test_qualita_e_scosse_si_salvano() -> void:
+	var saved := PlayerSettings.new()
+	saved.quality = PlayerSettings.Quality.LOW
+	saved.shake = 0.3
+	saved.fullscreen = true
+	saved.save_to(_path)
+	var loaded := PlayerSettings.load_from(_path)
+	assert_eq(loaded.quality, PlayerSettings.Quality.LOW)
+	assert_almost_eq(loaded.shake, 0.3, 0.0001)
+	assert_true(loaded.fullscreen)
+
+
+func test_la_qualita_toglie_solo_quello_che_deve() -> void:
+	var air := Environment.new()
+	air.ssao_enabled = true
+	air.ssil_enabled = true
+	var lens := CameraAttributesPractical.new()
+	lens.dof_blur_far_enabled = true
+	QualityLevel.tame(air, PlayerSettings.Quality.LOW)
+	QualityLevel.tame_lens(lens, PlayerSettings.Quality.LOW)
+	assert_false(air.ssao_enabled or air.ssil_enabled or lens.dof_blur_far_enabled, "bassa: niente di costoso")
+	QualityLevel.tame(air, PlayerSettings.Quality.HIGH)
+	QualityLevel.tame_lens(lens, PlayerSettings.Quality.HIGH)
+	assert_true(air.ssao_enabled and air.ssil_enabled and lens.dof_blur_far_enabled, "alta: torna com'era")
+
+
+## Chi non usa un effetto non se lo ritrova acceso alzando la qualità.
+func test_la_qualita_non_accende_quello_che_era_spento() -> void:
+	var air := Environment.new()
+	QualityLevel.tame(air, PlayerSettings.Quality.LOW)
+	QualityLevel.tame(air, PlayerSettings.Quality.HIGH)
+	assert_false(air.ssao_enabled or air.ssil_enabled)

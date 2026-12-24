@@ -115,11 +115,27 @@ func height() -> float:
 ## Fa un gesto: [param contact] secondi per arrivare al momento che conta, [param length] in tutto.
 ## Con [param hold] l'ultima posa resta finché non arriva un altro gesto.
 func play(motion: StringName, contact: float, length: float, hold: bool = false) -> void:
-	_keep_pose(BLEND_IN)
-	_motion = FigureMotions.named(motion)
-	if _motion == null:
+	_start(motion, FigureMotions.named(motion), BLEND_IN, contact, length, hold)
+
+
+## Fa e rifà quello che uno fa stando al suo posto ([FigureHabits]). Se quell'abitudine non ha un gesto sta fermo.
+func keep_busy(habit: StringName) -> void:
+	var gesture: FigureMotion = FigureHabits.named(habit)
+	if gesture == null:
+		stop()
+		return
+	var seconds: float = FigureHabits.seconds(habit)
+	_start(habit, gesture, BLEND_OUT, seconds * 0.5, seconds, false)
+	# Due che fanno lo stesso mestiere non vanno a tempo.
+	_clock = seconds * (_seed % 97) / 97.0
+
+
+func _start(motion: StringName, how: FigureMotion, blend: float, contact: float, length: float, hold: bool) -> void:
+	if how == null:
 		push_error("gesto sconosciuto: %s" % motion)
 		return
+	_keep_pose(blend)
+	_motion = how
 	_motion_name = motion
 	_contact = maxf(contact, 0.001)
 	_length = maxf(length, _contact + 0.001)

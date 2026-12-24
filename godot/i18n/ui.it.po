@@ -263,3 +263,9 @@ msgstr "L'eroe di un mese stagionale appartiene a quel mondo."
 
 msgid "save.tomorrow_hero"
 msgstr "È un eroe di Tomorrow, e Tomorrow in questo gioco non c'è ancora: per ora si importano solo gli eroi della Storia."
+
+msgid "play.xp"
+msgstr "+{0} esperienza"
+
+msgid "play.gold"
+msgstr "+{0} oro"

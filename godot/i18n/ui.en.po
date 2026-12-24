@@ -263,3 +263,9 @@ msgstr "A seasonal month's hero belongs to that world."
 
 msgid "save.tomorrow_hero"
 msgstr "This is a Tomorrow hero, and Tomorrow isn't in this game yet: for now only Story heroes can be imported."
+
+msgid "play.xp"
+msgstr "+{0} experience"
+
+msgid "play.gold"
+msgstr "+{0} gold"

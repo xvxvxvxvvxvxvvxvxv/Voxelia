@@ -4,6 +4,7 @@ extends Node3D
 ## [codeblock]
 ## node godot/tools/foto.mjs pose --gesto=slash_1,slash_3 --modello=personaggi/eroe
 ## node godot/tools/foto.mjs pose --gesto=cammina,corre
+## node godot/tools/foto.mjs pose --gesto=fa_hammer,fa_guard --modello=personaggi/borin_in_smith   (quello che fa la gente)
 ## node godot/tools/foto.mjs pose --gesto=charge,whirl --eroe=w:hal:2+c:robe   (l'eroe vestito, scritto come in WardrobeSheet)
 ## [/codeblock]
 
@@ -40,6 +41,12 @@ func _freeze(figure: VoxelFigure, gesture: String, index: int) -> void:
 	if GAITS.has(gesture):
 		figure.velocity = figure.global_basis.z * GAITS[gesture]
 		steps = 60 + index * 3
+	elif gesture.begins_with("fa_"):
+		# Un'abitudine: un giro intero diviso in sei.
+		figure.is_armed = false
+		var habit := StringName(gesture.trim_prefix("fa_"))
+		figure.keep_busy(habit)
+		steps = roundi(FigureHabits.seconds(habit) * 60.0 * (1.0 + index / 6.0))
 	else:
 		figure.play(gesture, 1.0, 2.0, true)
 		steps = roundi(BEATS[index] * 60.0)

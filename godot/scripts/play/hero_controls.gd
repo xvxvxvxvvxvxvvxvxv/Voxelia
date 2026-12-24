@@ -5,6 +5,9 @@ extends Node
 ## Sotto questa spinta la levetta è ferma.
 const DEAD_ZONE: float = 0.2
 
+## Vuole usare quello che ha davanti.
+signal interact_wanted
+
 var hero: HeroFighter
 var camera: OrbitCamera
 var is_enabled: bool = true:
@@ -66,6 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hero.lunge()
 	elif event.is_action_pressed(&"potion"):
 		hero.drink()
+	elif event.is_action_pressed(&"interact"):
+		interact_wanted.emit()
 	elif event.is_action_pressed(&"lock_target"):
 		hero.lock_next()
 	else:

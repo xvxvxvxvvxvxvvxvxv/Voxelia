@@ -26,6 +26,9 @@ var is_held: bool = false:
 		if value:
 			_camera.lens_angle = _camera.home_angle()
 		_grab_mouse()
+## In una stanza il punto guardato resta al centro, e segue l'eroe solo per questa parte: 1 è seguirlo del tutto.
+var pull: float = 1.0
+var middle := Vector3.ZERO
 var _camera: OrbitCamera
 var _battle: Battle
 var _diorama := Vector3.ZERO
@@ -123,16 +126,16 @@ func follow(real: float, hero: Vector3) -> void:
 	if stick != Vector2.ZERO:
 		_turn(Vector2(-stick.x, stick.y) * STICK_SPEED * -real * Vector2(1.0, -1.0))
 	var fighter: HeroFighter = _battle.hero
-	var middle := Vector2.ZERO
+	var enemies := Vector2.ZERO
 	var count: int = 0
 	for foe: Foe in _battle.foes:
 		if foe.is_alert and foe.at.distance_to(fighter.at) < FIGHT_NEAR:
-			middle += foe.at - fighter.at
+			enemies += foe.at - fighter.at
 			count += 1
 	_fight = move_toward(_fight, 1.0 if count > 0 else 0.0, real * 1.6)
 	var ahead: Vector2 = fighter.velocity.limit_length(6.0) * AHEAD
 	if count > 0:
-		ahead += (middle / count) * 0.22
+		ahead += (enemies / count) * 0.22
 	if view == View.BEHIND:
 		ahead *= 0.35
 		if fighter.lock != null:
@@ -141,4 +144,7 @@ func follow(real: float, hero: Vector3) -> void:
 	var rise: float = 0.9 if view == View.DIORAMA else 1.35
 	var wide: float = _span * (1.0 + 0.1 * smoothstep(0.0, 1.0, _fight))
 	_camera.sharp = lerpf(1.0, 3.2, clampf(maxf(_fight, fighter.velocity.length() / 3.0), 0.0, 1.0)) if view == View.DIORAMA else 8.0
-	_camera.go_to(hero + Vector3(ahead.x, 0.0, ahead.y) * VoxelModel.TILE + Vector3.UP * rise, _yaw, _pitch, wide, Vector2.ZERO)
+	var looked: Vector3 = hero + Vector3(ahead.x, 0.0, ahead.y) * VoxelModel.TILE + Vector3.UP * rise
+	if pull < 1.0 and view == View.DIORAMA:
+		looked = middle.lerp(looked, pull)
+	_camera.go_to(looked, _yaw, _pitch, wide, Vector2.ZERO)

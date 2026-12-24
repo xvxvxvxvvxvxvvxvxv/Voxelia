@@ -1,7 +1,7 @@
 // Gli edifici: pianta, colori, porta e carattere vengono dai dati dell'originale; muri, travi, tegole e finestre si costruiscono qui.
 import { Grid, MATERIAL as M, hash, ink, light, mix, noise, pick, tones } from '../griglia.mjs';
 
-const WOOD = '#5b3d26', IRON = ink('#2c2d33', M.metal), GLASS = ink('#28405a', M.gem), LIT = ink('#ffd27a', M.gem, .35);
+const WOOD = '#5b3d26', IRON = ink('#2c2d33', M.metal), GLASS = ink('#28405a', M.gem), HOME = ink('#28405a', M.gem, 2 / 255), LIT = ink('#ffd27a', M.gem, .35);
 const wood = (seed, c = WOOD) => { const t = tones(c, M.wood); return (x, y, z) => t(.88 + .24 * hash(x >> 5, y >> 5, z >> 5, seed)) };
 
 // Una faccia dell'edificio vista di fronte: `a` da sinistra a destra, `y` in alto, `d` in fuori (0 è il primo voxel che sporge).
@@ -24,8 +24,9 @@ const bricks = (c, seed, w = 9, h = 5) => {
   };
 };
 
+// Una luce di 2 su 255 non si vede: è il segno che dice allo shader «qui la sera qualcuno accende». Tre finestre su quattro.
 function window(f, a, y, w, h, o) {
-  const { seed, shutters, box } = o, frame = wood(seed, '#4a3120'), lit = o.lit ? LIT : GLASS;
+  const { seed, shutters, box } = o, frame = wood(seed, '#4a3120'), lit = o.lit ? LIT : hash(a, y, 3, seed) > .25 ? HOME : GLASS;
   f.box(a - 2, y - 2, -1, a + w + 2, y + h + 2, 1, frame);
   f.box(a, y, -1, a + w, y + h, 1, 0);
   f.box(a, y, -2, a + w, y + h, -1, lit);

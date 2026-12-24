@@ -15,6 +15,16 @@ const NPC: StringName = &"npc"
 ## Il boss che si è arreso e aspetta di sapere che ne sarà di lui.
 const FATE: StringName = &"fate"
 
+## Qualcosa da leggere che è nascosto nei muri e fra gli scaffali.
+const SECRET: StringName = &"secret"
+## Il letto e il baule della stanza affittata.
+const BED: StringName = &"bed"
+const STASH: StringName = &"stash"
+## Un manifesto, o i fiori sotto la statua.
+const NOTICE: StringName = &"notice"
+## Un luogo che nel remake non è ancora aperto: lo dice, invece di far finta di niente.
+const LATER: StringName = &"later"
+
 var kind: StringName
 ## In caselle con la virgola.
 var at := Vector2.ZERO

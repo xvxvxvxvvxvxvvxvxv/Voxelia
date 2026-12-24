@@ -11,6 +11,12 @@ const ROOM_FOR_THING: float = 1.5
 ## Una chimera su quante, in percentuale.
 const CHIMERAS: int = 7
 const DIGS: int = 3
+## Le cose ferme che si usano, per nome nei dati. Quelle di LATER aprono con le tappe 5 e 6.
+const SPOTS: Dictionary[String, StringName] = {
+	"secret": ZoneThing.SECRET, "portac": ZoneThing.SECRET, "letto": ZoneThing.BED, "stash": ZoneThing.STASH, "alg": ZoneThing.NOTICE,
+	"board": ZoneThing.LATER, "torre43": ZoneThing.LATER, "mest47": ZoneThing.LATER, "ani47s": ZoneThing.LATER, "dil48": ZoneThing.LATER,
+	"al48": ZoneThing.LATER, "cls48b": ZoneThing.LATER, "carte47": ZoneThing.LATER,
+}
 ## Le decorazioni dei prati e dei boschi: ciuffi e sentieri, dove si può scavare.
 const WILD_GROUND: String = "₪"
 
@@ -57,9 +63,20 @@ static func of_zone(zone: ZoneData, setting: FoeSetting, dice: SeededRandom, her
 			ZoneData.ENEMY:
 				if entity.data.has("boss"):
 					made.foes.append(made._born_at(entity.data["t"] as String, entity.at))
+		if SPOTS.has(entity.kind):
+			made.things.append(_spot_of(entity))
 	made._scatter(zone, dice, hero_cell, loose_chests)
 	made._crown()
 	return made
+
+
+static func _spot_of(entity: ZoneData.Entity) -> ZoneThing:
+	var spot := ZoneThing.new(SPOTS[entity.kind], entity.at, entity.title)
+	spot.look = entity.data.get("look", entity.kind)
+	spot.id = entity.data.get("sid", entity.data.get("t", ""))
+	if spot.kind == ZoneThing.SECRET:
+		spot.title = GameTables.table("segreti", "SECD")[spot.id][4]
+	return spot
 
 
 static func _portal_of(entity: ZoneData.Entity) -> ZoneThing:

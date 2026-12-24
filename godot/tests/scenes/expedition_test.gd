@@ -203,3 +203,78 @@ func test_uscendo_il_tempo_torna_normale() -> void:
 	remove_child(trip)
 	assert_almost_eq(Engine.time_scale, 1.0, 0.001)
 	trip.free()
+
+
+## Rifà la gita in un altro posto.
+func _go(zone: String, journey: Journey = null) -> void:
+	remove_child(trip)
+	trip.free()
+	trip = (load(SCENE) as PackedScene).instantiate()
+	trip.zone = zone
+	trip.journey = journey
+	add_child(trip)
+	await wait_frames(3)
+
+
+func test_in_citta_c_e_la_gente_e_il_tempo_passa() -> void:
+	await _go("town")
+	assert_eq(trip.residents.bodies().size(), trip.people.present.size())
+	assert_true(trip.people.present.size() > 25)
+	var before: float = trip.journey.clock.minutes
+	await _play(0.5)
+	assert_true(trip.journey.clock.minutes > before + 0.4)
+
+
+func test_r_parla_con_chi_e_vicino() -> void:
+	await _go("in_castle")
+	var king: Resident = trip.people.find(&"re")
+	trip.battle.hero.at = king.at + Vector2(0.0, 1.1)
+	await _play(0.1)
+	assert_eq(trip.target.id, "re")
+	var heard: Array[OutingEvent] = []
+	trip.outing.happened.connect(func(event: OutingEvent) -> void: heard.append(event))
+	await _tap(KEY_R)
+	await _play(0.1)
+	assert_eq(heard.map(func(event: OutingEvent) -> StringName: return event.kind), [&"talk"])
+
+
+## Con una finestra aperta lo scontro aspetta e i tasti non arrivano all'eroe, ma il mondo va avanti.
+func test_una_finestra_ferma_lo_scontro_ma_non_l_orologio() -> void:
+	await _go("town")
+	var window := BlankWindow.new()
+	trip.windows.open(window)
+	var frame: int = trip.battle.frame
+	var minutes: float = trip.journey.clock.minutes
+	await _key(KEY_D, true)
+	await _tap(KEY_I)
+	await wait_frames(20)
+	assert_eq(trip.battle.frame, frame)
+	assert_false(trip.interface.bag_open, "lo zaino non si apre sopra una finestra")
+	assert_true(trip.journey.clock.minutes > minutes)
+	window.leave()
+	await _play(0.3)
+	assert_true(trip.battle.frame > frame)
+
+
+func test_le_cose_della_tana_si_vedono_e_si_usano() -> void:
+	var chests: Array[ZoneThing] = trip.outing.of_kind(ZoneThing.CHEST)
+	assert_true(trip.things.has_view(chests[0]))
+	trip.battle.hero.at = chests[0].at + Vector2(0.0, 0.9)
+	await _play(0.1)
+	var gold: int = trip.sheet.gold
+	await _tap(KEY_R)
+	await _play(0.2)
+	assert_true(trip.sheet.gold > gold)
+
+
+## In una casa la telecamera guarda la stanza; seguendo l'eroe si vedrebbe mezzo banco vuoto.
+func test_in_una_stanza_l_inquadratura_resta_sulla_stanza() -> void:
+	await _go("in_house1")
+	var middle: Vector2 = trip.stage.footprint.get_center()
+	await _play(1.0)
+	var focus: Vector3 = trip.stage.camera.focus
+	assert_true(Vector2(focus.x, focus.z).distance_to(middle) < 2.5, "a %.1f m dal centro" % Vector2(focus.x, focus.z).distance_to(middle))
+
+
+class BlankWindow extends GameWindow:
+	pass

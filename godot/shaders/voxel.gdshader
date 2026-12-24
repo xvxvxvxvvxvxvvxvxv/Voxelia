@@ -15,6 +15,8 @@ uniform float cut_grain = 0.0;
 uniform float occlusion = 0.62;
 uniform float wind = 1.0;
 uniform float glow = 1.0;
+// Quanto è sera: le finestre di chi è in casa (luce 2 su 255) si accendono.
+uniform float evening = 0.0;
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float saturation = 1.0;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
@@ -125,6 +127,9 @@ void fragment() {
 	AO = shade;
 	AO_LIGHT_AFFECT = 0.25;
 	EMISSION = COLOR.rgb * v_glow * glow * 6.0 + (cut ? color * cut_light : vec3(0.0));
+	if (evening > 0.0 && abs(v_glow * 255.0 - 2.0) < 0.5) {
+		EMISSION = vec3(1.0, 0.36, 0.07) * evening * (0.42 + 0.2 * hash31(floor(cell / 5.0)));
+	}
 	ALBEDO = mix(ALBEDO, flash.rgb, flash.a);
 	EMISSION += flash.rgb * flash.a * 0.08;
 

@@ -357,7 +357,7 @@ func interact(chosen: ZoneThing = null) -> ZoneThing:
 		ZoneThing.FATE:
 			_tell_question()
 		_:
-			var event: OutingEvent = _tell(&"talk", thing.at)
+			var event: OutingEvent = _tell(&"talk" if thing.kind == ZoneThing.NPC else &"used", thing.at)
 			event.thing = thing
 			event.what = thing.id
 	flush()

@@ -23,6 +23,8 @@ const ORDERS: PackedStringArray = ["Più recenti", "Rarità", "Potenza", "Valore
 var hero: HeroSheet
 var stage: ArtStage
 var bag_open: bool = false
+## Vero mentre c'è una finestra davanti: lo zaino non le si apre sopra.
+var is_covered: bool = false
 var filter: StringName = &""
 var order := Backpack.Order.NEWEST
 var selected: GearItem
@@ -168,6 +170,8 @@ func _on_backpack_changed() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if is_covered:
+		return
 	if bag_open and MOVES.any(func(move: StringName) -> bool: return event.is_action(move)):
 		# Sul controller la croce a sinistra apre lo zaino, ma dentro serve a muoversi: al bordo non deve richiuderlo.
 		if event.is_pressed() and get_viewport().gui_get_focus_owner() == null:

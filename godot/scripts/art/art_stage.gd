@@ -85,6 +85,8 @@ func _build_live() -> void:
 	builder.build(world, false)
 	_lights = builder.lights
 	turns = builder.turns
+	if builder is InteriorBuilder:
+		_measure_room(builder as InteriorBuilder)
 	extent = zone.grid.size * VoxelModel.TILE
 	if builder.soil_tint() != null:
 		VoxelLook.tint_soil(builder.soil_tint(), extent)
@@ -138,11 +140,9 @@ func _build_interior(zone_id: String) -> void:
 	var builder := ZoneBuilder.of(zone) as InteriorBuilder
 	builder.build(world)
 	_lights = builder.lights
-	room = builder.light
+	_measure_room(builder)
 	extent = zone.grid.size * VoxelModel.TILE
-	footprint = Rect2(Vector2(builder.floor_area.position) * VoxelModel.TILE, Vector2(builder.floor_area.size) * VoxelModel.TILE)
 	var middle: Vector2 = footprint.get_center()
-	wall_height = builder.wall_height
 	focus = Vector3(middle.x + 0.2, wall_height * 0.2, middle.y + 0.2)
 	# Si entra dal primo passaggio dei dati.
 	goal = _tile(zone.spawn.x + 0.5, zone.spawn.y + 0.5)
@@ -153,6 +153,17 @@ func _build_interior(zone_id: String) -> void:
 			break
 	var inwards: Vector2 = middle - Vector2(goal.x, goal.z)
 	_add_hero(goal, atan2(inwards.x, inwards.y))
+
+
+func _measure_room(builder: InteriorBuilder) -> void:
+	room = builder.light
+	footprint = Rect2(Vector2(builder.floor_area.position) * VoxelModel.TILE, Vector2(builder.floor_area.size) * VoxelModel.TILE)
+	wall_height = builder.wall_height
+
+
+## Le luci fisse del luogo: [posto, raggio, colore, forza].
+func lights() -> Array[Array]:
+	return _lights
 
 
 ## Quanti metri servono da un lato all'altro perché una stanza ci stia tutta, vista dalla Bottega in 16:9.
@@ -185,8 +196,11 @@ func undress() -> void:
 	sun.shadow_enabled = true
 
 
+## Solo per i luoghi da guardare: in quelli da giocare le accende [LampPool].
 ## Accende le [param count] luci fisse più vicine al punto guardato. Le prime [param with_shadow] fanno ombra.
 func light_lamps(count: int, energy: float, reach: float = 1.0, with_shadow: int = 0, saturation: float = 1.0) -> void:
+	if live_zone != "":
+		return
 	var near: Array[Array] = _lights.duplicate()
 	near.sort_custom(func(a: Array, b: Array) -> bool:
 		return (a[0] as Vector3).distance_squared_to(focus) < (b[0] as Vector3).distance_squared_to(focus))

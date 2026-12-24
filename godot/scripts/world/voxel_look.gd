@@ -47,6 +47,13 @@ static func open_view(center: Vector3, radius: float) -> void:
 	solid_material.set_shader_parameter(&"opening", Vector4(center.x, center.y, center.z, radius))
 
 
+## Quanto brillano vetri e fiamme: di notte di più. [param evening], da 0 a 1, accende le finestre di chi è in casa.
+static func shine(amount: float, evening: float = 0.0) -> void:
+	solid_material.set_shader_parameter(&"evening", evening)
+	solid_material.set_shader_parameter(&"glow", amount)
+	figure_material.set_shader_parameter(&"glow", amount)
+
+
 ## Tutti i modelli usano gli stessi due materiali: cambiandoli cambia tutto il mondo.
 func apply() -> void:
 	for material: ShaderMaterial in [solid_material, figure_material]:

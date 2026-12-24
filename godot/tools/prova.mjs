@@ -31,15 +31,18 @@ async function importProject() {
   return !problems.length;
 }
 
-// Un gruppo di prove GDScript: una cartella dentro tests/.
-async function group(name) {
-  const r = await godot(['--headless', '--path', PROJECT, 'res://tests/tests.tscn', '--', `--gruppo=${name}`, ...(only ? [`--solo=${only}`] : [])], { timeout: 300000 });
+// In quanti processi si divide un gruppo: le prove di scena aspettano tempi veri, quindi in fila durano troppo.
+const PARTS = { scenes: 4, unit: 2 };
+
+// Un gruppo di prove GDScript (una cartella dentro tests/), o una sua parte.
+async function group(name, part = '') {
+  const r = await godot(['--headless', '--path', PROJECT, 'res://tests/tests.tscn', '--', `--gruppo=${name}`, ...(part ? [`--parte=${part}`] : []), ...(only ? [`--solo=${only}`] : [])], { timeout: 300000 });
   const lines = r.output.split(/\r?\n/), summary = lines.find(l => l.startsWith('ESITO')) || '';
-  if (only && /nessuna prova trovata/.test(r.output)) return false;
+  if ((only || part) && /nessuna prova trovata/.test(r.output)) return false;
   const failed = lines.filter((l, i) => /^✗/.test(l) || /^ {4}(•|…)/.test(l) || /^ {8}/.test(l) && /^( {8}| {4}•)/.test(lines[i - 1] || ''));
   const ok = r.code === 0 && !r.expired && /^ESITO [1-9]\d* passate, 0 fallite$/.test(summary);
   if (!ok && !failed.length) failed.push(r.expired ? 'non finisce' : 'si è chiuso senza dire l\'esito', ...lines.slice(-15));
-  report(`prove «${name}»: ${summary.slice(6) || 'nessun esito'}`, ok, r.msec, ok ? [] : failed);
+  report(`prove «${name}${part && ' ' + part}»: ${summary.slice(6) || 'nessun esito'}`, ok, r.msec, ok ? [] : failed);
   return true;
 }
 
@@ -87,8 +90,8 @@ const started = Date.now();
 try {
   await importProject();
   const groups = testGroups(join(PROJECT, 'tests'));
-  const [found] = await Promise.all([Promise.all(groups.map(group)), ...(only ? [] : [nodeTests(), boots(), ...(fast ? [] : [cleanCopy()])])]);
-  if (only && !found.includes(true)) report(`nessuna prova contiene «${only}»`, false, Date.now() - started);
+  const [found] = await Promise.all([Promise.all(groups.flatMap(name => Array.from({ length: PARTS[name] || 1 }, (_, i) => group(name, `${i + 1}/${PARTS[name] || 1}`)))), ...(only ? [] : [nodeTests(), boots(), ...(fast ? [] : [cleanCopy()])])]);
+  if (!found.includes(true)) report(only ? `nessuna prova contiene «${only}»` : 'nessuna prova trovata', false, Date.now() - started);
 } catch (e) {
   report(e.message, false, Date.now() - started);
 }

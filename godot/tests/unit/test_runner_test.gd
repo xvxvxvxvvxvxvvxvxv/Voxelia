@@ -56,6 +56,16 @@ func test_trova_i_file_di_prova() -> void:
 	assert_true("res://tests/unit/test_runner_test.gd" in TestRunner.find_tests("res://tests"))
 
 
+func test_le_parti_fanno_tutto_una_volta_sola() -> void:
+	var files: PackedStringArray = ["a", "b", "c", "d", "e", "f", "g"]
+	var done: PackedStringArray = []
+	for i: int in 3:
+		done.append_array(TestRunner.part_of(files, "%d/3" % (i + 1)))
+	done.sort()
+	assert_eq(done, files)
+	assert_eq(TestRunner.part_of(files, ""), files)
+
+
 func test_il_filtro_accetta_piu_parole() -> void:
 	assert_true(TestRunner.is_wanted("res://tests/unit/fonts_test.gd · licenza", ""))
 	assert_true(TestRunner.is_wanted("res://tests/unit/fonts_test.gd · licenza", "zaino,Fonts"))

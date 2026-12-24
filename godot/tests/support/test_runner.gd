@@ -4,6 +4,7 @@ extends Node
 ## [codeblock]
 ## godot --headless --path godot res://tests/tests.tscn -- --gruppo=unit --solo=parola,altra
 ## [/codeblock]
+## Con `--parte=2/3` fa solo un file ogni tre: così un gruppo lungo si divide fra più processi.
 ## Esce con 0 se tutte le prove passano, con 1 altrimenti.
 
 const TESTS_ROOT: String = "res://tests"
@@ -19,7 +20,7 @@ func _ready() -> void:
 	OS.add_logger(_log)
 	await get_tree().process_frame
 	var options := CommandLine.of_game()
-	for path: String in find_tests(TESTS_ROOT.path_join(options.text("gruppo"))):
+	for path: String in part_of(find_tests(TESTS_ROOT.path_join(options.text("gruppo"))), options.text("parte")):
 		await _run_file(path, options.text("solo"))
 	if _passed + _failed == 0:
 		_failed += 1
@@ -39,6 +40,17 @@ static func find_tests(folder: String) -> PackedStringArray:
 		found.append_array(find_tests(folder.path_join(sub)))
 	found.sort()
 	return found
+
+
+## I file che toccano a una parte, «2/3» è la seconda di tre. Vuota: tutti.
+static func part_of(files: PackedStringArray, part: String) -> PackedStringArray:
+	if part.is_empty():
+		return files
+	var mine: PackedStringArray = []
+	for i: int in files.size():
+		if i % maxi(1, part.get_slice("/", 1).to_int()) == part.get_slice("/", 0).to_int() - 1:
+			mine.append(files[i])
+	return mine
 
 
 func _run_file(path: String, only: String) -> void:

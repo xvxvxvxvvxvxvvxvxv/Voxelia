@@ -52,3 +52,15 @@ export function chamberlain(model, seed) {
   Object.assign(made.parts, { bd: bd.trimmed(), wl: wl.trimmed(), hd: hd.trimmed() });
   return made;
 }
+
+// La guardia di ronda: la torcia nella sinistra, tenuta alta. Il manico comincia dalla mano, come il bastone del ciambellano.
+export function watchman(model, seed) {
+  const hand = model.blocks[model.groups.al[1]], stick = [hand[0] + .02, .075, hand[2] - 1, .05, .05, 11, '#5a3d26'], n = model.blocks.length;
+  const made = character({ ...model, blocks: [...model.blocks, stick], groups: { ...model.groups, al: [...model.groups.al, n] } }, seed), wl = roomy(made.parts.wl, 6);
+  let top = -Infinity, x0 = 0, z0 = 0, count = 0; wl.each((x, y) => { top = Math.max(top, y) }); wl.each((x, y, z) => { if (y === top) { x0 += x; z0 += z; count++ } }); x0 = x0 / count + .5; z0 = z0 / count + .5;
+  wl.cylinder(x0, z0, top - 2, top + 1, 1.8, (x, y, z) => tones('#2b1c14', M.wood)(1 + .3 * hash(x, y, z, 1)));
+  for (let y = 0; y < 6; y++) wl.cylinder(x0, z0, top + 1 + y, top + 2 + y, [1.7, 1.9, 1.7, 1.3, .9, .6][y], ink(['#c8371a', '#f2641a', '#ff9c2a', '#ffb93a', '#ffd76a', '#ffe9a0'][y], M.fire, .45));
+  made.parts.wl = wl.trimmed();
+  made.lights = [{ at: [x0, top + 5, z0], radius: 5, color: '#ffaa50', energy: 1.4 }];
+  return made;
+}

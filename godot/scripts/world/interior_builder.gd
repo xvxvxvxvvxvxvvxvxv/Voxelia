@@ -327,6 +327,8 @@ func _place_loose() -> void:
 		if who.kind == NEWSPAPER:
 			var turn: int = _dice(floori(who.at.x), floori(who.at.y), 628)
 			_batch.add("gazzetta/foglio_%d" % (turn % 2), Transform3D(Basis(Vector3.UP, turn * 0.01), _point(who.at.x, who.at.y)))
+		elif who.kind == "ch":
+			_put_loose(LOOSE[who.kind], who.at.x, who.at.y, _loose_quarters(who))
 		elif LOOSE.has(who.kind):
 			_batch.add(LOOSE[who.kind], Transform3D(Basis(Vector3.UP, _loose_quarters(who) * PI * 0.5).orthonormalized(), _point(who.at.x, who.at.y)))
 		elif who.kind == "secret" and SECRETS.has(who.look):

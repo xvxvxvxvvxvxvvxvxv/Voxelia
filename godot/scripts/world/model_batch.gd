@@ -22,6 +22,16 @@ func places_of(model_name: String) -> Array[Transform3D]:
 	return _places.get(model_name, [] as Array[Transform3D])
 
 
+## Le luci dei modelli posati, nel mondo: [posto, raggio, colore, forza].
+func lights() -> Array[Array]:
+	var all: Array[Array] = []
+	for model_name: String in _places:
+		for light: Array in VoxelModel.named(model_name).lights:
+			for place: Transform3D in places_of(model_name):
+				all.append([place * (light[0] as Vector3), light[1], light[2], light[3]])
+	return all
+
+
 func build(parent: Node3D) -> void:
 	for model_name: String in _places:
 		var model: VoxelModel = VoxelModel.named(model_name)

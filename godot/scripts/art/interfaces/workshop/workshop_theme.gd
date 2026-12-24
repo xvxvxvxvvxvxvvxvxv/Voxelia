@@ -43,6 +43,7 @@ static func make() -> Theme:
 	_plaque_style(theme)
 	_row_style(theme)
 	_scroll_style(theme)
+	_speech_style(theme)
 	theme.set_font(&"font", &"InputGlyph", heavy)
 	theme.set_color(&"cap", &"InputGlyph", Color("f3eee2"))
 	theme.set_color(&"edge", &"InputGlyph", Color("4a3123"))
@@ -80,6 +81,21 @@ static func _row_style(theme: Theme) -> void:
 	pencil.set_border_width_all(4)
 	pencil.set_corner_radius_all(12)
 	theme.set_stylebox(&"focus", &"OptionRow", pencil)
+
+
+## Quello che dice la gente per strada: un cartoncino chiaro, senza spago perché sta in aria.
+static func _speech_style(theme: Theme) -> void:
+	theme.set_type_variation(&"SpeechTag", &"PanelContainer")
+	var card := StyleBoxFlat.new()
+	card.bg_color = Color(WorkshopCraft.CHALK, 0.94)
+	card.border_color = WorkshopCraft.BIRCH_DARK
+	card.border_width_bottom = 4
+	card.set_corner_radius_all(5)
+	card.content_margin_left = 14.0
+	card.content_margin_right = 14.0
+	card.content_margin_top = 5.0
+	card.content_margin_bottom = 7.0
+	theme.set_stylebox(&"panel", &"SpeechTag", card)
 
 
 ## La barra per scorrere: un listello che corre in una scanalatura.

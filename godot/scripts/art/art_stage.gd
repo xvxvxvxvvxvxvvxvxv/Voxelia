@@ -32,6 +32,8 @@ var room: RoomLight
 var footprint := Rect2()
 ## Quanto sono alti i suoi muri di fondo, in metri.
 var wall_height: float = 0.0
+## Quanto sono girate le cose che si muovono, per casella.
+var turns: Dictionary[Vector2i, float] = {}
 var _lights: Array[Array] = []
 
 
@@ -80,8 +82,9 @@ func _build_live() -> void:
 		return
 	zone = ZoneData.from_file(live_zone)
 	var builder: ZoneBuilder = ZoneBuilder.of(zone)
-	builder.build(world)
+	builder.build(world, false)
 	_lights = builder.lights
+	turns = builder.turns
 	extent = zone.grid.size * VoxelModel.TILE
 	if builder.soil_tint() != null:
 		VoxelLook.tint_soil(builder.soil_tint(), extent)

@@ -23,6 +23,7 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"vetrina": PhotoShot.new("res://scenes/art/showcase.tscn"),
 		"pose": PhotoShot.new("res://scenes/art/pose_sheet.tscn"),
 		"guardaroba": PhotoShot.new("res://scenes/art/wardrobe_sheet.tscn"),
+		"cose": PhotoShot.new("res://scenes/art/things_sheet.tscn"),
 		"piazza": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN}),
 		"foresta": PhotoShot.new(GALLERY, {&"place": ArtStage.FOREST}),
 		"dungeon": PhotoShot.new(GALLERY, {&"place": ArtStage.DUNGEON}),

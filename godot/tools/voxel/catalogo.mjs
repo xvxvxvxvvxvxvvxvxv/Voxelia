@@ -12,6 +12,7 @@ import * as terreno from './modelli/terreno.mjs';
 import * as borgo from './modelli/borgo.mjs';
 import * as tana from './modelli/tana.mjs';
 import * as bosco from './modelli/bosco.mjs';
+import * as cose from './modelli/cose.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
 import * as bestie from './modelli/bestie.mjs';
 import { crown } from './modelli/corona.mjs';
@@ -19,7 +20,7 @@ import { ROOMS, room } from './modelli/stanze.mjs';
 import * as mobili from './modelli/mobili.mjs';
 import * as botteghe from './modelli/botteghe.mjs';
 import * as palazzo from './modelli/palazzo.mjs';
-import { chamberlain, king } from './modelli/corte.mjs';
+import { chamberlain, king, watchman } from './modelli/corte.mjs';
 import * as eroe from './modelli/eroe.mjs';
 import { ARMORS, HELMETS, armor, helmet, helmetGrid, wholeArmor } from './modelli/guardaroba.mjs';
 import { SHIELDS, UNIQUES, WEAPONS, shield, weapon, wholeWeapon } from './modelli/armi.mjs';
@@ -74,11 +75,18 @@ export function catalog() {
   for (const [fn, [name, n]] of Object.entries(woods)) many(`bosco/${name}`, n, bosco[fn], fn === 'bridgeDeck' ? FIGURE : undefined);
   for (const [fn, name] of Object.entries({ greatOak: 'grande_quercia', stakePost: 'palo', stakeHalf: 'palizzata', bridgeRail: 'parapetto', bridgeEnd: 'soglia', tent: 'tenda', bonePile: 'ossa', moonAltar: 'altare', woodpile: 'legna', hideRack: 'pelli', signpost: 'cartello', moonHerb: 'erba_lunare' })) add(`bosco/${name}`, () => bosco[fn]());
 
+  add('cose/forziere', () => cose.chest(false)); add('cose/forziere_ricco', () => cose.chest(true));
+  for (const [fn, name] of Object.entries({ lever: 'leva', grate: 'grata', exitPortal: 'uscita', page: 'pagina', shard: 'frammento', cutHerb: 'erba_colta', hole: 'buca', bundle: 'fagotto' })) add(`cose/${name}`, () => cose[fn]());
+
+  for (const name of cose.SIGN_NAMES) add(`cose/segno_${name}`, () => cose.sign(name));
+
   interiors(add);
   // Chi sta in città, poi chi sta nelle stanze: l'ordine decide il seme, e i primi non devono cambiare faccia.
   const motel = [2, 3, 4, 5, 6].map(k => `in_stanza${k}`), rooms = [...Object.keys(ROOMS), ...motel].map(id => data(`world/zones/${id}.json`));
   const people = new Set([town, ...rooms].flatMap(zone => zone.entities.filter(e => (e.k === 'npc' || e.k === 'dil48') && e.m?.$model).map(e => e.m.$model))); let seed = 1;
   for (const id of people) { const m = model(id), n = seed++, made = COURT[id]; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => made ? made(m, n) : m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }
+  // La ronda della notte non è nei dati della zona: sono quattro guardie della città con la torcia.
+  ['', '_2', '_3', '_4'].forEach((end, i) => add(`personaggi/ronda_town${end}`, () => watchman(model(`personaggio/guardia@town.${i + 6}`), 200 + i), FIGURE));
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
   add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);

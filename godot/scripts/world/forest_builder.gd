@@ -206,4 +206,4 @@ func _place_palisade(x: int, y: int) -> void:
 func _place_entities() -> void:
 	for who: ZoneData.Entity in _zone.entities:
 		if ENTITIES.has(who.kind):
-			_put(ENTITIES[who.kind], who.at.x, who.at.y)
+			_put_loose(ENTITIES[who.kind], who.at.x, who.at.y)

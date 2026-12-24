@@ -20,6 +20,8 @@ var plan: DungeonFloor
 var lights: Array[Array] = []
 var _grid: TileGrid
 var _batch := ModelBatch.new()
+## Forzieri e leve: nella partita li disegna [ThingsView], perché si muovono.
+var _loose := ModelBatch.new()
 
 
 func _init(dungeon_floor: DungeonFloor) -> void:
@@ -29,9 +31,9 @@ func _init(dungeon_floor: DungeonFloor) -> void:
 	_lay_floor()
 	_place_props()
 	for cell: Vector2i in plan.chests:
-		_put("chest", cell.x + 0.5, cell.y + 0.5)
+		_put("chest", cell.x + 0.5, cell.y + 0.5, 0, _loose)
 	for cell: Vector2i in plan.levers:
-		_put("lever", cell.x + 0.5, cell.y + 0.5)
+		_put("lever", cell.x + 0.5, cell.y + 0.5, 0, _loose)
 	for at: Vector2 in plan.torches:
 		_put("torch", at.x, at.y)
 	if plan.way_up != DungeonFloor.NOWHERE:
@@ -42,21 +44,21 @@ func _init(dungeon_floor: DungeonFloor) -> void:
 
 func model_names() -> PackedStringArray:
 	var names: PackedStringArray = _batch.model_names()
+	names.append_array(_loose.model_names())
 	for who: DungeonFloor.Placement in plan.enemies:
 		if not ("nemici/" + who.id) in names:
 			names.append("nemici/" + who.id)
 	return names
 
 
-## Con [param with_people] ci sono anche i nemici, fermi: servono a guardare il luogo. Nella partita li fa nascere chi la tiene.
-func build(parent: Node3D, with_people: bool = true) -> void:
+## Con [param for_show] ci sono anche i nemici, fermi, i forzieri e le leve: serve a guardare il luogo. Nella partita li mette chi la tiene.
+func build(parent: Node3D, for_show: bool = true) -> void:
 	_batch.build(parent)
-	for model_name: String in _batch.model_names():
-		for light: Array in VoxelModel.named(model_name).lights:
-			for place: Transform3D in _batch.places_of(model_name):
-				lights.append([place * (light[0] as Vector3), light[1], light[2], light[3]])
-	if not with_people:
+	lights.append_array(_batch.lights())
+	if not for_show:
 		return
+	_loose.build(parent)
+	lights.append_array(_loose.lights())
 	var everyone: Array[DungeonFloor.Placement] = plan.enemies.duplicate()
 	if plan.boss != null:
 		everyone.append(plan.boss)
@@ -71,8 +73,8 @@ static func _dice(x: int, y: int, faces: int, salt: int = 0) -> int:
 	return posmod(hash(Vector3i(x, y, salt)), faces)
 
 
-func _put(piece: String, x: float, y: float, quarters: int = 0) -> void:
-	_batch.add((KIT + piece).simplify_path(), Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), Vector3(x * TILE, 0.0, y * TILE)))
+func _put(piece: String, x: float, y: float, quarters: int = 0, batch: ModelBatch = _batch) -> void:
+	batch.add((KIT + piece).simplify_path(), Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), Vector3(x * TILE, 0.0, y * TILE)))
 
 
 func _is_wall(x: int, y: int) -> bool:

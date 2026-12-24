@@ -176,7 +176,10 @@ func _gate_cells(along: int, edge: int, on_rows: bool) -> PackedInt32Array:
 func _place_entities() -> void:
 	for who: ZoneData.Entity in _zone.entities:
 		if ENTITIES.has(who.kind) and not (who.kind == "alv" and who.at.x < 2.0):
-			_put(ENTITIES[who.kind], who.at.x, who.at.y)
+			if who.kind == "dig":
+				_put_loose(ENTITIES[who.kind], who.at.x, who.at.y)
+			else:
+				_put(ENTITIES[who.kind], who.at.x, who.at.y)
 
 
 ## I mercanti stanno dietro il banco e guardano i clienti; gli altri guardano dalla parte della piazza.

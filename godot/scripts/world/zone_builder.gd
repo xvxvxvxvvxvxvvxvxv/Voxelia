@@ -9,6 +9,10 @@ const TILE: float = VoxelModel.TILE
 var _zone: ZoneData
 var _grid: TileGrid
 var _batch := ModelBatch.new()
+## Le cose che cambiano mentre si gioca: forzieri, erbe, terra smossa. Nella partita le disegna [ThingsView].
+var _loose := ModelBatch.new()
+## Quanto è girata ognuna, in radianti, per casella.
+var turns: Dictionary[Vector2i, float] = {}
 ## Le luci fisse: [posto, raggio, colore, forza].
 var lights: Array[Array] = []
 
@@ -34,7 +38,9 @@ static func of(zone: ZoneData) -> ZoneBuilder:
 
 ## Tutti i modelli che servono a una zona, per controllare che ci siano.
 static func model_paths(zone: ZoneData) -> PackedStringArray:
-	var names: PackedStringArray = ZoneBuilder.of(zone)._batch.model_names()
+	var builder: ZoneBuilder = ZoneBuilder.of(zone)
+	var names: PackedStringArray = builder._batch.model_names()
+	names.append_array(builder._loose.model_names())
 	for who: ZoneData.Entity in zone.entities:
 		if who.model != "" and not who.model in names:
 			names.append(who.model)
@@ -49,14 +55,15 @@ func soil_tint() -> Image:
 	return null
 
 
-## Aggiunge tutto a [param parent], tranne i nemici, che li fa nascere la partita. I personaggi sono nodi veri, uno per uno; il resto è raggruppato.
-func build(parent: Node3D) -> void:
+## Aggiunge tutto a [param parent], tranne i nemici. Con [param for_show] il luogo è solo da guardare: ci sono anche le persone, ferme ai
+## loro posti, e le cose che nella partita si muovono; senza, le mette chi la tiene.
+func build(parent: Node3D, for_show: bool = true) -> void:
 	_batch.build(parent)
-	for model_name: String in _batch.model_names():
-		var model: VoxelModel = VoxelModel.named(model_name)
-		for light: Array in model.lights:
-			for place: Transform3D in _batch.places_of(model_name):
-				lights.append([place * (light[0] as Vector3), light[1], light[2], light[3]])
+	lights.append_array(_batch.lights())
+	if not for_show:
+		return
+	_loose.build(parent)
+	lights.append_array(_loose.lights())
 	for who: ZoneData.Entity in _zone.entities:
 		if who.model == "" or who.kind == ZoneData.ENEMY:
 			continue
@@ -73,6 +80,11 @@ static func _point(x: float, y: float) -> Vector3:
 
 func _put(model_name: String, x: float, y: float, quarters: int = 0) -> void:
 	_batch.add(model_name, Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), _point(x, y)))
+
+
+func _put_loose(model_name: String, x: float, y: float, quarters: int = 0) -> void:
+	turns[Vector2i(floori(x), floori(y))] = quarters * PI * 0.5
+	_loose.add(model_name, Transform3D(Basis(Vector3.UP, quarters * PI * 0.5).orthonormalized(), _point(x, y)))
 
 
 ## Un numero che dipende solo dalla casella: la città viene uguale ogni volta.

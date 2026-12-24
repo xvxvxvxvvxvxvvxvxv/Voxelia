@@ -36,6 +36,8 @@ var element: StringName = &""
 var is_ranged: bool = false
 var is_boss: bool = false
 var is_champion: bool = false
+## L'altra specie di una chimera dei dungeon, o niente.
+var blend: String = ""
 var boss: BossMind
 ## Fermo e innocuo: chi si è arreso, chi aspetta la fine di una scena.
 var is_passive: bool = false
@@ -105,6 +107,14 @@ func make_champion() -> void:
 	speed *= 1.1
 	pause *= 0.92
 	xp *= 2.5
+
+
+## Metà di una specie e metà di un'altra: più vita e più esperienza, stesso attacco.
+func make_chimera(other: String) -> void:
+	blend = other
+	life = roundi(life * 1.3)
+	life_max = life
+	xp = roundf(xp * 1.5)
 
 
 func is_winding() -> bool:

@@ -16,6 +16,8 @@ var difficulty: int
 var run: int
 var floor_number: int = 0
 var is_dungeon: bool = false
+## Le maledizioni accettate sulla soglia: valgono per tutti, anche per chi viene chiamato dopo.
+var curses: Array[StringName] = []
 
 
 func _init(where: String, hero: int, story_stage: int, difficult: int, dungeon_run: int = 0) -> void:
@@ -44,6 +46,12 @@ func make(kind: String) -> Foe:
 	foe.attack = foe.attack * (1.0 + 0.1 * level) * (rules["dm"] as float) * (1.0 + 0.05 * stage + boss * 0.04 * stage) * fierce
 	foe.xp *= 1.0 + 0.3 * level
 	foe.sight *= 1.15 if is_dungeon else 1.08
+	if Curse.SWIFT in curses:
+		foe.speed *= 1.3
+		foe.pause *= 0.85
+		foe.pause_rest = foe.pause
+	if Curse.FURY in curses:
+		foe.attack *= 1.3
 	return foe
 
 

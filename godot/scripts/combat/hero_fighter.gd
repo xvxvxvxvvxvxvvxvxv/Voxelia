@@ -113,6 +113,8 @@ var lunge_rest: float = 0.0
 var heavy_rest: float = 0.0
 var potion_rest: float = 0.0
 var is_breathless: bool = false
+## La maledizione della gola secca: niente pozioni.
+var is_parched: bool = false
 ## Quanta ne ha spesa in tutto: serve alle prove.
 var stamina_spent: float = 0.0
 
@@ -206,6 +208,9 @@ func lunge() -> void:
 
 func drink() -> void:
 	if is_down or potion_rest > 0.0 or _sheet.potions <= 0 or _sheet.life >= _sheet.life_max():
+		return
+	if is_parched:
+		_battle.say(&"parched", at)
 		return
 	_sheet.potions -= 1
 	potion_rest = POTION_REST

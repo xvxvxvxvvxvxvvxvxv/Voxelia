@@ -3,6 +3,7 @@ extends Resource
 ## Una zona del mondo com'è nei dati estratti: terreno, edifici, decorazioni e chi ci sta.
 
 const FOLDER: String = "res://data/world/zones"
+const INDEX: String = "res://data/world/index.json"
 ## Dove finiscono i modelli di ogni raccolta dell'originale.
 const MODEL_FOLDERS: Dictionary[String, String] = {"personaggio": "personaggi/", "nemico": "nemici/"}
 const ENEMY: String = "en"
@@ -24,6 +25,8 @@ class Entity extends RefCounted:
 	var enemy: String = ""
 	## Il modello a voxel, vuoto se la cosa non ne ha uno suo.
 	var model: String = ""
+	## La voce intera com'è nei dati: dove porta un passaggio, che cosa si raccoglie, se un forziere è ricco.
+	var data: Dictionary = {}
 
 
 @export var id: String = ""
@@ -31,10 +34,31 @@ class Entity extends RefCounted:
 @export var title: String = ""
 @export var spawn := Vector2i.ZERO
 @export var grid: TileGrid
+## Livello, nemici, boss e il resto della scheda della zona, come nell'originale.
+@export var definition: Dictionary = {}
 ## Le caselle con una decorazione che nell'originale stanno sopra un sentiero.
 @export var path_under_decor: PackedInt32Array = []
 var buildings: Array[Building] = []
 var entities: Array[Entity] = []
+
+
+static var _index: Dictionary = {}
+
+
+## Il nome di una zona senza caricarla, che è anche la chiave della traduzione.
+static func title_of(zone_id: String) -> String:
+	return _entry(zone_id).get("name", "")
+
+
+## Vero per una stanza o un'altra zona al chiuso.
+static func is_interior(zone_id: String) -> bool:
+	return _entry(zone_id).get("interior", false)
+
+
+static func _entry(zone_id: String) -> Dictionary:
+	if _index.is_empty():
+		_index = JSON.parse_string(FileAccess.get_file_as_string(INDEX))
+	return _index.get(zone_id, {})
 
 
 static func from_file(zone_id: String) -> ZoneData:
@@ -42,6 +66,7 @@ static func from_file(zone_id: String) -> ZoneData:
 	var zone := ZoneData.new()
 	zone.id = zone_id
 	zone.title = source["name"]
+	zone.definition = source["definition"]
 	var spawn_cell: Array = source["spawn"]
 	zone.spawn = Vector2i(roundi(spawn_cell[0] as float), roundi(spawn_cell[1] as float))
 	zone.grid = TileGrid.filled(roundi(source["size"] as float), TileGrid.Tile.FLOOR)
@@ -73,6 +98,7 @@ static func _entity(entry: Dictionary) -> Entity:
 	var entity := Entity.new()
 	entity.kind = entry["k"]
 	entity.enemy = entry.get("t", "") if entity.kind == ENEMY else ""
+	entity.data = entry
 	entity.title = entry.get("n", "")
 	entity.at = Vector2(entry["px"] as float, entry["py"] as float)
 	var look: Dictionary = entry.get("m", {}) if entry.get("m") is Dictionary else {}

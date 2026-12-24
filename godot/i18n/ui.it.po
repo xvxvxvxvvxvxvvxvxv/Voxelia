@@ -74,3 +74,60 @@ msgstr "Critico"
 
 msgid "Atto I"
 msgstr "Atto I"
+
+msgid "menu.coming"
+msgstr "Questa parte del remake non è ancora pronta: arriva con una delle prossime tappe."
+
+msgid "outing.way_down"
+msgstr "Scendi al piano {0}"
+
+msgid "outing.exit_open"
+msgstr "Si è aperto il portale per uscire: toccalo quando vuoi andare"
+
+msgid "outing.dig_near"
+msgstr "Qualcosa luccica nel terreno: avvicinati e scava"
+
+msgid "outing.foes_level"
+msgstr "Nemici di livello {0}"
+
+msgid "outing.advised_level"
+msgstr "Livello consigliato {0}"
+
+msgid "outing.ask_leave"
+msgstr "Uscire dal dungeon?"
+
+msgid "outing.leaving_behind"
+msgstr "Resterebbero qui: {0}"
+
+msgid "outing.lost_gold"
+msgstr "Hai perso {0} monete"
+
+msgid "shop.mystery"
+msgstr "Equipaggiamento a sorpresa"
+
+msgid "shop.pickaxe"
+msgstr "Piccone da scavo"
+
+msgid "shop.forge_rare"
+msgstr "Forgia rara"
+
+msgid "shop.forge_epic"
+msgstr "Forgia epica"
+
+msgid "shop.elixir_strength"
+msgstr "Elisir di forza"
+
+msgid "shop.elixir_stone"
+msgstr "Elisir di pietra"
+
+msgid "shop.changed"
+msgstr "È passata la mezzanotte: la merce è cambiata."
+
+msgid "smith.best_already"
+msgstr "Questo pezzo non si può migliorare oltre."
+
+msgid "map.boss"
+msgstr "Boss"
+
+msgid "resident.snore"
+msgstr "z z Z"

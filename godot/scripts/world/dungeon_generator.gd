@@ -34,8 +34,8 @@ func _init(dungeon: DungeonData) -> void:
 	data = dungeon
 
 
-## [param room_code] è il codice della stanza quando si gioca in rete.
-func generate(number: int, run: int = 0, room_code: String = "") -> DungeonFloor:
+## [param room_code] è il codice della stanza quando si gioca in rete, [param crowd] quanti nemici in più (1,5 con la maledizione dell'orda).
+func generate(number: int, run: int = 0, room_code: String = "", crowd: float = 1.0) -> DungeonFloor:
 	_key = "%s@%d" % [data.id, number]
 	_random = SeededRandom.from_text("%s%s#%d" % ["solo" if room_code.is_empty() else room_code, _key, run])
 	_plan = DungeonFloor.new()
@@ -54,7 +54,7 @@ func generate(number: int, run: int = 0, room_code: String = "") -> DungeonFloor
 	_paint_floors()
 	_place_ways()
 	_place_torches()
-	_place_inhabitants(18 + number * 4 + mini(6, run))
+	_place_inhabitants(roundi((18 + number * 4 + mini(6, run)) * crowd))
 	_plan.arrival = _nearest_free(_plan.way_up)
 	_light_campfires()
 	_scatter_props()

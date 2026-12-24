@@ -143,3 +143,16 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **Mai una costante `Dictionary[..., PackedStringArray]` con liste scritte dentro**: in Godot 4.8 chiude il motore (segnale 11). Si usano frasi da dividere con `split("/")`.
 - **Un'entità di zona ha un solo dizionario di dati, `Entity.data`**: due agenti lo avevano chiamato in due modi.
 - *Provvisorio*: i tasti non si cambiano ancora; il touch non ha una pagina.
+
+### Storia, missioni, salvataggi
+- **Salvare**: file nuovo, rilettura, poi scambio con copia di riserva e impronta SHA-256. Un computer spento a metà non fa perdere la partita.
+- **Mai sopra il salvataggio di un gioco più nuovo** (`ERR_ALREADY_EXISTS`): altrimenti il salvataggio automatico lo distruggerebbe in silenzio.
+- **I testi viaggiano come `Phrase`** (chiave più parti) e si traducono quando si leggono: cambiando lingua cambia anche quello che è già a schermo.
+- **`Conversation` fa storia, domande e missioni; i mestieri li chiede fuori** (`service_wanted`): negozi e cure sono di altri.
+- **Un solo orologio**: l'ora sta sulla scheda dell'eroe (`HeroSheet.clock_minutes`), `WorldClock` la legge e la scrive.
+- **Stanza, baule, notti dormite, scavi stanno nella partita** (`Journey`): locanda e zone ci lavorano sopra, ma si salva in un posto solo.
+- **Gli oggetti si scrivono solo con `GearRecord`**, per il remake e per il file dell'originale (chimere comprese, `mx55`).
+- **Un eroe importato si ripulisce sempre**, anche con il codice di controllo giusto: quel codice lo può calcolare chiunque.
+- **I campi dell'originale che il remake non usa restano in `Journey.carried`**, con un limite di grandezza: si riesporta senza perdere niente.
+- **Nel file dell'originale non passano** stamina, secondi giocati, bauli delle case e oggetti a terra (questi due durano dieci minuti).
+- *Provvisorio*: premio finale del Re, settimo cuore, Serraglio, Ryan e gli eroi di Tomorrow arrivano con le loro tappe.

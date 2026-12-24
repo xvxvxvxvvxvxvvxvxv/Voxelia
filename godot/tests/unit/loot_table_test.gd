@@ -191,13 +191,12 @@ func test_un_oggetto_si_salva_intero() -> void:
 		item.mastery = 3
 		item.mastery_hits = 7
 		item.locked = i % 2 == 0
-		var text: String = JSON.stringify(item.to_data())
-		var back: GearItem = GearItem.from_data(JSON.parse_string(text))
-		if back.to_data() != item.to_data():
-			fail("%s diventa %s" % [text, back.to_data()])
+		var text: String = JSON.stringify(GearRecord.to_data(item))
+		var back: GearItem = GearRecord.from_data(JSON.parse_string(text))
+		if GearRecord.to_data(back) != GearRecord.to_data(item):
+			fail("%s diventa %s" % [text, GearRecord.to_data(back)])
 			return
-	assert_eq(GearItem.from_data({"name": "Elmo"}).name, "Elmo", "i campi che mancano restano quelli di un oggetto nuovo")
-	assert_eq(GearItem.from_data({}).element_level, 1)
+	assert_eq(GearRecord.from_data({"slot": "h", "name": "Elmo"}).element_level, 1, "i campi che mancano restano quelli di un oggetto nuovo")
 
 
 ## Ogni maledizione alza oro ed esperienza della sua parte.

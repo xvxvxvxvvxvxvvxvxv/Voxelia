@@ -194,3 +194,72 @@ msgstr "Colpo caricato (tieni premuto)"
 
 msgid "controls.lock"
 msgstr "Blocca il bersaglio"
+
+msgid "story.act_one"
+msgstr "Atto I · {0}"
+
+msgid "story.now_open"
+msgstr "Si apre: {0}"
+
+msgid "story.oath_film"
+msgstr "Il giuramento – Atto I"
+
+msgid "story.dilemma_done"
+msgstr "Hai già scelto. Torna domani per un'altra storia."
+
+msgid "journal.page"
+msgstr "Pagina {0} di {1} · la trovi nel Diario"
+
+msgid "talk.asleep"
+msgstr "Zzz... dorme profondamente. Meglio tornare di giorno."
+
+msgid "talk.trade"
+msgstr "Commercia"
+
+msgid "talk.forge"
+msgstr "Forgia e potenzia"
+
+msgid "talk.potions"
+msgstr "Pozioni ed elisir"
+
+msgid "talk.heal"
+msgstr "Cura completa, gratis"
+
+msgid "talk.rest"
+msgstr "Riposa"
+
+msgid "talk.song"
+msgstr "Chiedi una canzone"
+
+msgid "talk.journal"
+msgstr "Diario e frammenti"
+
+msgid "talk.sell_harvest"
+msgstr "Vendi i raccolti"
+
+msgid "talk.sell_fish"
+msgstr "Vendi il pescato"
+
+msgid "talk.rent_room"
+msgstr "Affitta una stanza con baule"
+
+msgid "talk.your_room"
+msgstr "La tua stanza è la numero {0}, al primo piano. Il baule custodisce {1}/{2} oggetti."
+
+msgid "talk.learn"
+msgstr "Impara: {0}"
+
+msgid "talk.learned"
+msgstr "Già imparata"
+
+msgid "talk.offer_drink"
+msgstr "Ti offro da bere!"
+
+msgid "talk.manuel_thanks"
+msgstr "... Grazie. Non abituarti."
+
+msgid "save.seasonal"
+msgstr "L'eroe di un mese stagionale appartiene a quel mondo."
+
+msgid "save.tomorrow_hero"
+msgstr "È un eroe di Tomorrow, e Tomorrow in questo gioco non c'è ancora: per ora si importano solo gli eroi della Storia."

@@ -21,8 +21,17 @@ const SKY: Array[Array] = [
 	[17.6, Color("7ab8e8")], [19.3, Color("e8804a")], [20.4, Color("4a2a5a")], [21.5, Color("16204a")], [24.0, Color("0b1230")],
 ]
 
-## I minuti dall'inizio della partita, contando dalla mezzanotte del primo giorno.
-var minutes: float = START
+## I minuti dall'inizio della partita, contando dalla mezzanotte del primo giorno. L'ora sta sulla scheda dell'eroe, che si salva.
+var minutes: float:
+	get:
+		return hero.clock_minutes
+	set(value):
+		hero.clock_minutes = value
+var hero: HeroSheet
+
+
+func _init(sheet: HeroSheet = null) -> void:
+	hero = sheet if sheet != null else HeroSheet.new()
 
 
 static func at(day_number: int, hour_of_day: float) -> WorldClock:
@@ -127,15 +136,3 @@ func _go_to(moment: float) -> void:
 	minutes = moment
 	if day() != before:
 		day_began.emit(day())
-
-
-func to_data() -> Dictionary:
-	return {"minutes": minutes}
-
-
-static func from_data(data: Dictionary) -> WorldClock:
-	var clock := WorldClock.new()
-	var saved: Variant = data.get("minutes")
-	if saved is float or saved is int:
-		clock.minutes = maxf(0.0, saved as float)
-	return clock

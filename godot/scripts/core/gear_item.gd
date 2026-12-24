@@ -12,8 +12,6 @@ const UPGRADE_STEP: float = 0.12
 const MASTERY_STEP: float = 0.04
 const MASTERY_MAX: int = 10
 ## Quello che finisce nel salvataggio.
-const FIELDS: Array[String] = ["name", "slot", "type", "rarity", "base", "upgrade", "mastery", "mastery_hits", "critical", "life", "price",
-	"locked", "arena", "element", "element_level", "blend", "blend_tint"]
 ## La forma di chi non ha nel nome nessuna delle parole di [constant NAMED].
 const PLAIN: Dictionary[StringName, StringName] = {WEAPON: &"swd", HELMET: &"helm", ARMOR: &"plate", SHIELD: &"kite"}
 const NAMED: Dictionary[StringName, Dictionary] = {
@@ -50,23 +48,6 @@ const NAMED: Dictionary[StringName, Dictionary] = {
 @export var blend: StringName = &""
 ## Quale delle sei tinte dell'innesto (tabella MX55C).
 @export var blend_tint: int = 0
-
-
-## Tollera i campi che mancano: restano quelli di un oggetto nuovo.
-static func from_data(data: Dictionary) -> GearItem:
-	var item := GearItem.new()
-	for field: String in FIELDS:
-		if data.has(field):
-			item.set(field, data[field])
-	return item
-
-
-func to_data() -> Dictionary:
-	var data: Dictionary = {}
-	for field: String in FIELDS:
-		var value: Variant = get(field)
-		data[field] = String(value as StringName) if value is StringName else value
-	return data
 
 
 ## La forma che va con un nome italiano: «Mannaia di Grugnak» è un'ascia. Prima i nomi dell'armeria, poi quelli classici.

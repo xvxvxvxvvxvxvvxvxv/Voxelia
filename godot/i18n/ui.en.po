@@ -194,3 +194,72 @@ msgstr "Charged blow (hold)"
 
 msgid "controls.lock"
 msgstr "Lock onto target"
+
+msgid "story.act_one"
+msgstr "Act I · {0}"
+
+msgid "story.now_open"
+msgstr "Now open: {0}"
+
+msgid "story.oath_film"
+msgstr "The Oath – Act I"
+
+msgid "story.dilemma_done"
+msgstr "You have already chosen. Come back tomorrow for another story."
+
+msgid "journal.page"
+msgstr "Page {0} of {1} · you'll find it in the Journal"
+
+msgid "talk.asleep"
+msgstr "Zzz... fast asleep. Better come back in the daytime."
+
+msgid "talk.trade"
+msgstr "Trade"
+
+msgid "talk.forge"
+msgstr "Forge and upgrade"
+
+msgid "talk.potions"
+msgstr "Potions and elixirs"
+
+msgid "talk.heal"
+msgstr "Full heal, free"
+
+msgid "talk.rest"
+msgstr "Rest"
+
+msgid "talk.song"
+msgstr "Request a song"
+
+msgid "talk.journal"
+msgstr "Journal and shards"
+
+msgid "talk.sell_harvest"
+msgstr "Sell your produce"
+
+msgid "talk.sell_fish"
+msgstr "Sell your catch"
+
+msgid "talk.rent_room"
+msgstr "Rent a room with a chest"
+
+msgid "talk.your_room"
+msgstr "Your room is number {0}, on the first floor. The chest holds {1}/{2} items."
+
+msgid "talk.learn"
+msgstr "Learn: {0}"
+
+msgid "talk.learned"
+msgstr "Already learned"
+
+msgid "talk.offer_drink"
+msgstr "Let me buy you a drink!"
+
+msgid "talk.manuel_thanks"
+msgstr "... Thanks. Don't get used to it."
+
+msgid "save.seasonal"
+msgstr "A seasonal month's hero belongs to that world."
+
+msgid "save.tomorrow_hero"
+msgstr "This is a Tomorrow hero, and Tomorrow isn't in this game yet: for now only Story heroes can be imported."

@@ -1,0 +1,204 @@
+{
+ "file": "voxelia_Eroe_d_Oro_liv5_storia_2026-06-15.voxelia-eroe.json",
+ "name": "Èroe d'Oro!",
+ "level": 5,
+ "xp": 299,
+ "gold": 1234,
+ "potions": 6,
+ "life": 137,
+ "life_max": 154,
+ "attack": 33,
+ "defense": 73,
+ "critical": 5,
+ "xp_needed": 308,
+ "capacity": 32,
+ "minutes": 2292.35,
+ "kills": 31,
+ "difficulty": 1,
+ "stage": 1,
+ "step": 5,
+ "count": 0,
+ "chapters": [
+  "c1"
+ ],
+ "objective": "Atto I · La Sacerdotessa Lia ti cerca, al Tempio della Luce",
+ "shards": [
+  "tana"
+ ],
+ "runs": {
+  "tana": 1
+ },
+ "wins": {
+  "tana": 1
+ },
+ "lore": [
+  "tana1",
+  "tana2"
+ ],
+ "secrets": [
+  "c1"
+ ],
+ "karma": 1,
+ "path": "equi",
+ "look": {
+  "sk": 2,
+  "hs": 3,
+  "hc": 4,
+  "ec": 1,
+  "bd": 1,
+  "tu": 2,
+  "pa": 1,
+  "ca": 3,
+  "sz": 2,
+  "hh": 0,
+  "xh": 0
+ },
+ "resources": {
+  "lunare": 4,
+  "legna": 2
+ },
+ "quests": [
+  [
+   "c1",
+   "marcus",
+   3
+  ],
+  [
+   "t1",
+   "tommaso",
+   1
+  ],
+  [
+   "m1",
+   "mira",
+   3
+  ]
+ ],
+ "done": {},
+ "offers": {
+  "gilda": "g1",
+  "borin": "b1",
+  "rosa": "r1",
+  "moreau": "mo5",
+  "conte": "no1",
+  "contessa": "no4",
+  "maggiordomo": "no13",
+  "banchiere": "no9",
+  "giardiniere": "no6",
+  "lorenzo": "no12",
+  "guardia_nord": "no14",
+  "bruno_b": "ca1",
+  "marta": "ca3",
+  "giacomo": "ca5",
+  "rosa_f": "ca12",
+  "pietro": "mul1",
+  "elio": "ca8",
+  "lia_r": "ca9",
+  "ettore": "ca10",
+  "mercante_campi": "ca11",
+  "ada": "ro1",
+  "tobia": "ro3",
+  "sentinella": "ro5",
+  "gino": "po1",
+  "nella": "po4",
+  "baldo": "po6",
+  "rocco": "po8",
+  "pippo": "po9",
+  "ernesto": "po10",
+  "oste": "po11",
+  "duchessa": "nv1",
+  "silvio": "nv2",
+  "armatore": "nv3",
+  "impresario": "nt1",
+  "garzone": "cm1",
+  "stalliere": "cf1",
+  "lucia": "pc2",
+  "marino": "pc1",
+  "retaio": "pc3",
+  "ida": "pf1",
+  "nico": "py1",
+  "anselmo": "pl1",
+  "cuoco": "pg3",
+  "ammiraglio": "pn1",
+  "gemma": "ab1",
+  "ruggero": "ab3",
+  "scudiero": "ab4",
+  "astronomo": "ab5",
+  "sindaco": "ab7",
+  "stefano": "ste1",
+  "ryan": "ry1",
+  "cacciatore": "bio1",
+  "amir": "bio3"
+ },
+ "worn": {
+  "w": [
+   "Flagello «Bacio del Ghiaccio» ★3",
+   "fla",
+   19
+  ],
+  "h": [
+   "Cappuccio dell'Occhio",
+   "hocc",
+   17
+  ],
+  "c": [
+   "Giubba della Gilda",
+   "cgil",
+   27
+  ],
+  "s": [
+   "Scudo di cristallo delle Rune +3",
+   "cri",
+   29
+  ]
+ },
+ "bag": [
+  [
+   "Elmo del Tempio",
+   "htem",
+   12
+  ],
+  [
+   "Saio dell'Occhio",
+   "cocc",
+   12
+  ],
+  [
+   "Saio dell'Occhio",
+   "cocc",
+   14
+  ],
+  [
+   "Pavese",
+   "pav",
+   12
+  ],
+  [
+   "Falcione d'Acciaio",
+   "gla",
+   23
+  ],
+  [
+   "Mannaia di Grugnak",
+   "axe",
+   55
+  ],
+  [
+   "Elmo del Campione",
+   "helm",
+   30
+  ]
+ ],
+ "stash": [
+  [
+   "Pugnale",
+   "dag",
+   3
+  ]
+ ],
+ "zone": "town",
+ "at": [
+  35.5,
+  43.5
+ ]
+}

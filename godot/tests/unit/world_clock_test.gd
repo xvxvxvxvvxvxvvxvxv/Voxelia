@@ -79,9 +79,11 @@ func test_il_cielo() -> void:
 	assert_false(WorldClock.at(1, 19.5).is_sun_up())
 
 
-func test_si_salva_e_si_ritrova() -> void:
-	var clock: WorldClock = WorldClock.at(5, 13.25)
-	var saved: Dictionary = JSON.parse_string(JSON.stringify(clock.to_data()))
-	assert_almost_eq(WorldClock.from_data(saved).minutes, clock.minutes, 0.0001)
-	assert_almost_eq(WorldClock.from_data({}).minutes, WorldClock.START, 0.0001)
-	assert_almost_eq(WorldClock.from_data({"minutes": "boh"}).minutes, WorldClock.START, 0.0001)
+## L'ora è una sola: quella sulla scheda dell'eroe, che si salva con lui.
+func test_l_ora_sta_sulla_scheda_dell_eroe() -> void:
+	var hero := HeroSheet.new()
+	var clock := WorldClock.new(hero)
+	clock.step(90.0)
+	assert_eq([hero.minutes, hero.day], [570, 1])
+	hero.clock_minutes = 2000.0
+	assert_eq(clock.day(), 2)

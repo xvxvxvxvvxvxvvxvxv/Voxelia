@@ -59,17 +59,21 @@ class Memory extends RefCounted:
 		var things: Dictionary = {}
 		for zone_key: String in left:
 			things[zone_key] = left[zone_key].map(func(entry: Dictionary) -> Dictionary:
-				return {"item": (entry["item"] as GearItem).to_data(), "x": entry["x"], "y": entry["y"], "time": entry["time"]})
+				return {"item": GearRecord.to_data(entry["item"] as GearItem), "x": entry["x"], "y": entry["y"], "time": entry["time"]})
 		return {"dug": dug.duplicate(), "house_chests": house_chests.duplicate(), "left": things}
 
 	static func from_data(data: Dictionary) -> Memory:
 		var memory := Memory.new()
-		memory.dug.assign(data.get("dug", []))
-		memory.house_chests.assign(data.get("house_chests", {}))
-		var things: Dictionary = data.get("left", {})
+		memory.dug.assign(Record.names(data, "dug"))
+		var opened: Dictionary = Record.table(data, "house_chests")
+		for chest_id: String in opened:
+			memory.house_chests[chest_id] = Record.number(opened, chest_id)
+		var things: Dictionary = Record.table(data, "left")
 		for zone_key: String in things:
-			for entry: Dictionary in things[zone_key]:
-				memory.leave(zone_key, GearItem.from_data(entry["item"]), Vector2(entry["x"] as float, entry["y"] as float), entry["time"] as float)
+			for entry: Variant in Record.list(things, zone_key):
+				var item: GearItem = GearRecord.from_data((entry as Dictionary).get("item")) if entry is Dictionary else null
+				if item != null:
+					memory.leave(zone_key, item, Vector2(Record.number(entry, "x"), Record.number(entry, "y")), Record.number(entry, "time"))
 		return memory
 
 

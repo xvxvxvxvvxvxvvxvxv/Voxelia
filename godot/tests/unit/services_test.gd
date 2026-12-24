@@ -5,14 +5,17 @@ var hero: HeroSheet
 var clock: WorldClock
 var market: Market
 var services: Services
+var journey: Journey
 
 
 func before_each() -> void:
-	hero = HeroSheet.newborn()
+	journey = Journey.new()
+	hero = journey.hero
 	hero.gold = 10000
-	clock = WorldClock.at(1, 10.0)
+	clock = journey.clock
+	clock.minutes = 600.0
 	market = Market.new(clock, hero)
-	services = Services.new(market, SeededRandom.new(5))
+	services = Services.new(market, SeededRandom.new(5), journey)
 
 
 func test_locanda() -> void:
@@ -72,11 +75,11 @@ func test_letto() -> void:
 
 ## Quante volte, su tante notti, capita il sogno.
 func _dreams(nights: int, seed_value: int) -> Array[int]:
-	var own := Services.new(market, SeededRandom.new(seed_value))
+	var own := Services.new(market, SeededRandom.new(seed_value), Journey.new())
 	var dreams: Array[int] = []
 	own.slept.connect(func(is_dream: bool) -> void:
 		if is_dream:
-			dreams.append(own.nights))
+			dreams.append(own.journey.nights))
 	for i: int in nights:
 		clock.minutes = WorldClock.at(1, 22.0).minutes
 		own.sleep()
@@ -84,11 +87,11 @@ func _dreams(nights: int, seed_value: int) -> Array[int]:
 
 
 func test_il_sogno() -> void:
-	var certain := Services.new(market, LoadedDice.new(0.99))
+	var certain := Services.new(market, LoadedDice.new(0.99), Journey.new())
 	var seen: Array[int] = []
 	certain.slept.connect(func(is_dream: bool) -> void:
 		if is_dream:
-			seen.append(certain.nights))
+			seen.append(certain.journey.nights))
 	for i: int in 45:
 		clock.minutes = WorldClock.at(1, 22.0).minutes
 		certain.sleep()
@@ -99,17 +102,17 @@ func test_il_sogno() -> void:
 
 func test_motel() -> void:
 	hero.gold = 277
-	assert_eq(services.rent_room("Eroe"), "Oro insufficiente")
+	assert_eq(services.rent_room(), "Oro insufficiente")
 	hero.gold = 1000
-	assert_false(services.has_key(&"room%d" % services.room))
+	assert_false(services.has_key(&"room%d" % journey.room))
 	var heard: Array[int] = []
 	services.rented.connect(func(room: int) -> void: heard.append(room))
-	assert_eq(services.rent_room("Eroe"), "")
+	assert_eq(services.rent_room(), "")
 	assert_eq(hero.gold, 722)
-	assert_eq(services.room, 1 + SeededRandom.hash_text("Eroe") % 6)
-	assert_eq(heard, [services.room] as Array[int])
-	assert_eq([services.has_key(StringName("room%d" % services.room)), services.has_key(&"room9"), services.has_key(&"tana")], [true, false, false])
-	assert_eq(services.rent_room("Eroe"), "", "è già sua: non paga due volte")
+	assert_eq(journey.room, 1 + SeededRandom.hash_text("Eroe") % 6)
+	assert_eq(heard, [journey.room] as Array[int])
+	assert_eq([services.has_key(StringName("room%d" % journey.room)), services.has_key(&"room9"), services.has_key(&"tana")], [true, false, false])
+	assert_eq(services.rent_room(), "", "è già sua: non paga due volte")
 	assert_eq(hero.gold, 722)
 
 
@@ -117,39 +120,17 @@ func test_baule() -> void:
 	var dagger := GearItem.new()
 	hero.backpack.items.append(dagger)
 	assert_eq(services.put_away(dagger), "")
-	assert_eq([hero.backpack.items.size(), services.stash.size()], [0, 1])
+	assert_eq([hero.backpack.items.size(), journey.stash.size()], [0, 1])
 	while hero.backpack.items.size() < hero.backpack.capacity:
 		hero.backpack.items.append(GearItem.new())
 	assert_eq(services.take_back(dagger), "Zaino pieno")
 	hero.backpack.items.pop_back()
 	assert_eq(services.take_back(dagger), "")
 	assert_eq(hero.backpack.items[-1], dagger)
-	while services.stash.size() < Services.STASH_SIZE:
-		services.stash.append(GearItem.new())
+	while journey.stash.size() < Services.STASH_SIZE:
+		journey.stash.append(GearItem.new())
 	assert_eq(services.put_away(dagger), "Il baule è pieno (40/40)")
 	assert_true(dagger in hero.backpack.items)
-
-
-func test_salvataggio() -> void:
-	var axe := GearItem.new()
-	axe.name = "Ascia d'Acciaio"
-	axe.type = &"axe"
-	axe.rarity = 2
-	axe.base = 31
-	axe.locked = true
-	axe.element = &"fuoco"
-	axe.mastery_hits = 12
-	services.stash.append(axe)
-	services.rent_room("Eroe")
-	clock.minutes = WorldClock.at(1, 22.0).minutes
-	services.sleep()
-	var again: Services = Services.from_data(JSON.parse_string(JSON.stringify(services.to_data())), market, SeededRandom.new(1))
-	assert_eq([again.room, again.nights, again.has_dreamt, again.stash.size()], [services.room, 1, services.has_dreamt, 1])
-	var back: GearItem = again.stash[0]
-	assert_eq([back.name, back.type, back.rarity, back.base, back.locked, back.element, back.mastery_hits],
-		[axe.name, axe.type, axe.rarity, axe.base, axe.locked, axe.element, axe.mastery_hits])
-	var empty: Services = Services.from_data({}, market, SeededRandom.new(1))
-	assert_eq([empty.room, empty.nights, empty.has_dreamt, empty.stash.size()], [0, 0, false, 0])
 
 
 func test_le_scritte() -> void:

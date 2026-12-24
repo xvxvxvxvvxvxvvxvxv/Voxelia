@@ -15,7 +15,6 @@ const ROOM_LOCK: String = "room"
 const STASH_SIZE: int = 40
 const UPGRADES: int = 5
 const UPGRADED_VALUE: float = 1.15
-const NOBODY: String = "Eroe"
 ## Il sogno: quanto è probabile la prima volta e le successive, e la notte in cui arriva comunque.
 const FIRST_DREAM: float = 0.03
 const NEXT_DREAM: float = 0.02
@@ -34,19 +33,15 @@ const RESTED: String = "Dormi profondamente. Sei completamente ristorato."
 const GOOD_MORNING: String = "Buongiorno! Hai dormito fino al mattino e recuperato tutta la vita."
 
 var market: Market
-## La stanza del motel, da 1 a 6. 0 se non se n'è affittata una.
-var room: int = 0
-## Il baule nella stanza.
-var stash: Array[GearItem] = []
-## Quante notti si è dormito, e se il sogno è già venuto.
-var nights: int = 0
-var has_dreamt: bool = false
+## La partita: è lei che tiene la stanza (0: nessuna), il baule, le notti dormite e il sogno.
+var journey: Journey
 
 var _dice: SeededRandom
 
 
-func _init(prices: Market, dice: SeededRandom) -> void:
+func _init(prices: Market, dice: SeededRandom, whose: Journey) -> void:
 	market = prices
+	journey = whose
 	_dice = dice
 
 
@@ -83,19 +78,19 @@ func room_price() -> int:
 
 
 ## Il numero della stanza dipende dal nome. Se se ne ha già una non si paga di nuovo.
-func rent_room(hero_name: String) -> String:
-	if room > 0:
+func rent_room() -> String:
+	if journey.room > 0:
 		return ""
 	if not _pay(room_price()):
 		return NO_GOLD
-	room = 1 + SeededRandom.hash_text(hero_name if hero_name != "" else NOBODY) % ROOMS
-	rented.emit(room)
+	journey.room = 1 + SeededRandom.hash_text(journey.hero_name) % ROOMS
+	rented.emit(journey.room)
 	return ""
 
 
 ## La chiave della propria stanza: è la risposta per le porte [code]&"room1"[/code]…[code]&"room6"[/code] di [ZoneLinks].
 func has_key(lock: StringName) -> bool:
-	return room > 0 and lock == StringName(ROOM_LOCK + str(room))
+	return journey.room > 0 and lock == StringName(ROOM_LOCK + str(journey.room))
 
 
 func can_sleep() -> bool:
@@ -106,9 +101,9 @@ func can_sleep() -> bool:
 func sleep() -> String:
 	if not can_sleep():
 		return NOT_SLEEPY
-	nights += 1
-	var is_dream: bool = _dice.chance(NEXT_DREAM if has_dreamt else FIRST_DREAM) or (not has_dreamt and nights >= SURE_DREAM)
-	has_dreamt = has_dreamt or is_dream
+	journey.nights += 1
+	var is_dream: bool = _dice.chance(NEXT_DREAM if journey.has_dreamt else FIRST_DREAM) or (not journey.has_dreamt and journey.nights >= SURE_DREAM)
+	journey.has_dreamt = journey.has_dreamt or is_dream
 	_fill_life()
 	market.clock.skip_to_morning()
 	slept.emit(is_dream)
@@ -117,9 +112,9 @@ func sleep() -> String:
 
 ## Dallo zaino al baule.
 func put_away(item: GearItem) -> String:
-	if stash.size() >= STASH_SIZE:
+	if journey.stash.size() >= STASH_SIZE:
 		return STASH_FULL
-	_move(item, market.hero.backpack.items, stash)
+	_move(item, market.hero.backpack.items, journey.stash)
 	return ""
 
 
@@ -127,7 +122,7 @@ func put_away(item: GearItem) -> String:
 func take_back(item: GearItem) -> String:
 	if market.hero.backpack.is_full():
 		return BACKPACK_FULL
-	_move(item, stash, market.hero.backpack.items)
+	_move(item, journey.stash, market.hero.backpack.items)
 	return ""
 
 
@@ -162,46 +157,3 @@ func upgrade(slot: StringName) -> String:
 	market.hero.backpack.emit_changed()
 	upgraded.emit(item)
 	return ""
-
-
-# --- salvare
-
-func to_data() -> Dictionary:
-	return {"room": room, "nights": nights, "has_dreamt": has_dreamt, "stash": stash.map(_item_to_data)}
-
-
-static func from_data(data: Dictionary, prices: Market, dice: SeededRandom) -> Services:
-	var services := Services.new(prices, dice)
-	services.room = clampi(roundi(data.get("room", 0) as float), 0, ROOMS)
-	services.nights = maxi(0, roundi(data.get("nights", 0) as float))
-	services.has_dreamt = data.get("has_dreamt", false)
-	for entry: Variant in data.get("stash", []):
-		if entry is Dictionary and services.stash.size() < STASH_SIZE:
-			services.stash.append(_item_from_data(entry as Dictionary))
-	return services
-
-
-## Tutti i campi di un oggetto, qualunque siano: chi ne aggiunge uno a [GearItem] non deve ricordarsi del baule.
-static func _item_to_data(item: GearItem) -> Dictionary:
-	var data: Dictionary = {}
-	for field: String in _fields(item):
-		var value: Variant = item.get(field)
-		data[field] = String(value as StringName) if value is StringName else value
-	return data
-
-
-static func _item_from_data(data: Dictionary) -> GearItem:
-	var item := GearItem.new()
-	for field: String in _fields(item):
-		if data.has(field):
-			item.set(field, data[field])
-	return item
-
-
-static func _fields(item: GearItem) -> Array[String]:
-	var fields: Array[String] = []
-	for property: Dictionary in item.get_property_list():
-		var usage: int = property["usage"]
-		if usage & PROPERTY_USAGE_SCRIPT_VARIABLE and usage & PROPERTY_USAGE_STORAGE:
-			fields.append(property["name"])
-	return fields

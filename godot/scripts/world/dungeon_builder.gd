@@ -48,12 +48,15 @@ func model_names() -> PackedStringArray:
 	return names
 
 
-func build(parent: Node3D) -> void:
+## Con [param with_people] ci sono anche i nemici, fermi: servono a guardare il luogo. Nella partita li fa nascere chi la tiene.
+func build(parent: Node3D, with_people: bool = true) -> void:
 	_batch.build(parent)
 	for model_name: String in _batch.model_names():
 		for light: Array in VoxelModel.named(model_name).lights:
 			for place: Transform3D in _batch.places_of(model_name):
 				lights.append([place * (light[0] as Vector3), light[1], light[2], light[3]])
+	if not with_people:
+		return
 	var everyone: Array[DungeonFloor.Placement] = plan.enemies.duplicate()
 	if plan.boss != null:
 		everyone.append(plan.boss)

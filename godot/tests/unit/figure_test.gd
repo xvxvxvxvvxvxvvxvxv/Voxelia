@@ -102,3 +102,9 @@ func test_chi_non_ha_gambe_si_muove_lo_stesso() -> void:
 	for i: int in 20:
 		figure._animate(0.01)
 	assert_true(figure.part(FigurePose.Part.ROOT).transform.origin.z > 0.2, "il balzo va in avanti")
+
+
+func test_ogni_mossa_della_catena_ha_il_suo_gesto() -> void:
+	for type: String in GameTables.table("combattimento", "CBW"):
+		for blow: WeaponMoves.Blow in WeaponMoves.of(StringName(type)).blows:
+			assert_true(HeroView.GESTURES.has(blow.gesture) and FigureMotions.named(HeroView.GESTURES[blow.gesture]) != null, "%s: %s" % [type, blow.gesture])

@@ -75,6 +75,23 @@ static func _make() -> void:
 		[1.45, SMOOTH, {BODY: [24, -34, 0], ROOT: [0, 0, 0, 0, -0.10, 0.18]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
 	])
+	# --- colpo di punta da fermo, per la catena di lance e stocchi
+	_made[&"thrust"] = FigureMotion.new([
+		[0.0, SMOOTH, {BODY: [0, 10, 0], HEAD: [0, -8, 0], RIGHT: [-30, 10, 10], LEFT: [-10, 0, -8], HELD: [80, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
+		[0.55, SNAP, {BODY: [4, 44, 0], HEAD: [0, -38, 0], RIGHT: [6, 26, 12], LEFT: [-60, 6, -8], HELD: [84, 0, 0], ROOT: [0, 0, 0, 0, -0.06, -0.08], LEG_L: [-16, 0, 0], LEG_R: [16, 0, 0]}],
+		[1.0, FALL, {BODY: [14, -26, 0], HEAD: [-10, 22, 0], RIGHT: [-88, 18, 0], LEFT: [38, 0, -24], HELD: [176, 0, 0], ROOT: [0, 0, 0, 0, -0.06, 0.12], LEG_L: [-36, 0, 0], LEG_R: [28, 0, 0]}],
+		[1.3, SMOOTH, {BODY: [14, -28, 0], RIGHT: [-88, 18, 0], ROOT: [0, 0, 0, 0, -0.06, 0.13]}],
+		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
+	])
+	# --- doppia pugnalata: la prima finta, la seconda fa male
+	_made[&"stab_twice"] = FigureMotion.new([
+		[0.0, SMOOTH, {BODY: [0, 20, 0], HEAD: [0, -16, 0], RIGHT: [-10, 20, 10], LEFT: [-20, 0, -8], HELD: [90, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
+		[0.4, SNAP, {BODY: [12, -20, 0], HEAD: [-8, 16, 0], RIGHT: [-84, 14, 0], HELD: [172, 0, 0], ROOT: [0, 0, 0, 0, -0.05, 0.06], LEG_L: [-24, 0, 0], LEG_R: [18, 0, 0]}],
+		[0.7, SNAP, {BODY: [8, 30, 0], HEAD: [-4, -24, 0], RIGHT: [0, 26, 10], HELD: [92, 0, 0], ROOT: [0, 0, 0, 0, -0.06, 0.02]}],
+		[1.0, FALL, {BODY: [20, -34, 0], HEAD: [-14, 28, 0], RIGHT: [-90, 20, 0], LEFT: [44, 0, -26], HELD: [176, 0, 0], ROOT: [0, 0, 0, 0, -0.08, 0.16], LEG_L: [-44, 0, 0], LEG_R: [34, 0, 0]}],
+		[1.35, SMOOTH, {ROOT: [0, 0, 0, 0, -0.08, 0.16]}],
+		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
+	])
 	# --- capriola: una palla che rotola nella direzione del passo
 	_made[&"roll"] = FigureMotion.new([
 		[0.0, SMOOTH, {BODY: [10, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0], ROOT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
@@ -129,6 +146,23 @@ static func _make() -> void:
 		[0.5, SMOOTH, {BODY: [16, 0, 0], HEAD: [20, 0, 0], ROOT: [-14, 0, 0, 0, -0.05, -0.08], LEG_L: [-20, 0, 0], LEG_R: [16, 0, 0]}],
 		[1.4, FALL, {BODY: [0, 0, 0], HEAD: [-8, 0, 0], RIGHT: [-30, 0, 70], LEFT: [-20, 0, -78], HELD: [80, 0, 0], ROOT: [-90, 0, 0, 0, -0.24, -0.40], LEG_L: [-6, 0, -8], LEG_R: [4, 0, 10]}],
 		[2.0, SNAP, {ROOT: [-90, 0, 0, 0, -0.27, -0.40]}],
+	])
+	# --- chi ha quattro zampe: si muove tutto il corpo, le zampe restano sotto
+	_made[&"beast_hurt"] = FigureMotion.new([
+		[0.0, SMOOTH, {HEAD: [-24, 0, 14], ROOT: [-7, 0, 5, 0, 0.03, -0.14]}],
+		[1.0, SNAP, {HEAD: [-8, 0, 4], ROOT: [-3, 0, 2, 0, 0.0, -0.08]}],
+		[2.0, SMOOTH, {HEAD: [0, 0, 0], ROOT: [0, 0, 0]}],
+	])
+	_made[&"beast_stunned"] = FigureMotion.new([
+		[0.0, SMOOTH, {HEAD: [26, 0, 16], ROOT: [3, 0, 4]}],
+		[1.0, SMOOTH, {HEAD: [26, 0, -16], ROOT: [3, 0, -4]}],
+		[2.0, SMOOTH, {HEAD: [26, 0, 16], ROOT: [3, 0, 4]}],
+	], true)
+	_made[&"beast_die"] = FigureMotion.new([
+		[0.0, SMOOTH, {HEAD: [-22, 0, 0], ROOT: [-8, 0, 0], RIGHT: [0, 0, 0], LEFT: [0, 0, 0], LEG_L: [0, 0, 0], LEG_R: [0, 0, 0]}],
+		[0.4, SMOOTH, {HEAD: [10, 0, 10], ROOT: [6, 0, 14, 0, -0.04, 0]}],
+		[1.3, FALL, {HEAD: [8, 0, 6], ROOT: [0, 0, 88, 0.35, 0.3, 0], RIGHT: [-24, 0, 0], LEFT: [-14, 0, 0], LEG_L: [20, 0, 0], LEG_R: [30, 0, 0]}],
+		[2.0, SNAP, {ROOT: [0, 0, 90, 0.35, 0.28, 0]}],
 	])
 	# --- fuori dal combattimento
 	_made[&"drink"] = FigureMotion.new([

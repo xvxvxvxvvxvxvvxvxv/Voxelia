@@ -15,6 +15,7 @@ var _board_view := TextureRect.new()
 var _compass := WorkshopCompass.new(176)
 var _life_text: Label
 var _potions_text: Label
+var _level_text: Label
 var _bag := Control.new()
 var _threads := Control.new()
 var _bench: WorkshopBench
@@ -39,12 +40,16 @@ func look() -> Theme:
 	theme.default_font_size = 26
 	theme.set_color(&"font_color", &"Label", WorkshopCraft.CHALK)
 	for variant: Array in [[&"Title", wood_type, 58, WorkshopCraft.CHALK], [&"Heading", wood_type, 33, INK], [&"Number", heavy, 30, WorkshopCraft.CHALK], [&"Big", wood_type, 40, INK],
-			[&"Small", plain, 22, SOFT_INK], [&"Ink", plain, 26, INK], [&"InkStrong", heavy, 28, INK]]:
+			[&"Small", plain, 22, SOFT_INK], [&"Hit", heavy, 34, Color.WHITE], [&"HitStrong", heavy, 50, Color.WHITE], [&"HitWord", wood_type, 30, Color.WHITE], [&"BossName", wood_type, 40, WorkshopCraft.CHALK], [&"Ink", plain, 26, INK], [&"InkStrong", heavy, 28, INK]]:
 		var type: StringName = variant[0]
 		theme.set_type_variation(type, &"Label")
 		theme.set_font(&"font", type, variant[1] as Font)
 		theme.set_font_size(&"font_size", type, variant[2] as int)
 		theme.set_color(&"font_color", type, variant[3] as Color)
+	# Quello che sta sopra il mondo ha un contorno scuro: si legge su qualunque sfondo.
+	for over: StringName in [&"Hit", &"HitStrong", &"HitWord", &"BossName"]:
+		theme.set_constant(&"outline_size", over, 12)
+		theme.set_color(&"font_outline_color", over, Color(0.12, 0.07, 0.04, 0.95))
 	theme.set_font(&"font", &"Button", heavy)
 	theme.set_font_size(&"font_size", &"Button", 24)
 	_key_style(theme, &"Button", WorkshopCraft.BIRCH_LIGHT, WorkshopCraft.BIRCH_DARK, INK)
@@ -124,8 +129,8 @@ func _build_hud() -> void:
 	var low: Control = pin(Control.new(), Vector2(0.0, 1.0))
 	root.add_child(low)
 	low.add_child(_board_view)
-	var level: Label = inked(label(str(hero.level), &"Big"), INK)
-	_center(level, _board.spot(WorkshopBoard.level_spot() + Vector3(0.0, 0.22, 0.0)))
+	_level_text = inked(label(str(hero.level), &"Big"), INK)
+	_center(_level_text, _board.spot(WorkshopBoard.level_spot() + Vector3(0.0, 0.22, 0.0)))
 	var side: Vector2 = _board.spot(Vector3(-9.95, 0.3, -1.6))
 	_life_text = label("", &"Number")
 	_life_text.position = Vector2(side.x, side.y - 40.0)
@@ -155,6 +160,7 @@ func _refresh_hud() -> void:
 	_board.show_bars(hero.life / float(hero.life_max()), hero.stamina / hero.stamina_max())
 	_life_text.text = "%d / %d" % [hero.life, hero.life_max()]
 	_potions_text.text = str(hero.potions)
+	_level_text.text = str(hero.level)
 
 
 func _studio_light(frame: SubViewport) -> void:

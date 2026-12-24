@@ -24,6 +24,11 @@ uniform sampler2D soil_tint : hint_default_white, filter_linear, repeat_disable;
 // Il lato della zona in metri. Zero: niente tinte.
 uniform float soil_extent = 0.0;
 
+// Un lampo di colore su un corpo intero (chi viene colpito, chi brilla): la forza è l'alfa.
+instance uniform vec4 flash : source_color = vec4(0.0);
+// Il punto da tenere in vista (l'eroe) e il raggio del foro, in metri: chiome e muri che stanno in mezzo si aprono. Zero: niente foro.
+uniform vec4 opening = vec4(0.0);
+
 varying vec3 v_world;
 
 void vertex() {
@@ -100,4 +105,20 @@ void fragment() {
 	AO = shade;
 	AO_LIGHT_AFFECT = 0.25;
 	EMISSION = COLOR.rgb * v_glow * glow * 6.0 + (cut ? color * cut_light : vec3(0.0));
+	ALBEDO = mix(ALBEDO, flash.rgb, flash.a);
+	EMISSION += flash.rgb * flash.a * 0.08;
+
+	// Il foro è a voxel interi e ha il bordo sbocconcellato, come un pezzo tolto dal plastico. Le ombre restano: il bosco è ancora lì.
+	if (opening.w > 0.0 && !IN_SHADOW_PASS) {
+		vec3 block = (floor(v_world * 20.0 - (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz * 0.5) + 0.5) / 20.0;
+		vec3 line = opening.xyz - CAMERA_POSITION_WORLD;
+		float far = length(line);
+		vec3 to_block = block - CAMERA_POSITION_WORLD;
+		float along = dot(to_block, line / far);
+		float aside = length(to_block - line / far * along);
+		float rim = opening.w * (0.93 + 0.14 * hash31(floor(block * 5.0)));
+		if (aside < rim && along < far - 1.1 && block.y > opening.y - 0.35) {
+			discard;
+		}
+	}
 }

@@ -20,6 +20,8 @@ class Entity extends RefCounted:
 	var kind: String
 	var title: String
 	var at: Vector2
+	## Per un nemico, la sua specie («goblin»).
+	var enemy: String = ""
 	## Il modello a voxel, vuoto se la cosa non ne ha uno suo.
 	var model: String = ""
 
@@ -70,6 +72,7 @@ static func _building(entry: Dictionary) -> Building:
 static func _entity(entry: Dictionary) -> Entity:
 	var entity := Entity.new()
 	entity.kind = entry["k"]
+	entity.enemy = entry.get("t", "") if entity.kind == ENEMY else ""
 	entity.title = entry.get("n", "")
 	entity.at = Vector2(entry["px"] as float, entry["py"] as float)
 	var look: Dictionary = entry.get("m", {}) if entry.get("m") is Dictionary else {}

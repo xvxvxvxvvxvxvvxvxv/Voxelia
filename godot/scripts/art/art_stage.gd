@@ -9,6 +9,10 @@ const FOREST: StringName = &"forest"
 const DUNGEON_RUN: int = 6
 
 var place: StringName = TOWN
+## Per giocarci: la zona scelta, senza figure ferme. Vuota se il palco serve solo a guardare.
+var live_zone: String = ""
+var plan: DungeonFloor
+var zone: ZoneData
 var world := Node3D.new()
 ## Quello che aggiunge una direzione: si butta quando si passa a un'altra.
 var extras := Node3D.new()
@@ -29,6 +33,14 @@ func _init(which: StringName) -> void:
 	place = which
 
 
+## Il palco di una zona da giocare. Per i piani dei dungeon serve [param floor_plan].
+static func live(zone_id: String, floor_plan: DungeonFloor = null) -> ArtStage:
+	var stage := ArtStage.new(DUNGEON if floor_plan != null else StringName(zone_id))
+	stage.live_zone = zone_id
+	stage.plan = floor_plan
+	return stage
+
+
 func _ready() -> void:
 	add_child(world)
 	add_child(extras)
@@ -36,6 +48,10 @@ func _ready() -> void:
 	add_child(air)
 	add_child(camera)
 	VoxelLook.tint_soil(null, 0.0)
+	if live_zone != "":
+		_build_live()
+		camera.focus = focus
+		return
 	match place:
 		TOWN:
 			_build_town()
@@ -44,6 +60,24 @@ func _ready() -> void:
 		_:
 			_build_dungeon()
 	camera.focus = focus
+
+
+func _build_live() -> void:
+	if plan != null:
+		var caves := DungeonBuilder.new(plan)
+		caves.build(world, false)
+		_lights = caves.lights
+		extent = plan.grid.size * VoxelModel.TILE
+		focus = _tile(plan.arrival.x + 0.5, plan.arrival.y + 0.5)
+		return
+	zone = ZoneData.from_file(live_zone)
+	var builder: ZoneBuilder = ZoneBuilder.of(zone)
+	builder.build(world)
+	_lights = builder.lights
+	extent = zone.grid.size * VoxelModel.TILE
+	if builder.soil_tint() != null:
+		VoxelLook.tint_soil(builder.soil_tint(), extent)
+	focus = _tile(zone.spawn.x + 0.5, zone.spawn.y + 0.5)
 
 
 func _build_town() -> void:
@@ -77,7 +111,7 @@ func _build_forest() -> void:
 
 
 func _build_dungeon() -> void:
-	var plan: DungeonFloor = DungeonGenerator.new(DungeonData.from_tables("tana")).generate(1, DUNGEON_RUN)
+	plan = DungeonGenerator.new(DungeonData.from_tables("tana")).generate(1, DUNGEON_RUN)
 	var builder := DungeonBuilder.new(plan)
 	builder.build(world)
 	_lights = builder.lights

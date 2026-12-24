@@ -7,6 +7,8 @@ const NAMES: PackedStringArray = [
 	"erba", "pelle", "capelli", "terra", "osso", "gemma", "fuoco", "vetro", "acqua", "taglio",
 ]
 static var solid_material: ShaderMaterial = preload("res://resources/voxel/materials/solid.tres")
+## I corpi hanno il loro materiale: il taglio che apre muri e chiome non deve toccarli.
+static var figure_material: ShaderMaterial = solid_material.duplicate()
 static var clear_material: ShaderMaterial = preload("res://resources/voxel/materials/clear.tres")
 
 ## Ruvidità, metallo, riflesso, grana per voxel.
@@ -40,13 +42,19 @@ static func tint_soil(image: Image, extent: float) -> void:
 	solid_material.set_shader_parameter(&"soil_tint", null if image == null else ImageTexture.create_from_image(image))
 
 
+## Apre muri e chiome fra la telecamera e [param center], in un cerchio largo [param radius] metri. Zero richiude.
+static func open_view(center: Vector3, radius: float) -> void:
+	solid_material.set_shader_parameter(&"opening", Vector4(center.x, center.y, center.z, radius))
+
+
 ## Tutti i modelli usano gli stessi due materiali: cambiandoli cambia tutto il mondo.
 func apply() -> void:
-	solid_material.shader = shader
+	for material: ShaderMaterial in [solid_material, figure_material]:
+		material.shader = shader
+		material.set_shader_parameter(&"look", look)
+		material.set_shader_parameter(&"wear", wear)
+		for key: StringName in solid:
+			material.set_shader_parameter(key, solid[key])
 	clear_material.shader = clear_shader
-	solid_material.set_shader_parameter(&"look", look)
-	solid_material.set_shader_parameter(&"wear", wear)
-	for key: StringName in solid:
-		solid_material.set_shader_parameter(key, solid[key])
 	for key: StringName in clear:
 		clear_material.set_shader_parameter(key, clear[key])

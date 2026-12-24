@@ -58,6 +58,9 @@ func _init(model: VoxelModel, random_seed: int = 0) -> void:
 		var node := MeshInstance3D.new()
 		node.name = name
 		node.mesh = model.parts[name]
+		for surface: int in node.mesh.get_surface_count():
+			if node.mesh.surface_get_material(surface) == VoxelLook.solid_material:
+				node.set_surface_override_material(surface, VoxelLook.figure_material)
 		_nodes[part] = node
 		_rest[part] = model.pivots.get(name, Vector3.ZERO)
 		add_child(node)
@@ -81,6 +84,13 @@ func has_part(part: FigurePose.Part) -> bool:
 ## La mesh di una parte, o niente se il modello non ce l'ha.
 func part(which: FigurePose.Part) -> Node3D:
 	return _nodes[which]
+
+
+## Un lampo di colore su tutto il corpo: bianco per chi viene colpito. L'alfa è la forza.
+func flash(color: Color) -> void:
+	for node: Node3D in _nodes:
+		if node != null:
+			(node as MeshInstance3D).set_instance_shader_parameter(&"flash", color)
 
 
 func height() -> float:

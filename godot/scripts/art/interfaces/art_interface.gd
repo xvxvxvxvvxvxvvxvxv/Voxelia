@@ -4,6 +4,9 @@ extends CanvasLayer
 ## L'interfaccia di una direzione: HUD e zaino. Qui sta quello che è uguale per tutte: che cosa è scelto, i filtri, i tasti,
 ## le azioni sugli oggetti. Com'è fatta, lo decide ogni direzione.
 
+## Lo zaino si è aperto o chiuso.
+signal bag_toggled(open: bool)
+
 ## La misura su cui sono disegnate le interfacce. La finestra può essere più larga o più alta, mai più piccola.
 const DESIGN := Vector2(1920.0, 1080.0)
 const SKILLS: Array[StringName] = [&"attack", &"lunge", &"dodge", &"potion"]
@@ -73,8 +76,14 @@ func _ready() -> void:
 @abstract func _show_bag(open: bool, at_once: bool) -> void
 
 
+## Da chiamare quando cambiano vita, fatica, pozioni o livello.
+func refresh_hud() -> void:
+	_refresh_hud()
+
+
 func toggle_bag() -> void:
 	bag_open = not bag_open
+	bag_toggled.emit(bag_open)
 	_show_bag(bag_open, false)
 	if bag_open:
 		choose(most_useful())

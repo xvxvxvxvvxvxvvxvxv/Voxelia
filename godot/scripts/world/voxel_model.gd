@@ -17,6 +17,11 @@ const FOLDER: String = "res://resources/voxel"
 @export var height: float = 0.0
 
 
+## Un punto della logica, in caselle, portato nel mondo, in metri.
+static func spot(at: Vector2, height_m: float = 0.0) -> Vector3:
+	return Vector3(at.x * TILE, height_m, at.y * TILE)
+
+
 ## Il file di un modello, dal nome che ha nel catalogo («arredi/lamp»).
 static func path_of(model_name: String) -> String:
 	return FOLDER.path_join(model_name + ".res")

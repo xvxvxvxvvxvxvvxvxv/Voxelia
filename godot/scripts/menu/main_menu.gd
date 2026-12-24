@@ -1,15 +1,28 @@
 class_name MainMenu
 extends Node
-## Il menu principale: il banco in 3D e, davanti, il foglio che racconta la gemma scelta.
+## Il menu principale: il banco in 3D e, davanti, il foglio che racconta la gemma scelta. La gemma della Storia apre la partita salvata o
+## fa nascere un eroe; quando la partita è pronta il menu ha finito, e lo dice con [signal journey_chosen].
 
+## La partita da giocare, già scritta su disco. [param is_new]: è appena nata, e comincia dal prologo.
+signal journey_chosen(journey: Journey, is_new: bool)
+
+## Quanto gira l'eroe per ogni pixel trascinato.
+const DRAG_TURN: float = 0.011
+## E a ogni pressione dei tasti delle pagine.
+const NUDGE: float = PI / 4.0
 const PAGE := Rect2(96.0, 530.0, 640.0, 360.0)
 
 var crown := CrownChoice.new()
 var bench := MenuBench.new()
 var root := Control.new()
 var enter_button := Button.new()
-## Il foglio aperto sopra il menu (impostazioni, comandi…), se ce n'è uno.
-var page: MenuPage
+## Dove sta la partita. Le prove lo cambiano prima di aprire il menu.
+var store := SaveStore.new()
+## I fogli aperti sopra il menu (impostazioni, eroe nuovo…), uno sull'altro.
+var pages := WindowStack.new()
+var page: MenuPage:
+	get:
+		return pages.top() as MenuPage
 ## Quale foglio mostrare appena aperto: serve alle foto.
 var first_page: GDScript
 var _front := Control.new()
@@ -20,7 +33,12 @@ var _title: Label
 var _subtitle: Label
 var _about: Label
 var _note: Label
+var _turn_hint := PanelContainer.new()
 var _dragged: float = 0.0
+## Chi aveva il focus quando si è aperto il primo foglio.
+var _opener: Control
+## La partita è scelta: da qui in poi il menu non risponde più.
+var _is_done: bool = false
 
 
 func _ready() -> void:
@@ -43,11 +61,19 @@ func _ready() -> void:
 	_build_page()
 	_build_foot()
 	_front.add_child(_thread)
+	_build_turn_hint()
+	root.add_child(pages)
+	pages.changed.connect(_on_pages_changed)
+	crown.story_stage = store.summary().get("stage", 0)
 	crown.changed.connect(_refresh)
 	bench.show_gem(crown.selected, crown.angle, true)
 	_refresh()
 	enter_button.grab_focus()
-	if first_page != null:
+	if first_page == NewHeroPage:
+		_open_new_hero()
+	elif first_page == StoryPage:
+		_open_story()
+	elif first_page != null:
 		open_page(first_page.new() as MenuPage)
 	remove_from_group(PhotoMode.BUSY_GROUP)
 
@@ -127,6 +153,28 @@ func _build_foot() -> void:
 		row.add_child(button)
 
 
+## Come si gira l'eroe sul piatto: si vede solo quando c'è lui davanti.
+func _build_turn_hint() -> void:
+	var low: Control = ArtInterface.pin(Control.new(), Vector2(1.0, 1.0))
+	root.add_child(low)
+	_turn_hint.theme_type_variation = &"DarkStrip"
+	_turn_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_turn_hint.hide()
+	var corner := HBoxContainer.new()
+	corner.alignment = BoxContainer.ALIGNMENT_END
+	corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ArtInterface.place(corner, Rect2(1170.0, 996.0, 700.0, 52.0))
+	low.add_child(corner)
+	corner.add_child(_turn_hint)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_turn_hint.add_child(row)
+	for action: StringName in [&"tab_previous", &"tab_next"]:
+		row.add_child(InputGlyph.new(action, 34.0))
+	row.add_child(ArtInterface.label("new_hero.turn"))
+
+
 func _refresh() -> void:
 	var gem: CrownChoice.Gem = crown.chosen()
 	bench.show_gem(crown.selected, crown.angle)
@@ -141,28 +189,167 @@ func _refresh() -> void:
 
 
 ## Appoggia un foglio sul banco. Il resto si nasconde; chiudendolo si torna dov'era il focus.
-func open_page(sheet: MenuPage) -> void:
-	var opener: Control = get_viewport().gui_get_focus_owner()
-	page = sheet
-	_front.hide()
-	bench.title.hide()
-	root.add_child(sheet)
-	sheet.closed.connect(func() -> void:
-		page = null
-		sheet.queue_free()
-		_front.show()
-		bench.title.show()
-		if opener != null:
-			opener.grab_focus())
+func open_page(sheet: GameWindow) -> void:
+	if not pages.is_open():
+		_opener = get_viewport().gui_get_focus_owner()
+		_front.hide()
+		bench.title.hide()
+	pages.open(sheet)
 
 
+func _on_pages_changed(is_open: bool) -> void:
+	if is_open or _is_done:
+		return
+	_front.show()
+	bench.title.show()
+	bench.look_at_spot(MenuBench.Spot.CROWN)
+	_refresh()
+	if _opener != null:
+		_opener.grab_focus()
+
+
+## Apre la gemma scelta.
 func enter() -> void:
-	pass
+	match crown.chosen().key:
+		"story":
+			_open_story()
+		"film":
+			play_film(Films.PROLOGUE)
+
+
+# ---------------------------------------------------------------- la Storia
+## Se c'è una partita, la sua scheda; se no si va dritti a far nascere un eroe.
+func _open_story() -> void:
+	if not store.exists():
+		_open_new_hero()
+		return
+	var journey: Journey = store.load_journey()
+	var sheet := StoryPage.new(bench, store, journey)
+	sheet.continue_wanted.connect(func() -> void: _choose(journey, false))
+	sheet.new_wanted.connect(_open_new_hero)
+	sheet.import_wanted.connect(_ask_import)
+	sheet.export_wanted.connect(_ask_export.bind(journey))
+	open_page(sheet)
+
+
+func _open_new_hero() -> void:
+	var sheet := NewHeroPage.new(bench, not store.exists())
+	sheet.import_wanted.connect(_ask_import)
+	sheet.born.connect(func(journey: Journey) -> void:
+		_replace_with(Phrase.new("Stai per iniziare una nuova partita della Modalità Storia. Prende il posto di quella salvata:"), "Sì, nuova partita",
+				func() -> void:
+					if _keep(journey):
+						_choose(journey, true)))
+	open_page(sheet)
+
+
+## Fa [param then] subito se non c'è niente da perdere; se no chiede due volte.
+func _replace_with(reason: Phrase, yes: String, then: Callable) -> void:
+	if not store.exists():
+		then.call()
+		return
+	var sheet := ReplacePage.new(bench, store, store.load_journey(), reason, yes)
+	sheet.confirmed.connect(then)
+	sheet.kept.connect(_tell)
+	open_page(sheet)
+
+
+## Scrive la partita. La vecchia si perde solo se la nuova è davvero sul disco.
+func _keep(journey: Journey) -> bool:
+	store.load_journey()
+	if store.found == SaveStore.Found.NEWER:
+		store.erase()
+	var error: Error = store.save(journey)
+	if error != OK:
+		_tell(Phrase.new("menu.save.failed", [error_string(error)]))
+		return false
+	crown.story_stage = int(journey.story.stage)
+	return true
+
+
+func _choose(journey: Journey, is_new: bool) -> void:
+	if _is_done:
+		return
+	_is_done = true
+	journey_chosen.emit(journey, is_new)
+
+
+func _tell(message: Phrase) -> void:
+	if page != null:
+		page.tell(message)
+
+
+# ---------------------------------------------------------------- l'eroe dell'originale
+func _ask_import() -> void:
+	_pick_file(FileDialog.FILE_MODE_OPEN_FILE, "", import_from)
+
+
+## Legge un file dell'originale e ne fa la partita salvata. Quella che c'è si sostituisce solo con due conferme.
+func import_from(path: String) -> void:
+	var file: HeroFile = store.import_hero(FileAccess.get_file_as_string(path))
+	if file.error != null:
+		_tell(file.error)
+		return
+	_replace_with(Phrase.new("menu.import.replaces", [file.hero_name, file.level]), "Sì, importa", func() -> void:
+		if not _keep(file.journey):
+			return
+		pages.close_all()
+		_open_story()
+		var welcome := Phrase.new("menu.import.done", [file.hero_name])
+		_tell(Phrase.new("{0} {1}", [welcome, file.notice]) if file.notice != null else welcome))
+
+
+func _ask_export(journey: Journey) -> void:
+	_pick_file(FileDialog.FILE_MODE_SAVE_FILE, HeroFile.file_name(journey, Time.get_date_string_from_system()), export_to.bind(journey))
+
+
+func export_to(path: String, journey: Journey) -> void:
+	var whole: String = path if path.ends_with(".json") else path + HeroFile.EXTENSION
+	var file: FileAccess = FileAccess.open(whole, FileAccess.WRITE)
+	if file == null:
+		_tell(Phrase.new("menu.export.failed", [error_string(FileAccess.get_open_error())]))
+		return
+	file.store_string(store.export_hero(journey))
+	file.close()
+	_tell(Phrase.new("menu.export.done", [whole.get_file()]))
+
+
+## La finestra dei file è quella del sistema: chi gioca ci trova le sue cartelle.
+func _pick_file(mode: FileDialog.FileMode, file_name: String, then: Callable) -> void:
+	var dialog := FileDialog.new()
+	dialog.use_native_dialog = true
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	dialog.file_mode = mode
+	dialog.filters = ["*.json;Voxelia"]
+	dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	dialog.current_file = file_name
+	dialog.file_selected.connect(then)
+	for moment: Signal in [dialog.file_selected, dialog.canceled]:
+		moment.connect(dialog.queue_free.unbind(1) if moment == dialog.file_selected else dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered_ratio(0.6)
+
+
+# ---------------------------------------------------------------- i filmati
+## Mostra un filmato sopra il menu, dopo averlo montato dietro la schermata di caricamento.
+func play_film(id: String) -> void:
+	var player := FilmPlayer.new(Films.of(id), Journey.newborn("", {}, 1))
+	var loading := LoadingScreen.new(Phrase.new("Prologo e filmati"), Phrase.new("La storia della Corona"))
+	open_page(loading)
+	loading.finished.connect(func() -> void:
+		pages.open(player)
+		loading.leave())
+	loading.run(player.works(), player.work_names())
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if page == null:
+	if not pages.is_open():
 		_turn_with(event)
+		return
+	for turn: Array in [[&"tab_previous", -NUDGE], [&"tab_next", NUDGE]]:
+		if bench.is_on_hero and event.is_action_pressed(turn[0] as StringName):
+			bench.stand.turn_by(turn[1] as float)
+			get_viewport().set_input_as_handled()
 
 
 func _turn_with(event: InputEvent) -> void:
@@ -179,6 +366,9 @@ func _on_bench_input(event: InputEvent) -> void:
 	if motion == null or motion.button_mask & MOUSE_BUTTON_MASK_LEFT == 0:
 		_dragged = 0.0
 		return
+	if pages.is_open():
+		bench.stand.turn_by(motion.relative.x * DRAG_TURN)
+		return
 	_dragged += motion.relative.x * 0.008
 	if absf(_dragged) > TAU / 12.0:
 		crown.turn(-1 if _dragged > 0.0 else 1)
@@ -186,6 +376,7 @@ func _on_bench_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	_turn_hint.visible = bench.is_on_hero and page != null
 	_thread.queue_redraw()
 
 

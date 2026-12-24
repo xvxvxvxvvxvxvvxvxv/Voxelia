@@ -28,6 +28,8 @@ uniform float soil_extent = 0.0;
 
 // Un lampo di colore su un corpo intero (chi viene colpito, chi brilla): la forza è l'alfa.
 instance uniform vec4 flash : source_color = vec4(0.0);
+// Chi svanisce se ne va un cubetto alla volta: 0 c'è tutto, 1 non c'è più. Il bordo brilla del colore del lampo.
+instance uniform float vanish = 0.0;
 // Il punto da tenere in vista (l'eroe) e il raggio del foro, in metri: chiome e muri che stanno in mezzo si aprono. Zero: niente foro.
 uniform vec4 opening = vec4(0.0);
 // Le tinte di chi si veste (l'eroe): i tre bit alti della materia dicono quale prende il vertice, che allora porta solo la sfumatura.
@@ -132,6 +134,13 @@ void fragment() {
 	}
 	ALBEDO = mix(ALBEDO, flash.rgb, flash.a);
 	EMISSION += flash.rgb * flash.a * 0.08;
+	if (vanish > 0.0) {
+		float luck = hash31(cell * 1.3 + 31.0);
+		if (luck < vanish) {
+			discard;
+		}
+		EMISSION += flash.rgb * (1.0 - smoothstep(0.0, 0.14, luck - vanish)) * 5.0;
+	}
 
 	// Il foro è a voxel interi e ha il bordo sbocconcellato, come un pezzo tolto dal plastico. Le ombre restano: il bosco è ancora lì.
 	if (opening.w > 0.0 && !IN_SHADOW_PASS) {

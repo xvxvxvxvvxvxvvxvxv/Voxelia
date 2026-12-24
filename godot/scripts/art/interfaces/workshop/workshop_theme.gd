@@ -30,6 +30,17 @@ static func make() -> Theme:
 	for over: StringName in [&"Hit", &"HitStrong", &"HitWord", &"BossName"]:
 		theme.set_constant(&"outline_size", over, 12)
 		theme.set_color(&"font_outline_color", over, Color(0.12, 0.07, 0.04, 0.95))
+	# I filmati: gesso su immagini in movimento, con un'ombra morbida al posto del contorno.
+	for film: Array in [[&"FilmText", plain, 37], [&"FilmName", wood_type, 30], [&"FilmTitle", wood_type, 88], [&"FilmSubtitle", wood_type, 44]]:
+		var type: StringName = film[0]
+		theme.set_type_variation(type, &"Label")
+		theme.set_font(&"font", type, film[1] as Font)
+		theme.set_font_size(&"font_size", type, film[2] as int)
+		theme.set_color(&"font_color", type, Color("f0c878") if type == &"FilmName" else WorkshopCraft.CHALK)
+		theme.set_color(&"font_shadow_color", type, Color(0.04, 0.03, 0.05, 0.75))
+		theme.set_constant(&"shadow_offset_x", type, 0)
+		theme.set_constant(&"shadow_offset_y", type, 3)
+		theme.set_constant(&"shadow_outline_size", type, 10)
 	theme.set_font(&"font", &"Button", heavy)
 	theme.set_font_size(&"font_size", &"Button", 24)
 	_key_style(theme, &"Button", WorkshopCraft.BIRCH_LIGHT, WorkshopCraft.BIRCH_DARK, INK)
@@ -55,7 +66,20 @@ static func make() -> Theme:
 	theme.set_constant(&"line_spacing", &"PlankNote", -3)
 	theme.set_constant(&"line_spacing", &"PlankNoteLight", -3)
 	_plate_style(theme)
+	# I tasselli della cassetta delle lettere: tanti e stretti, senza margini.
+	theme.set_type_variation(&"LetterKey", &"Button")
+	_key_style(theme, &"LetterKey", WorkshopCraft.BIRCH_LIGHT, WorkshopCraft.BIRCH_DARK, INK, 4.0)
+	theme.set_font_size(&"font_size", &"LetterKey", 29)
+	# Un listello di noce: porta una riga di gesso sopra il mondo, dove lo sfondo cambia.
+	theme.set_type_variation(&"DarkStrip", &"PanelContainer")
+	var slat := StyleBoxFlat.new()
+	slat.bg_color = Color(WorkshopCraft.WALNUT_DARK, 0.9)
+	slat.set_corner_radius_all(9)
+	slat.set_content_margin_all(8.0)
+	slat.content_margin_right = 16.0
+	theme.set_stylebox(&"panel", &"DarkStrip", slat)
 	_plaque_style(theme)
+	_field_style(theme, heavy)
 	_row_style(theme)
 	_scroll_style(theme)
 	_speech_style(theme)
@@ -116,6 +140,35 @@ static func _plaque_style(theme: Theme) -> void:
 		theme.set_stylebox(state, &"Plaque", flat)
 	for color: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color", &"font_focus_color"]:
 		theme.set_color(color, &"Plaque", INK)
+
+
+## Dove si scrive: un cartellino di carta chiara, con la riga d'inchiostro sotto.
+static func _field_style(theme: Theme, font: Font) -> void:
+	theme.set_font(&"font", &"LineEdit", font)
+	theme.set_font_size(&"font_size", &"LineEdit", 30)
+	theme.set_color(&"font_color", &"LineEdit", INK)
+	theme.set_color(&"font_placeholder_color", &"LineEdit", Color(SOFT_INK, 0.75))
+	theme.set_color(&"caret_color", &"LineEdit", WorkshopCraft.RED)
+	theme.set_color(&"selection_color", &"LineEdit", Color(WorkshopCraft.MUSTARD, 0.6))
+	theme.set_color(&"font_selected_color", &"LineEdit", INK)
+	theme.set_constant(&"caret_width", &"LineEdit", 3)
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = WorkshopCraft.CHALK
+	paper.border_color = INK
+	paper.border_width_bottom = 3
+	paper.set_corner_radius_all(4)
+	paper.content_margin_left = 16.0
+	paper.content_margin_right = 16.0
+	paper.content_margin_top = 6.0
+	paper.content_margin_bottom = 6.0
+	theme.set_stylebox(&"normal", &"LineEdit", paper)
+	var pencil := StyleBoxFlat.new()
+	pencil.draw_center = false
+	pencil.border_color = WorkshopWell.PENCIL
+	pencil.set_border_width_all(4)
+	pencil.set_corner_radius_all(10)
+	pencil.set_expand_margin_all(5.0)
+	theme.set_stylebox(&"focus", &"LineEdit", pencil)
 
 
 static func _row_style(theme: Theme) -> void:

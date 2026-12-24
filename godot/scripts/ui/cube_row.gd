@@ -22,7 +22,8 @@ func _init(text: String, explanation: String, low: float, high: float, unit: flo
 	_count = roundi((high - low) / unit)
 	_paint = paint
 	filled = clampi(roundi((current - low) / unit), 0, _count)
-	side.add_theme_constant_override(&"separation", 16)
+	for gap: StringName in [&"h_separation", &"v_separation"]:
+		side.add_theme_constant_override(gap, 16)
 	track.custom_minimum_size = Vector2(STEP * _count, CUBE.y)
 	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	track.draw.connect(_draw_cubes)

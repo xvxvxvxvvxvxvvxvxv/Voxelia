@@ -12,6 +12,18 @@ func key(code: Key) -> void:
 		await send(event)
 
 
+## Scrive una parola, una lettera alla volta, come dalla tastiera.
+func write(text: String) -> void:
+	for letter: String in text:
+		for pressed: bool in [true, false]:
+			var event := InputEventKey.new()
+			event.keycode = OS.find_keycode_from_string(letter.to_upper()) if letter != " " else KEY_SPACE
+			event.physical_keycode = event.keycode
+			event.unicode = letter.unicode_at(0) if pressed else 0
+			event.pressed = pressed
+			await send(event)
+
+
 func pad(index: JoyButton) -> void:
 	for pressed: bool in [true, false]:
 		var event := InputEventJoypadButton.new()

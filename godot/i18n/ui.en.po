@@ -887,3 +887,198 @@ msgstr "There's nothing to move: the chest and your backpack are both empty."
 
 msgid "shop.harvest_note"
 msgstr "Buys anything you gather. Prices change every day."
+
+msgid "film.hold"
+msgstr "Hold to skip"
+
+msgid "film.work.place"
+msgstr "Building the scenes"
+
+msgid "film.work.cast"
+msgstr "Calling the cast"
+
+msgid "loading.ready"
+msgstr "Everything is in place."
+
+msgid "loading.enter"
+msgstr "Enter"
+
+msgid "new_hero.title"
+msgstr "New hero"
+
+msgid "new_hero.name.hint"
+msgstr "Type the name"
+
+msgid "new_hero.name.help"
+msgstr "What they will call you in Aldoria. Leave it empty and everyone will call you \"Eroe\"."
+
+msgid "new_hero.difficulty.0"
+msgstr "Weak enemies and more loot. If you fall you wake up in town and lose nothing."
+
+msgid "new_hero.difficulty.1"
+msgstr "The balanced experience. If you fall you wake up in town with a little less gold."
+
+msgid "new_hero.difficulty.2"
+msgstr "Tough enemies and less loot. Falling costs a quarter of your gold."
+
+msgid "new_hero.difficulty.3"
+msgstr "Permadeath: if you fall, your save is deleted. A hero like this can't be exported."
+
+msgid "difficulty.life"
+msgstr "enemy health"
+
+msgid "difficulty.damage"
+msgstr "enemy damage"
+
+msgid "difficulty.loot"
+msgstr "loot"
+
+msgid "difficulty.fall"
+msgstr "if you fall"
+
+msgid "difficulty.same"
+msgstr "normal"
+
+msgid "difficulty.fall.free"
+msgstr "nothing"
+
+msgid "difficulty.fall.gold"
+msgstr "−{0}% gold"
+
+msgid "difficulty.fall.end"
+msgstr "it's over"
+
+msgid "new_hero.sz.help"
+msgstr "Only your size changes: strength and speed stay the same."
+
+msgid "new_hero.sk.help"
+msgstr "The tone of your skin."
+
+msgid "new_hero.ec.help"
+msgstr "The color of your eyes."
+
+msgid "new_hero.hs.help"
+msgstr "The cut. Under a helmet only what sticks out can be seen."
+
+msgid "new_hero.hc.help"
+msgstr "It goes for the beard too."
+
+msgid "new_hero.bd.help"
+msgstr "From a clean face to a mustache."
+
+msgid "new_hero.tu.help"
+msgstr "The cloth of your tunic. The armor you find will cover it."
+
+msgid "new_hero.pa.help"
+msgstr "The cloth of your trousers."
+
+msgid "new_hero.ca.help"
+msgstr "A cloak on your shoulders, or none."
+
+msgid "new_hero.hh.help"
+msgstr "A hidden helmet still protects you, but doesn't cover your face."
+
+msgid "new_hero.xh.help"
+msgstr "Only in December."
+
+msgid "new_hero.random"
+msgstr "Random"
+
+msgid "new_hero.random.help"
+msgstr "Shuffles your whole look. Name and difficulty stay yours."
+
+msgid "new_hero.begin"
+msgstr "Begin"
+
+msgid "new_hero.begin.help"
+msgstr "You start with the prologue, then the gates of Aldoria."
+
+msgid "new_hero.turn"
+msgstr "Turn the hero"
+
+msgid "letters.case"
+msgstr "Shift"
+
+msgid "letters.erase"
+msgstr "Delete"
+
+msgid "menu.import"
+msgstr "Bring a hero from the original"
+
+msgid "menu.import.help"
+msgstr "A .voxelia-eroe.json file, the one the browser game saves with \"Export the hero\"."
+
+msgid "menu.import.replaces"
+msgstr "You're about to import {0} (level {1}). They replace the saved hero:"
+
+msgid "menu.import.done"
+msgstr "{0} has arrived on the bench: press \"Continue\" to play."
+
+msgid "menu.export.help"
+msgstr "Writes a file you can open in the original game. Your game stays here."
+
+msgid "menu.export.done"
+msgstr "Hero exported to {0}."
+
+msgid "menu.export.failed"
+msgstr "I can't write the file ({0}). Try another folder."
+
+msgid "menu.continue.help"
+msgstr "Pick up from Aldoria, with everything you own."
+
+msgid "menu.new.help"
+msgstr "Another hero takes this one's place. We ask you twice before deleting it."
+
+msgid "menu.card.gold"
+msgstr "{0} gold coins"
+
+msgid "menu.card.time"
+msgstr "Day {0} · {1} played"
+
+msgid "menu.card.shards"
+msgstr "{0} of {1} shards"
+
+msgid "menu.save.recovered"
+msgstr "The latest save was damaged: this is the backup copy, a little older."
+
+msgid "menu.save.broken"
+msgstr "There is a saved game, but the file is damaged and can't be opened, and neither can its backup. You can start a new one or import a hero."
+
+msgid "menu.save.newer"
+msgstr "This game comes from a newer version of Voxelia. Update the game to continue it: we won't touch it here."
+
+msgid "menu.save.failed"
+msgstr "I can't write the save ({0}). The previous game is still in its place."
+
+msgid "menu.replace.unreadable"
+msgstr "The one already there can't be opened from here."
+
+msgid "menu.replace.warning"
+msgstr "An overwritten game cannot be recovered."
+
+msgid "menu.replace.keep"
+msgstr "Cancel, keep the game"
+
+msgid "menu.replace.last"
+msgstr "Final confirmation"
+
+msgid "menu.replace.forever"
+msgstr "{0} will be deleted forever."
+
+msgid "time.minutes"
+msgstr "{0} min"
+
+msgid "time.hours"
+msgstr "{0} h {1} min"
+
+msgid "time.on_date"
+msgstr "on {0} at {1}"
+
+msgid "time.date"
+msgstr "{1}/{0}/{2}"
+
+msgid "difficulty.xp"
+msgstr "experience"
+
+msgid "menu.new.fresh"
+msgstr "A new hero, from the prologue."

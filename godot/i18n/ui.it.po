@@ -887,3 +887,198 @@ msgstr "Non c'è niente da spostare: il baule e lo zaino sono vuoti."
 
 msgid "shop.harvest_note"
 msgstr "Compra tutto quello che si raccoglie. Il prezzo cambia ogni giorno."
+
+msgid "film.hold"
+msgstr "Tieni premuto per saltare"
+
+msgid "film.work.place"
+msgstr "Montiamo le scene"
+
+msgid "film.work.cast"
+msgstr "Chiamiamo le comparse"
+
+msgid "loading.ready"
+msgstr "È tutto al suo posto."
+
+msgid "loading.enter"
+msgstr "Entra"
+
+msgid "new_hero.title"
+msgstr "Nuovo eroe"
+
+msgid "new_hero.name.hint"
+msgstr "Scrivi il nome"
+
+msgid "new_hero.name.help"
+msgstr "Come ti chiameranno ad Aldoria. Se non lo scrivi, per tutti sarai «Eroe»."
+
+msgid "new_hero.difficulty.0"
+msgstr "Nemici deboli e più bottino. Se cadi ti risvegli in città, senza perdere niente."
+
+msgid "new_hero.difficulty.1"
+msgstr "L'esperienza bilanciata. Se cadi ti risvegli in città con un po' di oro in meno."
+
+msgid "new_hero.difficulty.2"
+msgstr "Nemici resistenti e meno bottino. Cadere costa un quarto del tuo oro."
+
+msgid "new_hero.difficulty.3"
+msgstr "Morte permanente: se cadi, il salvataggio viene cancellato. Un eroe così non si esporta."
+
+msgid "difficulty.life"
+msgstr "vita dei nemici"
+
+msgid "difficulty.damage"
+msgstr "colpi dei nemici"
+
+msgid "difficulty.loot"
+msgstr "bottino"
+
+msgid "difficulty.fall"
+msgstr "se cadi"
+
+msgid "difficulty.same"
+msgstr "normale"
+
+msgid "difficulty.fall.free"
+msgstr "niente"
+
+msgid "difficulty.fall.gold"
+msgstr "−{0}% oro"
+
+msgid "difficulty.fall.end"
+msgstr "è finita"
+
+msgid "new_hero.sz.help"
+msgstr "Cambia solo la statura: forza e velocità restano le stesse."
+
+msgid "new_hero.sk.help"
+msgstr "La carnagione."
+
+msgid "new_hero.ec.help"
+msgstr "Il colore degli occhi."
+
+msgid "new_hero.hs.help"
+msgstr "Il taglio. Sotto un elmo si vede solo quello che spunta."
+
+msgid "new_hero.hc.help"
+msgstr "Vale anche per la barba."
+
+msgid "new_hero.bd.help"
+msgstr "Dalla faccia pulita ai baffi."
+
+msgid "new_hero.tu.help"
+msgstr "La stoffa della tunica. Le corazze che troverai la copriranno."
+
+msgid "new_hero.pa.help"
+msgstr "La stoffa dei pantaloni."
+
+msgid "new_hero.ca.help"
+msgstr "Il mantello sulle spalle, oppure niente."
+
+msgid "new_hero.hh.help"
+msgstr "Nascosto, l'elmo protegge lo stesso ma non copre il viso."
+
+msgid "new_hero.xh.help"
+msgstr "Solo a dicembre."
+
+msgid "new_hero.random"
+msgstr "A caso"
+
+msgid "new_hero.random.help"
+msgstr "Mescola tutto l'aspetto. Nome e difficoltà restano i tuoi."
+
+msgid "new_hero.begin"
+msgstr "Comincia"
+
+msgid "new_hero.begin.help"
+msgstr "Si parte dal prologo, poi la porta di Aldoria."
+
+msgid "new_hero.turn"
+msgstr "Gira l'eroe"
+
+msgid "letters.case"
+msgstr "Maiuscole"
+
+msgid "letters.erase"
+msgstr "Cancella"
+
+msgid "menu.import"
+msgstr "Porta un eroe dall'originale"
+
+msgid "menu.import.help"
+msgstr "Un file .voxelia-eroe.json, quello che il gioco nel browser salva con «Esporta l'eroe»."
+
+msgid "menu.import.replaces"
+msgstr "Stai per importare {0} (livello {1}). Prende il posto dell'eroe salvato:"
+
+msgid "menu.import.done"
+msgstr "{0} è arrivato sul banco: premi «Continua» per giocare."
+
+msgid "menu.export.help"
+msgstr "Scrive un file che si può aprire nel gioco originale. La partita resta qui."
+
+msgid "menu.export.done"
+msgstr "Eroe esportato in {0}."
+
+msgid "menu.export.failed"
+msgstr "Non riesco a scrivere il file ({0}). Prova un'altra cartella."
+
+msgid "menu.continue.help"
+msgstr "Riprendi da Aldoria, con tutto quello che hai."
+
+msgid "menu.new.help"
+msgstr "Un altro eroe prende il posto di questo. Prima di cancellarlo te lo chiediamo due volte."
+
+msgid "menu.card.gold"
+msgstr "{0} monete d'oro"
+
+msgid "menu.card.time"
+msgstr "Giorno {0} · {1} di gioco"
+
+msgid "menu.card.shards"
+msgstr "{0} frammenti su {1}"
+
+msgid "menu.save.recovered"
+msgstr "L'ultimo salvataggio era rovinato: questa è la copia di riserva, di poco più vecchia."
+
+msgid "menu.save.broken"
+msgstr "C'è una partita salvata, ma il file è rovinato e non si apre, e nemmeno la copia di riserva. Puoi cominciarne una nuova o importare un eroe."
+
+msgid "menu.save.newer"
+msgstr "Questa partita viene da una versione più nuova di Voxelia. Aggiorna il gioco per continuarla: qui non la tocchiamo."
+
+msgid "menu.save.failed"
+msgstr "Non riesco a scrivere il salvataggio ({0}). La partita di prima è ancora al suo posto."
+
+msgid "menu.replace.unreadable"
+msgstr "Quella che c'è non si riesce ad aprire da qui."
+
+msgid "menu.replace.warning"
+msgstr "Una partita sovrascritta non si può recuperare."
+
+msgid "menu.replace.keep"
+msgstr "Annulla, tieni la partita"
+
+msgid "menu.replace.last"
+msgstr "Ultima conferma"
+
+msgid "menu.replace.forever"
+msgstr "{0} verranno cancellati per sempre."
+
+msgid "time.minutes"
+msgstr "{0} min"
+
+msgid "time.hours"
+msgstr "{0} h {1} min"
+
+msgid "time.on_date"
+msgstr "il {0} alle {1}"
+
+msgid "time.date"
+msgstr "{0}/{1}/{2}"
+
+msgid "difficulty.xp"
+msgstr "esperienza"
+
+msgid "menu.new.fresh"
+msgstr "Un eroe nuovo, dal prologo."

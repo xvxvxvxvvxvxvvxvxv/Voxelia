@@ -16,6 +16,7 @@ import * as cose from './modelli/cose.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
 import * as bestie from './modelli/bestie.mjs';
 import { brokenCrown, crown } from './modelli/corona.mjs';
+import * as film from './modelli/filmati.mjs';
 import { ROOMS, room } from './modelli/stanze.mjs';
 import * as mobili from './modelli/mobili.mjs';
 import * as botteghe from './modelli/botteghe.mjs';
@@ -109,7 +110,18 @@ export function catalog() {
   for (const [types, grid] of [[WEAPONS, t => wholeWeapon(t).turned(3)], [HELMETS, helmetGrid], [ARMORS, wholeArmor], [SHIELDS, t => shield(t).parts.all]])
     for (const type of types) if (!ITEM_TYPES.includes(type)) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => wornItem(grid(type), r));
   for (const type of UNIQUES) add(`oggetti/${type}_3`, () => wornItem(wholeWeapon(type).turned(3), 3)); // le armi dei capi sono sempre leggendarie
+  films(add, many);
   return list;
+}
+
+// Chi si vede solo nei filmati, e gli oggetti di scena. I colori delle gemme sono quelli dei sei frammenti.
+const CAST = ['aldric_primo', 'malakar_p', 'aldric_y', 'aldric_k', 'malakar_k', 'muratore', 'bimbo1', 'bimbo2', 'fuggiasco', 'fuggiasca', 'giardiniere', 'ronda'];
+function films(add, many) {
+  CAST.forEach((id, i) => add(`personaggi/${id}`, () => character(model(`personaggio/${id}`), 900 + i), FIGURE));
+  add('film/corona', () => film.wholeCrown(data('tables/filmati.json').FCOL), FIGURE); add('film/piedistallo', () => film.pedestal()); add('film/scheggia', () => film.shard(), FIGURE);
+  many('film/mattone', 4, film.brick, FIGURE); add('film/mattoni', () => film.brickPile());
+  many('film/sabbia', 4, film.sand); many('film/duna', 3, film.dune); many('film/palma', 2, film.palm); many('film/colonna', 2, film.column); add('film/piramide', () => film.pyramid());
+  many('film/neve', 4, film.snow); many('film/pino', 3, film.snowPine); many('film/roccia', 3, film.snowRock); many('film/ghiaccio', 2, film.ice); many('film/monte', 3, film.mountain);
 }
 
 // Gli arredi murati toccano il muro (stanze.mjs gli fa posto); gli altri si fermano al bordo della loro casella, così zoccoli, tende e mensole non ci finiscono dentro.

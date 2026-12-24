@@ -9,7 +9,8 @@ var chosen: int = 0
 ## Con [param is_own_name] le voci restano scritte così in ogni lingua («English», «Italiano»).
 func _init(text: String, explanation: String, options: PackedStringArray, current: int, is_own_name: bool = false) -> void:
 	super(text, explanation)
-	side.add_theme_constant_override(&"separation", 8)
+	for gap: StringName in [&"h_separation", &"v_separation"]:
+		side.add_theme_constant_override(gap, 8)
 	for i: int in options.size():
 		var plaque := Button.new()
 		plaque.text = options[i]

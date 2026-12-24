@@ -86,14 +86,17 @@ func load_journey() -> Journey:
 	return Journey.from_data(data) if not data.is_empty() else null
 
 
-## Quello che serve al menu senza aprire la partita: name, level, difficulty, gold, shards (quanti), saved_at. Vuoto se non c'è.
+## Quello che serve al menu senza aprire la partita: name, level, difficulty, gold, shards (quanti), stage, chapter ([Phrase], o null fuori
+## dai capitoli), goal ([Phrase]), day, playtime (secondi), saved_at. Vuoto se non c'è.
 func summary() -> Dictionary:
 	var data: Dictionary = _best()
 	if data.is_empty():
 		return {}
 	var hero: Dictionary = Record.table(data, "hero")
+	var story: StoryProgress = StoryProgress.from_data(Record.table(data, "story"))
 	return {"name": Record.text(data, "name"), "level": Record.whole(hero, "level", 1), "difficulty": Record.whole(hero, "difficulty", 1),
-		"gold": Record.whole(hero, "gold"), "shards": Record.names(Record.table(data, "story"), "shards").size(), "saved_at": Record.whole(data, "saved_at")}
+		"gold": Record.whole(hero, "gold"), "shards": story.shards.size(), "stage": int(story.stage), "chapter": story.chapter_title(), "goal": story.goal(),
+		"day": WorldClock.new(HeroSheet.from_data(hero)).day(), "playtime": maxf(0.0, Record.number(data, "playtime")), "saved_at": Record.whole(data, "saved_at")}
 
 
 ## Il file di sempre; se è rovinato o manca, quello nuovo rimasto a metà del cambio; poi la riserva.

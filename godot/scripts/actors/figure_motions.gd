@@ -196,3 +196,16 @@ static func _make() -> void:
 		[1.4, FALL, {ROOT: [0, 0, 0]}],
 		[2.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [-20, 0, 10], LEFT: [0, 0, 0], HELD: [60, 0, 0]}],
 	])
+	# --- il muratore: tiene fermo il mattone con la sinistra e batte
+	_made[&"hammer"] = FigureMotion.new([
+		[0.0, SMOOTH, {BODY: [18, 8, 0], HEAD: [12, -6, 0], RIGHT: [-118, 0, 8], LEFT: [-66, 10, 0], HELD: [70, 0, 0]}],
+		[1.0, FALL, {BODY: [26, -6, 0], HEAD: [10, 4, 0], RIGHT: [-58, -8, 4], LEFT: [-68, 12, 0], HELD: [110, 0, 0]}],
+		[1.2, SNAP, {BODY: [24, -4, 0], RIGHT: [-68, -6, 4]}],
+		[2.0, SMOOTH, {BODY: [18, 8, 0], HEAD: [12, -6, 0], RIGHT: [-118, 0, 8], LEFT: [-66, 10, 0], HELD: [70, 0, 0]}],
+	], true)
+	# --- la mano tesa verso qualcosa che non si dovrebbe toccare
+	_made[&"reach"] = FigureMotion.new([
+		[0.0, SMOOTH, {BODY: [0, 0, 0], HEAD: [0, 0, 0], RIGHT: [0, 0, 0], LEFT: [0, 0, 0]}],
+		[1.0, SMOOTH, {BODY: [10, 10, 0], HEAD: [-8, -8, 0], RIGHT: [-84, -6, 0], LEFT: [-8, 0, -8]}],
+		[2.0, SMOOTH, {}],
+	])

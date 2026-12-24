@@ -10,20 +10,26 @@ const SCROLL_STEP: int = 120
 var body := VBoxContainer.new()
 var scroll := ScrollContainer.new()
 var back := Button.new()
+## La riga dei bottoni in fondo, che non scorre: comincia da «Indietro».
+var foot := HBoxContainer.new()
+var _box: Rect2
 var _sheet := KraftSheet.new()
 var _hint: Label = ArtInterface.label("", &"Small")
 
 
-func _init(title: String) -> void:
+func _init(title: String, box: Rect2 = BOX) -> void:
 	super()
+	_box = box
 	ArtInterface.pin(self, Vector2(0.0, 0.5))
-	ArtInterface.place(_sheet, BOX)
+	ArtInterface.place(_sheet, _box)
 	add_child(_sheet)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 12)
-	ArtInterface.place(column, Rect2(MARGIN, 34.0, BOX.size.x - MARGIN * 2.0, BOX.size.y - 76.0))
+	ArtInterface.place(column, Rect2(MARGIN, 34.0, _box.size.x - MARGIN * 2.0, _box.size.y - 76.0))
 	_sheet.add_child(column)
-	column.add_child(ArtInterface.label(title, &"PageTitle"))
+	var head := ArtInterface.label(title, &"PageTitle")
+	head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(head)
 	# Serve anche a trovare con le frecce le righe che non si vedono ancora.
 	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -38,17 +44,25 @@ func _init(title: String) -> void:
 	scroll.resized.connect(_keep_in_sight, CONNECT_DEFERRED)
 	back.text = "Indietro"
 	back.theme_type_variation = &"Quiet"
-	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.pressed.connect(leave)
-	column.add_child(back)
+	foot.add_theme_constant_override(&"separation", 16)
+	foot.add_child(back)
+	column.add_child(foot)
+
+
+## Un foglio piccolo che con le scritte grandi si allunga, sopra e sotto: [param extra] pixel se fossero grandi il doppio.
+static func grown(box: Rect2, extra: float) -> Rect2:
+	var more: float = maxf(0.0, Settings.current.text_scale - 1.0) * extra
+	var tall: float = minf(BOX.size.y, box.size.y + more)
+	return Rect2(box.position.x, clampf(box.position.y - (tall - box.size.y) * 0.5, BOX.position.y, BOX.end.y - tall), box.size.x, tall)
 
 
 func _ready() -> void:
 	get_viewport().gui_focus_changed.connect(_keep_in_sight.unbind(1), CONNECT_DEFERRED)
 	var first: Control = body.find_next_valid_focus() if body.get_child_count() > 0 else null
 	(first if first != null and body.is_ancestor_of(first) else back).grab_focus()
-	_sheet.position.x = -BOX.size.x - 60.0
-	create_tween().tween_property(_sheet, ^"position:x", BOX.position.x, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_sheet.position.x = -_box.size.x - 60.0
+	create_tween().tween_property(_sheet, ^"position:x", _box.position.x, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 ## Due righe sempre: se la spiegazione si allungasse, il contenuto si accorcerebbe sotto gli occhi.
@@ -59,9 +73,11 @@ func _reserve_hint() -> void:
 ## Tiene in vista la riga scelta. Da solo, «follow_focus» si ferma qualche pixel prima della fine.
 func _keep_in_sight() -> void:
 	# Le misure nuove valgono dal fotogramma dopo: prima la barra non saprebbe fin dove può scendere.
-	if not is_inside_tree():
-		return
-	await get_tree().process_frame
+	if is_inside_tree() and not get_tree().process_frame.is_connected(_scroll_to_focus):
+		get_tree().process_frame.connect(_scroll_to_focus, CONNECT_ONE_SHOT)
+
+
+func _scroll_to_focus() -> void:
 	var here: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	if here == null or not body.is_ancestor_of(here):
 		return
@@ -70,7 +86,14 @@ func _keep_in_sight() -> void:
 
 
 func explain(text: String) -> void:
+	_hint.theme_type_variation = &"Small"
 	_hint.text = text
+
+
+## Come [method explain], ma per una cosa successa: si scrive più forte.
+func tell(message: Phrase) -> void:
+	_hint.theme_type_variation = &"InkStrong"
+	_hint.text = message.text()
 
 
 func _unhandled_input(event: InputEvent) -> void:

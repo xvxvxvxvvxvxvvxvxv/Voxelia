@@ -15,6 +15,10 @@ const CROWN_SPAN: float = 9.0
 var camera := OrbitCamera.new()
 var crown: Node3D
 var hero_plate := Node3D.new()
+## Vero quando si guarda il piatto dell'eroe, e quindi lo si può girare.
+var is_on_hero: bool = false
+## Chi sta sul piatto dell'eroe.
+var stand := MenuStand.new()
 ## Il titolo con la sua mensola: si toglie quando davanti c'è un foglio.
 var title: Node3D
 var _crown_plate := Node3D.new()
@@ -40,6 +44,9 @@ func _ready() -> void:
 	add_child(hero_plate)
 	hero_plate.position = HERO_AT
 	hero_plate.add_child(_turntable(1.15))
+	stand.position.y = 0.32
+	stand.front = deg_to_rad(YAW)
+	hero_plate.add_child(stand)
 	add_child(camera)
 	camera.frame(24.0, YAW, 11.0, CROWN_SPAN)
 	look_at_spot(Spot.CROWN, true)
@@ -52,10 +59,22 @@ func _ready() -> void:
 
 
 func look_at_spot(spot: Spot, at_once: bool = false) -> void:
+	is_on_hero = spot == Spot.HERO
 	if spot == Spot.CROWN:
 		camera.go_to(CROWN_AT + Vector3(0.0, 1.62, 0.0), YAW, 11.0, CROWN_SPAN, Vector2(-0.2, -0.015), at_once)
 	else:
 		camera.go_to(HERO_AT + Vector3(0.0, 1.05, 0.0), YAW, 9.0, 5.0, Vector2(-0.16, 0.0), at_once)
+
+
+## Guarda l'eroe: tutto intero, o da vicino per scegliere viso e capelli. [param covered] è la parte dello schermo, da sinistra, che sta
+## sotto il foglio: l'eroe si mette in mezzo a quella libera.
+func look_at_hero(covered: float, is_close: bool = false, at_once: bool = false) -> void:
+	is_on_hero = true
+	var aside := Vector2(-covered * 0.5, 0.0)
+	if is_close:
+		camera.go_to(HERO_AT + Vector3(0.0, 1.62, 0.0), YAW, 5.0, 3.1, aside, at_once)
+	else:
+		camera.go_to(HERO_AT + Vector3(0.0, 1.12, 0.0), YAW, 9.0, 5.0, aside, at_once)
 
 
 func set_gems(gems: Array[CrownChoice.Gem]) -> void:

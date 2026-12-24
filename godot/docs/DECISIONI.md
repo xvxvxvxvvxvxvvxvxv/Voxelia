@@ -230,3 +230,27 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Gli occhi chiusi si ottengono ricolorando la riga alta degli occhi nella mesh già cotta: funziona con le teste cotte da `blocchi.mjs` senza rifare i modelli.
 - Le finestre col banco dichiarano `ASIDE`, lo spostamento della telecamera, perché altrimenti il negoziante finirebbe dietro il banco.
 - *Provvisorio*: elisir di Mira nascosti e lezioni di Maestro Dino spente finché il combattimento non li conosce; niente suoni nelle finestre.
+
+### Menu, nuovo eroe, caricamento e filmati
+- Nome dal controller: cassetta delle lettere a schermo invece di un elenco di nomi, perché chi gioca deve poter scrivere il suo; maiuscola automatica a inizio parola e tastiera vera sempre attiva.
+- Nome dalla tastiera: con la riga scelta basta cominciare a battere, per non dover prima entrare nella casella.
+- Difficoltà subito sotto il nome, prima dell'aspetto: più in basso resterebbe fuori vista e si comincerebbe senza averla letta.
+- Effetti della difficoltà letti da DFS e da `HeroSheet.GOLD_KEPT`, non scritti a mano: se cambia la tabella cambia la pagina.
+- Spiegazioni delle difficoltà riscritte con chiavi nuove: le frasi originali ripetevano i numeri che ora sono nella striscia.
+- La doppia conferma arriva a «Comincia» e non a «Nuovo eroe»: annullando, l'eroe appena preparato resta lì.
+- Il menu salva la partita nuova prima di `journey_chosen`: quella vecchia si perde solo se la nuova è davvero sul disco.
+- Senza partite la gemma della Storia apre subito «Nuovo eroe», con l'importazione in fondo: un foglio con un bottone solo sarebbe un passaggio inutile.
+- Dopo un'importazione si mostra la scheda dell'eroe arrivato invece di entrare in gioco: si vede chi è prima di partire.
+- Un eroe importato arriva con `is_new` falso: continua la sua storia e non rivede il prologo.
+- Durante la conferma sul piatto c'è l'eroe che si sta per perdere: si capisce più che da un testo.
+- Cappellino di Natale solo a dicembre, come nell'originale, e senza il disegnino accanto a «Sì»: niente emoji.
+- I fogli del menu stanno in un `WindowStack`, come le finestre di gioco: focus e Esc funzionano allo stesso modo ovunque.
+- Nelle righe delle impostazioni i pezzi scendono sotto il nome se non ci stanno: con le scritte al 160% uscivano dal foglio.
+- La gemma dei filmati mostra il prologo: prima il bottone era acceso e non faceva niente.
+- Regia dei filmati ad altezza di strada con stacchi (`FilmShots`), invece della telecamera alta dell'originale: si vedono le facce.
+- I materiali del mondo si salvano prima di un filmato e si rimettono dopo: sono condivisi e altrimenti cambierebbero le tinte del gioco.
+- Sottotitoli divisi in righe di lunghezza simile: si leggono prima e non resta una parola sola in fondo.
+- Il titolo VOXELIA non si salta con un tocco breve, solo tenendo premuto: è il momento a cui porta il prologo.
+- Caricamento: il castello si monta in proporzione ai lavori fatti e la barra è di cubetti, perché non deve esserci una barra finta.
+- Aggiunta l'opzione `--scritte=` alle foto: serve a controllare ogni schermata con il testo ingrandito.
+- *Provvisorio*: file di sistema dell'importazione mai provato a mano; quinte apposta per quartiere vecchio, deserto e ghiacci; filmati muti finché non ci sono le loro musiche.

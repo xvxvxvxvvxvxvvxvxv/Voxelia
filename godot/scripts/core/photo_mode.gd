@@ -21,6 +21,8 @@ func run(line: CommandLine) -> void:
 	get_window().size = line.size("dimensioni", get_window().size)
 	if line.has("qualita"):
 		Settings.current.quality = line.integer("qualita", 2) as PlayerSettings.Quality
+	if line.has("scritte"):
+		Settings.current.text_scale = float(line.text("scritte"))
 	if line.has("visione"):
 		Settings.current.color_vision = line.integer("visione", 0) as PlayerSettings.ColorVision
 	for shot_name: String in line.text("foto").split(",", false):

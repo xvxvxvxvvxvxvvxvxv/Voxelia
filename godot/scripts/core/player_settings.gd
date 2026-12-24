@@ -6,12 +6,18 @@ signal changed(key: StringName)
 
 enum ColorVision { NORMAL, PROTANOPIA, DEUTERANOPIA, TRITANOPIA }
 enum Quality { LOW, MEDIUM, HIGH }
+## La musica rifatta o quella del gioco di prima.
+enum MusicStyle { NEW, ORIGINAL }
 
 const LANGUAGES: PackedStringArray = ["en", "it"]
 const DEFAULT_LANGUAGE: String = "en"
 const MIN_TEXT_SCALE: float = 0.8
 const MAX_TEXT_SCALE: float = 1.6
 const SECTION: String = "gioco"
+## I volumi, da 0 (muto) a 1. Ognuno regola il canale con lo stesso nome.
+const VOLUMES: Array[StringName] = [
+	&"master_volume", &"music_volume", &"effects_volume", &"ambience_volume", &"voices_volume", &"interface_volume",
+]
 
 var language: String = DEFAULT_LANGUAGE:
 	set(value):
@@ -55,6 +61,55 @@ var fullscreen: bool = false:
 			fullscreen = value
 			changed.emit(&"fullscreen")
 
+var music_style: MusicStyle = MusicStyle.NEW:
+	set(value):
+		var valid: MusicStyle = value if value in MusicStyle.values() else MusicStyle.NEW
+		if valid != music_style:
+			music_style = valid
+			changed.emit(&"music_style")
+
+var master_volume: float = 0.9:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, master_volume):
+			master_volume = valid
+			changed.emit(&"master_volume")
+
+var music_volume: float = 0.7:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, music_volume):
+			music_volume = valid
+			changed.emit(&"music_volume")
+
+var effects_volume: float = 0.9:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, effects_volume):
+			effects_volume = valid
+			changed.emit(&"effects_volume")
+
+var ambience_volume: float = 0.8:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, ambience_volume):
+			ambience_volume = valid
+			changed.emit(&"ambience_volume")
+
+var voices_volume: float = 0.9:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, voices_volume):
+			voices_volume = valid
+			changed.emit(&"voices_volume")
+
+var interface_volume: float = 0.8:
+	set(value):
+		var valid: float = _volume(value)
+		if not is_equal_approx(valid, interface_volume):
+			interface_volume = valid
+			changed.emit(&"interface_volume")
+
 
 func save_to(path: String) -> Error:
 	var file := ConfigFile.new()
@@ -64,6 +119,9 @@ func save_to(path: String) -> Error:
 	file.set_value(SECTION, "quality", int(quality))
 	file.set_value(SECTION, "shake", shake)
 	file.set_value(SECTION, "fullscreen", fullscreen)
+	file.set_value(SECTION, "music_style", int(music_style))
+	for key: StringName in VOLUMES:
+		file.set_value(SECTION, key, get(key))
 	return file.save(path)
 
 
@@ -89,4 +147,16 @@ static func load_from(path: String) -> PlayerSettings:
 	if saved_shake is float:
 		settings.shake = saved_shake
 	settings.fullscreen = file.get_value(SECTION, "fullscreen", false) is bool and file.get_value(SECTION, "fullscreen", false)
+	var saved_music: Variant = file.get_value(SECTION, "music_style", int(settings.music_style))
+	if saved_music is int and saved_music in MusicStyle.values():
+		settings.music_style = saved_music
+	for key: StringName in VOLUMES:
+		var saved_volume: Variant = file.get_value(SECTION, key, settings.get(key))
+		if saved_volume is float or saved_volume is int:
+			settings.set(key, saved_volume)
 	return settings
+
+
+# Un numero che non è un numero non deve arrivare al mixer.
+static func _volume(value: float) -> float:
+	return clampf(value, 0.0, 1.0) if is_finite(value) else 0.0

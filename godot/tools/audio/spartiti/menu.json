@@ -1,0 +1,168 @@
+{
+  "titolo": "Voxelia, tema del menu",
+  "originale": "menu",
+  "bpm": 92, "tonica": 60, "scala": "maj", "stanza": "sala", "seme": 11,
+  "strati": ["brano"],
+  "stati": { "normale": { "strati": ["brano"], "volume": -16 } },
+  "_": "Un'introduzione d'arpa e corno, il tema al flauto, poi agli archi, poi a tutta l'orchestra; un interludio dove corno e flauto si rispondono; ritorno pieno e congedo. La melodia è quella dell'originale, nota per nota.",
+  "parti": {
+    "arpa": { "strumento": "arpa", "volume": -12, "pan": -0.35, "riverbero": -9, "eq": [["bassi", 160, -4]] },
+    "flauto": { "strumento": "flauto", "volume": -5, "pan": 0.12, "riverbero": -8 },
+    "corno": { "strumento": "corno", "volume": -9, "pan": -0.25, "riverbero": -5 },
+    "violini": { "strumento": "violini", "volume": -3, "pan": -0.3, "riverbero": -7, "eq": [["alti", 7000, -2]] },
+    "violini2": { "strumento": "violini", "volume": -10, "pan": 0.05, "riverbero": -6, "eq": [["alti", 6000, -3]] },
+    "viole": { "strumento": "viole", "volume": -12, "pan": 0.25, "riverbero": -7 },
+    "violoncelli": { "strumento": "violoncelli", "volume": -9, "pan": 0.35, "riverbero": -8 },
+    "contrabbasso": { "strumento": "contrabbasso", "volume": -10, "pan": 0.3, "riverbero": -12 },
+    "tromba": { "strumento": "tromba", "volume": -7, "pan": 0.2, "riverbero": -5 },
+    "tromboni": { "strumento": "trombone", "volume": -11, "pan": 0.3, "riverbero": -5 },
+    "glockenspiel": { "strumento": "glockenspiel", "volume": -12, "pan": -0.15, "riverbero": -6 },
+    "timpani": { "strumento": "timpani", "volume": -6, "pan": 0, "riverbero": -5 },
+    "rullo": { "strumento": "timpaniRullo", "volume": -13, "pan": 0, "riverbero": -5 },
+    "crescendo": { "strumento": "piattoCrescendo", "volume": -12, "pan": 0.15, "riverbero": -6, "arrivo": true },
+    "piatti": { "strumento": "piatti", "volume": -12, "pan": 0.1, "riverbero": -5 },
+    "triangolo": { "strumento": "triangolo", "volume": -20, "pan": -0.4, "riverbero": -6 }
+  },
+  "forma": ["Intro", "A1", "A2", "B1", "A3", "Interludio", "B2", "A4", "Congedo"],
+  "sezioni": {
+    "Intro": {
+      "battute": 4, "dinamica": [0.32, 0.46], "accordi": "C | F/C | C | Gsus4 G",
+      "parti": {
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [48, 84], "lascia": true, "forza": 0.1 },
+        "corno": { "note": "0:4 2:4 4:8 | 5:8 3:8 | 0:4 2:4 7:8 | 4:12 r:4", "forza": 0.02 },
+        "violoncelli": { "note": "0:16 | 0:16 | 0:16 | 4:16", "ottava": -1, "forza": -0.05 },
+        "violini2": { "accordo": 2, "registro": [64, 79], "forza": -0.1 },
+        "triangolo": { "colpi": "................|................|........x.......|................" }
+      }
+    },
+    "A1": {
+      "battute": 4, "dinamica": [0.42, 0.52], "originale": "A", "tempo": [1, 1, 1, 0.98],
+      "canto": "0:2 2:2 4:4 7:4 6:2 4:2  6:4 4:2 1:2 4:6 r:2  5:2 4:2 5:2 7:2 9:4 7:4  7:4 8:2 7:2 5:8",
+      "accordi": "C | G/B | Am7 | Fmaj7:8 F6:8",
+      "parti": {
+        "flauto": { "canto": 1, "ottava": 1, "forza": 0.12 },
+        "arpa": { "figura": "1 3 4 5 4 3", "passo": 2, "registro": [48, 84], "lascia": true },
+        "violoncelli": { "basso": "R:16", "registro": [41, 55], "forza": -0.05 },
+        "viole": { "accordo": 2, "registro": [52, 67], "forza": -0.12 }
+      }
+    },
+    "A2": {
+      "battute": 4, "dinamica": [0.5, 0.62], "originale": "A",
+      "canto": "0:2 2:2 4:4 7:4 6:2 4:2  6:4 4:2 1:2 4:6 r:2  5:2 4:2 5:2 7:2 9:4 7:4  7:4 8:2 7:2 5:8",
+      "accordi": "C | Em7 | Am7 | Dm7 Dm7/G",
+      "parti": {
+        "violini": { "canto": 1, "forza": 0.12 },
+        "flauto": { "canto": 1, "ottava": 1, "forza": -0.02, "db": -4 },
+        "corno": { "note": "4:8 7:8 | 6:16 | 5:8 4:8 | 3:8 1:8", "ottava": -1 },
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [48, 84], "lascia": true },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.08 },
+        "violoncelli": { "basso": "R:8 5:8", "registro": [41, 57] },
+        "contrabbasso": { "basso": "R:16", "registro": [29, 45] },
+        "rullo": { "note": "r:48 r:8 G2:8", "forza": -0.25 }
+      }
+    },
+    "B1": {
+      "battute": 4, "dinamica": [0.6, 0.72], "originale": "B",
+      "canto": "9:6 8:2 7:4 5:4  7:6 5:2 3:4 5:4  4:2 5:2 7:4 4:2 2:2 0:4  1:4 2:2 4:2 6:4 4:4",
+      "accordi": "Am | F | C/G | G",
+      "parti": {
+        "violini": { "canto": 1, "forza": 0.12 },
+        "violini2": { "canto": 1, "voce": "sotto", "forza": 0.02 },
+        "corno": { "note": "0:8 2:8 | 3:8 5:8 | 4:8 2:8 | 1:8 -1:8", "forza": 0.04 },
+        "arpa": { "figura": "1 2 3 4 5 6 7 8 7 6 5 4 3 4 3 2", "passo": 1, "registro": [48, 88], "lascia": true, "forza": -0.06 },
+        "viole": { "accordo": 2, "registro": [55, 70] },
+        "violoncelli": { "basso": "R:6 5:2 8:8", "registro": [36, 60] },
+        "contrabbasso": { "basso": "R:16", "registro": [28, 45] },
+        "timpani": { "colpi": "................|................|................|x.......x...x.xx", "nota": "G2" },
+        "crescendo": { "colpi": "................|................|................|........x......." , "passi": 8 }
+      }
+    },
+    "A3": {
+      "battute": 4, "dinamica": [0.72, 0.78], "originale": "A",
+      "canto": "0:2 2:2 4:4 7:4 6:2 4:2  6:4 4:2 1:2 4:6 r:2  5:2 4:2 5:2 7:2 9:4 7:4  7:4 8:2 7:2 5:8",
+      "accordi": "C | G/B | Am7 | F Dm7/G",
+      "parti": {
+        "violini": { "canto": 1, "ottava": 1, "forza": 0.1 },
+        "violini2": { "canto": 1, "forza": 0.06 },
+        "flauto": { "canto": 1, "ottava": 1, "forza": 0.05, "db": -2 },
+        "corno": [{ "accordo": 2, "registro": [52, 67], "ritmo": "x---------------" }],
+        "tromboni": { "accordo": 2, "registro": [48, 62], "forza": -0.18 },
+        "arpa": { "figura": "1 2 3 4 5 6 7 8 7 6 5 4 3 4 3 2", "passo": 1, "registro": [48, 88], "lascia": true },
+        "viole": { "figura": "1 3 2 3", "passo": 4, "registro": [55, 72] },
+        "violoncelli": { "basso": "R:6 5:2 8:4 5:4", "registro": [36, 60] },
+        "contrabbasso": { "basso": "R:16", "registro": [28, 45] },
+        "timpani": [{ "colpi": "X...............|................|................|................", "nota": "C3" }, { "colpi": "................|................|................|........o.......", "nota": "G2" }],
+        "piatti": { "colpi": "x...............|................|................|................", "forza": -0.1, "passi": 16 },
+        "glockenspiel": { "note": "r:16 | r:16 | r:16 | 7:4 8:2 7:2 5:8", "ottava": 1 }
+      }
+    },
+    "Interludio": {
+      "battute": 4, "dinamica": [0.5, 0.74], "accordi": "Fmaj7 | Em7 | Dm7 | Gsus4 G", "tempo": [0.98, 1, 1, 0.97],
+      "parti": {
+        "corno": { "note": "5:2 4:2 5:2 7:2 9:8 | r:16 | 3:2 2:2 3:2 5:2 7:8 | r:16", "ottava": -1, "forza": 0.08, "db": 2 },
+        "flauto": { "note": "r:16 | 8:2 7:2 6:2 4:2 6:8 | r:16 | 6:2 7:2 8:4 9:2 10:2 11:4", "forza": 0.12 },
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [48, 84], "lascia": true },
+        "violini2": { "accordo": 2, "registro": [60, 76], "forza": -0.08 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.08 },
+        "violoncelli": { "basso": "R:8 5:8", "registro": [41, 57] },
+        "contrabbasso": { "basso": "R:16", "registro": [28, 45], "forza": -0.05 },
+        "rullo": { "note": "r:48 | G2:16", "forza": -0.1 },
+        "crescendo": { "colpi": "................|................|................|........x.......", "passi": 8 },
+        "triangolo": { "colpi": "................|........x.......|................|................" }
+      }
+    },
+    "B2": {
+      "battute": 4, "dinamica": [0.78, 0.86], "originale": "B",
+      "canto": "9:6 8:2 7:4 5:4  7:6 5:2 3:4 5:4  4:2 5:2 7:4 4:2 2:2 0:4  1:4 2:2 4:2 6:4 4:4",
+      "accordi": "Am | Dm7:8 F:8 | C/G | G7",
+      "parti": {
+        "violini": { "canto": 1, "ottava": 0, "forza": 0.1 },
+        "flauto": { "canto": 1, "ottava": 1, "forza": 0.04, "db": -2 },
+        "tromba": { "note": "r:16 | r:16 | r:16 | r:8 6:4 4:4", "forza": 0 },
+        "violini2": { "canto": 1, "voce": "sotto" },
+        "corno": { "note": "0:8 2:8 | 3:8 5:8 | 4:8 2:8 | 1:8 -1:8", "forza": 0.06, "db": 2 },
+        "tromboni": { "accordo": 2, "registro": [48, 62], "forza": -0.12 },
+        "arpa": { "figura": "1 2 3 4 5 6 7 8 7 6 5 4 3 4 3 2", "passo": 1, "registro": [48, 88], "lascia": true },
+        "viole": { "accordo": 2, "registro": [55, 70], "ritmo": "x---x---x---x---" },
+        "violoncelli": { "basso": "R:6 5:2 8:4 5:4", "registro": [36, 60] },
+        "contrabbasso": { "basso": "R:8 R:8", "registro": [28, 45] },
+        "timpani": [{ "colpi": "X...............|................|................|................", "nota": "A2" }, { "colpi": "................|................|x.......x.......|x...x...x.x.xxxx", "nota": "G2" }],
+        "piatti": { "colpi": "X...............|................|................|................", "passi": 16 },
+        "crescendo": { "colpi": "................|................|................|........x.......", "passi": 8, "forza": 0.1 }
+      }
+    },
+    "A4": {
+      "battute": 4, "dinamica": [0.9, 0.86], "originale": "A", "tempo": [1, 1, 1, 0.97],
+      "canto": "0:2 2:2 4:4 7:4 6:2 4:2  6:4 4:2 1:2 4:6 r:2  5:2 4:2 5:2 7:2 9:4 7:4  7:4 8:2 7:2 5:8",
+      "accordi": "C | Em7/B | Am7 | F Dm7/G",
+      "parti": {
+        "violini": { "canto": 1, "ottava": 1, "forza": 0.1 },
+        "tromba": { "canto": 1, "forza": 0.0 },
+        "flauto": { "canto": 1, "ottava": 1, "forza": 0.08, "db": -2 },
+        "violini2": { "figura": "3 4 5 4", "passo": 2, "registro": [60, 84], "forza": -0.05 },
+        "corno": { "note": "4:8 7:8 | 6:16 | 5:8 7:8 | 5:8 3:8", "ottava": -1, "forza": 0.08, "db": 2 },
+        "tromboni": { "accordo": 2, "registro": [48, 62] },
+        "arpa": { "figura": "1 2 3 4 5 6 7 8 7 6 5 4 3 4 3 2", "passo": 1, "registro": [48, 88], "lascia": true },
+        "viole": { "accordo": 2, "registro": [55, 70], "ritmo": "x---x---x---x---" },
+        "violoncelli": { "basso": "R:6 5:2 8:4 5:4", "registro": [36, 60] },
+        "contrabbasso": { "basso": "R:8 R:8", "registro": [28, 45] },
+        "timpani": [{ "colpi": "X.......x...x...|................|................|................", "nota": "C3" }, { "colpi": "................|................|................|........x...x...", "nota": "G2" }],
+        "piatti": { "colpi": "X...............|................|x...............|................", "passi": 16 },
+        "glockenspiel": { "canto": 1, "ottava": 2 }
+      }
+    },
+    "Congedo": {
+      "battute": 4, "dinamica": [0.6, 0.32], "accordi": "F | C/E | Dm7/G | C", "tempo": [0.98, 0.97, 0.95, 0.9],
+      "parti": {
+        "flauto": { "note": "7:4 8:2 7:2 5:8 | 4:6 2:2 4:8 | r:16 | r:16", "ottava": 1, "forza": 0.1 },
+        "corno": { "note": "r:16 | r:16 | 5:4 3:4 1:8 | 0:4 2:4 4:8", "ottava": 0, "forza": 0.1, "db": 1 },
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [48, 84], "lascia": true },
+        "violini2": { "accordo": 2, "registro": [60, 76], "forza": -0.05 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.05 },
+        "violoncelli": { "basso": "R:16", "registro": [40, 55] },
+        "contrabbasso": { "basso": "R:16", "registro": [28, 45] },
+        "glockenspiel": { "note": "r:16 | r:16 | r:16 | r:8 7:2 9:2 11:4", "ottava": 1 }
+      }
+    }
+  }
+}

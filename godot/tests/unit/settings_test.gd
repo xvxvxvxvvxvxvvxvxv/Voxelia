@@ -98,3 +98,48 @@ func test_la_qualita_non_accende_quello_che_era_spento() -> void:
 	QualityLevel.tame(air, PlayerSettings.Quality.LOW)
 	QualityLevel.tame(air, PlayerSettings.Quality.HIGH)
 	assert_false(air.ssao_enabled or air.ssil_enabled)
+
+
+func test_la_musica_nuova_e_quella_di_partenza() -> void:
+	assert_eq(PlayerSettings.new().music_style, PlayerSettings.MusicStyle.NEW)
+
+
+func test_salva_e_ricarica_musica_e_volumi() -> void:
+	var saved := PlayerSettings.new()
+	saved.music_style = PlayerSettings.MusicStyle.ORIGINAL
+	for index: int in PlayerSettings.VOLUMES.size():
+		saved.set(PlayerSettings.VOLUMES[index], index * 0.15)
+	assert_eq(saved.save_to(_path), OK)
+	var loaded := PlayerSettings.load_from(_path)
+	assert_eq(loaded.music_style, PlayerSettings.MusicStyle.ORIGINAL)
+	for index: int in PlayerSettings.VOLUMES.size():
+		var volume: float = loaded.get(PlayerSettings.VOLUMES[index])
+		assert_almost_eq(volume, index * 0.15, 0.0001, PlayerSettings.VOLUMES[index])
+
+
+func test_i_volumi_restano_fra_zero_e_uno_e_avvisano_una_volta() -> void:
+	for key: StringName in PlayerSettings.VOLUMES:
+		var settings := PlayerSettings.new()
+		var seen: Array[StringName] = []
+		settings.changed.connect(func(which: StringName) -> void: seen.append(which))
+		settings.set(key, 7.0)
+		settings.set(key, 1.0)
+		var high: float = settings.get(key)
+		assert_almost_eq(high, 1.0, 0.0001, key)
+		settings.set(key, -3.0)
+		var low: float = settings.get(key)
+		assert_almost_eq(low, 0.0, 0.0001, key)
+		settings.set(key, NAN)
+		var none: float = settings.get(key)
+		assert_almost_eq(none, 0.0, 0.0001, key)
+		assert_eq(seen, [key, key] as Array[StringName], key)
+
+
+func test_volumi_rovinati_nel_file_tornano_a_quelli_di_partenza() -> void:
+	var file := FileAccess.open(_path, FileAccess.WRITE)
+	file.store_string("[gioco]\nmusic_style=12\nmusic_volume=\"forte\"\neffects_volume=9\n")
+	file.close()
+	var loaded := PlayerSettings.load_from(_path)
+	assert_eq(loaded.music_style, PlayerSettings.MusicStyle.NEW)
+	assert_almost_eq(loaded.music_volume, PlayerSettings.new().music_volume, 0.0001)
+	assert_almost_eq(loaded.effects_volume, 1.0, 0.0001)

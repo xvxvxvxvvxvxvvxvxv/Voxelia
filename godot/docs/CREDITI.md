@@ -11,4 +11,4 @@ Tutto quello che non è nato per Voxelia.
 
 I font vengono da [google/fonts](https://github.com/google/fonts), ognuno con la sua licenza accanto.
 
-I campioni audio avranno il loro elenco in `audio/LICENZE.md`.
+I campioni audio e chi li ha registrati stanno in `audio/LICENZE.md`.

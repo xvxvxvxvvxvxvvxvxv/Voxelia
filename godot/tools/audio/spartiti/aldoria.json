@@ -1,0 +1,293 @@
+{
+  "titolo": "Le vie di Aldoria",
+  "originale": "town",
+  "bpm": 116, "tonica": 62, "scala": "maj", "stanza": "piazza", "seme": 23,
+  "strati": ["comune", "giorno", "notte"],
+  "stati": {
+    "esplorazione": { "strati": ["comune", "giorno"], "volume": -16 },
+    "notte": { "strati": ["comune", "notte"], "volume": -17 }
+  },
+  "_": "Due giri del tema. Di giorno la piazza: flauto dolce, violino, oboe, corde pizzicate, tamburi a cornice e ottoni nella sezione C. Di notte le stesse note, alla stessa andatura, ma con flauto traverso, glockenspiel, corno e archi tenuti, senza tamburi. L'arpa e il contrabbasso stanno nello strato comune: chi passa dal giorno alla notte non perde mai il filo.",
+  "parti": {
+    "arpa": { "strumento": "arpa", "strato": "comune", "volume": -9, "pan": -0.3, "riverbero": -10, "eq": [["bassi", 160, -4]] },
+    "bassoPizz": { "strumento": "contrabbassoPizz", "strato": "comune", "volume": -8, "pan": 0.05, "riverbero": -16 },
+    "flautoDolce": { "strumento": "flautoDolce", "strato": "giorno", "volume": -6, "pan": -0.2, "riverbero": -10, "eq": [["alti", 6000, -3]] },
+    "violino": { "strumento": "violino", "strato": "giorno", "volume": -5, "pan": 0.22, "riverbero": -10, "eq": [["alti", 6000, -3]] },
+    "oboe": { "strumento": "oboe", "strato": "giorno", "volume": -9, "pan": 0.4, "riverbero": -9 },
+    "liuto": { "strumento": "strumstick", "strato": "giorno", "volume": -10.5, "pan": -0.4, "riverbero": -13, "strappo": 14, "eq": [["bassi", 200, -3]] },
+    "pizz": { "strumento": "violiniPizz", "strato": "giorno", "volume": -12, "pan": 0.3, "riverbero": -10 },
+    "violoncelli": { "strumento": "violoncelliPizz", "strato": "giorno", "volume": -11, "pan": 0.25, "riverbero": -13 },
+    "tromba": { "strumento": "tromba", "strato": "giorno", "volume": -8, "pan": 0.1, "riverbero": -8 },
+    "corno": { "strumento": "corno", "strato": "giorno", "volume": -12, "pan": -0.1, "riverbero": -7 },
+    "tamburo": { "strumento": "tamburo", "strato": "giorno", "volume": -6, "pan": -0.08, "riverbero": -13 },
+    "tamburino": { "strumento": "tamburino", "strato": "giorno", "volume": -9, "pan": 0.18, "riverbero": -12 },
+    "sonagli": { "strumento": "tamburello", "strato": "giorno", "volume": -15, "pan": 0.45, "riverbero": -12 },
+    "ovetto": { "strumento": "ovetto", "strato": "giorno", "volume": -15, "pan": -0.5, "riverbero": -14 },
+    "mani": { "strumento": "mani", "strato": "giorno", "volume": -13, "pan": 0.3, "riverbero": -7 },
+    "flauto": { "strumento": "flauto", "strato": "notte", "volume": -5, "pan": 0.1, "riverbero": -5 },
+    "glockenspiel": { "strumento": "glockenspiel", "strato": "notte", "volume": -14, "pan": -0.3, "riverbero": -4 },
+    "cornoNotte": { "strumento": "corno", "strato": "notte", "volume": -6, "pan": -0.2, "riverbero": -4 },
+    "violini": { "strumento": "violini", "strato": "notte", "volume": -9, "pan": -0.25, "riverbero": -5, "eq": [["alti", 4000, -5]] },
+    "viole": { "strumento": "viole", "strato": "notte", "volume": -11, "pan": 0.25, "riverbero": -5, "eq": [["alti", 4000, -4]] },
+    "violoncelliNotte": { "strumento": "violoncelli", "strato": "notte", "volume": -10, "pan": 0.35, "riverbero": -7 },
+    "triangolo": { "strumento": "triangolo", "strato": "notte", "volume": -20, "pan": 0.4, "riverbero": -4 }
+  },
+  "forma": ["I1", "A1", "X1", "B1", "C1", "X2", "I2", "A2", "X3", "B2", "C2", "X4"],
+  "sezioni": {
+    "I1": {
+      "battute": 4, "dinamica": [0.4, 0.52], "originale": "I", "accordi": "D | G | Bm | A",
+      "canto": "0:2 4:2 7:2 9:2 11:4 9:2 7:2  3:2 7:2 10:2 12:2 14:4 12:2 10:2  5:2 9:2 12:2 14:2 16:4 14:2 12:2  11:2 8:2 6:2 4:2 8:4 r:4",
+      "parti": {
+        "arpa": { "canto": 1, "forza": 0.15 },
+        "bassoPizz": { "basso": "R:16", "registro": [33, 47] },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---------------", "forza": -0.05 },
+        "tamburino": { "colpi": "x.......o...o...|x.......o...o...|x.......o...o...|x...o...x.o.x.o." },
+        "violoncelliNotte": { "basso": "R:16", "registro": [43, 57], "forza": -0.05 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 }
+      }
+    },
+    "A1": {
+      "battute": 4, "dinamica": [0.5, 0.58], "originale": "A", "accordi": "D | A | Bm7 | G Em7",
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 4:2 6:8  7:3 9:1 11:2 9:2 7:2 5:2 4:4  3:2 4:2 5:2 7:2 8:4 r:4",
+      "parti": {
+        "flautoDolce": { "canto": 1, "ottava": 1, "forza": 0.1 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x-------o---x-o-" },
+        "bassoPizz": { "basso": "R:8 5:8", "registro": [33, 47] },
+        "arpa": { "figura": "1 3 4 5", "passo": 4, "registro": [50, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "x.......o.......", "forza": -0.05 },
+        "tamburino": { "colpi": "....o..o....x.o.", "forza": -0.08 },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o.", "forza": -0.1 },
+        "flauto": { "canto": 1, "forza": 0.06 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [43, 57], "forza": -0.08 }
+      }
+    },
+    "X1": {
+      "battute": 4, "dinamica": [0.6, 0.7], "originale": "X", "accordi": "D | A | G | D/A:4 A7:4 D:8",
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 8:2 11:8  10:3 9:1 7:2 5:2 3:2 5:2 7:4  9:2 8:2 6:2 4:2 7:8",
+      "canto2": "2:4 0:4 2:4 4:4  1:4 4:4 6:8  3:4 5:4 3:4 1:4  2:4 4:4 0:8",
+      "parti": {
+        "violino": { "canto": 1, "forza": 0.1 },
+        "flautoDolce": { "canto": 1, "ottava": 1, "forza": 0, "db": -4 },
+        "oboe": { "canto": 2 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 5:4 8:4 5:4", "registro": [33, 50] },
+        "violoncelli": { "basso": "R:8 R:8", "registro": [43, 57] },
+        "arpa": { "figura": "1 2 3 4 5 4 3 2", "passo": 2, "registro": [54, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "X.....x.x.......", "forza": -0.05 },
+        "tamburino": { "colpi": "....x..o....x.oo" , "forza": -0.05 },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o." },
+        "sonagli": { "colpi": "....x.......x..." },
+        "flauto": { "canto": 1, "forza": 0.08 },
+        "glockenspiel": { "canto": 2, "ottava": 2, "forza": -0.05 },
+        "violini": { "accordo": 2, "registro": [62, 76], "forza": -0.12 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 },
+        "violoncelliNotte": { "basso": "R:8 5:8", "registro": [43, 57], "forza": -0.05 }
+      }
+    },
+    "B1": {
+      "battute": 4, "dinamica": [0.55, 0.68], "originale": "B", "accordi": "Bm | Em | G | A",
+      "canto": "9:2 7:2 5:2 7:4 9:2 12:4  12:3 10:1 8:4 10:2 8:2 5:4  10:2 12:2 14:4 12:2 10:2 7:4  11:4 13:4 11:2 8:2 6:4",
+      "parti": {
+        "flautoDolce": { "canto": 1, "forza": 0.12 },
+        "violino": { "canto": 1, "voce": "sotto", "forza": -0.05, "db": -5 },
+        "corno": { "accordo": 2, "registro": [54, 68], "forza": -0.08 },
+        "pizz": { "figura": "1 2 3 2 1 2 3 2", "passo": 2, "registro": [59, 79] },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x-------x---o---", "forza": -0.05 },
+        "bassoPizz": { "basso": "R:6 R:2 5:8", "registro": [33, 47] },
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [47, 81], "lascia": true, "forza": -0.05 },
+        "tamburo": { "colpi": "x.......x.....o.", "forza": -0.08 },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.oo" },
+        "flauto": { "canto": 1, "forza": 0.05 },
+        "glockenspiel": { "note": "r:16 | r:8 10:2 8:2 5:4 | r:16 | r:8 11:2 8:2 6:4", "ottava": 1 },
+        "violini": { "accordo": 2, "registro": [59, 74], "forza": -0.1 },
+        "viole": { "accordo": 2, "registro": [54, 67], "forza": -0.1 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [40, 55], "forza": -0.05 }
+      }
+    },
+    "C1": {
+      "battute": 4, "dinamica": [0.72, 0.82], "originale": "C", "tonica": 64, "accordi": "E | A | B | E:8 A7:8",
+      "canto": "7:2 7:2 9:2 7:2 11:4 9:4  10:2 10:2 12:2 10:2 14:4 12:4  11:2 9:2 8:2 6:2 8:2 11:2 13:4  14:6 11:2 7:8",
+      "canto2": "0:2 2:2 4:2 2:2 0:2 2:2 4:2 7:2  3:2 5:2 7:2 5:2 3:2 5:2 7:2 10:2  4:2 6:2 8:2 6:2 4:2 6:2 8:2 11:2  7:4 4:4 0:8",
+      "parti": {
+        "tromba": { "canto": 1, "ottava": -1, "forza": 0.02 },
+        "flautoDolce": { "canto": 1, "ottava": 0, "forza": 0.1, "db": -2 },
+        "corno": { "canto": 1, "ottava": -1, "voce": "sotto", "forza": 0 },
+        "oboe": { "canto": 2 },
+        "liuto": { "accordo": 3, "registro": [52, 69], "ritmo": "x-o-x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 8:4 5:4 8:4", "registro": [33, 52] },
+        "violoncelli": { "basso": "R:4 5:4 R:4 5:4", "registro": [40, 57] },
+        "arpa": { "accordo": 3, "registro": [55, 76], "ritmo": "x-------x-------", "forza": -0.05 },
+        "tamburo": { "colpi": "X..x..x.X..x..x." },
+        "tamburino": { "colpi": "....x.o.....x.oo|....x.o.....x.oo|....x.o.....x.oo|....x.o.x.xxx.xx" },
+        "sonagli": { "colpi": "..x...x...x...x." },
+        "mani": { "colpi": "....x.......x..." },
+        "cornoNotte": { "canto": 1, "ottava": -1, "forza": -0.12 },
+        "glockenspiel": { "canto": 2, "ottava": 2, "forza": -0.15, "db": -3 },
+        "violini": { "accordo": 2, "registro": [64, 78], "forza": -0.2 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.2 },
+        "violoncelliNotte": { "basso": "R:8 5:8", "registro": [40, 57], "forza": -0.15 }
+      }
+    },
+    "X2": {
+      "battute": 4, "dinamica": [0.74, 0.62], "originale": "X", "accordi": "D | A/C# | G/B | D/A:4 A7:4 D:8",
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 8:2 11:8  10:3 9:1 7:2 5:2 3:2 5:2 7:4  9:2 8:2 6:2 4:2 7:8",
+      "canto2": "2:4 0:4 2:4 4:4  1:4 4:4 6:8  3:4 5:4 3:4 1:4  2:4 4:4 0:8",
+      "parti": {
+        "violino": { "canto": 1, "forza": 0.12 },
+        "flautoDolce": { "canto": 1, "ottava": 1, "forza": 0.06, "db": -2 },
+        "oboe": { "canto": 2 },
+        "corno": { "accordo": 2, "registro": [54, 68], "forza": -0.12 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 5:4 8:4 5:4", "registro": [33, 50] },
+        "violoncelli": { "basso": "R:8 R:8", "registro": [43, 57] },
+        "pizz": { "figura": "r 2+3 r 2+3 r 2+3 r 2+3", "passo": 2, "registro": [57, 79], "forza": -0.05 },
+        "arpa": { "figura": "1 2 3 4 5 4 3 2", "passo": 2, "registro": [54, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "X.....x.x.......|X.....x.x.......|X.....x.x.......|X.....x.x...x..." },
+        "tamburino": { "colpi": "....x..o....x.oo" },
+        "sonagli": { "colpi": "....x.......x..." },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o." },
+        "flauto": { "canto": 1, "forza": 0 },
+        "glockenspiel": { "canto": 2, "ottava": 2, "forza": -0.12 },
+        "violini": { "accordo": 2, "registro": [62, 76], "forza": -0.18 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.15 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [43, 57], "forza": -0.12 }
+      }
+    },
+    "I2": {
+      "battute": 4, "dinamica": [0.46, 0.56], "originale": "I", "accordi": "D | G | Bm | A",
+      "canto": "0:2 4:2 7:2 9:2 11:4 9:2 7:2  3:2 7:2 10:2 12:2 14:4 12:2 10:2  5:2 9:2 12:2 14:2 16:4 14:2 12:2  11:2 8:2 6:2 4:2 8:4 r:4",
+      "parti": {
+        "arpa": { "canto": 1, "forza": 0.12 },
+        "bassoPizz": { "basso": "R:16", "registro": [33, 47] },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x-----------o---", "forza": -0.05 },
+        "oboe": { "note": "r:8 4:4 2:4 | 3:12 r:4 | r:8 2:4 1:4 | 1:8 -1:8", "forza": 0.05 },
+        "tamburo": { "colpi": "x...............", "forza": -0.1 },
+        "tamburino": { "colpi": "....o..o....o...|....o..o....o...|....o..o....o...|x...o...x.o.x.xx" },
+        "cornoNotte": { "note": "r:8 4:4 2:4 | 3:12 r:4 | r:8 2:4 1:4 | 1:8 -1:8", "forza": -0.02 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [43, 57], "forza": -0.05 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 }
+      }
+    },
+    "A2": {
+      "battute": 4, "dinamica": [0.54, 0.64], "originale": "A", "accordi": "D | A/C# | Bm7 | Em7 A",
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 4:2 6:8  7:3 9:1 11:2 9:2 7:2 5:2 4:4  3:2 4:2 5:2 7:2 8:4 r:4",
+      "parti": {
+        "violino": { "canto": 1, "forza": 0.12 },
+        "oboe": { "canto": 1, "voce": "sotto", "forza": -0.05 },
+        "flautoDolce": { "note": "r:16 | r:8 13:2 11:2 13:4 | r:16 | r:8 11:2 13:2 15:4", "ottava": 0, "forza": 0.02, "db": -2 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:6 R:2 5:8", "registro": [33, 47] },
+        "arpa": { "figura": "1 3 4 5", "passo": 4, "registro": [50, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "x.....o.x.......", "forza": -0.05 },
+        "tamburino": { "colpi": "....x..o....x.o.", "forza": -0.05 },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o." },
+        "violini": { "canto": 1, "forza": 0.1, "db": 8 },
+        "glockenspiel": { "note": "r:16 | r:8 13:2 11:2 13:4 | r:16 | r:8 11:2 13:2 15:4", "ottava": 1, "forza": -0.05 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 },
+        "violoncelliNotte": { "basso": "R:8 5:8", "registro": [43, 57], "forza": -0.05 }
+      }
+    },
+    "X3": {
+      "battute": 4, "dinamica": [0.64, 0.74], "originale": "X", "accordi": "D | A | G | D/A:4 A7:4 D:8",
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 8:2 11:8  10:3 9:1 7:2 5:2 3:2 5:2 7:4  9:2 8:2 6:2 4:2 7:8",
+      "canto2": "2:4 0:4 2:4 4:4  1:4 4:4 6:8  3:4 5:4 3:4 1:4  2:4 4:4 0:8",
+      "parti": {
+        "flautoDolce": { "canto": 1, "ottava": 1, "forza": 0.12, "db": 1 },
+        "violino": { "canto": 1, "voce": "sotto", "forza": 0.02, "db": -4 },
+        "corno": { "canto": 2, "ottava": 0, "forza": -0.02 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 5:4 8:4 5:4", "registro": [33, 50] },
+        "violoncelli": { "basso": "R:8 R:8", "registro": [43, 57] },
+        "pizz": { "figura": "r 2+3 r 2+3 r 2+3 r 2+3", "passo": 2, "registro": [57, 79] },
+        "arpa": { "figura": "1 2 3 4 5 4 3 2", "passo": 2, "registro": [54, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "X.....x.x......." },
+        "tamburino": { "colpi": "....x..o....x.oo" },
+        "sonagli": { "colpi": "....x.......x..." },
+        "mani": { "colpi": "....x.......x...", "forza": -0.1 },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o." },
+        "violini": { "canto": 1, "forza": 0.1, "db": 8 },
+        "flauto": { "canto": 2, "ottava": 1, "forza": 0.02, "db": -3 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.1 },
+        "violoncelliNotte": { "basso": "R:8 5:8", "registro": [43, 57], "forza": -0.05 }
+      }
+    },
+    "B2": {
+      "battute": 4, "dinamica": [0.6, 0.74], "originale": "B", "accordi": "Bm | Em7 | G | A",
+      "canto": "9:2 7:2 5:2 7:4 9:2 12:4  12:3 10:1 8:4 10:2 8:2 5:4  10:2 12:2 14:4 12:2 10:2 7:4  11:4 13:4 11:2 8:2 6:4",
+      "parti": {
+        "violino": { "canto": 1, "forza": 0.12 },
+        "flautoDolce": { "canto": 1, "forza": 0, "db": -4 },
+        "oboe": { "accordo": 1, "registro": [60, 72], "forza": 0 },
+        "corno": { "accordo": 2, "registro": [54, 68], "forza": -0.05 },
+        "pizz": { "figura": "1 2 3 2 1 2 3 2", "passo": 2, "registro": [59, 79] },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x-------x---o---", "forza": -0.05 },
+        "bassoPizz": { "basso": "R:6 R:2 5:8", "registro": [33, 47] },
+        "arpa": { "figura": "1 3 4 5 6 5 4 3", "passo": 2, "registro": [47, 81], "lascia": true, "forza": -0.05 },
+        "tamburo": { "colpi": "x.......x.....o.|x.......x.....o.|x.......x.....o.|x...x...x.x.x.xx" },
+        "tamburino": { "colpi": "....o.......o..." },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.oo" },
+        "flauto": { "canto": 1, "forza": 0.05 },
+        "glockenspiel": { "note": "r:16 | r:8 10:2 8:2 5:4 | r:16 | r:8 11:2 8:2 6:4", "ottava": 1 },
+        "violini": { "accordo": 2, "registro": [59, 74], "forza": -0.12 },
+        "viole": { "accordo": 2, "registro": [54, 67], "forza": -0.12 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [40, 55], "forza": -0.08 }
+      }
+    },
+    "C2": {
+      "battute": 4, "dinamica": [0.78, 0.9], "originale": "C", "tonica": 64, "accordi": "E | A | B | E:8 A7:8",
+      "canto": "7:2 7:2 9:2 7:2 11:4 9:4  10:2 10:2 12:2 10:2 14:4 12:4  11:2 9:2 8:2 6:2 8:2 11:2 13:4  14:6 11:2 7:8",
+      "canto2": "0:2 2:2 4:2 2:2 0:2 2:2 4:2 7:2  3:2 5:2 7:2 5:2 3:2 5:2 7:2 10:2  4:2 6:2 8:2 6:2 4:2 6:2 8:2 11:2  7:4 4:4 0:8",
+      "parti": {
+        "tromba": { "canto": 1, "ottava": -1, "forza": 0.04 },
+        "violino": { "canto": 1, "forza": 0.08 },
+        "flautoDolce": { "canto": 1, "forza": 0.1, "db": -2 },
+        "corno": { "canto": 1, "ottava": -1, "voce": "sotto", "forza": 0.04 },
+        "oboe": { "canto": 2 },
+        "pizz": { "accordo": 3, "registro": [62, 80], "ritmo": "x---x---x---x---" },
+        "liuto": { "accordo": 3, "registro": [52, 69], "ritmo": "x-o-x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 8:4 5:4 8:4", "registro": [33, 52] },
+        "violoncelli": { "basso": "R:4 5:4 R:4 5:4", "registro": [40, 57] },
+        "arpa": { "accordo": 3, "registro": [55, 76], "ritmo": "x-------x-------", "forza": -0.05 },
+        "tamburo": { "colpi": "X..x..x.X..x..x." },
+        "tamburino": { "colpi": "....x.o.....x.oo|....x.o.....x.oo|....x.o.....x.oo|....x.o.x.xxx.xx" },
+        "sonagli": { "colpi": "..x...x...x...x." },
+        "mani": { "colpi": "....x.......x..x" },
+        "cornoNotte": { "canto": 1, "ottava": -1, "forza": -0.15 },
+        "flauto": { "canto": 1, "ottava": 0, "forza": -0.12, "db": -4 },
+        "glockenspiel": { "canto": 2, "ottava": 2, "forza": -0.2, "db": -3 },
+        "violini": { "accordo": 2, "registro": [64, 78], "forza": -0.25 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.25 },
+        "violoncelliNotte": { "basso": "R:8 5:8", "registro": [40, 57], "forza": -0.2 }
+      }
+    },
+    "X4": {
+      "battute": 4, "dinamica": [0.84, 0.56], "originale": "X", "accordi": "D | A/C# | G/B | D/A:4 A7:4 D:8", "tempo": [1, 1, 1, 0.97],
+      "canto": "4:3 4:1 5:2 7:2 9:6 7:2  8:3 7:1 6:2 8:2 11:8  10:3 9:1 7:2 5:2 3:2 5:2 7:4  9:2 8:2 6:2 4:2 7:8",
+      "canto2": "2:4 0:4 2:4 4:4  1:4 4:4 6:8  3:4 5:4 3:4 1:4  2:4 4:4 0:8",
+      "parti": {
+        "violino": { "canto": 1, "forza": 0.12 },
+        "flautoDolce": { "canto": 1, "ottava": 1, "forza": 0.08, "db": -1 },
+        "tromba": { "note": "r:16 | r:16 | r:16 | 4:4 4:4 2:8", "forza": -0.1 },
+        "oboe": { "canto": 2 },
+        "corno": { "accordo": 2, "registro": [54, 68], "forza": -0.1 },
+        "liuto": { "accordo": 3, "registro": [50, 69], "ritmo": "x---x-o-x-o-x-o-" },
+        "bassoPizz": { "basso": "R:4 5:4 8:4 5:4", "registro": [33, 50] },
+        "violoncelli": { "basso": "R:8 R:8", "registro": [43, 57] },
+        "pizz": { "figura": "r 2+3 r 2+3 r 2+3 r 2+3", "passo": 2, "registro": [57, 79] },
+        "arpa": { "figura": "1 2 3 4 5 4 3 2", "passo": 2, "registro": [54, 81], "lascia": true, "forza": -0.05, "db": -3 },
+        "tamburo": { "colpi": "X.....x.x.......|X.....x.x.......|X.....x.x.......|X...x...X......." },
+        "tamburino": { "colpi": "....x..o....x.oo|....x..o....x.oo|....x..o....x.oo|....x...x......." },
+        "sonagli": { "colpi": "....x.......x...|....x.......x...|....x.......x...|....x...X......." },
+        "mani": { "colpi": "....x.......x...|....x.......x...|....x.......x...|x...x...x......." },
+        "ovetto": { "colpi": "x.o.x.o.x.o.x.o.|x.o.x.o.x.o.x.o.|x.o.x.o.x.o.x.o.|x.o.x.o.x......." },
+        "flauto": { "canto": 1, "forza": -0.05 },
+        "glockenspiel": { "canto": 2, "ottava": 2, "forza": -0.15 },
+        "violini": { "accordo": 2, "registro": [62, 76], "forza": -0.22 },
+        "viole": { "accordo": 2, "registro": [55, 69], "forza": -0.18 },
+        "violoncelliNotte": { "basso": "R:16", "registro": [43, 57], "forza": -0.15 },
+        "triangolo": { "colpi": "................|................|................|........x......." }
+      }
+    }
+  }
+}

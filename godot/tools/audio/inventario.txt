@@ -1,0 +1,500 @@
+# Ogni funzione di src/ che fa suonare qualcosa, con l'evento. Lo legge inventario.mjs, che ci aggiunge righe e chiamate.
+# funzione | gruppo | evento      gruppi: vedi inventario.mjs. «suona=nome» dice quale suono nuovo lo sostituisce.
+## atto3/8zzzzzzz_a3a_musiche.js
+a3Mus | musica | brani dell'Atto III secondo la zona e il punto della storia
+## atto3/8zzzzzzz_a3b_compagni.js
+a3Colpo | combattimento | il compagno colpisce (acuto se tira da lontano) suona=colpo_carne
+## atto3/8zzzzzzz_a3c_nemici.js
+a3Fase | boss | il boss dell'Atto III cambia fase
+## atto3/8zzzzzzz_a3e_dopo.js
+a3Memoriale | lettura | si legge il memoriale della fontana
+## atto3/8zzzzzzz_a3f_filmati.js
+a3Titoli | musica | titoli di coda: a3_funerale
+casa | musica | finito il filmato torna il tema del menu
+## atto3/8zzzzzzz_a3g_phobes.js
+a3PhobesUsa | boss | si usa Phobes: un rombo e un tintinnio
+## atto3/8zzzzzzz_a3_stato.js
+a3Adv | lettura | avanza la storia dell'Atto III
+## base/1_core.js
+mstep | motore | il primo sequencer: accordi, basso, batteria, valzer, arpeggi
+jingle | motore | la fanfara: una nota dopo l'altra
+whoosh | motore | il soffio: rumore filtrato di 0,35 s
+## base/3_world.js
+load0 | musica | si entra in una zona: parte il suo brano
+## base/4_render.js
+gather | raccolta | si raccoglie una risorsa; due note se la missione è pronta
+buyRod | ricompensa | comprata una canna da pesca
+sellR | moneta | vendute risorse
+voice | voce | versi: Dino, mucca e altri animali, sillabe dei personaggi
+buyStk | ricompensa | comprato un oggetto
+rentRoom | ricompensa | presa una stanza al motel
+stPut | interfaccia | oggetto messo nel baule
+stTake | interfaccia | oggetto preso dal baule
+navStart | mondo | comincia la battaglia navale
+navEvade | mondo | la nave schiva
+navTick | mondo | cannonate nemiche, scafo colpito, bersaglio colpito, naufragio; brano dell'abbordaggio
+playIntro | musica | prologo: brano intro
+introEnd | musica | finito il prologo torna il tema del menu
+gateTick | mondo | un portale si accende quando ci si avvicina
+wmHit | ricompensa | sale la maestria dell'arma
+buyBag | ricompensa | comprato uno zaino più grande
+bossAI | boss | carica, pioggia di cerchi, raggiera di colpi
+dimNext | ricompensa | finita una dimensione
+dimShoot | combattimento | sparo nelle dimensioni moderne
+duelTick | combattimento | duello: il segnale «fuoco» e il colpo preso
+duelShoot | combattimento | duello: lo sparo e la vittoria
+dimTravel | mondo | viaggio fra le dimensioni
+dimHome | musica | si torna dalle dimensioni: tema del menu
+playCine | musica | brano di una scena raccontata
+mode | interfaccia | cambio di scheda nel menu
+dimMenu | musica | rivista l'introduzione torna il tema del menu
+dimClue | lettura | trovato un indizio
+tryParry | combattimento | parata suona=parata
+useSkill | combattimento | tecniche: palmo, calcio, passo d'ombra, tigre suona=affondo
+learnSkill | ricompensa | imparata una tecnica (e il verso di Dino)
+navFire | mondo | cannonata del giocatore
+navExtra | tempo | tuono durante la tempesta in mare
+navHatch | mondo | si apre la botola della nave
+go | ricompensa | battuto il Capitano Scarlatto; brano del porto
+openMap | interfaccia | si apre la mappa
+mapClick | interfaccia | scelto un luogo sulla mappa
+dreamStart | voce | il sogno: tre volte due note, come una sirena
+dreamTranslate | mistero | tradotte le parole del sogno
+wheelToggle | interfaccia | ruota delle azioni accesa o spenta
+buyPick | moneta | comprato il piccone
+digOpen | rifiuto | manca il piccone
+digHit | raccolta | picconata riuscita, pietra che cede, crollo
+digProp | raccolta | piantate le assi, o manca la legna
+digDone | mondo | crolla la galleria
+reliqTake | raccolta | presa una reliquia
+scream | voce | l'urlo di Vecchia Aldoria e delle anime
+vecTick | voce | urla e lamenti che tornano ogni tanto a Vecchia Aldoria
+cultDoor | mistero | la porta del culto si apre
+## base/5_game.js
+gainXP | ricompensa | salita di livello
+hurtE | combattimento | un nemico è colpito (più acuto se critico) suona=colpo_carne
+hurtP | combattimento | l'eroe è colpito, o schiva suona=eroe_colpito
+bossDown | ricompensa | boss sconfitto
+dodge | combattimento | la capriola suona=capriola
+lunge | combattimento | l'affondo suona=affondo
+area | combattimento | il colpo ad area suona=colpo_caricato
+pot | combattimento | bevuta una pozione suona=pozione
+shoot | combattimento | un nemico tira da lontano suona=arco
+qAccept | ricompensa | missione accettata
+qTurn | ricompensa | missione completata
+questKill | ricompensa | obiettivo di caccia raggiunto
+questTalk | ricompensa | missione aggiornata parlando
+act | raccolta | interagire: baule, console, monete, forziere, scheggia, pagina, botola, passaggio, passaggio sbarrato, zaino pieno, saluto di un personaggio
+upd | boss | il boss si infuria, segna un'area, l'area scoppia; musica del boss entro 14 caselle
+## base/6_ui.js
+story | ricompensa | un capitolo della storia
+uneq | rifiuto | il pugnale di base non si toglie
+bjEnd | ricompensa | blackjack: vinto, pari, perso
+bjHit | interfaccia | blackjack: una carta
+cplay | ricompensa | slot e roulette: vinto, pari, perso
+bagOk | rifiuto | zaino pieno
+pay | moneta | pagamento riuscito, o oro insufficiente
+upg | ricompensa | oggetto potenziato dal fabbro
+sell | moneta | oggetto venduto
+heal | ricompensa | il tempio cura
+song | mondo | il bardo suona una scala
+setCat | interfaccia | scheda delle impostazioni
+chk | interfaccia | «prova» del volume nelle impostazioni
+ivEquip | interfaccia | equipaggiato un oggetto
+ivLock | interfaccia | oggetto bloccato o sbloccato
+ivDrop | interfaccia | oggetto lasciato a terra
+ivDestroy | interfaccia | oggetto distrutto
+eqBest | ricompensa | «equipaggia i migliori»
+## base/75_tempo.js
+timeTick | tempo | l'alba di un nuovo giorno
+## base/77_scene.js
+sceneChest | raccolta | si apre un forziere
+sceneBoss | boss | appare un boss
+sceneEquip | interfaccia | bagliore quando si indossa qualcosa
+sceneForge | mondo | martellate del fabbro
+## base/7_net.js
+netMsg | rete | arena vinta, annuncio, acquisto nell'arena, errore del server
+admCmd | rete | messaggio dell'amministratore
+pvpHit | combattimento | colpito un altro giocatore suona=colpo_carne
+pvpHurt | combattimento | colpiti da un altro giocatore suona=eroe_colpito
+trMsg | rete | richiesta di scambio
+trDone | rete | scambio concluso
+## base/8_main.js
+drm | motore | la batteria: cassa, rullante, piatti, tom, campanaccio
+songStep | motore | il sequencer dei 112 brani: canto, eco, controcanto, basso, accordi, arpeggi, batteria
+rVanish | mondo | un personaggio entra in casa e chiude la porta
+routineTick | musica | dal giorno alla notte in città: town o notte
+secretFind | lettura | trovato un segreto (il quattordicesimo ha la sua melodia)
+shard7 | mistero | presa la settima scheggia
+takeKey | mistero | presa la chiave di Malakar
+growl | voce | il ringhio dell'Abominio
+occTick | voce | il lamento delle anime nello scontro
+fxLunge | combattimento | il soffio dell'affondo suona=affondo
+millRepaired | ricompensa | il mulino è riparato
+welcomeTour | musica | il giro di benvenuto: brano della città
+tourNext | interfaccia | avanti nel giro di benvenuto
+occIntroTick | boss | l'ingresso dell'Abominio
+## base/8_main0_attivita.js
+fishKey | pesca | il lancio, o strappato troppo presto
+fishFightStart | pesca | il pesce ha abboccato: comincia la lotta
+fishTick | pesca | il galleggiante tocca l'acqua, tocchi leggeri, «abbocca!»
+fishFight | pesca | strattoni, salti, lenza tesa, lenza che si spezza
+fishLand | pesca | pesce preso (fanfara più lunga se raro)
+seaGo | mondo | la nave salpa
+mk2 | musica | comincia la guerra dei due fronti: brano guerra
+warSpawn | guerra | schierata un'unità
+warGen | guerra | arriva il generale nemico
+warTick | guerra | una pietra lanciata cade
+warShoot | guerra | frecce e palle di cannone suona=arco
+warHit | guerra | un accampamento distrutto
+warEnd | guerra | guerra vinta o persa
+warCmd | guerra | ordini: unità, corsia, carica, barricata, o rifornimenti insufficienti
+manAsk | voce | Manfredo sbraita al banco
+isoOrder0 | non suona | «ins» qui è una funzione geometrica
+## base/8_main2_avvio.js
+toMenu | musica | si torna al menu
+curHover | musica | l'avvio: tema del menu
+## combattimento/8zu_combattimento.js
+cbDo | combattimento | colpo della catena dato nell'istante giusto suona=colpo_perfetto
+cbStrike | combattimento | fendente, dardo del bastone, catena di fulmini, colpo a segno suona=fendente
+cbHeavy | combattimento | colpo caricato: scatto, salto, onda, giro suona=colpo_caricato
+cbLand | combattimento | il colpo caricato si abbatte suona=colpo_caricato
+cbRelease | combattimento | carica piena; il giro d'arma a segno o a vuoto suona=colpo_caricato
+## combattimento/8zv_domare.js
+domTry | bestie | lanciato il sigillo, o non si può
+domTick | bestie | il sigillo pulsa, la bestia è domata, si libera
+domPetTick | bestie | il compagno è stremato
+need | bestie | il compagno si evolve
+domBuy | moneta | comprati i sigilli, o manca l'oro
+## combattimento/8zzg_azione.js
+stTired | combattimento | senza fiato
+actFight | combattimento | la schivata in combattimento suona=capriola
+lockNext | interfaccia | agganciato o sganciato un bersaglio
+## combattimento/8zzu_boss.js
+b43Tick | boss | nuova fase, punto debole aperto, boss stordito
+## combattimento/8zzv_leve.js
+lvrUnseal | mondo | la grata si alza
+lvrPull | mondo | una leva scatta e torna
+lvrTick | rifiuto | la scala è chiusa da una grata
+## combattimento/8zzw_maledizioni.js
+malTog | interfaccia | maledizione scelta o tolta
+malGo | mistero | maledizioni accettate; niente pozioni con «Gola secca»
+## combattimento/8zzx_armi.js
+wpnSpecial | combattimento | mosse speciali: lancia, martello, falce, bastone suona=colpo_caricato
+## combattimento/8zzy_torre.js
+torTick | ricompensa | piano della Torre superato
+torEnd | interfaccia | il pannello della Torre
+## combattimento/8zzzn_animali.js
+res | bestie | l'animale ha trovato qualcosa
+aniShop | bestie | carezza a un animale in vendita
+aniBuy | ricompensa | un nuovo animale, o manca l'oro
+## combattimento/8zzzzb_elementi.js
+infDo | ricompensa | arma infusa di un elemento, o mancano essenze
+## combattimento/8zzzzc_chimere.js
+fuDo | ricompensa | due oggetti fusi, o manca l'oro
+## combattimento/8zzzzd_serraglio.js
+srWander | bestie | carezza nel Serraglio
+srUp | ricompensa | compagno potenziato, o manca qualcosa
+srEl | ricompensa | compagno infuso di un elemento, o manca qualcosa
+srSz | moneta | cambiata la taglia del compagno
+srForm | mistero | la chimera cambia forma
+srIn | bestie | compagno lasciato al Serraglio
+srOut | bestie | compagno ripreso
+srEgg | mistero | comprato un uovo misterioso
+srHatch | ricompensa | l'uovo si schiude
+## combattimento/8zzzzq_minaccia.js
+th86Check | boss | la minaccia cresce di grado
+af86Give | combattimento | affissi dei nemici: scudo infranto, guardia rotta, parata, schivata suona=parata
+th86Pre | combattimento | i nemici si mettono in guardia, caricano, preparano il colpo pesante suona=avviso_nemico
+th86Boss | boss | ultimo respiro, anello, croce
+af86Tick | combattimento | un nemico sta per esplodere
+## combattimento/8zzzzr_notti.js
+iv86Start | guerra | comincia l'invasione notturna
+iv86Wave | guerra | un'ondata di predoni
+iv86Win | ricompensa | invasione respinta
+## combattimento/8zzzzzr_reattivo.js
+(file) | combattimento | contrattacco a segno
+rxWind | combattimento | il nemico prepara il colpo; schivata perfetta; colpo a vuoto suona=avviso_nemico
+## combattimento/8zzzz_compagni.js
+pvRoll | ricompensa | un tratto nuovo del compagno
+## combattimento/8zzz_scavo.js
+digDo | raccolta | tre colpi di vanga, poi: grotta segreta, tesoro, monete, niente
+## controller/8tz_controller.js
+padMove | interfaccia | il focus si sposta col controller
+padPress | interfaccia | pulsante premuto col controller
+padCapture | interfaccia | tasto riassegnato
+## corona/8zzr_corona.js
+crPick | interfaccia | scelta una scheggia della Corona
+crGo | mistero | si entra in una scheggia: quattro note
+crOnUi | interfaccia | il puntatore sfiora una scheggia
+## corona/8zzzzf_zaffiro.js
+menuNote | rifiuto | un avviso nel menu della Corona
+## corona/8zzzzh_corona80.js
+go | mistero | riunite le sei schegge
+cuoreTick | boss | ondate del Cuore; appare l'Eco: brano boss
+cuoreWin | ricompensa | vinto il Cuore della Corona
+## corona/8zzzzu_cuore89.js
+cu9Err | rifiuto | enigma sbagliato
+F | ricompensa | enigma risolto; si accende il centro della piazza
+rub9Press | enigmi | pietre del rubino
+sme9Go | enigmi | il sentiero di smeraldo appare
+ame9Put | enigmi | lastra di ametista posata
+top9Tick | enigmi | il topazio riporta l'eroe a un altro punto
+zaf9Play | enigmi | lo zaffiro suona la sequenza da ripetere
+zaf9Press | enigmi | il giocatore ripete la sequenza
+cu9Tick | enigmi | il diamante mostra i ponti veri
+cu9Take | ricompensa | preso il Cuore
+go | ricompensa | il premio del Cuore
+## grafica/8zi_xrfp.js
+fpStrike | combattimento | in realtà virtuale: il fendente a vuoto suona=fendente
+## natale/8zzzzzzzz_natale.js
+xmRefresh | musica | a Natale i brani cambiano: xm_*
+rnd | mondo | i campanelli delle renne
+xmGift | ricompensa | il regalo del giorno
+xmTrack | motore | i sonagli sopra i brani di Natale
+## sistemi/8zzm_novita.js
+(file) | interfaccia | si chiede se uscire dal dungeon
+mpSet | musica | la radio: brano scelto o automatico
+mpSkip | musica | la radio: brano successivo
+alBuy | ricompensa | comprato un animale dall'allevatore, o non si può
+alTrain | ricompensa | compagno allenato o evoluto, o non si può
+## sistemi/8zzta_frasi.js
+set | interfaccia | cambia la frase del menu
+## sistemi/8zzzf_cavalli.js
+cavToggle | bestie | in sella, a terra
+cavBuy | ricompensa | comprato un cavallo, o manca l'oro
+cavRace | mondo | «3, 2, 1, via!»
+cavRaceTick | mondo | una porta della corsa, l'arrivo, il primato
+## sistemi/8zzzh_eventi.js
+evHud | ricompensa | abbattuto il drago dell'evento
+evBuy | moneta | mercante di passaggio: comprato, o manca l'oro
+## sistemi/8zzzi_scoperte.js
+dscCheck | ricompensa | una pagina del diario delle scoperte
+## sistemi/8zzzk_mestieri.js
+mstGainXP | ricompensa | sale il grado di un mestiere
+mstTry | rifiuto | ricetta provata senza risultato
+mstMake | mestieri | si cucina, si distilla, si forgia
+mstEat | mestieri | mangiato o bevuto qualcosa
+mstTemper | mestieri | arma temprata, o mancano materiali
+mstSmelt | mestieri | oggetto fuso
+mstBuy | moneta | comprati ingredienti
+## sistemi/8zzzl_casa.js
+lavPost | interfaccia | scritto sulla lavagna di casa
+## sistemi/8zzzm_foto.js
+zn | interfaccia | lo scatto della macchina fotografica
+## sistemi/8zzzo_carte.js
+crtStart | interfaccia | comincia una partita a carte
+crtPlay | interfaccia | una mano vinta, pari o persa
+crtEnd | ricompensa | partita a carte vinta o persa
+crtBuy | moneta | comprata una busta di carte
+## sistemi/8zzzp_incroci.js
+incStart | bestie | due compagni fanno un uovo, o non si può
+incHatch | ricompensa | nasce un incrocio
+## sistemi/8zzzv_sovrascrivi.js
+ovrAsk | interfaccia | si chiede se sovrascrivere il salvataggio
+ovrStep2 | interfaccia | seconda conferma
+## sistemi/8zzzy_eroe.js
+hxApply | interfaccia | aspetto dell'eroe confermato
+## sistemi/8zzzzn_dev3.js
+dv3World | musica | strumenti per sviluppatori: ascolta un brano
+## storia/8v_abominio.js
+elaraFree | mistero | Elara è libera
+occTick | voce | lamenti delle anime; lo scudo di Malakar
+## storia/8v_sfida.js
+eliteMk | boss | un campione è allo stremo
+## storia/8x_dev.js
+devTry | interfaccia | codice sviluppatore giusto o sbagliato
+devErr | rifiuto | codice sbagliato
+devSrvAuth | interfaccia | sviluppatore riconosciuto dal server
+devBackMenu | musica | tema del menu
+## storia/8y_film.js
+end | musica | finito un filmato torna il brano della zona
+filmDraw | musica | il brano di ogni scena dei filmati
+## storia/8y_film2.js
+fVworp | voce | la Cabina che appare e scompare
+playIntro | musica | finito il prologo torna il tema del menu
+filmMenu | musica | rivisto un filmato torna il tema del menu
+## storia/8zc_prova.js
+btEnd | ricompensa | la prova: vinta o persa
+## storia/8ze_ricordo.js
+vvBell | mondo | la campana di Vecchia Aldoria
+vvFog | mondo | rintocchi e urla nel ricordo di Vecchia Aldoria
+## storia/8zj_citta.js
+songStep | motore | la seconda voce dei brani della città
+## storia/8zzzq_scelte.js
+stBoss | boss | il boss si arrende
+dilPick | rifiuto | mancano oro o pozioni per una scelta; scelta fatta
+alGift | moneta | il dono di un boss risparmiato
+## storia/8zzzs_oltremare.js
+olShrine | mistero | i custodi si svegliano; il sigillo è preso
+olSail | mondo | si salpa per Thalassa
+olReward | ricompensa | la ricompensa di Thalassa
+olBuy | moneta | mercante di Thalassa
+## storia/8zzzu_thalassa2.js
+tavRead | lettura | letta una tavoletta
+perReward | ricompensa | presa la Perla; Scirocco difende il bottino
+perAltar | mistero | la Perla torna sull'altare
+## storia/8zzzx_thalassa3.js
+genGiungla50 | non suona | «nz» qui è il rumore che genera la giungla
+## storia/8zzzzs_atto2.js
+ins88Read | lettura | letta una Pietra della Memoria
+a2Reward | ricompensa | finito l'Atto II
+boss88Tick | boss | boss dell'Atto II: brano boss, fase nuova, campane, colpi speciali
+## storia/8zzzzzu_atto1.js
+a1Adv | ricompensa | avanza la storia dell'Atto I, si apre un dungeon
+a1Line | rifiuto | il dungeon è ancora chiuso
+a1CuTick | mistero | il ricordo di un cultista
+a1CuRead | lettura | letto il ricordo di un cultista
+## storia/8zzzzzv_tolomino.js
+tolRead | lettura | un diario di Tolomino
+## storia/8zzzzzw_ciambellano.js
+ciambDevour | voce | l'Abominio divora il Ciambellano
+newsShow | lettura | la gazzetta
+## storia/8zzzzzy_gazzetta.js
+newsRender | lettura | si sfoglia la gazzetta
+## storia/8zzzzzz_aldoria_fasi.js
+alLook | lettura | si guarda un luogo che è cambiato
+alStoria | lettura | Nonno Remo racconta
+alScava | mondo | si scava fra le macerie
+## storia/8zzzzzz_killerdragon.js
+kdRead | lettura | un indizio sul Killer Dragon
+kdInizia | mistero | comincia l'indagine
+## studio/8z_mondi.js
+mbOpen | studio | si apre il Parco giochi
+mbRevSend | studio | recensione mandata
+mbCopy | studio | mondo copiato
+msg | studio | mondo pubblicato
+mcamShot | studio | foto del mondo
+mrecStart | studio | comincia la registrazione
+## studio/8_main1_studio.js
+edUse | studio | usato un oggetto inventato
+edSound | studio | i nove suoni da mettere in una scena: gioia, mistero, allarme, tuono, campana, porta, moneta, magia, ruggito
+edDo | studio | azioni di un evento: teletrasporto, musica
+edQuestStart | studio | missione inventata: accettata
+edQuestAdvance | studio | missione inventata: passo avanti
+edQuestComplete | studio | missione inventata: completata
+edDeliver | studio | consegnato un oggetto
+edSell | studio | venduto un oggetto inventato
+edSellB | studio | venduto un oggetto dalla borsa
+edRefreshCond | studio | raccolte, cartelli, note, gemme, leve, porte e trappole di un mondo inventato
+edRespawn | studio | fulmine fra due nemici
+edBackToEditor | musica | dalla prova all'editor
+edEnd | studio | mondo finito
+edFail | studio | mondo perso
+edEnter | musica | si entra nell'editor
+edOpenMap | musica | aperta una mappa nell'editor
+edUI | musica | musica della mappa accesa o spenta
+edExit | musica | si esce dall'editor
+edMapWin | musica | scelta la musica di una mappa
+edBeep | studio | l'editor musicale: una nota
+edSongUp | musica | l'editor musicale: brano cambiato
+edSongPlay | musica | l'editor musicale: ascolta
+edSongStop | musica | l'editor musicale: ferma
+edRollDraw | studio | l'editor musicale: nota disegnata
+edCineDo | studio | scene inventate: voce, musica
+edCinePreview | studio | si apre l'anteprima di una scena
+## tomorrow/8zk_unici.js
+uqHit | combattimento | poteri degli oggetti unici: eco, schivata, seconda pelle, baluardo; pozioni vietate da un patto
+## tomorrow/8zl_aperto.js
+owTake | ricompensa | contratto accettato, o ce ne sono già tre
+owFail | guerra | contratto fallito
+owTurn | ricompensa | contratto pagato
+owNext | ricompensa | tappa del contratto raggiunta
+owWave | guerra | ondata di un assalto
+owEnter | guerra | la bacheca dei contratti; arrivano rinforzi
+owSellRep | moneta | venduto un oggetto unico
+owMenu | interfaccia | il menu di Tomorrow
+## tomorrow/8zp_vivo.js
+twShrine | ricompensa | acceso un santuario
+twCampTry | mondo | si monta il campo, o ci sono nemici
+twCampBuild | mondo | il campo è pronto
+go | mondo | si dorme al campo
+twCampCook | ricompensa | un buon pasto
+twCampDown | mondo | smontato il campo
+twGemBuy | moneta | comprata una gemma del ritorno
+twTeleport | mistero | si torna a casa con la gemma
+hum2 | guerra | comincia una battaglia: brano guerra
+spawn | guerra | il generale nemico; una nuova ondata
+twBatEnd | guerra | battaglia finita
+## tomorrow/8zw_regno.js
+twConqStart | guerra | piantato lo stendardo, o manca l'oro
+twConqDone | ricompensa | regione conquistata
+twGarTick | guerra | arrivano le guardie
+twSetFound | ricompensa | fondato un borgo, o manca l'oro
+setBuy | ricompensa | costruito un edificio, o manca l'oro
+facNew | ricompensa | fondata una fazione
+## tomorrow/8zx_guerre.js
+asCheck | guerra | una fazione marcia su una regione
+asStart | musica | comincia l'assalto: brano guerra
+asTick | guerra | un'ondata dell'assalto
+asWin | guerra | assalto respinto
+raidTick | guerra | saccheggio riuscito
+## tomorrow/8zy_tw_film.js
+twFilmAgain | musica | rivisto il filmato torna il tema del menu
+cimGive | ricompensa | un cimelio
+## tomorrow/8zzb_editborgo.js
+sedClick | interfaccia | si sposta, si gira, si toglie un edificio, o non ci sta
+## tomorrow/8zzc_gestione.js
+setFeed | interfaccia | portato cibo al borgo
+setBuy | ricompensa | costruito o migliorato un edificio
+## tomorrow/8zzd_editor2.js
+sedPayOK | rifiuto | mancano le risorse
+sedPaintAt | interfaccia | si posano strade, mura, porte, fontane, o non si può
+## tomorrow/8zze_esercito.js
+armyTrain | ricompensa | addestrati soldati, o manca qualcosa
+armyFoe | guerra | la guarnigione resiste
+## tomorrow/8zzf_miniere.js
+mineTick | raccolta | picconate del minatore
+add | raccolta | minerale, pepita o gemma
+mineRelic | ricompensa | trovato un reperto
+## tomorrow/8zzh_casa.js
+csDep | interfaccia | si apre il deposito
+csGold | moneta | oro messo o preso dal deposito
+csPut | interfaccia | oggetto messo nel deposito
+csTake | interfaccia | oggetto preso dal deposito
+csFound | ricompensa | presa una casa
+csClick | interfaccia | si arreda la casa
+csSet | musica | cambia la musica di casa
+csMuraClick | interfaccia | un pezzo di mura
+## tomorrow/8zzi_citta.js
+csFoundCost | ricompensa | fondata una città, o manca qualcosa
+csSetCap | interfaccia | scelta la capitale
+csBuyMat | moneta | comprati materiali
+## tomorrow/8zzj_legna.js
+chopHit | raccolta | colpi d'ascia; l'albero cade
+## tomorrow/8zzk_viaggio.js
+wsHTML | mondo | la pietra del viaggio
+twGemBuy | moneta | comprata una gemma del ritorno
+twTeleport | mistero | si torna a casa con la gemma
+## tomorrow/8zzn_fazione.js
+fzNo | rifiuto | manca il permesso della fazione
+fzAct | interfaccia | un ordine alla fazione
+## tomorrow/8zzq_ordine.js
+csRing | interfaccia | cambia la cinta di mura
+## tomorrow/8zzza_cittadini.js
+citTax | interfaccia | cambiano le tasse
+## tomorrow/8zzzb_meteo.js
+wxHere | tempo | il tuono
+## tomorrow/8zzzc_carovane.js
+carGo | guerra | parte una carovana, o manca l'oro
+carTick | guerra | la carovana è sotto attacco
+carFight | ricompensa | la carovana è salva
+## tomorrow/8zzzd_blocchi.js
+blkPut | interfaccia | posato o tolto un blocco (più acuto se la pila è alta)
+## tomorrow/8zzze_assedi.js
+fzgFire | guerra | il trabucco lancia
+fzgFix | guerra | riparata una breccia
+## tomorrow/8zzzr_bacheca.js
+bacSend | ricompensa | una missione della bacheca è compiuta
+bacPost | rifiuto | manca l'oro per il premio
+bacDone | rifiuto | mancano le risorse da consegnare
+## tomorrow/8zz_borghi.js
+lfTick | mondo | un abitante rientra e chiude la porta
+## voxeliaverse/8zzzzw_riva.js
+vvPorta | mistero | una porta del Voxeliaverse, chiusa o aperta
+## voxeliaverse/8zzzzx_realta.js
+dopo | lettura | avanza la storia di una realtà
+vvOggetto | raccolta | raccolto un oggetto di una realtà
+vvLeggi | lettura | si legge un luogo
+## voxeliaverse/8zzzzy_filmati.js
+vvC_ | musica | rivisto un filmato torna il tema del menu

@@ -1,0 +1,186 @@
+{
+  "_": "Le ricette dei suoni di combattimento. Ogni strato pesca da un pacchetto (`da`, `file`), da uno strumento di strumenti.json (`strumento`, `nota`, `forza`) o da una sintesi (`sintesi`: soffio o tono, `hz` in punti uguali nel tempo, `inviluppo` salita/tenuta/discesa in millisecondi). `semitoni` e `caso` spostano l'altezza, `ritardo` e `attesa` l'inizio, `picco` mette lì il momento più forte, `tieni` e `rilascio` accorciano. `volume` è il momento più forte in LUFS. Per il gioco: `altezza` (0,035 se manca) e `casoVolume` (0,8 dB) sono quanto può cambiare a ogni ascolto, `voci` (4) quante se ne sentono insieme. `originale` è il momento registrato dal gioco di prima (niente se allora era muto).",
+  "pacchetti": {
+    "kenney": { "nome": "50 RPG sound effects", "autore": "Kenney", "pagina": "https://opengameart.org/content/50-rpg-sound-effects", "indirizzo": "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip", "licenza": "CC0 1.0" },
+    "cento": { "nome": "100 CC0 SFX", "autore": "rubberduck", "pagina": "https://opengameart.org/content/100-cc0-sfx", "indirizzo": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip", "licenza": "CC0 1.0" },
+    "ottanta": { "nome": "80 CC0 RPG SFX", "autore": "rubberduck", "pagina": "https://opengameart.org/content/80-cc0-rpg-sfx", "indirizzo": "https://opengameart.org/sites/default/files/80-CC0-RPG-SFX_0.zip", "licenza": "CC0 1.0" },
+    "lame": { "nome": "20 Sword Sound Effects (Attacks and Clashes), attacchi", "autore": "StarNinjas", "pagina": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes", "indirizzo": "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip", "licenza": "CC0 1.0" },
+    "ferri": { "nome": "20 Sword Sound Effects (Attacks and Clashes), scontri", "autore": "StarNinjas", "pagina": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes", "indirizzo": "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip", "licenza": "CC0 1.0" },
+    "gdr": { "nome": "RPG Sound Pack", "autore": "artisticdude", "pagina": "https://opengameart.org/content/rpg-sound-pack", "indirizzo": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip", "licenza": "CC0 1.0" },
+    "soffi": { "nome": "Swishes Sound Pack", "autore": "artisticdude", "pagina": "https://opengameart.org/content/swishes-sound-pack", "indirizzo": "https://opengameart.org/sites/default/files/swishes.zip", "licenza": "CC0 1.0" },
+    "passi": { "nome": "Different steps on wood, stone, leaves, gravel and mud", "autore": "TinyWorlds", "pagina": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud", "indirizzo": "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip", "licenza": "CC0 1.0" }
+  },
+  "suoni": {
+    "fendente": {
+      "evento": "un colpo della catena che taglia l'aria", "varianti": 6, "volume": -25, "durata": 0.5, "originale": "fendente",
+      "strati": [
+        { "sintesi": "soffio", "hz": [500, 2600, 900], "q": 1.1, "inviluppo": [70, 15, 150], "caso": 2 },
+        { "da": "soffi", "file": ["swishes/swish-3.wav", "swishes/swish-9.wav", "swishes/swish-1.wav", "swishes/swish-4.wav", "swishes/swish-8.wav", "swishes/swish-5.wav"], "picco": 75, "db": 1, "caso": 1.5 },
+        { "da": "ottanta", "file": ["blade_01.ogg", "blade_02.ogg", "blade_03.ogg"], "picco": 85, "db": -15, "semitoni": -2, "caso": 2, "eq": [["alti", 7000, -4]] }
+      ]
+    },
+    "fendente_pesante": {
+      "evento": "il terzo colpo della catena e le armi grandi, a vuoto", "varianti": 4, "volume": -22, "durata": 0.8, "originale": "fendente_pesante",
+      "strati": [
+        { "sintesi": "soffio", "hz": [220, 1300, 380], "q": 0.9, "inviluppo": [130, 25, 260], "caso": 1.5 },
+        { "da": "soffi", "file": ["swishes/swish-7.wav", "swishes/swish-9.wav", "swishes/swish-6.wav", "swishes/swish-3.wav"], "picco": 140, "semitoni": -7, "db": 3 },
+        { "da": "lame", "file": ["sword - StarNinjas/sword.1.ogg", "sword - StarNinjas/sword.2.ogg", "sword - StarNinjas/sword.10.ogg", "sword - StarNinjas/sword.7.ogg"], "picco": 150, "semitoni": -5, "db": -15, "tieni": 260, "rilascio": 150, "eq": [["alti", 6000, -5]] }
+      ]
+    },
+    "colpo_carne": {
+      "evento": "un colpo che ferisce un corpo (goblin, lupi, banditi)", "varianti": 6, "volume": -19.5, "durata": 0.5, "originale": "colpo",
+      "strati": [
+        { "da": "cento", "file": ["hit_03.ogg", "hit_04.ogg", "slam_04.ogg"], "semitoni": 1, "caso": 1.5 },
+        { "da": "cento", "file": ["hit_01.ogg", "hit_02.ogg"], "db": -4, "caso": 2, "eq": [["alti", 5000, -4]] },
+        { "da": "kenney", "file": ["OGG/chop.ogg", "OGG/dropLeather.ogg"], "semitoni": -3, "db": -4, "caso": 1.5 },
+        { "da": "ottanta", "file": ["blade_03.ogg", "blade_01.ogg", "blade_02.ogg"], "db": -13, "semitoni": -3, "tieni": 110, "eq": [["alti", 6000, -4]] }
+      ]
+    },
+    "colpo_legno": {
+      "evento": "un colpo su legno: treant, casse, scudi", "varianti": 5, "volume": -22, "durata": 0.6, "originale": "colpo",
+      "strati": [
+        { "da": "ottanta", "file": ["wood_01.ogg", "wood_03.ogg", "wood_04.ogg", "wood_05.ogg", "wood_02.ogg"], "semitoni": -3, "caso": 1.5 },
+        { "da": "cento", "file": ["wooden_01.ogg", "wooden_02.ogg", "wooden_03.ogg"], "db": -1, "caso": 1.5 },
+        { "strumento": "tamburoFessura", "db": -7, "forza": 0.7, "semitoni": -4, "tieni": 130, "caso": 1.5 },
+        { "da": "kenney", "file": ["OGG/chop.ogg"], "semitoni": -4, "db": -5, "caso": 2 }
+      ]
+    },
+    "colpo_metallo": {
+      "evento": "un colpo su armature, golem e ferro", "varianti": 5, "volume": -20, "durata": 0.9, "originale": "colpo",
+      "strati": [
+        { "da": "ferri", "file": ["sword_clash.1.ogg", "sword_clash.4.ogg", "sword_clash.8.ogg", "sword_clash.10.ogg", "sword_clash.5.ogg"], "semitoni": -4, "tieni": 260, "rilascio": 220, "eq": [["alti", 6500, -5]] },
+        { "da": "cento", "file": ["metal_03.ogg", "metal_05.ogg", "metal_07.ogg", "metal_09.ogg"], "db": 0, "caso": 1.5 },
+        { "da": "cento", "file": ["hit_03.ogg", "slam_04.ogg"], "db": -3, "caso": 1.5 }
+      ]
+    },
+    "critico": {
+      "evento": "colpo critico, sopra il suono del colpo", "varianti": 4, "volume": -18.5, "durata": 1.0, "originale": "critico",
+      "strati": [
+        { "strumento": "grancassa", "forza": 0.75, "semitoni": 3, "tieni": 180, "rilascio": 150, "db": 2, "caso": 1 },
+        { "da": "cento", "file": ["slam_02.ogg", "slam_06.ogg", "slam_04.ogg", "hit_04.ogg"], "caso": 1.5 },
+        { "da": "ferri", "file": ["sword_clash.2.ogg", "sword_clash.7.ogg", "sword_clash.9.ogg", "sword_clash.3.ogg"], "semitoni": -1, "db": -6, "tieni": 180, "rilascio": 220 },
+        { "strumento": "incudine", "forza": 0.8, "semitoni": 5, "db": -9, "tieni": 200, "rilascio": 200, "caso": 1 }
+      ]
+    },
+    "colpo_caricato": {
+      "evento": "il colpo caricato che si abbatte a terra", "voci": 2, "varianti": 4, "volume": -16.5, "durata": 1.5, "originale": "colpo_caricato", "stanza": "stretta", "riverbero": -10,
+      "strati": [
+        { "sintesi": "soffio", "hz": [200, 1500], "q": 0.8, "inviluppo": [150, 10, 60], "db": -8 },
+        { "strumento": "grancassa", "forza": 0.95, "ritardo": 160, "semitoni": -2, "tieni": 450, "rilascio": 350, "db": 2 },
+        { "da": "cento", "file": ["slam_03.ogg", "slam_02.ogg", "slam_07.ogg", "slam_01.ogg"], "picco": 175, "semitoni": -4, "db": 1 },
+        { "da": "ottanta", "file": ["stones_02.ogg", "stones_01.ogg", "stones_03.ogg", "stones_04.ogg"], "ritardo": 190, "attesa": 15, "db": -7, "semitoni": -2 },
+        { "strumento": "tomBasso", "forza": 0.9, "ritardo": 165, "semitoni": -5, "db": -3, "tieni": 300, "rilascio": 250 }
+      ]
+    },
+    "affondo": {
+      "evento": "lo scatto in avanti con l'arma tesa", "varianti": 4, "volume": -21, "durata": 0.8, "originale": "affondo",
+      "strati": [
+        { "sintesi": "soffio", "hz": [700, 4200, 2200], "q": 1.6, "inviluppo": [45, 60, 190], "caso": 1.5 },
+        { "da": "gdr", "file": ["RPG Sound Pack/battle/sword-unsheathe.wav", "RPG Sound Pack/battle/sword-unsheathe3.wav", "RPG Sound Pack/battle/sword-unsheathe4.wav", "RPG Sound Pack/battle/sword-unsheathe5.wav"], "db": -8, "semitoni": -3, "eq": [["alti", 7000, -4]] },
+        { "da": "kenney", "file": ["OGG/cloth4.ogg", "OGG/cloth2.ogg"], "db": -5, "caso": 1.5 }
+      ]
+    },
+    "capriola": {
+      "evento": "la capriola: stoffa, cuoio e il corpo che tocca terra", "varianti": 5, "volume": -25, "durata": 0.8, "originale": "capriola",
+      "strati": [
+        { "da": "kenney", "file": ["OGG/cloth1.ogg", "OGG/cloth3.ogg", "OGG/cloth2.ogg", "OGG/cloth4.ogg"], "semitoni": -1, "caso": 1.5 },
+        { "sintesi": "soffio", "hz": [300, 900, 350], "q": 0.8, "inviluppo": [110, 30, 200], "db": -5, "caso": 2 },
+        { "da": "kenney", "file": ["OGG/footstep04.ogg", "OGG/footstep02.ogg", "OGG/footstep03.ogg", "OGG/footstep07.ogg", "OGG/footstep08.ogg"], "ritardo": 210, "attesa": 20, "semitoni": -3, "db": -3 },
+        { "da": "kenney", "file": ["OGG/handleSmallLeather.ogg", "OGG/handleSmallLeather2.ogg"], "ritardo": 90, "attesa": 30, "db": -9 }
+      ]
+    },
+    "avviso_nemico": {
+      "evento": "un nemico alza l'arma: fra mezzo secondo colpisce", "altezza": 0, "voci": 3, "varianti": 4, "volume": -20, "casoVolume": 0.3, "durata": 0.6, "originale": "avviso_nemico",
+      "strati": [
+        { "strumento": "tamburoFessuraAlto", "forza": 0.8, "tieni": 80, "rilascio": 70, "caso": 0.2, "casoDb": 0.3 },
+        { "strumento": "tamburoFessuraAlto", "forza": 0.95, "ritardo": 110, "semitoni": 5, "tieni": 110, "rilascio": 90, "db": 2, "caso": 0.2, "casoDb": 0.3 },
+        { "da": "gdr", "file": ["RPG Sound Pack/NPC/gutteral beast/mnstr1.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr15.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr3.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr7.wav"], "ritardo": 40, "db": -7, "semitoni": 2, "tieni": 260, "rilascio": 100 }
+      ]
+    },
+    "schivata_perfetta": {
+      "evento": "schivata perfetta: il tempo rallenta e si apre il contrattacco", "altezza": 0, "voci": 1, "varianti": 3, "volume": -18.5, "casoVolume": 0.3, "durata": 1.6, "originale": "schivata_perfetta", "stanza": "sala", "riverbero": -11,
+      "strati": [
+        { "sintesi": "soffio", "hz": [5200, 1400, 500], "q": 1.4, "inviluppo": [25, 30, 420], "db": -5, "caso": 0.5 },
+        { "strumento": "glockenspiel", "nota": 88, "forza": 0.9, "tieni": 300, "rilascio": 500, "caso": 0, "casoDb": 0.5 },
+        { "strumento": "glockenspiel", "nota": 95, "forza": 0.9, "ritardo": 75, "tieni": 500, "rilascio": 700, "db": 1, "caso": 0, "casoDb": 0.5 },
+        { "strumento": "alberoCampanelle", "forza": 0.7, "ritardo": 60, "db": -12, "tieni": 700, "rilascio": 500 }
+      ]
+    },
+    "colpo_perfetto": {
+      "evento": "colpo della catena dato nell'istante giusto", "altezza": 0, "voci": 1, "varianti": 4, "volume": -19, "casoVolume": 0.3, "durata": 0.9, "originale": "colpo_perfetto",
+      "strati": [
+        { "strumento": "incudine", "forza": 0.9, "semitoni": 9, "tieni": 60, "rilascio": 260, "caso": 0.2, "casoDb": 0.4 },
+        { "strumento": "cimbalini", "db": -5, "tieni": 260, "rilascio": 350, "caso": 0.2, "casoDb": 0.4 },
+        { "da": "cento", "file": ["hit_01.ogg", "hit_02.ogg"], "db": -4, "semitoni": 2 }
+      ]
+    },
+    "parata": {
+      "evento": "un colpo fermato da un'arma o da uno scudo", "varianti": 5, "volume": -20, "durata": 0.9, "originale": "parata",
+      "strati": [
+        { "da": "ferri", "file": ["sword_clash.6.ogg", "sword_clash.3.ogg", "sword_clash.9.ogg", "sword_clash.2.ogg", "sword_clash.7.ogg"], "tieni": 330, "rilascio": 300, "eq": [["alti", 8000, -4]] },
+        { "da": "cento", "file": ["metal_01.ogg", "metal_06.ogg", "metal_04.ogg"], "db": -5, "semitoni": 3 },
+        { "da": "cento", "file": ["wooden_03.ogg", "wooden_02.ogg"], "db": -6, "semitoni": -2 }
+      ]
+    },
+    "eroe_colpito": {
+      "evento": "l'eroe perde vita", "voci": 2, "varianti": 5, "volume": -18.5, "durata": 0.6, "originale": "eroe_colpito",
+      "strati": [
+        { "da": "cento", "file": ["slam_04.ogg", "hit_04.ogg", "slam_06.ogg", "slam_02.ogg", "hit_03.ogg"], "semitoni": -3 },
+        { "da": "gdr", "file": ["RPG Sound Pack/inventory/chainmail1.wav", "RPG Sound Pack/inventory/chainmail2.wav", "RPG Sound Pack/inventory/armor-light.wav"], "db": -7, "tieni": 260, "rilascio": 120 },
+        { "da": "kenney", "file": ["OGG/dropLeather.ogg", "OGG/cloth4.ogg"], "db": -3, "semitoni": -2 },
+        { "strumento": "tamburo", "forza": 0.7, "semitoni": -5, "db": -2, "tieni": 120, "rilascio": 150 }
+      ]
+    },
+    "pozione": {
+      "evento": "l'eroe beve una pozione e guarisce", "voci": 1, "varianti": 3, "volume": -21, "durata": 1.7, "originale": "pozione", "stanza": "stretta", "riverbero": -13,
+      "strati": [
+        { "da": "cento", "file": ["plop_01.ogg", "plop_02.ogg"], "semitoni": 2, "db": 0 },
+        { "da": "gdr", "file": ["RPG Sound Pack/inventory/bubble.wav", "RPG Sound Pack/inventory/bubble2.wav", "RPG Sound Pack/inventory/bubble3.wav"], "ritardo": 150, "db": 0 },
+        { "da": "gdr", "file": ["RPG Sound Pack/inventory/bubble2.wav", "RPG Sound Pack/inventory/bubble3.wav", "RPG Sound Pack/inventory/bubble.wav"], "ritardo": 380, "semitoni": 2, "db": -2 },
+        { "strumento": "arpa", "nota": 72, "forza": 0.7, "ritardo": 560, "db": -5, "caso": 0 },
+        { "strumento": "arpa", "nota": 76, "forza": 0.7, "ritardo": 640, "db": -5, "caso": 0 },
+        { "strumento": "arpa", "nota": 79, "forza": 0.75, "ritardo": 720, "db": -5, "caso": 0 }
+      ]
+    },
+    "passo_pietra": {
+      "evento": "un passo su pietra e selciato", "altezza": 0.06, "varianti": 8, "volume": -33, "casoVolume": 1.2, "durata": 0.35, "originale": null,
+      "strati": [
+        { "da": "kenney", "file": ["OGG/footstep00.ogg", "OGG/footstep01.ogg", "OGG/footstep02.ogg", "OGG/footstep03.ogg", "OGG/footstep04.ogg", "OGG/footstep05.ogg", "OGG/footstep06.ogg", "OGG/footstep07.ogg"], "caso": 1.2 },
+        { "da": "passi", "file": ["stone01.ogg"], "db": -5, "caso": 3 },
+        { "da": "gdr", "file": ["RPG Sound Pack/inventory/armor-light.wav"], "db": -17, "caso": 3, "tieni": 120 }
+      ]
+    },
+    "passo_erba": {
+      "evento": "un passo su erba e foglie", "altezza": 0.06, "varianti": 8, "volume": -33, "casoVolume": 1.2, "durata": 0.5, "originale": null,
+      "strati": [
+        { "da": "passi", "file": ["leaves01.ogg", "leaves02.ogg"], "caso": 3, "eq": [["alti", 6000, -5]] },
+        { "da": "kenney", "file": ["OGG/footstep08.ogg", "OGG/footstep09.ogg", "OGG/footstep05.ogg", "OGG/footstep00.ogg", "OGG/footstep06.ogg"], "db": -5, "semitoni": -4, "caso": 1.5, "eq": [["alti", 2500, -8]] }
+      ]
+    },
+    "morte_nemico": {
+      "evento": "un nemico cade", "varianti": 5, "volume": -19.5, "durata": 1.3, "originale": "morte_nemico",
+      "strati": [
+        { "da": "gdr", "file": ["RPG Sound Pack/NPC/gutteral beast/mnstr4.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr9.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr6.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr11.wav", "RPG Sound Pack/NPC/gutteral beast/mnstr10.wav"], "semitoni": 2, "caso": 1.5 },
+        { "da": "kenney", "file": ["OGG/dropLeather.ogg", "OGG/cloth1.ogg", "OGG/cloth3.ogg"], "ritardo": 420, "attesa": 40, "semitoni": -4, "db": -3 },
+        { "da": "cento", "file": ["slam_04.ogg", "hit_04.ogg"], "ritardo": 450, "attesa": 40, "semitoni": -5, "db": -5 }
+      ]
+    },
+    "arco": {
+      "evento": "una freccia che parte", "varianti": 5, "volume": -22, "durata": 0.7, "originale": "arco",
+      "strati": [
+        { "strumento": "contrabbassoPizz", "nota": 45, "forza": 0.9, "tieni": 40, "rilascio": 90, "db": 1, "caso": 1.5 },
+        { "da": "ottanta", "file": ["wood_02.ogg", "wood_05.ogg"], "db": -4, "caso": 2 },
+        { "sintesi": "soffio", "hz": [3200, 1700, 900], "q": 2.2, "inviluppo": [18, 20, 260], "ritardo": 25, "db": -4, "caso": 1.5 }
+      ]
+    },
+    "magia": {
+      "evento": "un proiettile magico che parte", "varianti": 5, "volume": -20.5, "durata": 1.1, "originale": "magia", "stanza": "stretta", "riverbero": -11,
+      "strati": [
+        { "da": "ottanta", "file": ["spell_01.ogg", "spell_02.ogg"], "caso": 1.5, "db": -2 },
+        { "sintesi": "tono", "hz": [330, 880, 700], "armoniche": [1, 0.35, 0.2, 0.1], "tremito": 0.012, "inviluppo": [30, 60, 420], "db": -3, "caso": 1.5 },
+        { "sintesi": "soffio", "hz": [900, 3400, 1200], "q": 1.6, "inviluppo": [60, 30, 320], "db": -4, "caso": 1.5 },
+        { "strumento": "glockenspiel", "nota": 84, "forza": 0.5, "db": -13, "tieni": 150, "rilascio": 400, "caso": 1 }
+      ]
+    }
+  }
+}

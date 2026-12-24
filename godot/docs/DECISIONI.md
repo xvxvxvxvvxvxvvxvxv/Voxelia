@@ -177,3 +177,19 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - **La scia di un colpo nasce dalla lama vera** (`weapon_line`): un pugnale lascia un segno corto, una lancia lungo.
 - **Le armi dei capi si riconoscono dal nome** (`GearItem.shape`), nello zaino e in mano.
 - *Provvisorio*: in ginocchio l'arma passa dietro la schiena; nella capriola alabarda, falcione e katana sfiorano il pavimento.
+
+### Musica e suoni (campione)
+- Campioni solo CC0 (VSCO 2 CE, VCSL e otto raccolte di OpenGameArt): uso commerciale senza obblighi; gli autori sono citati lo stesso in audio/LICENZE.md.
+- I campioni grezzi (circa 740 MB) restano in godot/uscite/campioni, fuori dal repository; nel repository vanno elenco, impronte sha256, spartiti e OGG finiti (14 MB).
+- OGG scritti con wasm-media-encoders 0.7.0 (MIT): su questo PC ffmpeg non c'è, e così basta npm ci.
+- Brani calcolati su un anello: la coda del riverbero della fine è già sommata all'inizio, quindi il giro si chiude senza vuoto.
+- Un solo limitatore per tutti gli strati di un brano, calcolato sullo stato più forte: nessuna combinazione supera il limite e gli strati restano uguali in ogni stato.
+- I cambi di strato aspettano l'inizio della battuta e durano una battuta: la musica non si taglia mai.
+- Volumi voluti: -16 LUFS per menu, Aldoria di giorno e Grugnak in fase 2; un decibel sotto per notte e fase 1, mezzo sopra per la fase 3, così l'intensità cresce.
+- avviso_nemico, schivata_perfetta e colpo_perfetto tengono l'altezza ferma e stanno in zone lontane dello spettro (circa 300, 2400 e 4900 Hz), perché si possano distinguere a occhi chiusi.
+- Il colpo cambia col materiale del nemico (carne, legno e ossa, metallo): nell'originale era uguale su tutti.
+- Nel confronto i volumi sono pareggiati: l'originale registrato è oltre 21 dB più piano e vincerebbe sempre il più forte.
+- La musica originale non ha strati: con «Musica: originale» resta uguale fra giorno e notte e fra le fasi.
+- Chi spara con armi da fuoco resta muto finché non c'è il suo suono: una freccia al posto di uno sparo sarebbe sbagliata.
+- Accanto alle note del canto trovate c'è il controllo con le note sbagliate di un semitono, perché si veda quanto vale quella misura.
+- *Provvisorio*: tre brani e venti suoni da far giudicare all'autore; il resto si rifà dopo il suo giudizio.

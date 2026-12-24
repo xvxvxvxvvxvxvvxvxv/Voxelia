@@ -35,6 +35,11 @@ func look() -> Theme:
 	return WorkshopTheme.make()
 
 
+## Lo stesso tema per le schermate che non hanno né eroe né plastico.
+static func craft_theme() -> Theme:
+	return WorkshopTheme.make()
+
+
 # ---------------------------------------------------------------- HUD
 func _build_hud() -> void:
 	_studio = ItemStudio.new(256, _studio_light)

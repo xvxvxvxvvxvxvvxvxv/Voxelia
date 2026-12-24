@@ -269,3 +269,249 @@ msgstr "+{0} esperienza"
 
 msgid "play.gold"
 msgstr "+{0} oro"
+
+msgid "audio.title"
+msgstr "Prima e adesso"
+
+msgid "audio.subtitle"
+msgstr "La stessa musica, gli stessi colpi: l'originale contro il rifatto. Il volume è pareggiato."
+
+msgid "audio.tracks"
+msgstr "Brani"
+
+msgid "audio.sounds"
+msgstr "Suoni"
+
+msgid "audio.side.original"
+msgstr "Originale"
+
+msgid "audio.side.new"
+msgstr "Rifatto"
+
+msgid "audio.silent_before"
+msgstr "Nell'originale questo momento era muto."
+
+msgid "audio.layers"
+msgstr "Strati"
+
+msgid "audio.variant"
+msgstr "Variante {0} di {1}"
+
+msgid "audio.time"
+msgstr "{0} di {1}"
+
+msgid "audio.stopped"
+msgstr "Fermo"
+
+msgid "audio.play"
+msgstr "Ascolta"
+
+msgid "audio.stop"
+msgstr "Ferma"
+
+msgid "audio.your_verdict"
+msgstr "Il rifatto, per te, è"
+
+msgid "audio.verdict.better"
+msgstr "Meglio"
+
+msgid "audio.verdict.worse"
+msgstr "Peggio"
+
+msgid "audio.verdict.redo"
+msgstr "Da rifare"
+
+msgid "audio.judged"
+msgstr "Giudicati {0} di {1}"
+
+msgid "audio.copy"
+msgstr "Copia i giudizi"
+
+msgid "audio.copied"
+msgstr "Copiati negli appunti"
+
+msgid "audio.not_saved"
+msgstr "Non riesco a salvare i giudizi"
+
+msgid "audio.setting.music"
+msgstr "Musica: {0}"
+
+msgid "audio.setting.new"
+msgstr "nuova"
+
+msgid "audio.setting.original"
+msgstr "originale"
+
+msgid "audio.setting.volume.master"
+msgstr "Volume generale"
+
+msgid "audio.setting.volume.music"
+msgstr "Musica"
+
+msgid "audio.setting.volume.effects"
+msgstr "Effetti"
+
+msgid "audio.setting.volume.ambience"
+msgstr "Ambiente"
+
+msgid "audio.setting.volume.voices"
+msgstr "Voci"
+
+msgid "audio.setting.volume.interface"
+msgstr "Interfaccia"
+
+msgid "audio.track.menu"
+msgstr "Tema del menu"
+
+msgid "audio.track.aldoria"
+msgstr "Le vie di Aldoria"
+
+msgid "audio.track.grugnak"
+msgstr "Grugnak"
+
+msgid "audio.about.menu"
+msgstr "La prima cosa che si sente: la schermata del titolo."
+
+msgid "audio.about.aldoria"
+msgstr "La piazza e le strade, di giorno e di notte."
+
+msgid "audio.about.grugnak"
+msgstr "Lo scontro col Re Goblin: ogni fase aggiunge strumenti."
+
+msgid "audio.state.normale"
+msgstr "Intero"
+
+msgid "audio.state.esplorazione"
+msgstr "Esplorazione"
+
+msgid "audio.state.notte"
+msgstr "Notte"
+
+msgid "audio.state.fase1"
+msgstr "Fase 1"
+
+msgid "audio.state.fase2"
+msgstr "Fase 2"
+
+msgid "audio.state.fase3"
+msgstr "Fase 3"
+
+msgid "audio.sound.fendente"
+msgstr "Fendente"
+
+msgid "audio.sound.fendente_pesante"
+msgstr "Fendente pesante"
+
+msgid "audio.sound.colpo_carne"
+msgstr "Colpo su un corpo"
+
+msgid "audio.sound.colpo_legno"
+msgstr "Colpo su legno"
+
+msgid "audio.sound.colpo_metallo"
+msgstr "Colpo su metallo"
+
+msgid "audio.sound.critico"
+msgstr "Critico"
+
+msgid "audio.sound.colpo_caricato"
+msgstr "Colpo caricato"
+
+msgid "audio.sound.affondo"
+msgstr "Affondo"
+
+msgid "audio.sound.capriola"
+msgstr "Capriola"
+
+msgid "audio.sound.avviso_nemico"
+msgstr "Avviso del nemico"
+
+msgid "audio.sound.schivata_perfetta"
+msgstr "Schivata perfetta"
+
+msgid "audio.sound.colpo_perfetto"
+msgstr "Colpo perfetto"
+
+msgid "audio.sound.parata"
+msgstr "Parata"
+
+msgid "audio.sound.eroe_colpito"
+msgstr "Eroe colpito"
+
+msgid "audio.sound.pozione"
+msgstr "Pozione"
+
+msgid "audio.sound.passo_pietra"
+msgstr "Passo su pietra"
+
+msgid "audio.sound.passo_erba"
+msgstr "Passo su erba"
+
+msgid "audio.sound.morte_nemico"
+msgstr "Nemico che cade"
+
+msgid "audio.sound.arco"
+msgstr "Freccia"
+
+msgid "audio.sound.magia"
+msgstr "Magia"
+
+msgid "audio.about.fendente"
+msgstr "Un colpo della catena che taglia l'aria."
+
+msgid "audio.about.fendente_pesante"
+msgstr "Il terzo colpo della catena e le armi grandi."
+
+msgid "audio.about.colpo_carne"
+msgstr "Un colpo che ferisce goblin, lupi, banditi."
+
+msgid "audio.about.colpo_legno"
+msgstr "Un colpo su radici, ossa, casse e scudi."
+
+msgid "audio.about.colpo_metallo"
+msgstr "Un colpo su armature, golem e ferro."
+
+msgid "audio.about.critico"
+msgstr "Si aggiunge al suono del colpo."
+
+msgid "audio.about.colpo_caricato"
+msgstr "Il colpo caricato che si abbatte a terra."
+
+msgid "audio.about.affondo"
+msgstr "Lo scatto in avanti con l'arma tesa."
+
+msgid "audio.about.capriola"
+msgstr "Stoffa, cuoio e il corpo che tocca terra."
+
+msgid "audio.about.avviso_nemico"
+msgstr "Un nemico alza l'arma: fra mezzo secondo colpisce."
+
+msgid "audio.about.schivata_perfetta"
+msgstr "Il tempo rallenta e si apre il contrattacco."
+
+msgid "audio.about.colpo_perfetto"
+msgstr "Il colpo della catena dato nell'istante giusto."
+
+msgid "audio.about.parata"
+msgstr "Un colpo fermato da un'arma o da uno scudo."
+
+msgid "audio.about.eroe_colpito"
+msgstr "L'eroe perde vita."
+
+msgid "audio.about.pozione"
+msgstr "L'eroe beve e guarisce."
+
+msgid "audio.about.passo_pietra"
+msgstr "Un passo su pietra e selciato."
+
+msgid "audio.about.passo_erba"
+msgstr "Un passo su erba e foglie."
+
+msgid "audio.about.morte_nemico"
+msgstr "Un nemico cade."
+
+msgid "audio.about.arco"
+msgstr "Una freccia che parte."
+
+msgid "audio.about.magia"
+msgstr "Un proiettile magico che parte."

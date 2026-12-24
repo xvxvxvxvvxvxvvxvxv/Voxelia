@@ -33,6 +33,8 @@ static func _shots() -> Dictionary[String, PhotoShot]:
 		"impostazioni": PhotoShot.new(MENU, {&"first_page": SettingsPage}),
 		"comandi": PhotoShot.new(MENU, {&"first_page": ControlsPage}),
 		"zaino": PhotoShot.new(GALLERY, {&"place": ArtStage.TOWN, &"bag_open": true}),
+		"confronto": PhotoShot.new("res://scenes/audio/confronto.tscn"),
+		"confronto_boss": PhotoShot.new("res://scenes/audio/confronto.tscn", {&"opening": &"grugnak"}),
 	}
 	# Ogni interno si fotografa con il suo id: «--foto=in_castle,in_smith».
 	for zone_id: String in InteriorBuilder.ids():

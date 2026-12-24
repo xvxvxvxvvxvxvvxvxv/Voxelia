@@ -1,0 +1,624 @@
+{
+	"brani": {
+		"aldoria": {
+			"titolo": "Le vie di Aldoria",
+			"bpm": 116,
+			"campioni": 4383717,
+			"strati": {
+				"comune": "audio/musica/aldoria_comune.ogg",
+				"giorno": "audio/musica/aldoria_giorno.ogg",
+				"notte": "audio/musica/aldoria_notte.ogg"
+			},
+			"battute": [0, 2.069, 4.1379, 6.2069, 8.2759, 10.3448, 12.4138, 14.4828, 16.5517, 18.6207, 20.6897, 22.7586, 24.8276, 26.8966, 28.9655, 31.0345, 33.1034, 35.1724, 37.2414, 39.3103, 41.3793, 43.4483, 45.5172, 47.5862, 49.6552, 51.7241, 53.7931, 55.8621, 57.931, 60, 62.069, 64.1379, 66.2069, 68.2759, 70.3448, 72.4138, 74.4828, 76.5517, 78.6207, 80.6897, 82.7586, 84.8276, 86.8966, 88.9655, 91.0345, 93.1034, 95.1724, 97.2711],
+			"stati": {
+				"esplorazione": {
+					"strati": ["comune", "giorno"],
+					"db": 0,
+					"misure": {
+						"lufs": -16.02,
+						"picco": -1.48,
+						"escursione": 8.9,
+						"giunzione": 0.03,
+						"tagliati": 0,
+						"canto": [276, 276],
+						"controllo": 138
+					}
+				},
+				"notte": {
+					"strati": ["comune", "notte"],
+					"db": -0.92,
+					"misure": {
+						"lufs": -16.99,
+						"picco": -3.52,
+						"escursione": 5.4,
+						"giunzione": 0.49,
+						"tagliati": 0,
+						"canto": [276, 276],
+						"controllo": 138
+					}
+				}
+			},
+			"originale": "audio/originale/musica/aldoria.ogg",
+			"limitatore": -2.08,
+			"sha256": {
+				"comune": "7d2aa1b077dcc696ec5b3b04dd12a68e3d56c553a1ee91b38e1fccf04beb5a0b",
+				"giorno": "eff09e5d116613086e6e4f7086c81e2e86e4b580c58db54a67834ee73b1995bd",
+				"notte": "2be4c74909cd9e20521bff330a1ec40c24fe4145d6d9ebbdb60179dd52c2e4ca"
+			},
+			"byte": 5683870
+		},
+		"grugnak": {
+			"titolo": "Grugnak, il re della Tana",
+			"bpm": 152,
+			"campioni": 3063789,
+			"strati": {
+				"fase1": "audio/musica/grugnak_fase1.ogg",
+				"fase2": "audio/musica/grugnak_fase2.ogg",
+				"fase3": "audio/musica/grugnak_fase3.ogg"
+			},
+			"battute": [0, 1.5789, 3.1579, 4.7368, 6.3158, 7.8947, 9.4737, 11.0526, 12.6316, 14.2105, 15.7895, 17.3684, 18.9474, 20.5263, 22.1053, 23.6842, 25.2632, 26.8421, 28.4211, 30, 31.5789, 33.1579, 34.7368, 36.3158, 37.8947, 39.4737, 41.0526, 42.6316, 44.2105, 45.7895, 47.3684, 48.9474, 50.5263, 52.1053, 53.6842, 55.2632, 56.8421, 58.4211, 60, 61.5789, 63.1579, 64.7368, 66.3158, 67.8947],
+			"stati": {
+				"fase1": {
+					"strati": ["fase1"],
+					"db": 0,
+					"misure": {
+						"lufs": -17,
+						"picco": -3.04,
+						"escursione": 5.6,
+						"giunzione": 0.43,
+						"tagliati": 0,
+						"canto": [156, 156],
+						"controllo": 111
+					}
+				},
+				"fase2": {
+					"strati": ["fase1", "fase2"],
+					"db": -0.4,
+					"misure": {
+						"lufs": -16.01,
+						"picco": -2.39,
+						"escursione": 5.8,
+						"giunzione": 0.45,
+						"tagliati": 0,
+						"canto": [156, 156],
+						"controllo": 93
+					}
+				},
+				"fase3": {
+					"strati": ["fase1", "fase2", "fase3"],
+					"db": -0.78,
+					"misure": {
+						"lufs": -15.52,
+						"picco": -2.09,
+						"escursione": 5.4,
+						"giunzione": 0.19,
+						"tagliati": 0,
+						"canto": [156, 156],
+						"controllo": 103
+					}
+				}
+			},
+			"originale": "audio/originale/musica/grugnak.ogg",
+			"limitatore": 0,
+			"sha256": {
+				"fase1": "c6d34624666ef42dd58d0b0ba6288fc29806e2ccacd0a1847d65d3e4c560f000",
+				"fase2": "fe59a9caf76dd96fa6b27130882e915d121b725192b51145cda1c4dfbf6a215e",
+				"fase3": "9d26272a00cd15ca5d99204813b6550a1a2593bda57c4cc60958559aae85733f"
+			},
+			"byte": 4042002
+		},
+		"menu": {
+			"titolo": "Voxelia, tema del menu",
+			"bpm": 92,
+			"campioni": 4183954,
+			"strati": {
+				"brano": "audio/musica/menu_brano.ogg"
+			},
+			"battute": [0, 2.6087, 5.2174, 7.8261, 10.4348, 13.0435, 15.6522, 18.2856, 20.9224, 23.5311, 26.1398, 28.7485, 31.3572, 33.9659, 36.5746, 39.1833, 41.792, 44.4007, 47.0094, 49.6181, 52.2516, 54.8884, 57.4971, 60.1432, 62.7943, 65.403, 68.0117, 70.6204, 73.2291, 75.8378, 78.4465, 81.0926, 83.7691, 86.4438, 89.1595, 91.9757],
+			"stati": {
+				"normale": {
+					"strati": ["brano"],
+					"db": 0,
+					"misure": {
+						"lufs": -16.02,
+						"picco": -1.58,
+						"escursione": 11.4,
+						"giunzione": 0.05,
+						"tagliati": 0,
+						"canto": [118, 118],
+						"controllo": 48
+					}
+				}
+			},
+			"originale": "audio/originale/musica/menu.ogg",
+			"limitatore": -1.18,
+			"sha256": {
+				"brano": "f4c3c6879485cc56a26ca8cf9981f6b93820a5e51fc54d75c38fbd9dd9996ce8"
+			},
+			"byte": 1776278
+		}
+	},
+	"suoni": {
+		"fendente": {
+			"evento": "un colpo della catena che taglia l'aria",
+			"file": ["audio/suoni/fendente_1.ogg", "audio/suoni/fendente_2.ogg", "audio/suoni/fendente_3.ogg", "audio/suoni/fendente_4.ogg", "audio/suoni/fendente_5.ogg", "audio/suoni/fendente_6.ogg"],
+			"originale": "audio/originale/suoni/fendente.ogg",
+			"limitatore": 0,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["1250595a2b544e2289e82d1cfaad4ca30dec26faadff1796cb7689a6967aeb23", "bbc56ac386066960847a6a5e4d8df5d8f98c14450cd4f5865917004d845e6d6a", "a10a8f0e27f20b8d74e9d351e4303c82bae6bfb4b057eee689cb4868031e3b68", "77f7d0a798501cebb9359ffa1ad17559ea60d6c5a1848afc007a6d640af363ba", "22f02576a8c115629737114921fb53790273ba6f7de347de844f81ed8046fb6b", "8402d1699eefab6f81c9fa9a24b42465476a349271e6d9962e7d665a8dbc8f48"],
+			"byte": 39499,
+			"misure": {
+				"lufs": [-25.3, -24.6],
+				"picco": -3.69,
+				"secondi": [0.24, 0.29],
+				"attacco": [59, 79],
+				"centro": [1044, 1399],
+				"tagliati": 0
+			}
+		},
+		"fendente_pesante": {
+			"evento": "il terzo colpo della catena e le armi grandi, a vuoto",
+			"file": ["audio/suoni/fendente_pesante_1.ogg", "audio/suoni/fendente_pesante_2.ogg", "audio/suoni/fendente_pesante_3.ogg", "audio/suoni/fendente_pesante_4.ogg"],
+			"originale": "audio/originale/suoni/fendente_pesante.ogg",
+			"limitatore": 0,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["b75fe3e48a1754e35d814a0127973e6ad3121284ab676c4a9d319ea28ebdb700", "0d8b2171566917885fa27f465ba82efb4fa78ba506b3320caf99f8138d42e07b", "6a0ea382e3d6f0f0d2ffcc6de1da5a243eb91c79bf4c74f7c4a7af0e5f1ea591", "95662f810c847af9c3f1b3da130ec0f77343cd295a27d2807f4cb05da79d9a30"],
+			"byte": 31256,
+			"misure": {
+				"lufs": [-22.6, -21.5],
+				"picco": -3.68,
+				"secondi": [0.37, 0.4],
+				"attacco": [137, 147],
+				"centro": [488, 578],
+				"tagliati": 0
+			}
+		},
+		"colpo_carne": {
+			"evento": "un colpo che ferisce un corpo (goblin, lupi, banditi)",
+			"file": ["audio/suoni/colpo_carne_1.ogg", "audio/suoni/colpo_carne_2.ogg", "audio/suoni/colpo_carne_3.ogg", "audio/suoni/colpo_carne_4.ogg", "audio/suoni/colpo_carne_5.ogg", "audio/suoni/colpo_carne_6.ogg"],
+			"originale": "audio/originale/suoni/colpo.ogg",
+			"limitatore": -3.55,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["b604d670f5f531c19acde2145ea16ce7f0033f2ddfa64a4f42af764df2ac5fd4", "4e3f679186925ab54e6eac768b04b31e8e16594118e97ed1a6a61d4f45efe4dc", "1d238e28b3efd11e39e815bb402b71a2daa469259bec357a440f0813c5c3b658", "ce3793d1ecd0d6d20a4e92b9b55641d128eee5e3a13defcbd7081e7d1414f5fe", "b3b3deb3b47552d5996373578283fe92ddd235d08db1f202af2e32df42307809", "79769e79376e8f726cc46bf0a9fb362fda547057f138b7544b5de04ed817926b"],
+			"byte": 43052,
+			"misure": {
+				"lufs": [-20.4, -19.2],
+				"picco": -1.18,
+				"secondi": [0.26, 0.37],
+				"attacco": [5, 31],
+				"centro": [219, 1021],
+				"tagliati": 0
+			}
+		},
+		"colpo_legno": {
+			"evento": "un colpo su legno: treant, casse, scudi",
+			"file": ["audio/suoni/colpo_legno_1.ogg", "audio/suoni/colpo_legno_2.ogg", "audio/suoni/colpo_legno_3.ogg", "audio/suoni/colpo_legno_4.ogg", "audio/suoni/colpo_legno_5.ogg"],
+			"originale": "audio/originale/suoni/colpo.ogg",
+			"limitatore": -4.08,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["a774a38f2bd4d375138ab7f2766ad9083b260025d6a70cec150e65d4c5c5755e", "7909da59c00160f8ede25d56711694ffef67d1833c54534f910f8275d552c99b", "096c84040b317b3f763f07cfc72655f39a48dfe307e9ea220eec3224b7ae922c", "76bb6dabc23d8289d017345135cb3d3754c5a39084b76df75e758a636819ae59", "f5d2d7cb4f44b572a213f850e337385b353a123a4c2e97f268482cd0512d95be"],
+			"byte": 36013,
+			"misure": {
+				"lufs": [-22.7, -22.1],
+				"picco": -1.76,
+				"secondi": [0.33, 0.41],
+				"attacco": [6, 20],
+				"centro": [552, 3351],
+				"tagliati": 0
+			}
+		},
+		"colpo_metallo": {
+			"evento": "un colpo su armature, golem e ferro",
+			"file": ["audio/suoni/colpo_metallo_1.ogg", "audio/suoni/colpo_metallo_2.ogg", "audio/suoni/colpo_metallo_3.ogg", "audio/suoni/colpo_metallo_4.ogg", "audio/suoni/colpo_metallo_5.ogg"],
+			"originale": "audio/originale/suoni/colpo.ogg",
+			"limitatore": -2.7,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["2c0e983d3cee9b06c442c32e803e23dc1ca29bb72de9798d93863602a21c14de", "466dc069f724dc0ed52dd64569b8b6202c3e6b0a26c92c36e0ee16098ffdf649", "051c979f572c6fec9ab2b8b4e8d1bb2958173e277ec6027c5690cf206b5104b5", "db8c94a7f30c29dae0f379d42c22e8f004be5eb2b7abcf2afaf2d7710bb312f6", "98fb11ad6833f4a232ad11eb07a640923d185444f9b9c58a573ff691d28c3bde"],
+			"byte": 45597,
+			"misure": {
+				"lufs": [-20.6, -19.8],
+				"picco": -1.45,
+				"secondi": [0.34, 0.65],
+				"attacco": [10, 25],
+				"centro": [402, 3010],
+				"tagliati": 0
+			}
+		},
+		"critico": {
+			"evento": "colpo critico, sopra il suono del colpo",
+			"file": ["audio/suoni/critico_1.ogg", "audio/suoni/critico_2.ogg", "audio/suoni/critico_3.ogg", "audio/suoni/critico_4.ogg"],
+			"originale": "audio/originale/suoni/critico.ogg",
+			"limitatore": -5.52,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["2d1a5367852cfe5f07f51ea9b06fe8d53273f95846d87fb5ebed6f5f08419f04", "d3234feb745341492cac960469a832c7696670552853139a656fcc837e1c1b7d", "a20ff845e0a179fa741ff7cc258153c8c9f9c1650eb284848b111d87456c9502", "65e0444bbff768f7cfd86f3eeefc5fcab20e3e3ba5b9bd5e3bd7a6cc226caf5a"],
+			"byte": 32369,
+			"misure": {
+				"lufs": [-19.1, -18.2],
+				"picco": -1.28,
+				"secondi": [0.32, 0.5],
+				"attacco": [11, 27],
+				"centro": [677, 1246],
+				"tagliati": 0
+			}
+		},
+		"colpo_caricato": {
+			"evento": "il colpo caricato che si abbatte a terra",
+			"file": ["audio/suoni/colpo_caricato_1.ogg", "audio/suoni/colpo_caricato_2.ogg", "audio/suoni/colpo_caricato_3.ogg", "audio/suoni/colpo_caricato_4.ogg"],
+			"originale": "audio/originale/suoni/colpo_caricato.ogg",
+			"limitatore": -2.41,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 2,
+			"sha256": ["6c8f5bc109edd305f71d91d4468fd95bc2ba4aa19cba992d0e7d0e4cd895fe3b", "2cd12a4f50db02c0bed5d22ab0c978ab232e1f1e04cde3bef0101e810fb0400c", "78e167f77ce6c275c21e208296de7429ea499eb3815a8776a3fdc194c803bdd3", "0493ce785907501e00d715a4e8e28c0225bb765574604dcff8a1433385be642a"],
+			"byte": 51805,
+			"misure": {
+				"lufs": [-17.1, -16.3],
+				"picco": -1.55,
+				"secondi": [0.91, 0.99],
+				"attacco": [182, 217],
+				"centro": [352, 796],
+				"tagliati": 0
+			}
+		},
+		"affondo": {
+			"evento": "lo scatto in avanti con l'arma tesa",
+			"file": ["audio/suoni/affondo_1.ogg", "audio/suoni/affondo_2.ogg", "audio/suoni/affondo_3.ogg", "audio/suoni/affondo_4.ogg"],
+			"originale": "audio/originale/suoni/affondo.ogg",
+			"limitatore": 0,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["e46ff95595c13fee4f6e20f859b1cd5f6060a1c3427c00cf6edd400edba2ad30", "340e768b44a3d357544eed234ecf1ffd515e2705668670d07bbe4710ee1dbf53", "c5ba8afcb462d8302c95792e6e0c4540f8c2890d52d683ad49b65ef996925acc", "64463a509ab049e03f63db0ee98c39cce8694d127b9cda90a30406b4b6b3ee1d"],
+			"byte": 31484,
+			"misure": {
+				"lufs": [-21.7, -21.1],
+				"picco": -4.87,
+				"secondi": [0.37, 0.41],
+				"attacco": [75, 110],
+				"centro": [1320, 1658],
+				"tagliati": 0
+			}
+		},
+		"capriola": {
+			"evento": "la capriola: stoffa, cuoio e il corpo che tocca terra",
+			"file": ["audio/suoni/capriola_1.ogg", "audio/suoni/capriola_2.ogg", "audio/suoni/capriola_3.ogg", "audio/suoni/capriola_4.ogg", "audio/suoni/capriola_5.ogg"],
+			"originale": "audio/originale/suoni/capriola.ogg",
+			"limitatore": 0,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["5e4cf208b82578bf3b7718ff9cf9b5bdf8b77541b1aabad8d3b4490801e39e56", "b18caf0a65ebaec13161995d8ec5a23f4393affa7ab51a61d927d5a750d5f8ee", "41d69a22d5b7375d0b3c290ae38b980d21240b73596855080d052dd943c037c5", "9eff0ad6c4e31942b300fcd7aae5b36cb0e1a8e487fedca6d912af5ee75ef0b4", "38cef919df90b343d7590fb687efe7d08c270cac595a444578e538932f6f4f41"],
+			"byte": 48349,
+			"misure": {
+				"lufs": [-25.4, -24.6],
+				"picco": -5.09,
+				"secondi": [0.46, 0.7],
+				"attacco": [81, 219],
+				"centro": [398, 744],
+				"tagliati": 0
+			}
+		},
+		"avviso_nemico": {
+			"evento": "un nemico alza l'arma: fra mezzo secondo colpisce",
+			"file": ["audio/suoni/avviso_nemico_1.ogg", "audio/suoni/avviso_nemico_2.ogg", "audio/suoni/avviso_nemico_3.ogg", "audio/suoni/avviso_nemico_4.ogg"],
+			"originale": "audio/originale/suoni/avviso_nemico.ogg",
+			"limitatore": 0,
+			"altezza": 0,
+			"volume": 0.3,
+			"voci": 3,
+			"sha256": ["699d0e5b216bb0295567c0723a5f92d849e1fdbafff01c5e32b7d9ae6cdb6cec", "891585ed61d40931bd1ded82dd173c832dac00a8016f2acd826aae677b034c3a", "4ab3df833d1a8a2aa7d7b25b0d0d60860f2004b79b989af572e212549da7a38a", "44947d744e8396658da86580a0b497eaf3811edfa6bbb87b10f1b9e575fedbf1"],
+			"byte": 28596,
+			"misure": {
+				"lufs": [-20.3, -19.9],
+				"picco": -3.27,
+				"secondi": [0.34, 0.39],
+				"attacco": [115, 119],
+				"centro": [277, 384],
+				"tagliati": 0
+			}
+		},
+		"schivata_perfetta": {
+			"evento": "schivata perfetta: il tempo rallenta e si apre il contrattacco",
+			"file": ["audio/suoni/schivata_perfetta_1.ogg", "audio/suoni/schivata_perfetta_2.ogg", "audio/suoni/schivata_perfetta_3.ogg"],
+			"originale": "audio/originale/suoni/schivata_perfetta.ogg",
+			"limitatore": 0,
+			"altezza": 0,
+			"volume": 0.3,
+			"voci": 1,
+			"sha256": ["a65534d43ab9a26d66c33f9c626a91e45dabe7b8dfc2215182aaa9c736a57302", "8f594d674450966ea3e3f340080946ba3187f3ae62d33845475164c0dec3b830", "7daf218c2d2424d8f79d0bd9564b669a80ed2879d2759a99ec91700b21a301b6"],
+			"byte": 64024,
+			"misure": {
+				"lufs": [-18.8, -18.3],
+				"picco": -7.44,
+				"secondi": [1.6, 1.6],
+				"attacco": [96, 101],
+				"centro": [2299, 2500],
+				"tagliati": 0
+			}
+		},
+		"colpo_perfetto": {
+			"evento": "colpo della catena dato nell'istante giusto",
+			"file": ["audio/suoni/colpo_perfetto_1.ogg", "audio/suoni/colpo_perfetto_2.ogg", "audio/suoni/colpo_perfetto_3.ogg", "audio/suoni/colpo_perfetto_4.ogg"],
+			"originale": "audio/originale/suoni/colpo_perfetto.ogg",
+			"limitatore": -3.32,
+			"altezza": 0,
+			"volume": 0.3,
+			"voci": 1,
+			"sha256": ["d3fe9ed722e1ce14551a44f411ed8f3bc6254c0781f9b26e62cbfa02eea6d723", "05e98e5c09c1d9e0339cbba9bfe0aeb214ea80b7e85e4eb758f781a55194e661", "e65a614f2899b7d3fe5f524a4673dadfadd5d04ec494f8847a2404683f92c1ff", "9994dab0238dc572193db050f9a85968cef28d69c8998b478e2cfd83642451b6"],
+			"byte": 41614,
+			"misure": {
+				"lufs": [-19.5, -19],
+				"picco": -1.6,
+				"secondi": [0.61, 0.62],
+				"attacco": [5, 6],
+				"centro": [4859, 5006],
+				"tagliati": 0
+			}
+		},
+		"parata": {
+			"evento": "un colpo fermato da un'arma o da uno scudo",
+			"file": ["audio/suoni/parata_1.ogg", "audio/suoni/parata_2.ogg", "audio/suoni/parata_3.ogg", "audio/suoni/parata_4.ogg", "audio/suoni/parata_5.ogg"],
+			"originale": "audio/originale/suoni/parata.ogg",
+			"limitatore": -0.77,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["761465d538bca31e4e388bce0a12a6fa6ec7d2271d3a5a3b4b5ff0bb4ec97af3", "6682301bd6dd4215a68a8707f6aa30298e4dd41ba168e8240955f5781c489545", "4462f9cc9c712144eed19906de00126b1d48d6dd255d26d01be0cc66eb395060", "4f4371e21027215de22656123bc559d02047dc99003ec10872e608c4b556a694", "58b1c45ff36700f338cb49f2db478e68ba205fd12ce40280d3ed6a485b87d133"],
+			"byte": 46389,
+			"misure": {
+				"lufs": [-20.7, -19.7],
+				"picco": -1.27,
+				"secondi": [0.42, 0.56],
+				"attacco": [5, 16],
+				"centro": [1566, 5531],
+				"tagliati": 0
+			}
+		},
+		"eroe_colpito": {
+			"evento": "l'eroe perde vita",
+			"file": ["audio/suoni/eroe_colpito_1.ogg", "audio/suoni/eroe_colpito_2.ogg", "audio/suoni/eroe_colpito_3.ogg", "audio/suoni/eroe_colpito_4.ogg", "audio/suoni/eroe_colpito_5.ogg"],
+			"originale": "audio/originale/suoni/eroe_colpito.ogg",
+			"limitatore": -2.68,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 2,
+			"sha256": ["7ae9450393ea993d69fcea0fc168b416259da29fdb08087a57a3efe5b8b2c956", "40078ae0eeeb408f27388ae076e1924f5c6f666c7c3cdb8b672e105dc3fa7c33", "b248ea09747b033e0cbe92fa9f675ff459bda4f9b979fd4f700c9cfca20b0261", "f500daa496a142156896c88d396b278cc6536ca6b5d46bc551d0f44f0facd747", "6ccdfb904153eb93752166e42a2505ddb115a26df337e57c106365a21bed5e28"],
+			"byte": 42820,
+			"misure": {
+				"lufs": [-19.1, -18.1],
+				"picco": -1.43,
+				"secondi": [0.33, 0.6],
+				"attacco": [6, 93],
+				"centro": [363, 1227],
+				"tagliati": 0
+			}
+		},
+		"pozione": {
+			"evento": "l'eroe beve una pozione e guarisce",
+			"file": ["audio/suoni/pozione_1.ogg", "audio/suoni/pozione_2.ogg", "audio/suoni/pozione_3.ogg"],
+			"originale": "audio/originale/suoni/pozione.ogg",
+			"limitatore": -5.26,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 1,
+			"sha256": ["f7668597c148f3ccd5e7598b32e31c72f02775dcf50127905fc64666dec95eab", "a7f460d43704813b5b057b8f87930490cb0ea0ed4f6b35d5b7d784ee6154d6e8", "e244825aa26f8fcf730c512492c1a956cfdb983afc11a51f77b14510b97b0f9d"],
+			"byte": 67485,
+			"misure": {
+				"lufs": [-20.9, -20.6],
+				"picco": -1.28,
+				"secondi": [1.7, 1.7],
+				"attacco": [6, 18],
+				"centro": [540, 701],
+				"tagliati": 0
+			}
+		},
+		"passo_pietra": {
+			"evento": "un passo su pietra e selciato",
+			"file": ["audio/suoni/passo_pietra_1.ogg", "audio/suoni/passo_pietra_2.ogg", "audio/suoni/passo_pietra_3.ogg", "audio/suoni/passo_pietra_4.ogg", "audio/suoni/passo_pietra_5.ogg", "audio/suoni/passo_pietra_6.ogg", "audio/suoni/passo_pietra_7.ogg", "audio/suoni/passo_pietra_8.ogg"],
+			"originale": "",
+			"limitatore": 0,
+			"altezza": 0.06,
+			"volume": 1.2,
+			"voci": 4,
+			"sha256": ["1bfbf5b89b26cc5cf998c57bf7ed727fc9a7b3ed250059cadd2bcb46af60f2e4", "05b8047562330dcd3e6b2eb2e2897dd6ee953180ab2b32fa72d9b0dc32bc504d", "beba428d37b6180935e63429930c0190234ca1c406b5a7a5b859b23c685332ea", "583db8353244d3a939464504ec4b89fd4e6ac830bed2ea9d55624dc7f3e163ef", "12c067f602cebb1c96067290df043377f5301bb923142c01a5c6a45a939c8859", "270d6496552d141db4f65c514d2845cbc3ec382f6538322ea4dbc4074226fcff", "fe4e164884a08b5ffe653456063d3a62ede5a2051b4984867a53fbf0af99262e", "acaa4d71e521bd0aabb299ac9ca5d60c8f6386077afe14d58f1960b8a65bcab4"],
+			"byte": 58443,
+			"misure": {
+				"lufs": [-33.7, -32.4],
+				"picco": -9.32,
+				"secondi": [0.3, 0.35],
+				"attacco": [4, 84],
+				"centro": [521, 1389],
+				"tagliati": 0
+			}
+		},
+		"passo_erba": {
+			"evento": "un passo su erba e foglie",
+			"file": ["audio/suoni/passo_erba_1.ogg", "audio/suoni/passo_erba_2.ogg", "audio/suoni/passo_erba_3.ogg", "audio/suoni/passo_erba_4.ogg", "audio/suoni/passo_erba_5.ogg", "audio/suoni/passo_erba_6.ogg", "audio/suoni/passo_erba_7.ogg", "audio/suoni/passo_erba_8.ogg"],
+			"originale": "",
+			"limitatore": 0,
+			"altezza": 0.06,
+			"volume": 1.2,
+			"voci": 4,
+			"sha256": ["6404c483c14ba20ca9d83cc97de1860a8a4b50096cc7973b6c54bac307444bff", "f12a530493c93582e473d621cc7bde067e9f57af90c7bf4e8ddafd508ecc6ca0", "4c0df22fb33bbef5347c283614a0b8e3e8f6020c46b3781ce8ad221113c1edbb", "5e8a6be32f500fafe4602c66d4f7f98ad1e9ff728d3d46cd105d3c502356de9d", "cd13613e9302f3cd72ebda1525add2b61170aa089eb8f9c91c57c3a097f094bf", "d4e8263b685b3cabb7cb55f0ec196f20db1e8c74407321948327b752e110c1b1", "52f609079974cfc0e8b73cfba6a24c87a45d240b12cca2e2db1c848158ec7c3b", "62eb90be1f25c189b617294e9c95f083ff989479cdaaaa96f879bb971b6c19d1"],
+			"byte": 71851,
+			"misure": {
+				"lufs": [-34.3, -32.1],
+				"picco": -13.02,
+				"secondi": [0.4, 0.49],
+				"attacco": [9, 265],
+				"centro": [2905, 3976],
+				"tagliati": 0
+			}
+		},
+		"morte_nemico": {
+			"evento": "un nemico cade",
+			"file": ["audio/suoni/morte_nemico_1.ogg", "audio/suoni/morte_nemico_2.ogg", "audio/suoni/morte_nemico_3.ogg", "audio/suoni/morte_nemico_4.ogg", "audio/suoni/morte_nemico_5.ogg"],
+			"originale": "audio/originale/suoni/morte_nemico.ogg",
+			"limitatore": -1.49,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["b0fe1cd88f6a6b5c268268c1b60b679e5197d847094b0e59852b6df15c320b48", "6ee85aa5d3c97248d45f4e3d5f517e78fa83634eafcfcde9507f0d03a1a7cfc4", "86a1fd682d5a210ceaaa07556cb58dbe04f619efad04a22636efbe58b5be0a4f", "eae5fa9f2dba54fcdc8d69c6861f904e06d1dd56452a6f129b7e9e411812dccb", "9b7f79dfab4d9d075d6dfb2cc761e7338fc2ae3fadb3c57284659abba690650e"],
+			"byte": 70231,
+			"misure": {
+				"lufs": [-20.1, -19.1],
+				"picco": -1.93,
+				"secondi": [0.86, 1.2],
+				"attacco": [52, 658],
+				"centro": [908, 1170],
+				"tagliati": 0
+			}
+		},
+		"arco": {
+			"evento": "una freccia che parte",
+			"file": ["audio/suoni/arco_1.ogg", "audio/suoni/arco_2.ogg", "audio/suoni/arco_3.ogg", "audio/suoni/arco_4.ogg", "audio/suoni/arco_5.ogg"],
+			"originale": "audio/originale/suoni/arco.ogg",
+			"limitatore": -3.3,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["5d0eefd3d7d4d1f82659640e6a49bfa9bfb2bd0a29c416372e0328f47449e6e2", "a707298029c688d8adb2e80eb9132d58bd9817667ccddefbe5cd2620c83e03da", "005f36652861cbc07ddc962e7be17ac58ca06183351ea2cbc184dae5054612a3", "acb29a741df28db1849d8f95a5d720cea42b4a0f3df01984c4363174666d144d", "453e04d16012dd6b100ee6c097bdb410a7773f485f98ae156a448d68df915f23"],
+			"byte": 33513,
+			"misure": {
+				"lufs": [-22.8, -21.7],
+				"picco": -1.59,
+				"secondi": [0.24, 0.26],
+				"attacco": [5, 6],
+				"centro": [1867, 2129],
+				"tagliati": 0
+			}
+		},
+		"magia": {
+			"evento": "un proiettile magico che parte",
+			"file": ["audio/suoni/magia_1.ogg", "audio/suoni/magia_2.ogg", "audio/suoni/magia_3.ogg", "audio/suoni/magia_4.ogg", "audio/suoni/magia_5.ogg"],
+			"originale": "audio/originale/suoni/magia.ogg",
+			"limitatore": 0,
+			"altezza": 0.035,
+			"volume": 0.8,
+			"voci": 4,
+			"sha256": ["b40ce7e6d7053b1d8ba84b3afd3aacea54fee85fb5e9456b65c251e6d3a5f490", "0aec6bae69ba0b283eb61387de4e6a6549ac77425de686360785dcc41ba8f04a", "220e9314ea50164416d2585f5e5740252e9b377cef653df31529dbf205a036e8", "e840a59bf98463e439c378db08e16bc0d256b3fa279d7b19030919d45e8b7939", "03c45eb347d5164fc8baef65c073b3fdf487fc01cd9e7529b482710b9a6f355c"],
+			"byte": 48751,
+			"misure": {
+				"lufs": [-21.3, -20.7],
+				"picco": -4.43,
+				"secondi": [0.59, 0.62],
+				"attacco": [28, 96],
+				"centro": [1767, 2051],
+				"tagliati": 0
+			}
+		}
+	},
+	"originale": {
+		"brani": {
+			"aldoria": {
+				"secondi": 48,
+				"lufsVero": -37.41044201307969,
+				"spostato": 21.410442013079688
+			},
+			"grugnak": {
+				"secondi": 25.26315192743764,
+				"lufsVero": -37.69893721694483,
+				"spostato": 21.698937216944827
+			},
+			"menu": {
+				"secondi": 40,
+				"lufsVero": -37.59869884614592,
+				"spostato": 21.598698846145922
+			}
+		},
+		"suoni": {
+			"fendente": {
+				"secondi": 0.29834467120181407,
+				"lufsVero": -51.24665233413931,
+				"spostato": 26.246652334139313
+			},
+			"fendente_pesante": {
+				"secondi": 0.29546485260770977,
+				"lufsVero": -51.39767579015846,
+				"spostato": 29.39767579015846
+			},
+			"colpo": {
+				"secondi": 0.09471655328798186,
+				"lufsVero": -45.861282937980675,
+				"spostato": 24.18864497782667
+			},
+			"critico": {
+				"secondi": 0.09419501133786848,
+				"lufsVero": -43.90027600519334,
+				"spostato": 21.303391870160393
+			},
+			"colpo_caricato": {
+				"secondi": 1.320045351473923,
+				"lufsVero": -46.12582807558506,
+				"spostato": 24.36464133807053
+			},
+			"affondo": {
+				"secondi": 0.2966439909297052,
+				"lufsVero": -46.20652492471646,
+				"spostato": 25.20652492471646
+			},
+			"capriola": {
+				"secondi": 0.2966439909297052,
+				"lufsVero": -51.7053790194875,
+				"spostato": 26.705379019487502
+			},
+			"avviso_nemico": {
+				"secondi": 0.0692063492063492,
+				"lufsVero": -57.72108346815024,
+				"spostato": 35.096509698374646
+			},
+			"schivata_perfetta": {
+				"secondi": 0.5815192743764173,
+				"lufsVero": -47.846685383070074,
+				"spostato": 29.346685383070074
+			},
+			"colpo_perfetto": {
+				"secondi": 0.36,
+				"lufsVero": -49.23976320365072,
+				"spostato": 30.239763203650718
+			},
+			"parata": {
+				"secondi": 0.09458049886621316,
+				"lufsVero": -47.12451316643739,
+				"spostato": 25.143624039328596
+			},
+			"eroe_colpito": {
+				"secondi": 0.0954421768707483,
+				"lufsVero": -49.16327629959467,
+				"spostato": 30.141014816472207
+			},
+			"pozione": {
+				"secondi": 0.11444444444444445,
+				"lufsVero": -46.43901813568337,
+				"spostato": 25.43901813568337
+			},
+			"morte_nemico": {
+				"secondi": 0.06904761904761905,
+				"lufsVero": -50.21860861838421,
+				"spostato": 30.17660000011164
+			},
+			"arco": {
+				"secondi": 0.06956916099773243,
+				"lufsVero": -57.394337633874585,
+				"spostato": 34.7705845723552
+			},
+			"magia": {
+				"secondi": 0.30428571428571427,
+				"lufsVero": -47.49086985023621,
+				"spostato": 26.99086985023621
+			}
+		}
+	}
+}

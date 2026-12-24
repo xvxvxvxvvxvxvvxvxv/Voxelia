@@ -1,0 +1,14 @@
+{
+  "name": "voxelia-audio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dallo spartito al file OGG: strumenti campionati, riverbero, limitatore, misure.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@wasm-audio-decoders/ogg-vorbis": "0.1.20",
+    "wasm-media-encoders": "0.7.0"
+  }
+}

@@ -269,3 +269,249 @@ msgstr "+{0} experience"
 
 msgid "play.gold"
 msgstr "+{0} gold"
+
+msgid "audio.title"
+msgstr "Then and now"
+
+msgid "audio.subtitle"
+msgstr "Same music, same blows: the original against the remake. Loudness is matched."
+
+msgid "audio.tracks"
+msgstr "Tracks"
+
+msgid "audio.sounds"
+msgstr "Sounds"
+
+msgid "audio.side.original"
+msgstr "Original"
+
+msgid "audio.side.new"
+msgstr "Remake"
+
+msgid "audio.silent_before"
+msgstr "This moment was silent in the original."
+
+msgid "audio.layers"
+msgstr "Layers"
+
+msgid "audio.variant"
+msgstr "Variant {0} of {1}"
+
+msgid "audio.time"
+msgstr "{0} of {1}"
+
+msgid "audio.stopped"
+msgstr "Stopped"
+
+msgid "audio.play"
+msgstr "Listen"
+
+msgid "audio.stop"
+msgstr "Stop"
+
+msgid "audio.your_verdict"
+msgstr "To you, the remake is"
+
+msgid "audio.verdict.better"
+msgstr "Better"
+
+msgid "audio.verdict.worse"
+msgstr "Worse"
+
+msgid "audio.verdict.redo"
+msgstr "Redo it"
+
+msgid "audio.judged"
+msgstr "Judged {0} of {1}"
+
+msgid "audio.copy"
+msgstr "Copy verdicts"
+
+msgid "audio.copied"
+msgstr "Copied to clipboard"
+
+msgid "audio.not_saved"
+msgstr "Verdicts could not be saved"
+
+msgid "audio.setting.music"
+msgstr "Music: {0}"
+
+msgid "audio.setting.new"
+msgstr "new"
+
+msgid "audio.setting.original"
+msgstr "original"
+
+msgid "audio.setting.volume.master"
+msgstr "Master volume"
+
+msgid "audio.setting.volume.music"
+msgstr "Music"
+
+msgid "audio.setting.volume.effects"
+msgstr "Effects"
+
+msgid "audio.setting.volume.ambience"
+msgstr "Ambience"
+
+msgid "audio.setting.volume.voices"
+msgstr "Voices"
+
+msgid "audio.setting.volume.interface"
+msgstr "Interface"
+
+msgid "audio.track.menu"
+msgstr "Menu theme"
+
+msgid "audio.track.aldoria"
+msgstr "Streets of Aldoria"
+
+msgid "audio.track.grugnak"
+msgstr "Grugnak"
+
+msgid "audio.about.menu"
+msgstr "The first thing you hear: the title screen."
+
+msgid "audio.about.aldoria"
+msgstr "The square and the streets, by day and by night."
+
+msgid "audio.about.grugnak"
+msgstr "The Goblin King fight: every phase adds instruments."
+
+msgid "audio.state.normale"
+msgstr "Whole"
+
+msgid "audio.state.esplorazione"
+msgstr "Exploring"
+
+msgid "audio.state.notte"
+msgstr "Night"
+
+msgid "audio.state.fase1"
+msgstr "Phase 1"
+
+msgid "audio.state.fase2"
+msgstr "Phase 2"
+
+msgid "audio.state.fase3"
+msgstr "Phase 3"
+
+msgid "audio.sound.fendente"
+msgstr "Slash"
+
+msgid "audio.sound.fendente_pesante"
+msgstr "Heavy slash"
+
+msgid "audio.sound.colpo_carne"
+msgstr "Hit on a body"
+
+msgid "audio.sound.colpo_legno"
+msgstr "Hit on wood"
+
+msgid "audio.sound.colpo_metallo"
+msgstr "Hit on metal"
+
+msgid "audio.sound.critico"
+msgstr "Critical"
+
+msgid "audio.sound.colpo_caricato"
+msgstr "Charged blow"
+
+msgid "audio.sound.affondo"
+msgstr "Lunge"
+
+msgid "audio.sound.capriola"
+msgstr "Roll"
+
+msgid "audio.sound.avviso_nemico"
+msgstr "Enemy warning"
+
+msgid "audio.sound.schivata_perfetta"
+msgstr "Perfect dodge"
+
+msgid "audio.sound.colpo_perfetto"
+msgstr "Perfect strike"
+
+msgid "audio.sound.parata"
+msgstr "Parry"
+
+msgid "audio.sound.eroe_colpito"
+msgstr "Hero hurt"
+
+msgid "audio.sound.pozione"
+msgstr "Potion"
+
+msgid "audio.sound.passo_pietra"
+msgstr "Step on stone"
+
+msgid "audio.sound.passo_erba"
+msgstr "Step on grass"
+
+msgid "audio.sound.morte_nemico"
+msgstr "Enemy falls"
+
+msgid "audio.sound.arco"
+msgstr "Arrow"
+
+msgid "audio.sound.magia"
+msgstr "Magic"
+
+msgid "audio.about.fendente"
+msgstr "A chain attack cutting the air."
+
+msgid "audio.about.fendente_pesante"
+msgstr "The third blow of the chain, and big weapons."
+
+msgid "audio.about.colpo_carne"
+msgstr "A blow that wounds goblins, wolves, bandits."
+
+msgid "audio.about.colpo_legno"
+msgstr "A blow on roots, bones, crates and shields."
+
+msgid "audio.about.colpo_metallo"
+msgstr "A blow on armour, golems and iron."
+
+msgid "audio.about.critico"
+msgstr "Plays on top of the hit."
+
+msgid "audio.about.colpo_caricato"
+msgstr "The charged blow crashing down."
+
+msgid "audio.about.affondo"
+msgstr "The forward dash, weapon first."
+
+msgid "audio.about.capriola"
+msgstr "Cloth, leather and a body touching ground."
+
+msgid "audio.about.avviso_nemico"
+msgstr "An enemy raises its weapon: it strikes in half a second."
+
+msgid "audio.about.schivata_perfetta"
+msgstr "Time slows down and the counter opens up."
+
+msgid "audio.about.colpo_perfetto"
+msgstr "The chain blow given at the right instant."
+
+msgid "audio.about.parata"
+msgstr "A blow stopped by a weapon or a shield."
+
+msgid "audio.about.eroe_colpito"
+msgstr "The hero loses life."
+
+msgid "audio.about.pozione"
+msgstr "The hero drinks and heals."
+
+msgid "audio.about.passo_pietra"
+msgstr "A footstep on stone and cobbles."
+
+msgid "audio.about.passo_erba"
+msgstr "A footstep on grass and leaves."
+
+msgid "audio.about.morte_nemico"
+msgstr "An enemy goes down."
+
+msgid "audio.about.arco"
+msgstr "An arrow leaving the bow."
+
+msgid "audio.about.magia"
+msgstr "A magic bolt leaving the staff."

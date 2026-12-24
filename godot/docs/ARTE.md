@@ -17,6 +17,8 @@ In foto: `node godot/tools/foto.mjs piazza,zaino,dungeon --lingua=it`.
   Deciso: Aldoria e Tana, legno `c39a68`. Le altre si decidono alla loro tappa.
 - Una sola densità di voxel, 5 cm. Un voxel appartiene a un solo pezzo: niente facce sullo stesso piano e niente pezzi che si attraversano.
 - Bagliore solo su magia e fuoco.
+- **I cerchi per terra sono degli attacchi** e, tratteggiati, di quello che si può usare. Nessun pavimento ha cerchi o anelli luminosi: chi combatte li scambierebbe per un avviso.
+- Quello che copre l'eroe si apre: all'aperto resta il ceppo degli alberi, nei dungeon e con lo zaino aperto si toglie tutto fino al suolo.
 
 ## Luce e obiettivo
 - Di giorno la luce entra da una finestra: sole caldo `ffe2b8` da sinistra, ombre larghe, ombra fredda `b9c4d8`.
@@ -37,5 +39,5 @@ In foto: `node godot/tools/foto.mjs piazza,zaino,dungeon --lingua=it`.
 - Le misure sono pensate in 16:9. In una finestra più larga o più alta i pezzi restano attaccati ai loro bordi e i fondi si allungano; provato da 4:3 a 21:9.
 
 ## Quanto costa
-Piazza a 1080p con abitanti e interfaccia (`foto.mjs piazza --misura`), con il caricabatterie attaccato: RTX 5060 portatile 80 fps, con il renderer leggero 160,
-Radeon 860M integrata 15. Il traguardo è 60: sulla grafica integrata serve un livello di qualità più leggero (tappa 3).
+Piazza a 1080p con abitanti e interfaccia, caricabatterie attaccato: RTX 5060 portatile 116 fps in qualità alta, Radeon 860M integrata 63 in qualità leggera.
+La tabella intera è in `docs/PROGRESSO.md`.

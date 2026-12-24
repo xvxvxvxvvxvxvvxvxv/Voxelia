@@ -1,7 +1,7 @@
 class_name GamePreview
 extends Node
 ## La partita vera da fotografare: «--foto=gioco --zona=town --ora=9 --tappa=2 --parla=marcus».
-## «--posto=20,36» sposta l'eroe, «--dietro=90» lo guarda da dietro mentre è girato di tanti gradi. Non salva niente.
+## «--posto=20,36» sposta l'eroe, «--dietro=90» lo guarda da dietro mentre è girato di tanti gradi, «--zaino» apre lo zaino. Non salva niente.
 
 var game: Game
 
@@ -31,6 +31,8 @@ func _ready() -> void:
 	if line.has("dietro"):
 		game.trip.battle.hero.facing = Vector2.from_angle(deg_to_rad(line.integer("dietro", 0)))
 		game.trip.director.toggle_view()
+	if line.has("zaino"):
+		game.trip.interface.toggle_bag()
 	if line.has("parla"):
 		await _meet(line.text("parla"))
 	remove_from_group(PhotoMode.BUSY_GROUP)

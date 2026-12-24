@@ -29,7 +29,20 @@ Musiche e suoni nuovi si confrontano con gli originali aprendo `scenes/audio/con
 - `node godot/tools/foto.mjs nome`: fotografa una scena.
 
 ## Misure
-@@MISURE@@
+Partita vera a 1080p con abitanti e interfaccia, caricabatterie attaccato (`foto.mjs gioco --zona=town --ora=9 --tappa=2 --qualita=2 --misura=3`),
+fotogrammi al secondo:
+
+| | Piazza | Foresta | Tana |
+|---|---|---|---|
+| RTX 5060 portatile, qualità alta | 116 | 144 | 88 |
+| RTX 5060 portatile, media | 165 | 216 | 159 |
+| RTX 5060 portatile, leggera | 222 | 289 | 230 |
+| Radeon 860M integrata, alta | 17 | | |
+| Radeon 860M integrata, media | 39 | | |
+| Radeon 860M integrata, leggera | 63 | 83 | 72 |
+
+Il traguardo (60 nella piazza) è raggiunto con la qualità alta sulla RTX e con quella leggera sulla grafica integrata. A batteria i numeri calano circa della metà
+sulla RTX. Due momenti del prologo scendono a 51 e 59.
 
 ## Provvisorio
 **Combattimento.** Le abilità speciali delle armi e le lezioni di Maestro Dino sono spente. Gli elisir di Mira sono nascosti: il combattimento non conosce gli effetti

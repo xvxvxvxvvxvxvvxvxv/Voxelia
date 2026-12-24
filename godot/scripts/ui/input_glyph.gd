@@ -8,6 +8,9 @@ const PAD_LETTERS: Dictionary[int, String] = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y", JOY_BUTTON_BACK: "⧉", JOY_BUTTON_START: "≡",
 	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB", JOY_BUTTON_LEFT_STICK: "L", JOY_BUTTON_RIGHT_STICK: "R",
 }
+const PAD_AXES: Dictionary[int, String] = {
+	JOY_AXIS_LEFT_X: "L", JOY_AXIS_LEFT_Y: "L", JOY_AXIS_RIGHT_X: "R", JOY_AXIS_RIGHT_Y: "R", JOY_AXIS_TRIGGER_LEFT: "LT", JOY_AXIS_TRIGGER_RIGHT: "RT",
+}
 const PAD_ARROWS: Dictionary[int, Vector2] = {
 	JOY_BUTTON_DPAD_UP: Vector2.UP, JOY_BUTTON_DPAD_DOWN: Vector2.DOWN, JOY_BUTTON_DPAD_LEFT: Vector2.LEFT, JOY_BUTTON_DPAD_RIGHT: Vector2.RIGHT,
 }
@@ -18,6 +21,11 @@ const SHORT: Dictionary[Key, String] = {KEY_ESCAPE: "Esc", KEY_PAGEUP: "PgUp", K
 @export var action: StringName = &"attack":
 	set(value):
 		action = value
+		refresh()
+## Per le pagine che elencano azioni diverse da un dispositivo all'altro: si vede solo su quello. Meno uno: su tutti.
+var only_on: int = -1:
+	set(value):
+		only_on = value
 		refresh()
 @export var height: float = 34.0:
 	set(value):
@@ -53,7 +61,7 @@ func refresh() -> void:
 	custom_minimum_size = Vector2(wide, height)
 	if _middle.is_finite():
 		position = _middle - custom_minimum_size * 0.5
-	visible = InputDevice.current != InputDevice.Kind.TOUCH
+	visible = InputDevice.current != InputDevice.Kind.TOUCH and only_on in [-1, int(InputDevice.current)]
 	queue_redraw()
 
 
@@ -67,6 +75,9 @@ static func label_of(for_action: StringName, kind: InputDevice.Kind) -> String:
 	var button := event as InputEventJoypadButton
 	if button != null:
 		return PAD_LETTERS.get(button.button_index, "")
+	var motion := event as InputEventJoypadMotion
+	if motion != null:
+		return PAD_AXES.get(motion.axis, "")
 	return ""
 
 
@@ -109,7 +120,11 @@ func _draw() -> void:
 		_draw_cross(PAD_ARROWS[button.button_index], cap, edge, letter)
 		return
 	var box := Rect2(Vector2.ZERO, custom_minimum_size)
-	if button != null and size.x <= height * 1.1:
+	var motion := event as InputEventJoypadMotion
+	var is_stick: bool = motion != null and motion.axis <= JOY_AXIS_RIGHT_Y
+	if is_stick:
+		_draw_stick(cap, edge)
+	elif button != null and size.x <= height * 1.1:
 		draw_circle(box.get_center(), height * 0.5, edge, true, -1.0, true)
 		draw_circle(box.get_center(), height * 0.5 - 2.0, cap, true, -1.0, true)
 	else:
@@ -119,6 +134,17 @@ func _draw() -> void:
 	var wide: float = font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, _letter_size()).x
 	var line: float = box.size.y * 0.5 + (font.get_ascent(_letter_size()) - font.get_descent(_letter_size())) * 0.5 - height * 0.03
 	draw_string(font, Vector2((box.size.x - wide) * 0.5, line), label, HORIZONTAL_ALIGNMENT_LEFT, -1, _letter_size(), letter)
+
+
+## Una levetta vista da sopra: il fungo in mezzo alla sua corsa, con le quattro direzioni.
+func _draw_stick(cap: Color, edge: Color) -> void:
+	var center: Vector2 = custom_minimum_size * 0.5
+	draw_circle(center, height * 0.5, edge, true, -1.0, true)
+	draw_circle(center, height * 0.36, cap, true, -1.0, true)
+	for turn: int in 4:
+		var out: Vector2 = Vector2.UP.rotated(turn * PI * 0.5)
+		var across: Vector2 = out.orthogonal() * height * 0.07
+		draw_colored_polygon([center + out * height * 0.48, center + out * height * 0.4 + across, center + out * height * 0.4 - across], cap)
 
 
 ## Un tasto visto di fronte: il cappuccio e, sotto, lo spessore.
@@ -143,6 +169,11 @@ func _draw_mouse(pressed: MouseButton, cap: Color, edge: Color, letter: Color) -
 	draw_style_box(shape, box)
 	var half := StyleBoxFlat.new()
 	half.bg_color = letter
+	if pressed in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_MIDDLE]:
+		# La rotella: una barretta fra i due pulsanti, che restano chiari.
+		half.set_corner_radius_all(roundi(wide * 0.1))
+		draw_style_box(half, Rect2(box.position + Vector2(wide * 0.38, height * 0.1), Vector2(wide * 0.24, height * 0.3)))
+		return
 	var left: bool = pressed == MOUSE_BUTTON_LEFT
 	if left:
 		half.corner_radius_top_left = roundi(wide * 0.5)

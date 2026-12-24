@@ -78,5 +78,7 @@ static func _text(reason: String, message: String) -> String:
 
 
 static func _show(value: Variant) -> String:
+	if value is Node:
+		return "%s (%s)" % [value, (value as Node).get("text") if "text" in value else ""]
 	var text: String = var_to_str(value)
 	return text if text.length() <= 400 else text.left(400) + "…"

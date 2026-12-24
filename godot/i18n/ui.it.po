@@ -131,3 +131,66 @@ msgstr "Boss"
 
 msgid "resident.snore"
 msgstr "z z Z"
+
+msgid "settings.text_scale"
+msgstr "Dimensione del testo"
+
+msgid "settings.color_vision"
+msgstr "Colori"
+
+msgid "settings.vision.protan"
+msgstr "Protanopia"
+
+msgid "settings.vision.deutan"
+msgstr "Deuteranopia"
+
+msgid "settings.vision.tritan"
+msgstr "Tritanopia"
+
+msgid "settings.fullscreen"
+msgstr "Schermo intero"
+
+msgid "settings.shake"
+msgstr "Scosse della visuale"
+
+msgid "settings.off"
+msgstr "No"
+
+msgid "settings.on"
+msgstr "Sì"
+
+msgid "settings.language.help"
+msgstr "Cambia subito tutti i testi del gioco."
+
+msgid "settings.text_scale.help"
+msgstr "Ingrandisce o rimpicciolisce tutte le scritte."
+
+msgid "settings.color_vision.help"
+msgstr "Per chi distingue male alcuni colori: sposta le tinte che si confondono."
+
+msgid "settings.quality.help"
+msgstr "Bassa per le schede video integrate; Alta per ombre morbide e piena risoluzione."
+
+msgid "settings.fullscreen.help"
+msgstr "Usa tutto lo schermo invece di una finestra."
+
+msgid "settings.shake.help"
+msgstr "Quanto trema la visuale quando un colpo va a segno. A zero non si muove."
+
+msgid "controls.help"
+msgstr "I tasti qui sopra seguono quello che stai usando: tocca il controller e cambiano."
+
+msgid "controls.camera"
+msgstr "Gira la visuale"
+
+msgid "controls.zoom"
+msgstr "Avvicina e allontana"
+
+msgid "controls.view"
+msgstr "Dall'alto o da dietro"
+
+msgid "controls.charged"
+msgstr "Colpo caricato (tieni premuto)"
+
+msgid "controls.lock"
+msgstr "Blocca il bersaglio"

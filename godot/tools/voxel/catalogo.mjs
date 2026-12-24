@@ -13,6 +13,7 @@ import * as tana from './modelli/tana.mjs';
 import * as bosco from './modelli/bosco.mjs';
 import { goblin, rider } from './modelli/goblin.mjs';
 import * as bestie from './modelli/bestie.mjs';
+import { crown } from './modelli/corona.mjs';
 
 const cache = new Map();
 export const data = path => { if (!cache.has(path)) cache.set(path, JSON.parse(readFileSync(join(PROJECT, 'data', path), 'utf8'))); return cache.get(path) };
@@ -65,5 +66,6 @@ export function catalog() {
   for (const id of people) { const m = model(id), n = seed++; add(`personaggi/${id.split('/')[1].replace('@', '_').replace('.', '_')}`, () => m.kind === 'h' ? character(m, n) : prop(m, { seed: n, living: true }), FIGURE) }
   add('personaggi/eroe', () => hero(wearing(), { seed: 77 }), FIGURE);
   for (const type of ITEM_TYPES) for (let r = 0; r < 5; r++) add(`oggetti/${type}_${r}`, () => item(type, r));
+  add('menu/corona', () => crown(data('tables/corona.json').CRGEM.map(g => ({ color: '#' + g.c.map(v => v.toString(16).padStart(2, '0')).join(''), broken: !!g.broken }))), FIGURE);
   return list;
 }

@@ -131,3 +131,66 @@ msgstr "Boss"
 
 msgid "resident.snore"
 msgstr "z z Z"
+
+msgid "settings.text_scale"
+msgstr "Text size"
+
+msgid "settings.color_vision"
+msgstr "Colours"
+
+msgid "settings.vision.protan"
+msgstr "Protanopia"
+
+msgid "settings.vision.deutan"
+msgstr "Deuteranopia"
+
+msgid "settings.vision.tritan"
+msgstr "Tritanopia"
+
+msgid "settings.fullscreen"
+msgstr "Full screen"
+
+msgid "settings.shake"
+msgstr "Camera shake"
+
+msgid "settings.off"
+msgstr "Off"
+
+msgid "settings.on"
+msgstr "On"
+
+msgid "settings.language.help"
+msgstr "Changes every text in the game right away."
+
+msgid "settings.text_scale.help"
+msgstr "Makes all the lettering larger or smaller."
+
+msgid "settings.color_vision.help"
+msgstr "If some colours look alike to you, this shifts them apart."
+
+msgid "settings.quality.help"
+msgstr "Low for integrated graphics; High for soft shadows and full resolution."
+
+msgid "settings.fullscreen.help"
+msgstr "Uses the whole screen instead of a window."
+
+msgid "settings.shake.help"
+msgstr "How much the view shakes when a blow lands. At zero it stays still."
+
+msgid "controls.help"
+msgstr "The buttons above follow what you are using: touch the controller and they change."
+
+msgid "controls.camera"
+msgstr "Turn the view"
+
+msgid "controls.zoom"
+msgstr "Zoom in and out"
+
+msgid "controls.view"
+msgstr "From above or behind"
+
+msgid "controls.charged"
+msgstr "Charged blow (hold)"
+
+msgid "controls.lock"
+msgstr "Lock onto target"

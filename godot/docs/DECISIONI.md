@@ -132,3 +132,14 @@ Una riga per decisione, con il motivo. Le più recenti in fondo.
 - Il numero della stanza del motel dipende solo dal nome dell'eroe: l'originale ci aggiungeva l'identificativo di rete, che da soli è vuoto.
 - I segni della mappa sono dati divisi in quattro gruppi: i passaggi si rifanno di rado, chi si muove più spesso.
 - ZoneData.Entity tiene la voce grezza dei dati in source: ogni sistema ci legge i campi suoi senza allungare ZoneData.
+
+### Menu, impostazioni, qualità
+- **Il menu è il banco della Bottega**: la Corona gira su un piatto, il titolo è in cubetti e il foglio è legato alla gemma con il filo rosso dello zaino. Così il menu e il gioco sono lo stesso posto.
+- **Le gemme non ancora pronte lo dicono** («arriva con una prossima tappa») invece di aprire una pagina vuota.
+- **Impostazioni e comandi sono fogli** (`MenuPage`) che userà anche la pausa. Ogni riga prende il focus intera: su e giù cambiano riga, sinistra e destra il valore, uguale con tastiera e controller.
+- **Tre livelli di qualità** (`QualityLevel`): cambiano risoluzione del 3D, ombre, SSAO, SSIL e sfocatura; materia e colori restano. Al primo avvio una scheda integrata parte da «Bassa», le altre da «Alta».
+- **Il filtro per i daltonici** sta sopra a tutto (livello 120) e sposta le tinte che si confondono, interfaccia compresa. Le informazioni importanti hanno comunque anche una forma.
+- **Il sole del menu ha il bordo dell'ombra netto** (`light_angular_distance = 0`): da vicino la penombra larga si sgranava in puntini.
+- **Mai una costante `Dictionary[..., PackedStringArray]` con liste scritte dentro**: in Godot 4.8 chiude il motore (segnale 11). Si usano frasi da dividere con `split("/")`.
+- **Un'entità di zona ha un solo dizionario di dati, `Entity.data`**: due agenti lo avevano chiamato in due modi.
+- *Provvisorio*: i tasti non si cambiano ancora; il touch non ha una pagina.

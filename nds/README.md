@@ -96,16 +96,17 @@ fotogramma. Il 3DS disegna decine di migliaia di voxel. Quindi:
 - **Varianti dei compagni:** sul DS i compagni sono sprite già colorati, quindi la variante si vede nel nome ma
   non cambia i colori.
 
-Contenuti, missioni, storia e meccaniche sono quelli del port **3DS 1.10** (Voxelia 10.1.3): nemici condivisi in rete,
+Contenuti, missioni, storia e meccaniche sono quelli del port **3DS 1.11** (Voxelia 10.1.3): nemici condivisi in rete,
 cavalli, animali, compagni con Serraglio e incroci, elementi, scelte e titoli, il regno oltre il mare, boss a fasi,
 armi che crescono, maledizioni, scavi, eventi a orario, scoperte, Bottega dei mestieri, Torre della Corona (le sale
 si costruiscono sul DS), carte, la difficoltà della 8.3, e dalla 1.4 Aldoria Vecchia con i segreti e il vero
 finale (l'Abominio in cinque fasi, disegnato a blocchi), la Minaccia del Regno con le notti e le invasioni, e
 l'Atto II · La città sepolta (Eldora, i tre Custodi, il Re di Pietra), e dalla 1.5 il combattimento con i colpi
 annunciati, l'Atto I, Tolomino, la Gazzetta, il Killer Dragon, l'armeria, Aldoria che cambia con la storia, il
-Voxeliaverse con la Guerra dei mondi, l'Atto III (Aldoria grigia, i compagni in battaglia, Phobes) e il Natale a
-Voxelia. Sul touch ci sono **Comp.**, **Doma**, **Sella** e, dopo l'Atto III, **Phobes**.
-Restano fuori le stesse cose del 3DS (pesca, miniere, Tomorrow…).
+Voxeliaverse con la Guerra dei mondi, l'Atto III (Aldoria grigia, i compagni in battaglia, Phobes), il Natale a
+Voxelia, la pesca con le uscite in mare, la battaglia navale, le battaglie della caserma, la Perla rubata e le Tavolette
+di Giada. Sul touch ci sono **Comp.**, **Doma**, **Sella** e, dopo l'Atto III, **Phobes**.
+Restano fuori le stesse cose del 3DS (miniere, Tomorrow…).
 
 ## Compilare
 

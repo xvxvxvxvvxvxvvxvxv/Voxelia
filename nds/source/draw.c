@@ -166,6 +166,7 @@ static u16 tintAt(float x, float y, bool flash) {
 static void shadowAt(float x, float y, float r) { if (SET.shad) flatEllipse(x, y, .5f, r, r * .8f, 0x000000, 80); }
 
 void drawHero(void) {
+	{ extern bool t14HideHero(void); if (t14HideHero()) return; }   // 1.11 del 3DS: in mare c'è la nave
 	if (TITLE_MODE) return;
 	if (P.hp <= 0 && MODE_DEAD) return;
 	shadowAt(P.px, P.py, .3f);

@@ -5,8 +5,8 @@ arrivano mappe, modelli, nemici, personaggi e missioni.
 
 ## 1.5 · contenuti di Voxelia 10.1.3
 
-**Aggiornato alla 10.1.3, come il port 3DS 1.10: l'Atto I, l'armeria, il Voxeliaverse, l'Atto III e il Natale.** Il DS
-era ancora alla 8.12.1.
+**Aggiornato alla 10.1.3, come il port 3DS 1.11: l'Atto I, l'armeria, il Voxeliaverse, l'Atto III, il Natale, la pesca,
+il mare e le battaglie.** Il DS era ancora alla 8.12.1.
 - **Dalla 9.0.3 (3DS 1.9):**
   - il combattimento più reattivo (8.13): il «!» e il cerchio rosso prima del colpo, la schivata perfetta che rallenta il
     tempo, il fermo immagine, il terzo colpo che fa barcollare;
@@ -24,12 +24,23 @@ era ancora alla 8.12.1.
   - **Natale a Voxelia**: a dicembre il prato delle zone aperte si copre di neve, l'albero, i regali, le renne, i
     pupazzi, il cappellino ai personaggi e (se vuoi) all'eroe, le musiche di Natale, i titoli delle feste;
   - le missioni della 9.0.4 (niente missioni per i dungeon ancora chiusi, il Moreau e la Corona non restano bloccati).
+- **Parti più vecchie del gioco che non erano mai arrivate sulle console (3DS 1.11):**
+  - la **pesca** con le canne, le esche e il libro dei pesci, e le **uscite in mare** (scogliera, banco, fossa, grotta,
+    naufragio);
+  - la **battaglia navale** con i cannoni, la tempesta e l'arrembaggio della nave pirata, e la stiva;
+  - le **battaglie della caserma**: cinque campi (guado, ponte, colle, forte, spade), truppe, torri e accampamenti per
+    fazione, gli ordini;
+  - la **Perla rubata** con la Regina Nerea e Scirocco il contrabbandiere, e le **Tavolette di Giada**.
+  - Il Viaggio nelle dimensioni non c'è: nel browser è stato tolto dalla 8.4.
 - **L'eroe a pezzi.** Con 11 corazze, 12 elmi, 20 armi e 9 scudi le combinazioni intere non starebbero sulla scheda né
   nella memoria video. Ora l'eroe è fatto di tre sprite uno sull'altro: il corpo con corazza ed elmo (che ora si vede,
   per tipo), lo scudo e l'arma, e dall'arma e dallo scudo sono già tolti i pixel coperti dal corpo.
 - **Memoria.** I dati del gioco sono cresciuti di metà: il lettore JSON ora tiene i testi alla loro misura, e
   l'albero dei dati occupa meno della 1.4.
-- Dati rigenerati dal port 3DS 1.10 (185 zone, 436 modelli, 89 brani).
+- Dati rigenerati dal port 3DS 1.11 (198 zone, 89 brani).
+- **Memoria e velocità.** La tabella delle entità ha 480 posti invece di 640 (la zona più piena ne usa 285): restano
+  circa 440 KB di RAM liberi, quasi come nella 1.4. Nelle battaglie della caserma le truppe lontane si scartano senza
+  calcolare la distanza, perché il DS fa i conti con la virgola a mano.
 - Sul DS le braccia dell'eroe non oscillano quando cammina (9.0.5): arma e scudo sono sprite a parte e si
   staccherebbero dalle mani. Il colpo con l'arma non ha più l'immagine a parte, come sul 3DS.
 - I salvataggi della 1.4 si caricano: le novità stanno nello spazio libero del salvataggio, come sul 3DS.

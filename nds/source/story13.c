@@ -45,6 +45,10 @@ extern bool t12Lib(void);
 extern bool t12DgOpen(const char *dg);
 extern int XM_MODE, XM_ZMUS;
 extern float spX, spY;
+// 1.11: story14.c
+bool t14Json(const char *k, J *e, float x, float y); void t14ZonePre(void); void t14Zone(void); void t14Tick(float dt); void t14Kill(Ent *dead); bool t14Die(void);
+bool t14Obj(char *out, int n); void t14Marks(void); bool t14Npc(const char *nid); int t14Build(int page); int t14Act(int a, int i); void t14Pause(void);
+bool t14Interactable(Ent *e); const char *t14Verb(Ent *e); bool t14ActEnt(Ent *e); bool t14Draw(Ent *e); void t14DrawWorld(void);
 static inline float dst(float ax, float ay, float bx, float by) { return hyp(ax - bx, ay - by); }
 
 /* ================= lo stato, nei byte liberi del salvataggio (dopo i 24 di story12.c) ================= */
@@ -608,6 +612,7 @@ bool t13HatNpc(const Ent *e) {
 bool t13HatHero(void) { return started && xmDec() && (B.xm & 2); }
 // la neve che cade, intorno all'eroe
 void t13DrawWorld(void) {
+	t14DrawWorld();
 	if (!started || !xmSnowZ()) return;
 	for (int i = 0; i < 70; i++) {
 		u32 h = (u32)i * 2654435761u; float fx = (h & 1023) / 1023.f, fy = ((h >> 10) & 1023) / 1023.f, sp = 18 + ((h >> 20) & 15);
@@ -627,6 +632,8 @@ const char *t13TitleName(int id) {
 	if (id == 18) return "Leggenda del Natale";
 	if (id == 19) { snprintf(b, sizeof b, "Elfo di Natale %d", 2000 + B.xmelfo); return b; }
 	if (id == 20) return "Amico delle renne";
+	if (id == 21) return "Storico di Thalassa";
+	if (id == 22) return "Custode della Perla";
 	return "";
 }
 static void xmYear(int k, int y) { if (B.xmy[k] != (u8)(y - 2000)) { B.xmy[k] = (u8)(y - 2000); X.titles &= ~(1u << (10 + k)); titleAdd(10 + k); } }
@@ -652,6 +659,7 @@ static void xmTitleCheck(void) {
 static void fix13(void) { if (B.v) return; memset(&B, 0, sizeof B); B.v = 1; B.since = dnow(); }
 bool t13Json(const char *k, J *e, float x, float y) {
 	d13();
+	if (t14Json(k, e, x, y)) return true;
 	if (!strcmp(k, "vvp")) {
 		const char *r = jgs(e, "r", ""); int i = 4; for (int k2 = 0; k2 < 4; k2++) if (!strcmp(VVR[k2], r)) i = k2;
 		Ent *q = xEntNew(XK_VVP, x, y); if (q) { q->xs = (u8)i; snprintf(q->name, sizeof q->name, "%s", i < 4 ? jgs(e, "n", "") : "La porta per Aldoria"); }
@@ -673,6 +681,7 @@ void t13ZonePre(void) {
 	{ J *T = a3T(); if (T && !strcmp(jgs(T, "t", ""), "kill") && !strcmp(jgs(T, "z", ""), Zk)) B.a3kc = 0; }   // la battaglia riparte da capo
 	a3Setup();
 	xmMusic();
+	t14ZonePre();
 }
 void t13Zone(void) {
 	d13();
@@ -703,10 +712,12 @@ void t13Zone(void) {
 	}
 	if (xmSnowZ()) xmPlace();   // dopo l'arrivo: i pupazzi di neve non nascono addosso all'eroe
 	xmTitleCheck();
+	t14Zone();
 	npcMarks();
 }
 void t13Tick(float dt) {
 	if (!started) return;
+	t14Tick(dt);
 	d13();
 	int r = vvR();
 	if (r >= 0 && PM == PM_NONE) {   // i passi «vai»: quando arrivi al segno
@@ -726,6 +737,7 @@ void t13Tick(float dt) {
 	static float tt; if ((tt -= dt) <= 0) { tt = 60; xmTitleCheck(); }
 }
 void t13Kill(Ent *dead) {
+	t14Kill(dead);
 	d13(); u8 k = tagOf(dead); if (!k) return;
 	if (k == TG_VV || k == TG_VVB) {
 		int r = vvR(); J *T = vvT(r); if (!T) return;
@@ -750,6 +762,7 @@ void t13Kill(Ent *dead) {
 // morire nel Voxeliaverse: ci si risveglia alla Riva secca; in una battaglia dell'Atto III la battaglia ricomincia. Senza perdere niente.
 bool t13Die(void) {
 	if (!started) return false;
+	if (t14Die()) return true;
 	if (vvIn()) { P.hp = P.mx; P.dmk = 0; goZone("vvriva"); msg("Ti risvegli sulla Riva secca. L'uomo senza forma ti guarda: «Le Aldorie degli altri non perdonano.»"); return true; }
 	J *T = a3T();
 	if (T && (!strcmp(jgs(T, "t", ""), "kill") || !strcmp(jgs(T, "t", ""), "boss")) && !strcmp(Zk, jgs(T, "z", ""))) {
@@ -760,7 +773,7 @@ bool t13Die(void) {
 	return false;
 }
 bool t13NoQuests(void) { return vvIn() || a3In(); }
-bool t13Obj(char *out, int n) { d13(); if (vvIn() && vvObj(out, n)) return true; return a3Obj(out, n); }
+bool t13Obj(char *out, int n) { d13(); if (t14Obj(out, n)) return true; if (vvIn() && vvObj(out, n)) return true; return a3Obj(out, n); }
 void t13Marks(void) {
 	d13();
 	int r = vvR(); J *T = r >= 0 ? vvT(r) : a3T();
@@ -771,6 +784,7 @@ void t13Marks(void) {
 		if (who && !strcmp(NPCS[e->nid].id, who)) e->qm = '!';
 		if (!strcmp(Zk, "vvriva") && !strcmp(NPCS[e->nid].id, "senzaforma") && vvPages() >= 4 && !vvFin()) e->qm = '!';
 	}
+	t14Marks();
 }
 const char *t13Line(Ent *e) {
 	d13(); if (e->nid < 0) return NULL;
@@ -797,6 +811,7 @@ bool t13Npc(const char *nid) {
 		uiXOpt("La guerra fra le realtà", B.vvp & 32 ? "Riascolta" : "Ascolta", XARG(261, 0), C_VV, false); any = true;
 		if (vvPages() >= 4) { uiXOpt("L'ultima pagina", vvFin() ? "Riascolta" : "Ascolta", XARG(262, 0), C_GOLD, false); any = true; }
 	}
+	if (t14Npc(nid)) any = true;
 	return any;
 }
 // la pagina del Diario: il Voxeliaverse, l'Atto III, Natale
@@ -840,7 +855,7 @@ int t13Build(int page) {
 		uiXOpt("Chiudi", "", XARG(1, 0), 0, false);
 		return 1;
 	}
-	return 0;
+	return t14Build(page);
 }
 static void memShow(void) {
 	d13(); static char tx[900]; int o = snprintf(tx, sizeof tx, "Sulla pietra, incisi a mano:");
@@ -862,17 +877,18 @@ int t13Act(int a, int i) {
 		return 0; }
 	case 266: B.xm ^= 2; saveGame(); return 0;
 	}
-	return -1;
+	return t14Act(a, i);
 }
 void t13Pause(void) {
 	d13();
 	if (vvLib() || vvPages()) uiXOpt("Il Voxeliaverse", "", XARG(XA_GO, XP_VV), C_VV, false);
 	if (a3On()) uiXOpt("Atto III · La guerra delle realtà", "", XARG(XA_GO, XP_A3), C_GOLD, false);
 	if (xmDec()) uiXOpt("Natale a Voxelia", "", XARG(XA_GO, XP_XM), C_RED, false);
+	t14Pause();
 }
 
 /* ---- le entità ---- */
-bool t13Interactable(Ent *e) { return e->xk >= XK_VVP && e->xk <= XK_A3C && e->xk != XK_VVM; }
+bool t13Interactable(Ent *e) { return (e->xk >= XK_VVP && e->xk <= XK_A3C && e->xk != XK_VVM) || t14Interactable(e); }
 const char *t13Verb(Ent *e) {
 	switch (e->xk) {
 	case XK_VVP: return e->xs >= 4 ? "Torna con la" : "Apri la";
@@ -885,7 +901,7 @@ const char *t13Verb(Ent *e) {
 	case XK_RIVA: return "Scendi alla";
 	case XK_A3C: return "Parla con";
 	}
-	return NULL;
+	return t14Verb(e);
 }
 bool t13ActEnt(Ent *e) {
 	d13();
@@ -918,7 +934,7 @@ bool t13ActEnt(Ent *e) {
 	case XK_RIVA: tone(220, .3f, W_SINE, .05f); goZone("vvriva"); return true;
 	case XK_A3C: { const char *id = e->nid >= 0 ? NPCS[e->nid].id : ""; msg("%s", jgs(A3GRIDO, id, "«Avanti!»")); return true; }
 	}
-	return false;
+	return t14ActEnt(e);
 }
 static void glow(Ent *e, float z, u32 c) { float u = sinf(gtime * 3 + e->px) * 2; boxA(e->px - .07f, e->py - .07f, z + u, .14f, .14f, .6f, c, 2, 255); boxA(e->px - .03f, e->py - .03f, z - 2 + u, .06f, .06f, 4, 0xc8a8ff, 1.6f, 255); }
 // la porta di fango (davanti verso +y, il lato che si vede)
@@ -943,6 +959,7 @@ void t13HatAt(float cx, float cy, float top, float w) {
 }
 bool t13Draw(Ent *e) {
 	d13();
+	if (t14Draw(e)) return true;
 	switch (e->xk) {
 	case XK_VVP: {
 		static const u32 C[5] = {0x7a2a2a, 0x8a8a94, 0x2a6a9a, 0x6a2a8a, 0xd4af37};

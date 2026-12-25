@@ -244,7 +244,7 @@ static void buildNpc(void) {
 		case R_CASINO: opt("Gioca al casinò", A_OPEN, PM_CASINO); break;
 		case R_SAGE: opt("Diario e frammenti", A_OPEN, PM_DIARY); break;
 		case R_ARENA: opt("Negozio dell'Arena", A_OPEN, PM_ARENA); opt("Giocatori e classifica", A_WHO, 0); break;
-		case R_BUYER: opt("Vendi i raccolti", A_OPEN, PM_SELLRES); break;
+		case R_BUYER: if (!d->buy || strcmp(d->buy, "fish")) opt("Vendi i raccolti", A_OPEN, PM_SELLRES); break;   // 1.11: chi compra il pesce lo vende da story14.c
 		case R_FISHER: case R_NAVAL: case R_DIM: case R_MOTEL: case R_MASTER: break;
 		}
 	}
@@ -814,7 +814,7 @@ void uiDrawBottom(void) {
 	snprintf(lastSt, sizeof lastSt, "%s", netStatus); lastOk = netOk;
 	// il pannello dei plugin si aggiorna da solo (gruppo, chat)
 	{ static int fr = 0; if (PM == PM_PLUG && ++fr % 30 == 0) { int sel = SEL, scr = SCR; buildPanel(); SEL = sel < NOPT ? sel : NOPT - 1; SCR = scr; } }
-	if (PM == PM_NONE && started) drawHud();
+	if (PM == PM_NONE && started) { extern bool t14Bottom(void); if (!t14Bottom()) drawHud(); }   // 1.11: pesca, cannoni, battaglie
 	else if (PM == PM_NONE) { rect(0, 0, 320, 240, C_PANEL); }
 	else drawPanel();
 }
@@ -958,6 +958,7 @@ static int rptT = 0;
 void uiInput(u32 kd, u32 kh, touchPosition *tp, bool touched, bool tdown) {
 	if (PM == PM_NONE) {
 		if (!started) return;
+		{ extern bool t14Input(u32, u32, touchPosition *, bool, bool); if (t14Input(kd, kh, tp, touched, tdown)) return; }   // 1.11
 		if (tdown) {
 			{ const char *ti, *tx, *si, *no; if (plCard(&ti, &tx, &si, &no) && tp->py >= 130 && tp->py < 160) { if (tp->px >= 122 && tp->px < 214) { plCardAnswer(true); return; } if (tp->px >= 220 && tp->px < 312) { plCardAnswer(false); return; } } }
 			for (int i = 0; i < 6; i++) {

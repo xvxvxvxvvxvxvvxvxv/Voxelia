@@ -16,8 +16,8 @@
 #include <stdarg.h>
 #include "json.h"
 
-#define PORT_VER "1.8"            // versione del port per 3DS
-#define DATA_VER "8.12.1"          // versione di Voxelia da cui arrivano mappe, modelli e testi
+#define PORT_VER "1.11"            // versione del port per 3DS
+#define DATA_VER "10.1.3"          // versione di Voxelia da cui arrivano mappe, modelli e testi
 #define GAME_VER "3DS " PORT_VER
 #define MAXN 96
 #define MAXE 640

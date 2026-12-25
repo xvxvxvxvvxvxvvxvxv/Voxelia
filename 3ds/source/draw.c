@@ -100,6 +100,7 @@ void heroEqPack(int *c, int *h, int *w, int *s, int *tw, int *th, int *tc, int *
 }
 
 void drawHero(void) {
+	{ extern bool t14HideHero(void); if (t14HideHero()) return; }   // 1.11: in mare c'è la nave
 	if (TITLE_MODE) return;
 	if (P.hp <= 0 && MODE_DEAD) return;
 	shadowAt(P.px, P.py, .33f);

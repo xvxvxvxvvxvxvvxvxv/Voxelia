@@ -339,6 +339,7 @@ static int olBuild(int page) {
 		else tx = "«Thalassa non dimenticherà mai il tuo nome.»";
 		uiXTitle("Cancelliere Oreste", tx); uiXOpt("Chiudi", "", XARG(1, 0), 0, false); return 1; }
 	case XP_NEREA: {
+		{ extern bool t14Nerea(void); if (t14Nerea()) return 1; }   // 1.11: la Perla rubata
 		int ti = -1; for (int i = 0; i < NDG; i++) if (!strcmp(DG[i].id, "tempio48")) ti = i;
 		bool sp = ti >= 0 && X.bossCh[ti] > 0;
 		if (X.olS >= 5) uiXTitle("Regina Nerea", sp ? "«Quetzal veglia di nuovo sulla giungla, come un tempo. Grazie a te. Torna quando vuoi: questa è anche casa tua.»" : "«La giungla è più silenziosa, senza il Serpente. Ma Thalassa è salva. Torna quando vuoi: questa è anche casa tua.»");

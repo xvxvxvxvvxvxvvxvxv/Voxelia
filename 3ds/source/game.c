@@ -31,7 +31,8 @@ int critV(void) { int c = 5; for (int i = 0; i < 4; i++) if (P.eq[i].used) c += 
 int maxHP(void) { int h = 60 + P.lv * 15; for (int i = 0; i < 4; i++) if (P.eq[i].used) h += P.eq[i].hp; return h; }
 int needXP(void) { return (int)roundf(20 + P.lv * P.lv * 11.5f); }
 extern float t13Mul(void);   // 1.10: il cristallo Phobes, +20% di vita e di danno
-void recalc(void) { P.mx = (int)roundf(maxHP() * xHpMul() * t13Mul()); if (P.hp > P.mx) P.hp = P.mx; }
+extern float t14HpMul(void);
+void recalc(void) { P.mx = (int)roundf(maxHP() * xHpMul() * t13Mul() * t14HpMul()); if (P.hp > P.mx) P.hp = P.mx; }
 
 void flt(float x, float y, const char *s, u32 c) {
 	if (NPOP >= 48) { memmove(POP, POP + 1, sizeof(Pop) * 47); NPOP = 47; }
@@ -300,6 +301,7 @@ void killEnemy(Ent *e) { killEnt(e); }
 bool zonePendingTor(void) { return zonePending; }
 void actNoAsk(Ent *e) { e->xo = 1; act(e); }
 static void killEnt(Ent *e) {
+	{ extern bool t14KillEnt(Ent *); if (t14KillEnt(e)) return; }   // 1.11: le truppe delle battaglie di Ryan
 	if (chBossDown(e)) return;   // 7.48: il boss del dungeon si arrende (da soli)
 	int lv = ZLV;
 	const Diff *df = &DFS[P.df];
@@ -476,7 +478,7 @@ int qAvail(int nid) {
 		const QuestDef *T = &QT[qi];
 		if (T->once && P.qd[qi]) continue;
 		if (T->lv > P.lv + 1) continue;
-		if (T->t == QK_FISH || T->t == QK_STEP || T->t == QK_BAT) continue;   // pesca, tappe e battaglie: non ci sono su 3DS
+		if (T->t == QK_STEP) continue;   // le tappe non ci sono su 3DS (pesca e battaglie sì, dalla 1.11)
 		if (T->req && !hasUnl(T->req)) continue;
 		{ extern bool t13QBlock(int); if (t13QBlock(qi)) continue; }   // 9.0.4: aspettano che la storia apra il dungeon
 		return qi;
@@ -503,6 +505,7 @@ void qTurn(int qi) {
 	P.g += g; gainXP(x);
 	if (P.qd[q.id] < 60000) P.qd[q.id]++;
 	if (QT[q.id].unl) { addUnl(QT[q.id].unl); banner("Nuovo passaggio aperto", "Un luogo prima sbarrato ora è raggiungibile"); }
+	{ extern void t14QTurn(int); t14QTurn(q.id); }   // 1.11: la canna di Stefano, l'elmo di Ryan
 	char b[96]; snprintf(b, sizeof b, "%s · +%d oro, +%d XP", QT[q.id].ti, g, x);
 	banner("Missione completata", b);
 	JINGLE(.09f, W_SQUARE, 72, 76, 79, 84, 88);
@@ -1010,8 +1013,9 @@ Item arItem(int k, int lv) {
 }
 const char *arName(int k, int *cost) { *cost = AR[clampi(k, 0, 7)].c; return AR[clampi(k, 0, 7)].n; }
 /* ---------------- sblocchi e risorse ---------------- */
-bool hasUnl(const char *k) { for (int i = 0; i < 12; i++) if (P.unl[i][0] && !strcmp(P.unl[i], k)) return true; return false; }
-void addUnl(const char *k) { if (hasUnl(k)) return; for (int i = 0; i < 12; i++) if (!P.unl[i][0]) { snprintf(P.unl[i], 16, "%s", k); return; } }
+extern int t14Unl(const char *, bool);
+bool hasUnl(const char *k) { { int r = t14Unl(k, false); if (r >= 0) return r; } for (int i = 0; i < 12; i++) if (P.unl[i][0] && !strcmp(P.unl[i], k)) return true; return false; }
+void addUnl(const char *k) { if (t14Unl(k, true) >= 0) return; if (hasUnl(k)) return; for (int i = 0; i < 12; i++) if (!P.unl[i][0]) { snprintf(P.unl[i], 16, "%s", k); return; } }
 int resGet(const char *k) { for (int i = 0; i < 16; i++) if (P.res[i].k[0] && !strcmp(P.res[i].k, k)) return P.res[i].n; for (int i = 0; i < 24; i++) if (X.xres[i].k[0] && !strcmp(X.xres[i].k, k)) return X.xres[i].n; return 0; }
 void resAdd(const char *k, int n) {
 	for (int i = 0; i < 16; i++) if (P.res[i].k[0] && !strcmp(P.res[i].k, k)) { P.res[i].n = clampi(P.res[i].n + n, 0, 60000); return; }
@@ -1165,6 +1169,7 @@ void gameUpdate(float dt) {
 		if (e->k == K_DEAD && gtime - e->t0 > .7f) { entDel(e); continue; }
 		if (e->k != K_EN) continue;
 		e->fl -= dt; e->cdt -= dt; e->slt -= dt;
+		{ extern bool t14AI(Ent *, float); if (t14AI(e, dt)) continue; }   // 1.11: le truppe e le torri nemiche le guida story14.c
 		if (e->pup) continue;                               // copia del nemico di un altro giocatore (7.41)
 		if (e->cbs > gtime) continue;                       // stordito, congelato o preso dal sigillo
 		if (e->ptg) { if (xPetAlive(e->ptg)) continue; e->ptg = 0; }   // insegue il compagno

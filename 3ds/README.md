@@ -91,7 +91,7 @@ e compone l'eroe a pezzi (corpo con corazza ed elmo, 20 armi, 9 scudi). Il risul
 - **80 nemici e 20 boss** (con le parti dell'Abominio, il culto dell'Occhio e i Custodi di Eldora), con i modelli animati e le statistiche della 10.1.3 (il bilanciamento della 8.1 e della 8.3).
 - **200 personaggi**, ognuno con il proprio modello.
 - **130 missioni**: caccia, raccolta dai nemici, boss, consegne e raccolta di risorse nei quartieri.
-  Le missioni di pesca, tappe e battaglie non vengono proposte.
+  Le missioni di pesca e delle battaglie ci sono dalla 1.11; quelle a tappe non vengono proposte.
 - **Le tabelle della 10.1.3**: il Voxeliaverse, l'Atto III, il Natale, l'Atto I, la Gazzetta, il Killer Dragon, le fasi di Aldoria, l'armeria, i segreti e la verità, i testi dell'Atto II e i filmati come pagine, storia, pagine del diario, sblocchi, oggetti unici dei boss, elementi, risorse.
 - **I modelli della Storia**: cavalli, animali, botteghe, stallo, Torre, Viandante, Regina Nerea, nelle posizioni
   in cui li mette il browser.
@@ -220,6 +220,12 @@ stessi messaggi di rete (`story*.c`, `sync.c`):
   pupazzi, cappelli, musiche e titoli. Si accende e si spegne per ogni eroe dal menu di pausa. Mancano la slitta, le
   luci e la neve sui tetti e i campanelli nella musica.
 - **Le braccia che oscillano (9.0.5) e le missioni della 9.0.4 (dalla 1.10).**
+- **Pesca e uscite in mare (7.3, dalla 1.11):** la canna di Gino, i punti di pesca, lancio, morso, lotta nella zona
+  dorata, 28 specie, il diario del pescatore; Stefano e la Puledra con cinque mari e sei missioni.
+- **Battaglia navale (7.3, dalla 1.11):** l'Ammiraglio Corvo, i cannoni nella tempesta, l'arrembaggio e la stiva.
+  Comandi: A tenuto e lasciato per sparare, B per la manovra, X per la palla incatenata (anche dal touch).
+- **Battaglie della caserma (dalla 1.11):** Ryan il Pelato, cinque campi, truppe, corsie, ordini e abilità dal touch.
+- **La Perla rubata e le Tavolette di Giada (7.48, dalla 1.11):** a Thalassa dopo la Regina Nerea.
 
 Comandi: sul touch ci sono **Comp.** (i compagni), **Doma** (quando un mostro indebolito si può domare) e
 **Sella/Scendi** (con un cavallo). Dal menu di pausa: compagni, animali, incroci, cronaca, diario delle scoperte, la verità su Aldoria Vecchia, le cronache di Aldoria e la
@@ -227,9 +233,9 @@ Minaccia del Regno.
 
 ## Cosa non c'è ancora
 
-- **Modalità a sé:** Tomorrow, il Cuore della Corona e le sue stanze (8.9), il pannello sviluppatore, Voxelia
+- **Modalità a sé:** il Viaggio nelle dimensioni (nel browser è stato tolto dal menu nella 8.4), Tomorrow, il Cuore della Corona e le sue stanze (8.9), il pannello sviluppatore, Voxelia
   Studio, realtà virtuale. La traduzione in inglese della 8.7 vale solo nel browser: il port resta in italiano.
-- **Storia:** pesca, miniere, battaglia navale, la casa (lavagna e trofei), le classifiche della settimana,
+- **Storia:** miniere, la casa (lavagna e trofei), le classifiche della settimana,
   i sogni, i filmati animati (sul 3DS diventano pagine di testo), il minigioco del piccone (il muro si scava a
   colpi), l'editor dell'aspetto e il file dell'eroe.
 - **Semplificazioni:** le chimere hanno il corpo di una specie (la testa dell'altra resta nel nome); il passaggio

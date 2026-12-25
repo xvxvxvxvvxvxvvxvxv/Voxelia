@@ -3,6 +3,36 @@
 Il port ha una versione sua. In ogni versione è indicata anche la versione di Voxelia (il gioco per browser)
 da cui arrivano mappe, modelli, nemici, personaggi e missioni.
 
+## 1.11 · contenuti di Voxelia 10.1.3
+
+**Le parti della Storia che mancavano ancora: la pesca con le uscite in mare, la battaglia navale, le battaglie della
+caserma, la Perla rubata e le Tavolette di Giada.**
+- **La pesca (7.3).** Gino vende la canna (poi la canna di quercia); i punti di pesca sono i galleggianti rossi sui
+  moli del Porto e sulla spiaggia di Thalassa. Si tiene premuto A per caricare il lancio (nella zona dorata è perfetto),
+  si guardano le ombre sotto l'acqua, si aspetta il vero morso (le prime toccate sono assaggi) e si ferra; poi la lotta:
+  tieni il pesce dentro la zona dorata finché la barra di recupero è piena. Salti, scatti e, per i leggendari, le
+  discese a fondo. 28 specie, il **diario del pescatore** con i record, il pescato si vende a Nella e Ida.
+- **Le uscite in mare con Stefano «il Cavallo Pazzo».** Dal Porto la Puledra porta alla Scogliera dei Gabbiani, al
+  Banco dei Tonni, alla Fossa Profonda, alla Grotta Marina e alla Punta del Naufragio, ognuna con i suoi pesci e la sua
+  leggenda. Le sei missioni di Stefano aprono una rotta alla volta; il Tonno Rosso dà la canna del Cavallo Pazzo.
+- **La battaglia navale (7.3).** L'Ammiraglio Corvo (dal livello 4) salpa con la Sfida nella tempesta contro la Vedova
+  Nera: forza del colpo, manovra per schivare, palla incatenata, barili di rum, fulmini. Poi l'arrembaggio, la stiva e
+  il Capitano Scarlatto, il bottino e la Sciabola di Scarlatto. Le missioni dell'Ammiraglio contano.
+- **Le battaglie di Ryan il Pelato (caserma).** Cinque campi (Guado dei Salici, Ponte di Pietra, Colle, Forte, Piana
+  delle Spade), tre corsie, cinque tipi di truppe con i loro vantaggi, gli ordini (avanza, difendi, ritirata), le
+  abilità (carica, pioggia di frecce, rinforzi), torri e accampamenti, il Generale Varg. Si comanda dal touch; l'eroe
+  combatte con i tasti di sempre. Le cinque missioni di Ryan e l'Elmo del Pelato.
+- **La Perla rubata (7.48).** Dopo la Regina Nerea: i pescatori di Thalassa, il relitto dalla vela arancione, Zefiro,
+  la capanna di Scirocco nella giungla, l'altare. Se avevi risparmiato Quetzal, la sua benedizione (+5% di vita).
+  Ricompensa: 2500 oro, lo Scudo della Perla e il titolo «Custode della Perla».
+- **Le sei Tavolette di Giada** a Thalassa, nella giungla e nel tempio: la storia di Thalassa (titolo «Storico di
+  Thalassa»). Tutto si rilegge dal menu di pausa.
+- Il **Viaggio nelle dimensioni** non c'è: nel browser è stato tolto dal menu nella 8.4 (resta solo nel pannello
+  sviluppatore).
+- Nuove zone esportate: il mare della battaglia, l'arrembaggio, la stiva, i cinque mari di Stefano e i cinque campi
+  di battaglia.
+- Le partite della 1.10 si aprono ancora: i dati nuovi stanno in uno spazio nuovo in fondo al salvataggio.
+
 ## 1.10 · contenuti di Voxelia 10.1.3
 
 **Aggiornato alla 10.1.3: il Voxeliaverse, la Guerra dei mondi, l'Atto III e il Natale a Voxelia.**

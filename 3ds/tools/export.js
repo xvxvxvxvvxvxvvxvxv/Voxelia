@@ -36,7 +36,8 @@ const JS=`(${function(){
     const z=ZZ,n=N,B=[],L=[];LREC=L;
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){CUR=[];try{tile(x,y)}catch(err){}for(const b of enc(CUR,0,0))b[10]=y*n+x,B.push(b)}
     const E2=[];
-    for(const e of ents){const q={k:e.k,x:+e.px.toFixed(3),y:+e.py.toFixed(3)};
+    for(const e of ents){if(e.tr||e.nav==='en')continue;   // 3DS 1.11: le truppe delle battaglie e la nave pirata le mette la 3DS
+      const q={k:e.k,x:+e.px.toFixed(3),y:+e.py.toFixed(3)};if(e.k==='fs'){q.ox=e.ox;q.oy=e.oy}if(e.k==='tav48')q.i=e.i;
       const seal=e.seal;if(seal)e.seal=0;   // la grata la disegna la 3DS, finché le leve non la aprono
       if(STATICK(e.k,e)){CUR=[];try{ent(e)}catch(err){}const tx=Math.max(0,Math.min(n-1,Math.floor(e.px))),ty=Math.max(0,Math.min(n-1,Math.floor(e.py)));for(const b of enc(CUR,0,0))b[10]=ty*n+tx,B.push(b);CUR=null}
       if(e.k==='npc'){q.nid=e.nid;q.n=e.n;q.wd=e.wd?1:0;q.mdl=capNpc(e);if(e.slp)q.slp=1;if(e.ghost)q.ghost=1}
@@ -53,6 +54,7 @@ const JS=`(${function(){
     const grid=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)grid.push(M[y][x]);
     const lights=L.filter(l=>l&&isFinite(l[0])).map(l=>[+l[0].toFixed(2),+l[1].toFixed(2),Math.round(l[2]),Math.round(l[3]),String(l[4]),+(+l[5]).toFixed(2)]);
     const elz=typeof ELTH55!=='undefined'?(ELTH55[z.th]||ELTH55[DG[z.dg]&&DG[z.dg].th]||''):'';
+    if(typeof WAR!=='undefined'&&WAR){WAR=null;TRP=[];try{warUI(0)}catch(_){}}
     return{k,elz,N:n,n:z.n,lv:(z.lv0!=null?z.lv0:z.lv)|0,bg:z.bg||'#141820',mus:z.mus||'',int:z.int?1:0,dg:z.dg||'',dn:z.dn||0,boss:z.boss||'',out:SKY[k]?1:0,tc:z.tc||'',sp,vp,grid,occ,boxes:B,lights,ents:E2}}
   // eroe componibile: corpo, corazza, elmo, scudo e arma per tipo, in coordinate locali (senza posa)
   // 3DS 1.9: l'eroe a pezzi (9.0.3: 20 armi, 12 elmi, 11 corazze, 9 scudi): il corpo per ogni corazza ed elmo, poi arma e scudo
@@ -98,11 +100,20 @@ const JS=`(${function(){
       X.xm={tree:addModel([capL(XTREE)],1),gift:addModel([capL(XGIFT)],1),renna:addModel([capL(rn(0)),capL(rn(3.6))],2),renna2:addModel([capL(rotL(rn(0),1)),capL(rotL(rn(3.6),1))],2),pupazzo:addModel([capL(XPUPAZZO)],1)};
       const ok=[];for(const id in NPCS){if(XNOHAT.has(id)||(typeof ANIMN!=='undefined'&&ANIMN.has(id)))continue;const sp=(typeof NPS!=='undefined'&&NPS[id])||NPCS[id];
         const hf=typeof sp==='string'?(sp.split('|')[3]||'').split(':')[0]:'';if(!(sp&&typeof sp==='object'&&sp.hat)&&(hf===''||hf==='none'))ok.push(id)}X.xmok=ok}catch(err){console.error('xm',String(err).slice(0,200))}
+    // 3DS 1.11: la nave pirata della battaglia navale, le truppe e gli accampamenti delle battaglie di Ryan
+    try{const sh=mkShip('pirata',0,0,'y');sh.px=12;sh.py=12;const t0=t;t=0;CUR=[];try{ent(sh)}catch(err){}const f=enc(CUR,12,12);CUR=null;t=t0;X.nav={pirata:addModel([f],1),ex:sh.ex,ey:sh.ey}}catch(err){console.error('nav',String(err).slice(0,200))}
+    try{X.war={u:{},b:{}};const w0=typeof WAR!=='undefined'?WAR:null;
+      const rep=f=>{const fr=[];for(let i=0;i<32;i++)fr.push(f);return addModel(fr,4)};
+      const capB=(side,big)=>{CUR=[];try{drawL(warBldL(side,big),12,12,0)}catch(err){}const f=enc(CUR,12,12);CUR=null;return rep(f)};
+      const unit=(side,ut)=>{const e={k:'en',t:'tr_'+ut,tr:1,side,ut,px:12,py:12,fl:0,al:1,cdt:1,b:{n:''},m:warModel(side,ut)};return capEn(e)};
+      WAR={b:{fac:'banditi'}};X.war.u.aldoria={};for(const ut of UTK)X.war.u.aldoria[ut]=unit(0,ut);X.war.b.aldoria=[capB(0,0),capB(0,1)];
+      for(const id in BATS){const B=BATS[id];WAR={b:B};const o={};for(const ut of B.eu)o[ut]=unit(1,ut);if(B.gen)o.gen=unit(1,'gen');X.war.u[B.fac]=o;X.war.b[B.fac]=[capB(1,0),capB(1,1)]}
+      WAR=w0}catch(err){console.error('war',String(err).slice(0,200))}
     return X}
   window.__VX={capZone,capEn,capNpc,capHero,capX,MODELS,col};return 1}})()`;
 setTimeout(()=>{try{
   ev('try{SET.xmas=0}catch(_){}');ev('begin(1,null)');ev('try{SET.xmas=0;if(typeof xmSyncZone===\'function\')xmSyncZone()}catch(_){}');ev(JS);
-  const skip=/^(neo_|pl82_|cuore80|dim_|mare$|arrembaggio|stiva|bat_|mare_|vecchia_viva|torre\d|cava43|abissi46|vx2|vxr)/;
+  const skip=/^(neo_|pl82_|cuore80|dim_|vecchia_viva|torre\d|cava43|abissi46|vx2|vxr)/;
   const zones=ev('Object.keys(Z)').filter(k=>!skip.test(k));
   const dgs=ev('Object.keys(DG).map(k=>[k,DG[k].fls])');
   const list=[];for(const k of zones)list.push([k,0]);for(const[d,f]of dgs)for(let fl=1;fl<=f;fl++)for(let run=0;run<2;run++)list.push([d+'@'+fl,run]);
@@ -168,6 +179,14 @@ setTimeout(()=>{try{
       A3S,A3ZN,A3GRIDO,A3CADUTI,A3ROSA,A3VOCI,A3TIT:TIT,A3FASI,A3COMP,A3PORTA,
       MSDG:msDungeon(),MSOLD:[...MSOLD],MO2,MO4}})()))`);
   data.X10=X10;
+  // 3DS 1.11: la pesca (7.3), le uscite in mare con Stefano, la battaglia navale, le battaglie di Ryan, la Perla e le Tavolette (7.48)
+  const X11=ev(`JSON.parse(JSON.stringify((()=>{try{SET.lang='it'}catch(_){}
+    const F=FISHT.map(f=>({id:f.id,n:f.n,w:f.w||0,p:f.p,d:f.d,r:f.r||0,kg:f.kg,nt:f.nt?1:0,sea:f.sea?1:0,leg:f.leg?1:0}));
+    const me=mkShip('galeone',10,15,'y'),en=mkShip('pirata',29,15,'y');
+    return{FISHT:F,FGR,SEAG,ROD,FRN,BATS,UT,UTK,ABL,TAV48,PERS,
+      STORM:STORMC.map(c=>c.tx),BOARD:BOARDC.map(c=>c.tx),TREAS:TREASC.map(c=>c.tx),
+      NAV:{me:[me.px,me.py,me.ex,me.ey],en:[en.px,en.py,en.ex,en.ey]},WA,WE}})()))`);
+  data.X11=X11;
 
   data.zones=meta;data.XM=XM;data.HERO={nc:HR.nc,nh:HR.nh,nw:HR.nw,ns:HR.ns,EQT:HR.EQT};fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify(data));
   console.log('zone',tot,'modelli',models.length,'eroe',hero.length);process.exit(0)}catch(e){console.error(e);process.exit(1)}},2500);

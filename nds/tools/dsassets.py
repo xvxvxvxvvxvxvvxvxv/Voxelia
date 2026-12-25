@@ -4,8 +4,8 @@
 #    fotogramma, il 3DS decine di migliaia di voxel);
 #  - spr.pak: i modelli animati di nemici e personaggi diventano sprite a 16 colori, in 5 direzioni (le altre
 #    3 sono le stesse immagini specchiate), con lo stesso z-buffer e le stesse ombre del renderer 3DS;
-#  - hero.pak: l'eroe con corazza, elmo, scudo e arma; i colori dell'equipaggiamento restano nella tavolozza
-#    (indici 1-9) e il gioco li cambia con la rarità.
+#  - hero.pak: l'eroe a pezzi (corpo con corazza ed elmo, arma, scudo); i colori dell'equipaggiamento restano nella
+#    tavolozza (indici 1-9) e il gioco li cambia con la rarità.
 # Uso: python3 dsassets.py ../../voxelia3ds/romfs ../nitro
 import sys, os, struct, json, shutil, glob, math
 import numpy as np
@@ -113,12 +113,12 @@ def pow2(n):
         if n <= v: return v
     return 128
 
-def plan(frames):
+def plan(frames, force_sc=None):
     """misura della texture, origine (piedi) e scala: i modelli troppo grandi si rimpiccioliscono e il gioco li ingrandisce"""
-    sc = K
+    sc = force_sc or K
     x0, x1, y0, y1 = extents(frames, sc)
     big = max(x1 - x0, y1 - y0)
-    if big > 62:
+    if big > 62 and not force_sc:
         sc = K * 62 / big
         x0, x1, y0, y1 = extents(frames, sc)
     w = pow2(int(math.ceil(max(-x0, x1) * 2)) + 2)
@@ -207,7 +207,7 @@ def build_models():
     print('spr.pak', os.path.getsize(os.path.join(OUT, 'spr.pak')))
 
 # ---------------------------------------------------------------------------------------------------------------
-# eroe: corazza (4 tipi o niente), elmo (sì/no), scudo (sì/no), arma (8 tipi), colpo (sì/no)
+# eroe: corpi (corazza ed elmo), armi e scudi a parte, come l'eroe a pezzi del 3DS 1.9
 MARK = {1: 1, 3: 4, 2: 7, 4: 7}     # segnaposto del 3DS (#fe0100 corazza, #fe0200 elmo, #fe0300 arma, #fe0400 scudo) -> indice base
 def hero_pose(boxes, fc, walk):
     rot = (fc >> 1) & 3; odd = fc & 1; out = []
@@ -222,23 +222,28 @@ def hero_pose(boxes, fc, walk):
     return out
 
 def build_hero():
+    """DS 1.5 (dal 3DS 1.9, hero.bin VXH2): l'eroe a pezzi. Un corpo per ogni corazza ed elmo (fermo e due passi, 15
+    immagini), poi le armi e gli scudi (5 immagini, una per direzione). Il gioco li disegna uno sull'altro nello stesso
+    punto; dalle armi e dagli scudi si tolgono già qui i pixel che il corpo coprirebbe."""
     H = vxbin.hero(os.path.join(SRC, 'hero.bin'))
-    variants = []
-    for ci in range(4):
-        for hp in range(2):
-            for sp in range(2):
-                for tw in range(8):
-                    for sw in range(2):
-                        hi = 1 if hp else 0; si = 1 if sp else 0
-                        idx = ((((ci * 5 + hi) * 4 + si) * 8 + tw) * 2 + sw)
-                        variants.append((H[idx], sw))
-    # una sola misura per tutte le varianti
-    allp = []
-    for boxes, sw in variants[::7]:
-        for f in FACINGS: allp.append(hero_pose(boxes, f, 1))
-    w, h, ax, ay, sc = plan(allp)
+    HR = json.load(open(os.path.join(SRC, 'data.json')))['HERO']
+    nc, nh, nw, ns = HR['nc'], HR['nh'], HR['nw'], HR['ns']
+    assert len(H) == nc * nh + nw + ns, (len(H), nc, nh, nw, ns)
+    base = H[0]
+    # due misure con la stessa scala: i corpi stanno in 32x32, armi e scudi (più larghi) in 64x32; la memoria video
+    # del DS è poca e i corpi hanno 15 immagini, armi e scudi 5
+    bp, pp = [], []
+    for i in range(0, nc * nh):
+        for f in FACINGS: bp.append(hero_pose(H[i], f, 1))
+    for i in range(nc * nh, len(H)):
+        for f in FACINGS: pp.append(hero_pose(base + H[i], f, 0))
+    sc = min(plan(bp)[4], plan(pp)[4])
+    PB, PP = plan(bp, sc), plan(pp, sc)
+    OCC = 1
     entries = []
-    for vi, (boxes, sw) in enumerate(variants):
+    for vi, boxes in enumerate(H):
+        body = vi < nc * nh
+        w, h, ax, ay, _ = PB if body else PP
         cols = {}
         def ck(q, sf):
             r, g, b = q['c']
@@ -250,10 +255,22 @@ def build_hero():
             return k + 2000
         frames = []
         for f in FACINGS:
-            for walk in ((0,) if sw else (0, 1, 2)):
-                frames.append(render_frame(hero_pose(boxes, f, walk), w, h, ax, ay, sc, ck))
-        body = [np.where(im >= 2000, im, 0) for im in frames]
-        pal, mp = quantize(body, 6, cols)
+            for walk in ((0, 1, 2) if body else (0,)):
+                if body:
+                    frames.append(render_frame(hero_pose(boxes, f, walk), w, h, ax, ay, sc, ck))
+                else:
+                    # il corpo base fa da schermo: dove copre il pezzo, il pezzo non si vede
+                    cv = Canvas(w, h, ax, ay, sc)
+                    for q in hero_pose(base, f, 0):
+                        if q['a'] < 100: continue
+                        for pts, sf in box_faces(q): cv.face(pts, OCC)
+                    for q in hero_pose(boxes, f, 0):
+                        if q['a'] < 100: continue
+                        for pts, sf in box_faces(q): cv.face(pts, ck(q, sf))
+                    im = cv.result(); im[im == OCC] = 0
+                    frames.append(im)
+        rest = [np.where(im >= 2000, im, 0) for im in frames]
+        pal, mp = quantize(rest, 6, cols)
         data = b''
         for im in frames:
             idx = np.zeros_like(im)
@@ -262,14 +279,15 @@ def build_hero():
             data += pack4(idx, w, h)
         pal16 = [0] * 10 + [rgb555(c) for c in pal] + [0] * (6 - len(pal))
         entries.append(struct.pack('<16H', *pal16) + data)
-        if vi % 32 == 0: print('eroe', vi, '/', len(variants), flush=True)
+        if vi % 32 == 0: print('eroe', vi, '/', len(H), flush=True)
     with open(os.path.join(OUT, 'hero.pak'), 'wb') as f:
-        f.write(b'VXE1' + struct.pack('<HBBbbB', len(entries), logsz(w), logsz(h), ax - w // 2, ay, int(round(sc / K * 100))))
-        off = 6 + 5 + 4 * len(entries); offs = []
+        f.write(b'VXE2' + struct.pack('<HBBbbBBBbbBBBB', len(entries), logsz(PB[0]), logsz(PB[1]), PB[2] - PB[0] // 2, PB[3],
+                                      logsz(PP[0]), logsz(PP[1]), PP[2] - PP[0] // 2, PP[3], int(round(sc / K * 100)), nc, nh, nw, ns))
+        off = 4 + 15 + 4 * len(entries); offs = []
         for e in entries: offs.append(off); off += len(e)
         f.write(struct.pack('<%dI' % len(offs), *offs))
         for e in entries: f.write(e)
-    print('hero.pak', os.path.getsize(os.path.join(OUT, 'hero.pak')), w, 'x', h)
+    print('hero.pak', os.path.getsize(os.path.join(OUT, 'hero.pak')), PB[:2], PP[:2])
 
 # ---------------------------------------------------------------------------------------------------------------
 # zone: per ogni casella un pavimento e al massimo un blocco

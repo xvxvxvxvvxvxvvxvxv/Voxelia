@@ -127,12 +127,13 @@ void flatEllipse(float cx, float cy, float z, float rx, float ry, u32 c, u8 a) {
 void rStream(int s) { (void)s; }
 
 // sprite: quadrato con texture, in piedi sul punto (x, y); profondità che sale con l'altezza
+float gSprBias = 0;   // DS 1.5: i pezzi dell'eroe (corpo, scudo, arma) uno sopra l'altro
 void spriteQuad(int tex, int w, int h, int ax, int ay, float k, float x, float y, float zo, bool mirror, u16 tint, int alpha) {
 	if (!tex || !roomFor(1)) return;
 	float fx = S * (32 * (x - y) - camX), fy = S * (16 * (x + y) - zo - camY);
 	if (fx < -170 || fx > 170 || fy < -140 || fy > 180) return;
 	float L = (w / 2.f + ax) * k, top = ay * k, wd = w * k, bot = (h - ay) * k;
-	float d0 = x + y - CSUM + zo / 32.f, dTop = d0 + top / S / 32.f, dBot = d0 - .02f;
+	float d0 = x + y - CSUM + zo / 32.f + gSprBias, dTop = d0 + top / S / 32.f, dBot = d0 - .02f;
 	glEnd();
 	polyfmt(alpha, alpha < 31 ? 5 : 0);
 	glBindTexture(0, tex);

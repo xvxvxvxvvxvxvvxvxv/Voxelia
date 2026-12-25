@@ -41,6 +41,16 @@ Item mkItem(int lv, int minR, int slot) {
 	const char **a; int na;
 	switch (s) { case SL_W: a = SLW; na = 8; break; case SL_H: a = SLH; na = 4; break; case SL_C: a = SLC; na = 4; break; default: a = SLS; na = 3; }
 	it.s = s; it.r = r; it.v = v; it.p = v * 5; it.used = 1;
+	// 3DS 1.9: i nomi dalla tabella SL della 9.0.3 (con l'armeria della 8.19); i pezzi di fazione hanno un nome solo
+	J *sl = jget(jget(DROOT, "SL"), s == SL_W ? "w" : s == SL_H ? "h" : s == SL_C ? "c" : "s");
+	if (sl && sl->n > 0) {
+		const char *b = jstr(jat(sl, fri(0, sl->n - 1)), "Spada");
+		bool fac = false; J *fl = jget(jget(jget(DROOT, "X9"), "ARM8N"), s == SL_H ? "h" : s == SL_C ? "c" : "-");
+		JFOR(q, fl) if (!strcmp(jstr(jat(q, 0), ""), b)) fac = true;
+		if (fac) snprintf(it.n, sizeof it.n, "%s", b);
+		else if (r >= 3 && strstr(b, "draconic")) snprintf(it.n, sizeof it.n, "%s", b);
+		else snprintf(it.n, sizeof it.n, "%s%s", b, RS[r > 3 ? 3 : r]);
+	} else
 	snprintf(it.n, sizeof it.n, "%s%s", a[fri(0, na - 1)], RS[r > 3 ? 3 : r]);
 	if (r >= 2 && frnd() < .6f) { if (s == SL_W) it.cr = fri(2, 4 + r * 2); else it.hp = (int)roundf(fri(5, 12) * (r - 1) + lv * 2); }
 	itemRollEl(&it);   // 7.55: le armi rare in su a volte nascono con un elemento
@@ -63,8 +73,12 @@ Item mkUniq(int et, int lv) {
 }
 // tipo del modello dal nome, come itype() dell'originale: arma 0..7 (swd dag axe ham spr tri stf scy), elmo 0..3 (helm crn hood mask),
 // corazza 0..2 (plate mail robe), scudo 0..2 (kite buck pav)
+static int eqtIdx(const char *sl, const char *ty) { int i = 0; JFOR(q, jget(jget(jget(DROOT, "HERO"), "EQT"), sl)) { if (!strcmp(jstr(q, ""), ty)) return i; i++; } return -1; }
 int itemType(const Item *it) {
 	const char *n = it->n;
+	// 3DS 1.9: i pezzi dell'armeria (8.19) prima dei nomi classici, come itype() del browser
+	{ const char *sl = it->s == SL_W ? "w" : it->s == SL_H ? "h" : it->s == SL_C ? "c" : "s";
+	  JFOR(q, jget(jget(jget(DROOT, "X9"), "ARM8N"), sl)) if (strstr(n, jstr(jat(q, 0), "\x01"))) { int k = eqtIdx(sl, jstr(jat(q, 1), "")); if (k >= 0) return k; } }
 	switch (it->s) {
 	case SL_W:
 		if (strstr(n, "Pugnale") || strstr(n, "Daga") || strstr(n, "Coltello")) return 1;
@@ -147,7 +161,7 @@ void dataInit(void) {
 	FSEED ^= (u32)osGetTime();
 	size_t len; char *txt = readFile("nitro:/data.json", &len);
 	if (!txt) return;
-	jaInit(&DA, len * 5 + (64 << 10));   // 4 MB di RAM sul DS: arena su misura
+	jaInit(&DA, len * 3 + (64 << 10));   // 4 MB di RAM sul DS: arena su misura (DS 1.5: l'albero della 9.0.3 occupa circa 2,5 volte il file)
 	DROOT = jParse(&DA, txt, len);
 	free(txt);
 	if (!DROOT) return;

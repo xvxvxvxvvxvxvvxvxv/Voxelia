@@ -30,7 +30,8 @@ int defV(void) { return (int)roundf((iv(&P.eq[SL_H]) + iv(&P.eq[SL_C]) + iv(&P.e
 int critV(void) { int c = 5; for (int i = 0; i < 4; i++) if (P.eq[i].used) c += P.eq[i].cr; return c; }
 int maxHP(void) { int h = 60 + P.lv * 15; for (int i = 0; i < 4; i++) if (P.eq[i].used) h += P.eq[i].hp; return h; }
 int needXP(void) { return (int)roundf(20 + P.lv * P.lv * 11.5f); }
-void recalc(void) { P.mx = (int)roundf(maxHP() * xHpMul()); if (P.hp > P.mx) P.hp = P.mx; }
+extern float t13Mul(void);   // 1.10: il cristallo Phobes, +20% di vita e di danno
+void recalc(void) { P.mx = (int)roundf(maxHP() * xHpMul() * t13Mul()); if (P.hp > P.mx) P.hp = P.mx; }
 
 void flt(float x, float y, const char *s, u32 c) {
 	if (NPOP >= 48) { memmove(POP, POP + 1, sizeof(Pop) * 47); NPOP = 47; }
@@ -144,7 +145,7 @@ void gainXP(int x) {
 }
 typedef struct { int d; bool cr; } Roll;
 static Roll roll(float m) {
-	float d = atkV() * m * wmMul() * torDmgMul() * t10AtkMul() * (.8f + frnd() * .4f); bool cr = false;   // 7.44: +4% per livello di maestria; benedizioni della Torre
+	float d = atkV() * m * wmMul() * torDmgMul() * t10AtkMul() * t13Mul() * (.8f + frnd() * .4f); bool cr = false;   // 7.44: +4% per livello di maestria; benedizioni della Torre
 	if (P.pf > 0 || frnd() * 100 < critV() + torCritAdd()) { d *= 1.8f; cr = true; P.pf = 0; }
 	Roll r = {(int)roundf(d), cr}; if (r.d < 1) r.d = 1; return r;
 }
@@ -332,6 +333,7 @@ static void killEnt(Ent *e) {
 }
 static void die(void) {
 	if (torDie()) return;   // cadere nella Torre non costa niente
+	{ extern bool t13Die(void); if (t13Die()) return; }   // 1.10: il Voxeliaverse e le battaglie dell'Atto III
 	JINGLE(.2f, W_TRIANGLE, 64, 60, 57, 52);
 	if (DFS[P.df].pm) {
 		MODE_DEAD = 1;
@@ -461,6 +463,7 @@ static const NpcDef *ndef(int nid) { return nid >= 0 && nid < NNPC ? &NPCS[nid] 
 int qAvail(int nid) {
 	const NpcDef *d = ndef(nid);
 	if (!d || !d->nqs || P.nq >= MAXQ) return -1;
+	{ extern bool t13NoQuests(void); if (t13NoQuests()) return -1; }   // 1.10: nel Voxeliaverse e in guerra niente missioni
 	for (int i = 0; i < P.nq; i++) if (P.q[i].npc == nid) return -1;
 	// 8.12.1: il Moreau chiede di scavare il muro verso Aldoria Vecchia, poi di esplorarla
 	if (!strcmp(d->id, "moreau")) { int a = questIdx("mo5"), b = questIdx("mo6");
@@ -475,6 +478,7 @@ int qAvail(int nid) {
 		if (T->lv > P.lv + 1) continue;
 		if (T->t == QK_FISH || T->t == QK_STEP || T->t == QK_BAT) continue;   // pesca, tappe e battaglie: non ci sono su 3DS
 		if (T->req && !hasUnl(T->req)) continue;
+		{ extern bool t13QBlock(int); if (t13QBlock(qi)) continue; }   // 9.0.4: aspettano che la storia apra il dungeon
 		return qi;
 	}
 	return -1;
@@ -552,6 +556,7 @@ void npcMarks(void) {
 /* ---------------- storia ---------------- */
 static int shardCount(void) { int n = 0; for (int i = 0; i < NSHARD; i++) if (P.sh & (1u << i)) n++; return n; }
 void storyObj(char *out, int n) {
+	{ extern bool t13Obj(char *, int); if (t13Obj(out, n)) return; }   // 1.10: Voxeliaverse e Atto III
 	{ extern bool t12Obj(char *, int); if (P.st >= 1 && P.st <= 2 && t12Obj(out, n)) return; }   // 8.18: l'Atto I
 	if (P.st >= 5 && t10Obj(out, n)) return;
 	switch (P.st) {

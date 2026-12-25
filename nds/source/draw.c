@@ -19,7 +19,7 @@ int faceOf(float dx, float dy) {
 static const u8 FI[8] = {0, 1, 2, 3, 2, 1, 0, 4}, FM[8] = {0, 0, 0, 0, 1, 1, 1, 0};
 
 /* ---------------- sprite dei modelli ---------------- */
-typedef struct { u32 off; u8 lw, lh, nfr, fpd; s8 ax, ay; u8 sc; u8 tried; int *tex; } Spr;
+typedef struct { u32 off; u8 lw, lh, nfr, fpd; s8 ax, ay; u8 sc; u8 tried; u8 head; int *tex; } Spr;   // head: alto della testa a mezze unità
 static Spr *SP = NULL;
 int NMDL = 0;
 static FILE *SPF = NULL, *HPF = NULL;
@@ -35,7 +35,7 @@ void modelsLoad(void) {
 			for (int i = 0; i < NMDL; i++) {
 				SP[i].off = offs[i]; if (!offs[i]) continue;
 				u8 h[8]; fseek(SPF, offs[i], SEEK_SET); fread(h, 1, 8, SPF);
-				SP[i].lw = h[0]; SP[i].lh = h[1]; SP[i].nfr = h[2]; SP[i].fpd = h[3]; SP[i].ax = (s8)h[4]; SP[i].ay = (s8)h[5]; SP[i].sc = h[6] ? h[6] : 100;
+				SP[i].lw = h[0]; SP[i].lh = h[1]; SP[i].nfr = h[2]; SP[i].fpd = h[3]; SP[i].ax = (s8)h[4]; SP[i].ay = (s8)h[5]; SP[i].sc = h[6] ? h[6] : 100; SP[i].head = h[7];
 			}
 			free(offs);
 		}
@@ -101,7 +101,7 @@ void drawModelFrame(int mdl, int frame, float px, float py, float zo, int white,
 }
 
 /* ---------------- eroi: i pezzi (corpo, arma, scudo) in una piccola cache ---------------- */
-typedef struct { u32 key; int tex[15]; int n; u32 used; } HCache;
+typedef struct { u32 key; int tex[15]; int n; u32 used; float ht, hw; } HCache;   // ht, hw: la testa del corpo
 #define NHC 12
 static HCache HC[NHC]; static u32 hcClock = 0;
 static void heroCacheClear(void) { memset(HC, 0, sizeof HC); }
@@ -120,6 +120,7 @@ static HCache *heroPart(int v, int ra, int rb, int rc) {
 	fseek(HPF, HOFF[v], SEEK_SET);
 	fread(TEXBUF, 1, 32 + sz * n, HPF);
 	u16 *pal = (u16 *)TEXBUF;
+	float ht = pal[1] / 4.f, hw = pal[2] / 100.f;   // la testa, prima che i colori della rarità prendano il suo posto
 	for (int k = 0; k < 3; k++) { float f = k == 0 ? 1 : k == 1 ? .78f : .58f; pal[1 + k] = rar15(ra, f); pal[4 + k] = rar15(rb, f); pal[7 + k] = rar15(rc, f); }
 	for (int f = 0; f < n; f++) {
 		int t = 0; glGenTextures(1, &t); glBindTexture(0, t);
@@ -128,11 +129,12 @@ static HCache *heroPart(int v, int ra, int rb, int rc) {
 		best->tex[f] = t; best->n = f + 1;
 	}
 	glBindTexture(0, 0);
-	best->key = key; best->used = ++hcClock;
+	best->key = key; best->used = ++hcClock; best->ht = ht; best->hw = hw;
 	return best;
 }
 extern float gSprBias;
 // corpo (corazza ed elmo), scudo e arma uno sull'altro; i pixel coperti dal corpo sono già tolti da tools/dsassets.py
+static bool hatOn = false;
 static void drawHeroSprite(float x, float y, float zo, int face, int c, int h, int w, int s, int tw, int th, int tc, int ts, bool walk, float ph, u16 tint, int alpha) {
 	int fi = FI[face & 7];
 	int ci = c < 0 ? 0 : clampi(tc, 0, HNC - 2) + 1, hi = h < 0 ? 0 : clampi(th, 0, HNH - 2) + 1;
@@ -141,6 +143,7 @@ static void drawHeroSprite(float x, float y, float zo, int face, int c, int h, i
 	int fr = fi * 3 + (walk ? 1 + (sinf(ph) > 0) : 0); if (fr >= b->n) fr = 0;
 	float k = 100.f / HSC; int W = 8 << PLW, H = 8 << PLH;
 	spriteQuad(b->tex[fr], 8 << HLW, 8 << HLH, HAX, HAY, k, x, y, zo, FM[face & 7], tint, alpha);
+	if (hatOn && b->ht > 0) { extern void t13HatAt(float, float, float, float); t13HatAt(x, y, b->ht + zo, b->hw > 0 ? b->hw : .3f); }   // 1.10: il cappellino di Natale
 	HCache *sp = s >= 0 ? heroPart(HNC * HNH + HNW + clampi(ts, 0, HNS - 1), -1, -1, s) : NULL;
 	HCache *wp = heroPart(HNC * HNH + clampi(tw, 0, HNW - 1), -1, w, -1);
 	gSprBias = .015f;
@@ -170,7 +173,9 @@ void drawHero(void) {
 	float z = P.moving ? fabsf(sinf(gtime * 17)) * 2 : 0;
 	if (P.dmk == 1) z += 3;
 	if (cavOn()) { xDrawHeroHorse(); z = xHeroZ(); }   // in sella (7.46)
+	{ extern bool t13HatHero(void); hatOn = t13HatHero(); }
 	drawHeroSprite(P.px, P.py, z, P.face, c, h, w, s, tw, th, tc, ts, P.moving, gtime * 9, tintAt(P.px, P.py, P.fl > 0), P.iv > 0 ? 18 : 31);
+	hatOn = false;
 }
 void drawPeers(void) {
 	if (!netOk || TITLE_MODE) return;
@@ -266,6 +271,7 @@ void drawEntity(Ent *e) {
 		else fr = (e->mvT > gtime - .2f) ? ((int)(gtime * 6 + e->id) % 3) : 0;
 		if (e->model >= 0 && e->model < NMDL && SP[e->model].fpd < 4 && fr == 3) fr = 0;
 		drawModel(e->model, e->face, fr, e->px, e->py, 0, sc, tintAt(e->px, e->py, e->fl > 0), 31);
+		{ extern void t13DrawEnemy(Ent *); t13DrawEnemy(e); }   // 1.10: l'occhio dell'ombra
 		if (e->enr && boss) flatEllipse(e->px, e->py, .8f, .8f * sc, .8f * sc, 0xff3a2a, 60 + (u8)(sinf(gtime * 6) * 30));
 		return;
 	}
@@ -274,6 +280,8 @@ void drawEntity(Ent *e) {
 		bool mv = e->pn > e->pi;
 		int fr = mv ? 1 + ((int)(gtime * 5) & 1) : 0;
 		drawModel(e->model, e->face, fr, e->px, e->py, 0, 1, tintAt(e->px, e->py, false), 31);
+		{ extern bool t13HatNpc(const Ent *); extern void t13HatAt(float, float, float, float);   // 1.10: Natale
+		  if (e->model >= 0 && e->model < NMDL && SP[e->model].head && t13HatNpc(e)) t13HatAt(e->px, e->py, SP[e->model].head / 2.f, .3f); }
 		return;
 	}
 	}

@@ -795,8 +795,10 @@ static void drawHud(void) {
 		else txt(6, 195, .42f, C_MU, G_PAD " muovi · START pausa · SELECT mappa");
 	}
 	// pulsanti della storia: compagni, doma (quando c'è un mostro da domare), sella (con un cavallo)
-	{ int n = 0; const char *L[3]; L[n++] = "Comp."; if (domNear() && X.seal > 0) L[n++] = "Doma"; if (X.cavOwn) L[n++] = cavOn() ? "Scendi" : "Sella";
-	  for (int i = 0; i < n; i++) { float x = 318 - (n - i) * 36; bool hi = !strcmp(L[i], "Doma"); rect(x, 193, 34, 17, hi ? C2D_Color32(110, 86, 30, 255) : C2D_Color32(42, 51, 80, 255)); txtC(x + 17, 194, .38f, hi ? C2D_Color32(255, 226, 138, 255) : C_TXT, L[i]); } }
+	// 1.10: il cristallo Phobes, dopo l'Atto III (con i secondi di ricarica)
+	{ extern int t13PhobesCd(void); int pc = t13PhobesCd(); char pb[12]; if (pc > 0) snprintf(pb, sizeof pb, "%ds", pc); else snprintf(pb, sizeof pb, "Phobes");
+	  int n = 0; const char *L[4]; L[n++] = "Comp."; if (domNear() && X.seal > 0) L[n++] = "Doma"; if (X.cavOwn) L[n++] = cavOn() ? "Scendi" : "Sella"; if (pc >= 0) L[n++] = pb;
+	  for (int i = 0; i < n; i++) { float x = 318 - (n - i) * 36; bool hi = !strcmp(L[i], "Doma") || (L[i] == pb && pc == 0); rect(x, 193, 34, 17, hi ? C2D_Color32(110, 86, 30, 255) : C2D_Color32(42, 51, 80, 255)); txtC(x + 17, 194, .38f, hi ? C2D_Color32(255, 226, 138, 255) : C_TXT, L[i]); } }
 	for (int i = 0; i < 6; i++) {
 		const Btn *bt = &BTN[i];
 		rect(bt->x, bt->y, bt->w, bt->h, C2D_Color32(42, 51, 80, 255));
@@ -974,10 +976,11 @@ void uiInput(u32 kd, u32 kh, touchPosition *tp, bool touched, bool tdown) {
 				if (k == 0) dodge(); else if (k == 1) lunge(); else if (k == 2) areaAtk(); else potion();
 				return;
 			}
-			if (tp->py >= 192 && tp->py < 211 && tp->px >= 210) {
-				int n = 0; int K[3]; K[n++] = 0; if (domNear() && X.seal > 0) K[n++] = 1; if (X.cavOwn) K[n++] = 2;
+			if (tp->py >= 192 && tp->py < 211 && tp->px >= 170) {
+				extern int t13PhobesCd(void); extern void t13Phobes(void);
+				int n = 0; int K[4]; K[n++] = 0; if (domNear() && X.seal > 0) K[n++] = 1; if (X.cavOwn) K[n++] = 2; if (t13PhobesCd() >= 0) K[n++] = 3;
 				int i = n - 1 - (int)((318 - tp->px) / 36);
-				if (i >= 0 && i < n) { if (K[i] == 0) xOpen(XP_PETS); else if (K[i] == 1) domTry(); else cavToggle(); return; }
+				if (i >= 0 && i < n && tp->px >= 318 - n * 36) { if (K[i] == 0) xOpen(XP_PETS); else if (K[i] == 1) domTry(); else if (K[i] == 2) cavToggle(); else t13Phobes(); return; }
 			}
 			if (tp->py >= 192 && tp->py < 210 && IT) { act(IT); return; }
 		}

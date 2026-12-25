@@ -168,6 +168,16 @@ def pack4(idx, w, h):
 def logsz(v): return {8: 0, 16: 1, 32: 2, 64: 3, 128: 4}[v]
 
 # ---------------------------------------------------------------------------------------------------------------
+def frame_head(boxes):
+    """la testa (i pezzi più in alto al centro) come frameHead() del 3DS 1.10: (alto, larghezza) o None"""
+    near = [q for q in boxes if abs(q['x'] + q['w'] / 2) < .2 and abs(q['y'] + q['d'] / 2) < .22 and q['w'] < .6 and q['d'] < .6]
+    if not near: return None
+    t = max(q['z'] + q['h'] for q in near)
+    if t < 10: return None
+    top = [q for q in near if q['z'] + q['h'] >= t - .6]
+    w = min(max(q['x'] + q['w'] for q in top) - min(q['x'] for q in top), max(q['y'] + q['d'] for q in top) - min(q['y'] for q in top))
+    return t, max(.2, min(.44, w))
+
 def build_models():
     M = vxbin.models(os.path.join(SRC, 'models.bin'))
     entries = []
@@ -194,7 +204,8 @@ def build_models():
             for k, v in mp.items(): idx[im == k] = v
             data += pack4(idx, w, h)
         pal16 = [0] + [rgb555(c) for c in pal] + [0] * (15 - len(pal))
-        hd = struct.pack('<BBBBbbBB', logsz(w), logsz(h), len(sel), fpd, ax - w // 2, ay, int(round(sc / K * 100)), 0)
+        hh = frame_head(sel[0])   # DS 1.5: l'altezza della testa (a mezze unità) per il cappellino di Natale
+        hd = struct.pack('<BBBBbbBB', logsz(w), logsz(h), len(sel), fpd, ax - w // 2, ay, int(round(sc / K * 100)), min(255, int(round(hh[0] * 2))) if hh else 0)
         entries.append(hd + struct.pack('<16H', *pal16) + data)
         if mi % 20 == 0: print('modello', mi, '/', len(M), w, 'x', h, flush=True)
     with open(os.path.join(OUT, 'spr.pak'), 'wb') as f:
@@ -278,6 +289,9 @@ def build_hero():
             for k, v in mp.items(): idx[im == k] = v + 9
             data += pack4(idx, w, h)
         pal16 = [0] * 10 + [rgb555(c) for c in pal] + [0] * (6 - len(pal))
+        if body:   # gli indici 1-9 il gioco li riempie con i colori della rarità: intanto portano la testa (alto x4, larghezza x100)
+            hh = frame_head(boxes)
+            if hh: pal16[1], pal16[2] = int(round(hh[0] * 4)), int(round(hh[1] * 100))
         entries.append(struct.pack('<16H', *pal16) + data)
         if vi % 32 == 0: print('eroe', vi, '/', len(H), flush=True)
     with open(os.path.join(OUT, 'hero.pak'), 'wb') as f:

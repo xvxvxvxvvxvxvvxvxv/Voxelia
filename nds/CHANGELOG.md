@@ -3,6 +3,37 @@
 Il port ha una versione sua. In ogni versione c'è anche la versione di Voxelia (il gioco per browser) da cui
 arrivano mappe, modelli, nemici, personaggi e missioni.
 
+## 1.5 · contenuti di Voxelia 10.1.3
+
+**Aggiornato alla 10.1.3, come il port 3DS 1.10: l'Atto I, l'armeria, il Voxeliaverse, l'Atto III e il Natale.** Il DS
+era ancora alla 8.12.1.
+- **Dalla 9.0.3 (3DS 1.9):**
+  - il combattimento più reattivo (8.13): il «!» e il cerchio rosso prima del colpo, la schivata perfetta che rallenta il
+    tempo, il fermo immagine, il terzo colpo che fa barcollare;
+  - il prologo (8.14) e l'**Atto I · Le voci di Aldoria** (8.18): sette capitoli con i personaggi della città, i dungeon
+    che si aprono a capitolo finito, le leggende, il Culto dell'Occhio, il giuramento;
+  - il **Palazzo di Tolomino** ad Aldoria Vecchia e la **Gazzetta di Aldoria** con i 15 numeri vecchi;
+  - la fase segreta dell'Abominio con il Ciambellano dell'Occhio;
+  - l'**armeria** (8.19): 12 armi nuove con le loro catene di colpi, le armature e gli elmi delle fazioni, 6 scudi nuovi;
+  - il **Killer Dragon** (8.19.2–8.20): l'Ispettore Carlo, Montalbo, la casa blu di Teo e la scelta finale;
+  - **Aldoria che cambia con la storia** (9.0): cinque città, Nonno Remo, il libro A502; le cronache di Aldoria nel menu.
+- **Dalla 10.1.3 (3DS 1.10):**
+  - il **Voxeliaverse** (10.0): le quattro realtà della Riva e la Guerra dei mondi;
+  - l'**Atto III** (10.1): Aldoria grigia (sul DS si ingrigiscono le caselle e i box), le ondate, i compagni che
+    combattono con te, l'Ombra in tre fasi, il potere di Phobes (tasto **Phobes** sul touch), i titoli di coda;
+  - **Natale a Voxelia**: a dicembre il prato delle zone aperte si copre di neve, l'albero, i regali, le renne, i
+    pupazzi, il cappellino ai personaggi e (se vuoi) all'eroe, le musiche di Natale, i titoli delle feste;
+  - le missioni della 9.0.4 (niente missioni per i dungeon ancora chiusi, il Moreau e la Corona non restano bloccati).
+- **L'eroe a pezzi.** Con 11 corazze, 12 elmi, 20 armi e 9 scudi le combinazioni intere non starebbero sulla scheda né
+  nella memoria video. Ora l'eroe è fatto di tre sprite uno sull'altro: il corpo con corazza ed elmo (che ora si vede,
+  per tipo), lo scudo e l'arma, e dall'arma e dallo scudo sono già tolti i pixel coperti dal corpo.
+- **Memoria.** I dati del gioco sono cresciuti di metà: il lettore JSON ora tiene i testi alla loro misura, e
+  l'albero dei dati occupa meno della 1.4.
+- Dati rigenerati dal port 3DS 1.10 (185 zone, 436 modelli, 89 brani).
+- Sul DS le braccia dell'eroe non oscillano quando cammina (9.0.5): arma e scudo sono sprite a parte e si
+  staccherebbero dalle mani. Il colpo con l'arma non ha più l'immagine a parte, come sul 3DS.
+- I salvataggi della 1.4 si caricano: le novità stanno nello spazio libero del salvataggio, come sul 3DS.
+
 ## 1.4 · contenuti di Voxelia 8.12.1
 
 **Aggiornato alla 8.12.1: il vero finale, la Minaccia del Regno e l'Atto II.**

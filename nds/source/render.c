@@ -93,8 +93,17 @@ static void quadW(u16 c, float ax, float ay, float az, float bx, float by, float
 static int curAlpha = 31;
 static void polyfmt(int a, int id) { curAlpha = a; glPolyFmt(POLY_ALPHA(a) | POLY_CULL_NONE | POLY_ID(id)); }
 // box con le tre facce visibili, come sul 3DS (+y ombra 0,78, +x ombra 0,58)
+// DS 1.5 (10.1.3): dopo la guerra Aldoria perde colore (il filtro saturate(.38) brightness(.9) sepia(.12) del browser)
+bool gGray = false;
+u32 grayC(u32 c) {
+	float r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, l = r * .3f + g * .59f + b * .11f;
+	r = (l + (r - l) * .38f) * .9f + 6; g = (l + (g - l) * .38f) * .9f + 2; b = (l + (b - l) * .38f) * .9f - 5;
+	int R = r < 0 ? 0 : r > 255 ? 255 : (int)r, G = g < 0 ? 0 : g > 255 ? 255 : (int)g, Bb = b < 0 ? 0 : b > 255 ? 255 : (int)b;
+	return (R << 16) | (G << 8) | Bb;
+}
 void boxA(float x, float y, float z, float w, float d, float h, u32 c, float f, u8 a) {
 	if (!roomFor(3)) return;
+	if (gGray) c = grayC(c);
 	bool tr = a < 250;
 	if (tr) { glEnd(); polyfmt(a >> 3 ? a >> 3 : 1, 3); glBindTexture(0, 0); glBegin(GL_QUADS); }
 	float L = lightAt(x + w / 2, y + d / 2, gEmit > .5f) * f;
@@ -239,7 +248,7 @@ void rFrame(void) {
 	lightSetup();
 	CSUM = (camY + 10) / 16.f;
 	intSetup();
-	u32 bgc = shade(ZBG, ZDG >= 0 ? .6f : AMB);
+	u32 bgc = shade(gGray ? grayC(ZBG) : ZBG, ZDG >= 0 ? .6f : AMB);
 	glClearColor((bgc >> 19) & 31, (bgc >> 11) & 31, (bgc >> 3) & 31, 31);
 	glMatrixMode(GL_PROJECTION); glLoadIdentity();
 	glOrthof32(-(4 << 12), 4 << 12, -(3 << 12), 3 << 12, -(8 << 12), 8 << 12);   // 32 pixel = 1 unità

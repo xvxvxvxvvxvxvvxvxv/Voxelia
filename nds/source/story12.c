@@ -47,7 +47,7 @@ typedef struct __attribute__((packed)) {
 	u8 lib;          // il libro A502
 	u8 fs;           // filmati visti: 0 prologo, 1 giuramento, 2..4 Malakar
 } X12;
-_Static_assert(sizeof(X12) <= sizeof(((HeroX *)0)->future), "X12 troppo grande");
+_Static_assert(sizeof(X12) <= 24, "X12 troppo grande: i byte dopo il 24 sono di story13.c");
 #define A (*(X12 *)X.future)
 
 static J *X9, *FILMS, *XNPC, *A1, *LEG, *A1CU, *A1MK, *A1LOCK, *TOL1, *GZ, *KDI, *KDC, *KDTEO, *KDOB, *ALN, *ALCAMP, *ALST, *ALT, *A502, *NEWS1;
@@ -106,6 +106,8 @@ bool t12Obj(char *out, int n) {
 }
 // un dungeon dell'Atto I si apre solo quando il suo capitolo è finito
 static bool a1Open(const char *dg) { d12(); for (int c = 0; c < 7 && c < NCH; c++) if (!strcmp(A1DG[c], dg)) return chDone(c); return true; }
+bool t12DgOpen(const char *dg) { return a1Open(dg); }
+bool t12Lib(void) { return A.lib; }
 static void a1Adv(void) {
 	int c, p; if (!a1Cur(&c, &p)) return;
 	J *C = chAt(c); int L = chLen(c);
@@ -128,7 +130,9 @@ static void a1Adv(void) {
 static void a1Say(J *T) {
 	int c, p; if (!a1Cur(&c, &p)) return;
 	char sub[80]; snprintf(sub, sizeof sub, "Atto I · %s", jgs(chAt(c), "ti", ""));
-	sqReset(); sqAdd(jgs(T, "ti", ""), sub, jgs(T, "tx", ""));
+	const char *tx = jgs(T, "tx", "");
+	{ extern const char *t13Mo2(void); const char *m2 = !strcmp(jgs(T, "who", ""), "moreau") && !strcmp(jgs(chAt(c), "id", ""), "c2") ? t13Mo2() : NULL; if (m2) tx = m2; }   // 9.0.4: il cancello ovest già aperto
+	sqReset(); sqAdd(jgs(T, "ti", ""), sub, tx);
 	a1Adv(); sqPlay(NULL);
 }
 // le partite di prima: i capitoli dei frammenti già presi contano come fatti
@@ -341,7 +345,7 @@ static void kdUccidi(void) {
 }
 
 /* ================= Aldoria che cambia con la storia ================= */
-int t12TownF(void) { if (X.a2s >= 7) return 4; if (X.te >= 2) return 3; if (P.st >= 5) return 2; if (P.st >= 3) return 1; return 0; }
+int t12TownF(void) { extern int t13TownF(void); int f13 = t13TownF(); if (f13) return f13; if (X.a2s >= 7) return 4; if (X.te >= 2) return 3; if (P.st >= 5) return 2; if (P.st >= 3) return 1; return 0; }
 static J *altFor(const char *look) {
 	for (int f = t12TownF(); f >= 0; f--) { char k[4]; snprintf(k, sizeof k, "%d", f); J *q = jget(jget(ALT, k), look); if (q && q->t == JARR) return q; }
 	return NULL;
@@ -365,11 +369,13 @@ static void a502Show(void) {
 static void libDig(Ent *e) {
 	A.lib = 1; entDel(e); tone(260, .15f, W_SQUARE, .05f); gainXP(150);
 	banner("Il libro della dimensione A502", "Trovato nel letto del fiume"); saveGame(); a502Show();
+	extern void t13LibFound(void); t13LibFound();   // 1.10: il passaggio per la Riva secca
 }
 
 /* ================= agganci ================= */
 // le entità nuove dei file delle zone
 bool t12Json(const char *k, J *e, float x, float y) {
+	extern bool t13Json(const char *, J *, float, float); if (t13Json(k, e, x, y)) return true;
 	d12(); Ent *q = NULL;
 	if (!strcmp(k, "a1tol")) {
 		const char *id = jgs(e, "id", ""); int i = 0, f = -1; JFOR(t, TOL1) { if (!strcmp(jgs(t, "id", ""), id)) f = i; i++; }
@@ -392,6 +398,7 @@ bool t12Json(const char *k, J *e, float x, float y) {
 void t12ZonePre(void) {
 	d12(); a1Fix();
 	kdPlace();
+	{ extern void t13ZonePre(void); t13ZonePre(); }
 	if (!strcmp(Zk, "town") && t12TownF() >= 4 && !A.lib) {   // il libro è nel file della fase 4; se manca, lo si mette
 		bool has = false; for (int i = 0; i < NENT; i++) if (ents[i].k == K_X && ents[i].xk == XK_LIBRO) has = true;
 		if (!has) { Ent *q = xEntNew(XK_LIBRO, 30.5f, 68.5f); if (q) snprintf(q->name, sizeof q->name, "Qualcosa nel fango"); }
@@ -403,6 +410,7 @@ void t12Zone(void) {
 	J *T = a1T();
 	if (T && a1Ready() && !strcmp(jgs(T, "t", ""), "go") && !strcmp(zbase(), jgs(T, "z", ""))) a1Say(T);
 	if (!strcmp(Zk, "porto") && !strcmp(ZFROM, "montalbo")) { int x, y; nearFree(24, 47, &x, &y); P.px = x + .5f; P.py = y + .5f; }
+	extern void t13Zone(void); t13Zone();
 }
 void t12Tick(float dt) {
 	if (!started) return;
@@ -413,8 +421,10 @@ void t12Tick(float dt) {
 		if (T && !uiBlocking() && a1Ready() && !strcmp(jgs(T, "t", ""), "notte") && !strcmp(Zk, jgs(T, "z", "")) && NK > .5f) a1Say(T);
 	}
 	if (PM == PM_NONE) cuTick(dt);
+	extern void t13Tick(float); t13Tick(dt);
 }
 void t12Kill(Ent *dead) {
+	{ extern void t13Kill(Ent *); t13Kill(dead); }
 	d12(); J *T = a1T(); if (!T || dead->t < 0 || !a1Ready()) return;
 	const char *t = jgs(T, "t", ""); bool col = !strcmp(t, "col");
 	if (strcmp(t, "kill") && !col) return;
@@ -445,9 +455,11 @@ void t12Marks(void) {
 		if (!strcmp(id, "re") && P.st == 2 && NCH >= 7 && !chDone(6)) e->qm = who && !strcmp(who, "re") ? '!' : 0;
 		if (!strcmp(id, "carlo")) { if (A.kds == 0) e->qm = '!'; else if (A.kds == 2) e->qm = '?'; }
 	}
+	extern void t13Marks(void); t13Marks();
 }
 // la battuta di un personaggio (senza le virgolette: le mette il riquadro)
 const char *t12Line(Ent *e) {
+	{ extern const char *t13Line(Ent *); const char *l = t13Line(e); if (l) return l; }
 	d12(); if (e->nid < 0) return NULL;
 	const char *id = NPCS[e->nid].id;
 	if (!strcmp(id, "carlo")) {
@@ -466,6 +478,7 @@ const char *t12Line(Ent *e) {
 // le scelte nel riquadro di un personaggio
 bool t12Npc(const char *nid) {
 	d12(); bool any = false;
+	{ extern bool t13Npc(const char *); if (t13Npc(nid)) any = true; }
 	J *T = a1T();
 	if (T && a1Ready() && !strcmp(jgs(T, "t", ""), "talk") && !strcmp(jgs(T, "who", ""), nid)) {
 		char l[96]; snprintf(l, sizeof l, "Ascolta · %s", jgs(T, "ti", "")); uiXOpt(l, "Atto I", XARG(230, 0), C_GOLD, false); any = true;
@@ -484,6 +497,7 @@ bool t12Npc(const char *nid) {
 // il Diario dell'Atto I e delle cronache di Aldoria
 static char DB[1800];
 int t12Build(int page) {
+	{ extern int t13Build(int); if (t13Build(page)) return 1; }
 	if (page != XP_A1) return 0;
 	d12(); int o = 0;
 	if (P.st >= 1) {
@@ -506,6 +520,7 @@ int t12Build(int page) {
 	return 1;
 }
 int t12Act(int a, int i) {
+	{ extern int t13Act(int, int); int r = t13Act(a, i); if (r >= 0) return r; }
 	d12();
 	switch (a) {
 	case 230: { J *T = a1T(); uiClose(); if (T) a1Say(T); return 1; }
@@ -523,15 +538,17 @@ int t12Act(int a, int i) {
 	}
 	return -1;
 }
-void t12Pause(void) { d12(); if (P.st >= 1 || A.kds || A.tol || A.gz) uiXOpt("Le cronache di Aldoria (Atto I, Gazzetta, Killer Dragon)", "", XARG(XA_GO, XP_A1), C_GOLD, false); }
+void t12Pause(void) { extern void t13Pause(void); t13Pause(); d12(); if (P.st >= 1 || A.kds || A.tol || A.gz) uiXOpt("Le cronache di Aldoria (Atto I, Gazzetta, Killer Dragon)", "", XARG(XA_GO, XP_A1), C_GOLD, false); }
 
 /* ---- le entità ---- */
-bool t12Interactable(Ent *e) { return e->xk == XK_TOL || e->xk == XK_GZ || e->xk == XK_KDI || e->xk == XK_ALG || e->xk == XK_LIBRO || (e->xk == XK_A1CU && !e->xo); }
+bool t12Interactable(Ent *e) { extern bool t13Interactable(Ent *); if (t13Interactable(e)) return true; return e->xk == XK_TOL || e->xk == XK_GZ || e->xk == XK_KDI || e->xk == XK_ALG || e->xk == XK_LIBRO || (e->xk == XK_A1CU && !e->xo); }
 const char *t12Verb(Ent *e) {
+	{ extern const char *t13Verb(Ent *); const char *v = t13Verb(e); if (v) return v; }
 	switch (e->xk) { case XK_TOL: case XK_KDI: case XK_A1CU: return "Esamina"; case XK_GZ: return "Leggi la"; case XK_ALG: return "Guarda"; case XK_LIBRO: return "Scava"; }
 	return NULL;
 }
 bool t12ActEnt(Ent *e) {
+	{ extern bool t13ActEnt(Ent *); if (t13ActEnt(e)) return true; }
 	switch (e->xk) {
 	case XK_TOL: tolRead(e); return true;
 	case XK_GZ: gzShow(e->xs, false); return true;
@@ -551,6 +568,7 @@ static void look(Ent *e, const char *lk) {
 	else { boxA(x - .14f, y - .1f, 0, .28f, .2f, .3f, 0xe8dcc0, 1, 255); boxA(x - .1f, y - .06f, .3f, .14f, .03f, .1f, 0x3a2a1a, 1, 255); }
 }
 bool t12Draw(Ent *e) {
+	{ extern bool t13Draw(Ent *); if (t13Draw(e)) return true; }
 	switch (e->xk) {
 	case XK_TOL: look(e, e->res); glow(e, !(A.tol & (1 << e->xs)), 7, 0xd8c8ff); return true;
 	case XK_GZ: boxA(e->px - .2f, e->py - .14f, 0, .4f, .28f, .5f, 0xe8dcc0, 1, 255); boxA(e->px - .17f, e->py - .1f, .5f, .16f, .08f, .1f, 0x2a2018, 1, 255); boxA(e->px - .17f, e->py + .02f, .5f, .3f, .03f, .1f, 0x6a6050, 1, 255);

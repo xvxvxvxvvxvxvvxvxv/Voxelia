@@ -3,6 +3,28 @@
 Il port ha una versione sua. In ogni versione è indicata anche la versione di Voxelia (il gioco per browser)
 da cui arrivano mappe, modelli, nemici, personaggi e missioni.
 
+## 1.10 · contenuti di Voxelia 10.1.3
+
+**Aggiornato alla 10.1.3: il Voxeliaverse, la Guerra dei mondi, l'Atto III e il Natale a Voxelia.**
+- **Il Voxeliaverse (10.0).** Le porte della Riva portano in quattro realtà che non sono andate come la nostra (Il trono
+  del Ciambellano, La Regina di Pietra, Thalassa sommersa, La città degli occhi chiusi), ognuna con i suoi passi
+  (parlare, andare, raccogliere, sconfiggere, guardare, il boss e la pagina da trovare). Alla fine la **Guerra dei mondi**: Aldoria in guerra, il muro, il generale e il finale
+  (+5000 oro, +3000 esperienza). Se cadi nel Voxeliaverse ti risvegli sulla Riva.
+- **L'Atto III (10.1).** Aldoria grigia, le ondate intorno alla fontana e nelle rovine, i ponti e il vuoto; i
+  **compagni** che combattono con te (Re Malakar, Aldric, Lia, Ugo e fino a tre boss risparmiati), l'Ombra in tre
+  fasi, i portali, i filmati, le voci dei caduti e Rosa. Il finale: **il potere di Phobes** (titolo «Portatore di
+  Phobes»: un'onda che ferisce i nemici intorno, una volta ogni 30 secondi, dal tasto **Phobes** sul touch), i titoli
+  di coda con la loro musica, Aldoria dopo la guerra e il trono.
+- **Natale a Voxelia (10.1.x).** A dicembre neve nelle zone aperte di Aldoria, l'albero, i regali (uno al giorno:
+  oro ed esperienza), le renne, i pupazzi di neve, il cappello di Natale ai personaggi e (se vuoi) all'eroe, le
+  musiche di Natale. I titoli nuovi: Eroe dal 20XX, Veterano, quelli delle feste con l'anno, Veterano e Leggenda del
+  Natale, Elfo di Babbo Natale, Amico delle renne. Si accende e si spegne dal menu di pausa, «Natale a Voxelia».
+- **Le braccia dell'eroe oscillano** quando cammina (9.0.5).
+- **Le missioni della 9.0.4:** le missioni dei dungeon non ancora aperti non vengono più proposte, la missione del
+  Moreau del capitolo 2 e quella della Corona dopo il vero finale non restano bloccate.
+- Dati riesportati dalla 10.1.3 (185 zone, 436 modelli, 185 pezzi dell'eroe, 89 brani e 23 musiche generate).
+- Le partite della 1.9 si aprono ancora: i dati nuovi stanno nello spazio libero del salvataggio.
+
 ## 1.9 · contenuti di Voxelia 9.0.3
 
 **Aggiornato alla 9.0.3: l'Atto I, il Killer Dragon, l'armeria e Aldoria che cambia con la storia.**

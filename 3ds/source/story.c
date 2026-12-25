@@ -579,6 +579,7 @@ void xDraw(Ent *e) {
 }
 // il cerchio di luce della cattura, la stella sopra i mostri domabili e le porte della corsa
 void xDrawWorld(void) {
+	{ extern void t13DrawWorld(void); t13DrawWorld(); }   // 1.10: la neve di dicembre
 	if (CAP.eu) { Ent *e = &ents[CAP.ei]; if (e->k == K_EN) flatRing(e->px, e->py, .4f, .7f, .7f, .08f, 0xffe68c, 200); }
 	if (X.seal > 0 && PM == PM_NONE) { Ent *e = domNear(); if (e && !CAP.eu) boxA(e->px - .07f, e->py - .07f, 50 + sinf(gtime * 5) * 1.5f, .14f, .14f, 3, 0xffe28a, 1.4f, 255); }
 	if (CR.on) for (int j = CR.i; j < CR.n && j < CR.i + 2; j++) {

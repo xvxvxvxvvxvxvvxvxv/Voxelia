@@ -1,14 +1,14 @@
-# Voxelia 3DS 1.9 — Il Regno Perduto
+# Voxelia 3DS 1.10 — Il Regno Perduto
 
-Versione del port: **1.9** (contenuti di Voxelia **9.0.3**, le novità sono in [CHANGELOG.md](CHANGELOG.md)).
+Versione del port: **1.10** (contenuti di Voxelia **10.1.3**, le novità sono in [CHANGELOG.md](CHANGELOG.md)).
 
-Port per **Nintendo 3DS / 3DS XL** (e New 3DS / 2DS) di *Voxelia 9.0.3 – Il Regno Perduto*,
+Port per **Nintendo 3DS / 3DS XL** (e New 3DS / 2DS) di *Voxelia 10.1.3 – Il Regno Perduto*,
 il gioco di ruolo voxel isometrico per browser. È riscritto da zero in C con devkitARM,
 libctru, citro3d e citro2d, e pensato per l'hardware della console.
 
 | | |
 |---|---|
-| **Scarica** | [`releases/voxelia_3ds_v1.9.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/3ds/releases/voxelia_3ds_v1.9.zip): `voxelia.3dsx`, README, CHANGELOG e PLUGIN |
+| **Scarica** | [`releases/voxelia_3ds_v1.10.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/3ds/releases/voxelia_3ds_v1.10.zip): `voxelia.3dsx`, README, CHANGELOG e PLUGIN |
 | **Novità** | [CHANGELOG.md](CHANGELOG.md) · **Plugin del server:** [PLUGIN.md](PLUGIN.md) |
 | **In questa cartella** | il port 3DS: il codice (`source/`), i dati esportati dal gioco (`romfs/`), gli strumenti per rigenerarli (`tools/`) e gli zip di ogni versione (`releases/`) |
 | **Gli altri port** | nelle cartelle accanto di questo branch: DS in [`nds/`](../nds), PS Vita in [`psvita/`](../psvita), PS4 in [`ps4/`](../ps4), PSP in [`psp/`](../psp); il gioco per browser e il server sul branch `main` |
@@ -71,27 +71,28 @@ più velocemente, sinistra/destra per cambiare volumi, zoom e puntate. Le righe 
   - il cambio di brano come nell'originale: musica notturna in città, musica del boss quando è vicino, dissolvenze.
   Le note sono estratte da `voxelia.html` con `tools/songs.js` in `romfs/music.json`.
 
-## Contenuti: sincronizzati con la 9.0.3
+## Contenuti: sincronizzati con la 10.1.3
 
 Mappe, modelli, nemici, personaggi e missioni non sono più riscritti a mano: arrivano direttamente dalla versione
-browser più recente. `tools/export.js` esegue `voxelia.html` 9.0.3 in Node (jsdom, senza grafica), carica ogni
+browser più recente. `tools/export.js` esegue `voxelia.html` 10.1.3 in Node (jsdom, senza grafica), carica ogni
 zona con il codice originale e registra ogni voxel che il renderer disegna (`box`/`rbox`), oltre a collisioni,
 luci ed entità. Poi cattura in 8 direzioni i fotogrammi di camminata e di attacco dei modelli animati della 7.18
-e compone l'eroe a pezzi (corpo con corazza ed elmo, 20 armi, 9 scudi). Il risultato (circa 19 MB) sta nella romfs.
+e compone l'eroe a pezzi (corpo con corazza ed elmo, 20 armi, 9 scudi). Il risultato (circa 21 MB) sta nella romfs.
 
-- **173 file di zona**:
+- **185 file di zona**:
   - Aldoria con i quartieri Nord, Campi, Borgo delle Ceneri e Porto, la Foresta, il Deserto, i Picchi e il Colosseo;
   - 75 interni, tra cui le stanze del castello, il Serraglio, il palazzo e le case di Thalassa;
   - Thalassa e la Giungla di Smeraldo;
   - Aldoria Vecchia, la stanza del culto, la cella, la stanza dell'Occhio ed Eldora, la città sepolta;
   - il Palazzo di Tolomino, la sede della Gazzetta, Andorra con il quartiere di Montalbo, la casa blu e la stanza nascosta;
-  - Aldoria in cinque fasi (`z_town` e `z_town_f1`…`z_town_f4`), che cambia con la storia;
+  - Aldoria in sette fasi (`z_town` e `z_town_f1`…`z_town_f6`), che cambia con la storia, con la guerra e dopo;
+  - il Voxeliaverse: la Riva, le quattro realtà, il muro e Aldoria in guerra; i ponti, le rovine e il vuoto dell'Atto III;
   - i 12 dungeon, compresi il Tempio di Giada e i quattro dell'Atto II, con due varianti per ogni piano (72 file).
-- **80 nemici e 20 boss** (con le parti dell'Abominio, il culto dell'Occhio e i Custodi di Eldora), con i modelli animati e le statistiche della 9.0.3 (il bilanciamento della 8.1 e della 8.3).
+- **80 nemici e 20 boss** (con le parti dell'Abominio, il culto dell'Occhio e i Custodi di Eldora), con i modelli animati e le statistiche della 10.1.3 (il bilanciamento della 8.1 e della 8.3).
 - **200 personaggi**, ognuno con il proprio modello.
 - **130 missioni**: caccia, raccolta dai nemici, boss, consegne e raccolta di risorse nei quartieri.
   Le missioni di pesca, tappe e battaglie non vengono proposte.
-- **Le tabelle della 9.0.3**: l'Atto I, la Gazzetta, il Killer Dragon, le fasi di Aldoria, l'armeria, i segreti e la verità, i testi dell'Atto II e i filmati come pagine, storia, pagine del diario, sblocchi, oggetti unici dei boss, elementi, risorse.
+- **Le tabelle della 10.1.3**: il Voxeliaverse, l'Atto III, il Natale, l'Atto I, la Gazzetta, il Killer Dragon, le fasi di Aldoria, l'armeria, i segreti e la verità, i testi dell'Atto II e i filmati come pagine, storia, pagine del diario, sblocchi, oggetti unici dei boss, elementi, risorse.
 - **I modelli della Storia**: cavalli, animali, botteghe, stallo, Torre, Viandante, Regina Nerea, nelle posizioni
   in cui li mette il browser.
 
@@ -173,7 +174,7 @@ Limiti:
   - le finestre di Casa, Discoteca e Mercatino;
   - il sensore del Guardiano nel gioco: il Guardiano controlla comunque i progressi dal server.
 
-## La Modalità Storia della 9.0.3
+## La Modalità Storia della 10.1.3
 
 Dalla 1.5 la console ha le meccaniche della Storia arrivate nel browser dopo la 7.50, con le stesse regole e gli
 stessi messaggi di rete (`story*.c`, `sync.c`):
@@ -209,6 +210,16 @@ stessi messaggi di rete (`story*.c`, `sync.c`):
 - **Il Killer Dragon (8.20, dalla 1.9):** l'Ispettore Carlo, gli indizi, Andorra e Montalbo, la casa blu, tre finali.
 - **Aldoria che cambia (9.0, dalla 1.9):** cinque città, gli oggetti da guardare, Nonno Remo e le sue storie, le battute
   di ogni fase, il libro A502. Tutto si rilegge nelle **cronache di Aldoria** del menu di pausa.
+
+- **Il Voxeliaverse e la Guerra dei mondi (10.0, dalla 1.10):** quattro realtà dietro le porte della Riva, poi Aldoria
+  in guerra. Nel browser ci si entra dal Cuore della Corona di Tomorrow, che sulla 3DS non c'è: qui il passaggio si
+  apre nel letto del fiume, dopo aver trovato il libro A502.
+- **Atto III (10.1, dalla 1.10):** Aldoria grigia, le ondate, i compagni che combattono con te, l'Ombra, il finale con
+  il potere di Phobes (tasto **Phobes** sul touch, una volta ogni 30 secondi) e i titoli di coda.
+- **Natale a Voxelia (10.1, dalla 1.10):** solo a dicembre, con la data della console: neve, albero, regali, renne,
+  pupazzi, cappelli, musiche e titoli. Si accende e si spegne per ogni eroe dal menu di pausa. Mancano la slitta, le
+  luci e la neve sui tetti e i campanelli nella musica.
+- **Le braccia che oscillano (9.0.5) e le missioni della 9.0.4 (dalla 1.10).**
 
 Comandi: sul touch ci sono **Comp.** (i compagni), **Doma** (quando un mostro indebolito si può domare) e
 **Sella/Scendi** (con un cavallo). Dal menu di pausa: compagni, animali, incroci, cronaca, diario delle scoperte, la verità su Aldoria Vecchia, le cronache di Aldoria e la
@@ -261,6 +272,8 @@ Struttura del codice (`source/`):
 | `story4.c`, `story7.c` | il Serraglio; incroci e varianti dei compagni |
 | `story5.c`, `story6.c`, `story8.c` | Bottega dei mestieri; Torre della Corona (sale generate sulla console); carte |
 | `story9.c` | la difficoltà della Storia (7.11, 8.1, 8.3) |
+| `story10.c`, `story11.c`, `story12.c` | il vero finale, la Minaccia, l'Atto II; l'Atto I, il Killer Dragon, Aldoria che cambia |
+| `story13.c` | il Voxeliaverse e la Guerra dei mondi, l'Atto III, il Natale a Voxelia, le missioni della 9.0.4 |
 | `sync.c` | nemici condivisi in rete (7.41) |
 | `tools/export.js` | esportatore dei dati dalla versione browser |
 | `tools/songs.js` | le note dei brani del browser (`romfs/music.json`) |

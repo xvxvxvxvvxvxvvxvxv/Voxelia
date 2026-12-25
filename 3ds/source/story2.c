@@ -131,15 +131,17 @@ static const PathDef STP[3] = {{"Via della misericordia", "I mercanti ti stimano
 	{"Via della spada", "Temprato dalle battaglie: vita massima +6%. Ma i mercanti ti temono: prezzi +10%.", "la Spada di Aldoria"},
 	{"Via dell'equilibrio", "Né troppo buono né troppo duro: il regno non sa ancora che cosa aspettarsi da te.", "il Custode dell'Equilibrio"}};
 enum { PATH_PACE, PATH_SPADA, PATH_EQUI };
-static const char *TITN[8] = {"il Misericordioso", "la Spada di Aldoria", "il Custode dell'Equilibrio", "Eroe di Thalassa", "Lettore di Eldora", "Custode della Memoria", "", ""};
+static const char *TITN[8] = {"il Misericordioso", "la Spada di Aldoria", "il Custode dell'Equilibrio", "Eroe di Thalassa", "Lettore di Eldora", "Custode della Memoria", "Portatore di Phobes", ""};
+// 1.10: dall'8 in su i titoli delle feste e dei veterani (story13.c), con l'anno nel nome
+static const char *titName(int i) { extern const char *t13TitleName(int); return i < 0 || i > 31 ? "" : i < 8 ? TITN[i] : t13TitleName(i); }
 static int karma(void) { int a = 0; for (int i = 0; i < 12; i++) a += X.bossCh[i]; return a + clampi(X.dilSum, -5, 5); }
 static int stPath(void) { int k = karma(); return k >= 3 ? PATH_PACE : k <= -3 ? PATH_SPADA : PATH_EQUI; }
 static int lastPath = -1;
 static void stCheck(void) { int p = stPath(); if (lastPath >= 0 && lastPath != p) banner(STP[p].n, STP[p].d); lastPath = p; recalc(); }
 float xPriceMul(void) { int p = stPath(); return (p == PATH_PACE ? .9f : p == PATH_SPADA ? 1.1f : 1) * thPriceMul(); }
 float xHpMul(void) { return (stPath() == PATH_SPADA && (karma() || X.dilN) ? 1.06f : 1) * (malOn(4) ? .7f : 1) * mestHpMul() * torHpMul(); }
-const char *titleNow(void) { return X.title >= 0 && X.title < 8 && (X.titles & (1u << X.title)) ? TITN[X.title] : ""; }
-void titleAdd(int id) { if (X.titles & (1u << id)) return; X.titles |= 1u << id; if (X.title < 0) X.title = id; char b[64]; snprintf(b, sizeof b, "Nuovo titolo: %s", TITN[id]); banner(b, "Si sceglie nella Cronaca (menu)"); saveGame(); }
+const char *titleNow(void) { return X.title >= 0 && X.title < 32 && (X.titles & (1u << X.title)) ? titName(X.title) : ""; }
+void titleAdd(int id) { if (id < 0 || id > 31 || (X.titles & (1u << id))) return; X.titles |= 1u << id; if (X.title < 0 && id < 8) X.title = id; char b[80]; snprintf(b, sizeof b, "Nuovo titolo: %s", titName(id)); banner(b, "Si sceglie nella Cronaca (menu)"); saveGame(); }
 static void dayKey(char *out) { time_t t = time(NULL); struct tm *g = gmtime(&t); snprintf(out, 12, "%04d-%02d-%02d", g->tm_year + 1900, g->tm_mon + 1, g->tm_mday); }
 // il boss si arrende (solo da soli: in rete i boss cadono come sempre)
 static u32 surU; static int surI = -1; static float surT = -1;
@@ -255,7 +257,7 @@ int xBuild2(int page) {
 		uiXTitle("Cronaca delle tue scelte", BODY);
 		for (int i = 0; i < NDG && i < 12; i++) { if (DG[i].fin || DG[i].boss < 0) continue; char l[80]; snprintf(l, sizeof l, "%s · %s", E[DG[i].boss].n, DG[i].n); uiXOpt(l, X.bossCh[i] > 0 ? "risparmiato" : X.bossCh[i] < 0 ? "finito" : "non ancora", 0, X.bossCh[i] > 0 ? C_GREEN : X.bossCh[i] < 0 ? C2D_Color32(255, 140, 120, 255) : C_MU, false); }
 		bool any = false;
-		for (int i = 0; i < 8; i++) if (X.titles & (1u << i)) { any = true; char l[64]; snprintf(l, sizeof l, "Titolo: %s", TITN[i]); uiXOpt(l, X.title == i ? "sopra l'eroe" : "scegli", XARG(73, i), X.title == i ? C_GOLD : C_TXT, false); }
+		for (int i = 0; i < 32; i++) if (X.titles & (1u << i) && titName(i)[0]) { any = true; char l[80]; snprintf(l, sizeof l, "Titolo: %s", titName(i)); uiXOpt(l, X.title == i ? "sopra l'eroe" : "scegli", XARG(73, i), X.title == i ? C_GOLD : C_TXT, false); }
 		if (!any) uiXOpt("Nessun titolo, per ora: si vincono con il regno oltre il mare", "", 0, C_MU, false);
 		uiXOpt("Chiudi", "", XARG(1, 0), 0, false);
 		return 1; }

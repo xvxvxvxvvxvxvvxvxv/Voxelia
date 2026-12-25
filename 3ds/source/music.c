@@ -5,9 +5,10 @@
 // Qui c'è il sequencer del browser (songStep e mstep di 8_main.js e 1_core.js), passo per passo; la sintesi
 // (strumenti, batteria, riverbero) è del port: synIns, synNote e synDrum in audio.c.
 #include "voxelia.h"
+#include <time.h>
 
 #define MAXI 24
-#define MAXT 96
+#define MAXT 128
 enum { CP_PAD = 1, CP_ENS = 2, CP_ARP = 4, CP_BELL = 8, CP_DRONE = 16, CP_STRUM = 32, CP_STRUM6 = 64, CP_WALTZ = 128, CP_STAB = 256 };
 typedef struct { s8 s, deg, len, acc; } MEv;
 typedef struct { char k; char pat[20]; } DPat;
@@ -236,8 +237,22 @@ static void procStep(const MTrack *T, int s, int b, double t0, float dt) {
 /* ---------------- tempo, cambio di brano ---------------- */
 static int cur = -1, want = -1, st = 0, bar = 0;
 static double nt = 0, fadeT0 = 0; static int fadeMode = 0;   // 0 fermo, 1 sfuma via, 2 entra
+// 1.10: in dicembre il menu, la notte e le zone innevate suonano le canzoni di Natale (xmTrack del browser).
+// XM_MODE: bit 0 Natale acceso, bit 1 zona innevata (story13.c lo aggiorna); XM_ZMUS: il brano della zona innevata
+int XM_MODE = -1, XM_ZMUS = -1;
+static int xmTrack(int t) {
+	if (XM_MODE < 0) { time_t tt = time(NULL); struct tm *tm = localtime(&tt); XM_MODE = tm && tm->tm_mon == 11 ? 1 : 0; }
+	if (!(XM_MODE & 1) || t < 0 || t >= NTR) return t;
+	const char *n = TR[t].name, *m = NULL;
+	if (!strcmp(n, "menu")) m = "xm_menu"; else if (!strcmp(n, "notte")) m = "xm_notte";
+	else if ((XM_MODE & 2) && t == XM_ZMUS) m = !strcmp(n, "town") ? "xm_town" : !strcmp(n, "peaks") ? "xm_gelo" : "xm_feste";
+	if (!m) return t;
+	for (int i = 0; i < NTR; i++) if (!strcmp(TR[i].name, m)) return i;
+	return t;
+}
 void musicSet(int track) {
 	VOL_MUS = SET.mu; VOL_SFX = SET.sf; MUS_ON = SET.muOn;
+	track = xmTrack(track);
 	if (track == want) return;
 	want = track;
 	fadeMode = cur < 0 ? 3 : 1; fadeT0 = -1;   // il tempo lo fissa musAdvance

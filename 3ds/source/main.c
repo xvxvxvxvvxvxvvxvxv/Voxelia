@@ -92,7 +92,8 @@ int main(int argc, char **argv) {
 
 		// movimento: Circle Pad analogico, oppure D-pad
 		stickX = stickY = 0; attackHeld = false;
-		if (started && !panel && !uiBlocking()) {
+		extern bool t14Lock(void);
+		if (started && !panel && !uiBlocking() && !t14Lock()) {
 			circlePosition cp; hidCircleRead(&cp);
 			float cx = cp.dx / 150.f, cy = -cp.dy / 150.f;
 			if (kh & KEY_DLEFT) cx = -1; if (kh & KEY_DRIGHT) cx = 1;

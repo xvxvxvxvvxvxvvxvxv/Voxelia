@@ -31,12 +31,13 @@ const JS=`(${function(){
     return addModel(fr,4)}
   // 3DS 1.5: le cose della storia che la 3DS disegna e usa da sé (con la posizione del browser) non vanno nella geometria fissa
   const XK=['dig','dil48','stalla46','gara46','ani47s','mest47','al48','sig48','torre43','merc46','met46','ani47','pet','rpet','torb54'];
-  const STATICK=(k,e)=>!['npc','en','ch','cho','dr','shard','lore','dead','pl','tc','abo','resx','lev','reliq','shard7','figura','mkghost','elara_free','a1gz','kdi','a1tol','a1cu','a1veste','a1sign'].includes(k)&&!XK.includes(k)&&!(e&&e.t==='libro');
+  const STATICK=(k,e)=>!['npc','en','ch','cho','dr','shard','lore','dead','pl','tc','abo','resx','lev','reliq','shard7','figura','mkghost','elara_free','a1gz','kdi','a1tol','a1cu','a1veste','a1sign','vvp','vvm','vvi','vvo','vvpag','a3po','a3mem','xmt','xmg','xmr','xms'].includes(k)&&!XK.includes(k)&&!(e&&e.t==='libro');
   function capZone(k){load(k);const sp=[+P.px.toFixed(2),+P.py.toFixed(2)];let vp=null;if(ZZ.lay)ZZ.lay.forEach((r,y)=>{const x=r.indexOf('V');if(x>=0)vp=[x+.5,y+.5]});t=0;NK=0;DK=0;FC=null;P.px=-999;P.py=-999;P.path=[];P.tg=null;PA=null;PM=0;
     const z=ZZ,n=N,B=[],L=[];LREC=L;
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){CUR=[];try{tile(x,y)}catch(err){}for(const b of enc(CUR,0,0))b[10]=y*n+x,B.push(b)}
     const E2=[];
-    for(const e of ents){const q={k:e.k,x:+e.px.toFixed(3),y:+e.py.toFixed(3)};
+    for(const e of ents){if(e.tr||e.nav==='en')continue;   // 3DS 1.11: le truppe delle battaglie e la nave pirata le mette la 3DS
+      const q={k:e.k,x:+e.px.toFixed(3),y:+e.py.toFixed(3)};if(e.k==='fs'){q.ox=e.ox;q.oy=e.oy}if(e.k==='tav48')q.i=e.i;
       const seal=e.seal;if(seal)e.seal=0;   // la grata la disegna la 3DS, finché le leve non la aprono
       if(STATICK(e.k,e)){CUR=[];try{ent(e)}catch(err){}const tx=Math.max(0,Math.min(n-1,Math.floor(e.px))),ty=Math.max(0,Math.min(n-1,Math.floor(e.py)));for(const b of enc(CUR,0,0))b[10]=ty*n+tx,B.push(b);CUR=null}
       if(e.k==='npc'){q.nid=e.nid;q.n=e.n;q.wd=e.wd?1:0;q.mdl=capNpc(e);if(e.slp)q.slp=1;if(e.ghost)q.ghost=1}
@@ -53,6 +54,7 @@ const JS=`(${function(){
     const grid=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)grid.push(M[y][x]);
     const lights=L.filter(l=>l&&isFinite(l[0])).map(l=>[+l[0].toFixed(2),+l[1].toFixed(2),Math.round(l[2]),Math.round(l[3]),String(l[4]),+(+l[5]).toFixed(2)]);
     const elz=typeof ELTH55!=='undefined'?(ELTH55[z.th]||ELTH55[DG[z.dg]&&DG[z.dg].th]||''):'';
+    if(typeof WAR!=='undefined'&&WAR){WAR=null;TRP=[];try{warUI(0)}catch(_){}}
     return{k,elz,N:n,n:z.n,lv:(z.lv0!=null?z.lv0:z.lv)|0,bg:z.bg||'#141820',mus:z.mus||'',int:z.int?1:0,dg:z.dg||'',dn:z.dn||0,boss:z.boss||'',out:SKY[k]?1:0,tc:z.tc||'',sp,vp,grid,occ,boxes:B,lights,ents:E2}}
   // eroe componibile: corpo, corazza, elmo, scudo e arma per tipo, in coordinate locali (senza posa)
   // 3DS 1.9: l'eroe a pezzi (9.0.3: 20 armi, 12 elmi, 11 corazze, 9 scudi): il corpo per ogni corazza ed elmo, poi arma e scudo
@@ -90,22 +92,42 @@ const JS=`(${function(){
       X.abo.b2=addModel([cap([],2)],1);X.abo.b2c=addModel([cap([],2,1)],1);X.abo.b4=addModel([cap([],4)],1);X.abo.b5=addModel([cap([],5)],1);X.abo.b0=addModel([cap([],0,0,2)],1);
       ents=sv;OCC=oO;t=t0;P.te=te}catch(err){console.error('abo',String(err).slice(0,200))}
     try{X.npc88={};const gh=mkNpc('malakar_g',12,12);gh.m=malakarGhostM();gh.ghost=1;X.npc88.malakar_g=capNpc(gh);
-      for(const id of ['malakar_re','aldric_p','elara','a1_figlio','teo','carlo','kd_marisol','ciambellano']){const e=mkNpc(id,12,12);X.npc88[id]=capNpc(e)}
+      for(const id of ['malakar_re','aldric_p','elara','a1_figlio','teo','carlo','kd_marisol','ciambellano','senzaforma','marcus','tommaso','nino','araldo','moreau','malakar_p','lia','ugo','ugo_app','guardia','guardia2','rosa']){const e=mkNpc(id,12,12);X.npc88[id]=capNpc(e)}
       const v=mkNpc('vael88',12,12);if(typeof vael88M==='function')v.m=vael88M();v.ghost=1;X.npc88.vael88=capNpc(v)}catch(err){console.error('npc88',String(err).slice(0,200))}
+    // 3DS 1.10: Natale (10.1): l'albero, i regali, la renna (testa su e giù), il pupazzo di neve, il cappellino
+    try{const capL=L=>{CUR=[];try{drawL(L,12,12,0)}catch(err){}const f=enc(CUR,12,12);CUR=null;return f};
+      const rn=d=>XRENNA.map((q,i)=>i>=XRENNA.HEAD?[q[0]+d*.006,q[1],q[2]-d,q[3],q[4],q[5],q[6]]:q);
+      X.xm={tree:addModel([capL(XTREE)],1),gift:addModel([capL(XGIFT)],1),renna:addModel([capL(rn(0)),capL(rn(3.6))],2),renna2:addModel([capL(rotL(rn(0),1)),capL(rotL(rn(3.6),1))],2),pupazzo:addModel([capL(XPUPAZZO)],1)};
+      const ok=[];for(const id in NPCS){if(XNOHAT.has(id)||(typeof ANIMN!=='undefined'&&ANIMN.has(id)))continue;const sp=(typeof NPS!=='undefined'&&NPS[id])||NPCS[id];
+        const hf=typeof sp==='string'?(sp.split('|')[3]||'').split(':')[0]:'';if(!(sp&&typeof sp==='object'&&sp.hat)&&(hf===''||hf==='none'))ok.push(id)}X.xmok=ok}catch(err){console.error('xm',String(err).slice(0,200))}
+    // 3DS 1.11: la nave pirata della battaglia navale, le truppe e gli accampamenti delle battaglie di Ryan
+    try{const sh=mkShip('pirata',0,0,'y');sh.px=12;sh.py=12;const t0=t;t=0;CUR=[];try{ent(sh)}catch(err){}const f=enc(CUR,12,12);CUR=null;t=t0;X.nav={pirata:addModel([f],1),ex:sh.ex,ey:sh.ey}}catch(err){console.error('nav',String(err).slice(0,200))}
+    try{X.war={u:{},b:{}};const w0=typeof WAR!=='undefined'?WAR:null;
+      const rep=f=>{const fr=[];for(let i=0;i<32;i++)fr.push(f);return addModel(fr,4)};
+      const capB=(side,big)=>{CUR=[];try{drawL(warBldL(side,big),12,12,0)}catch(err){}const f=enc(CUR,12,12);CUR=null;return rep(f)};
+      const unit=(side,ut)=>{const e={k:'en',t:'tr_'+ut,tr:1,side,ut,px:12,py:12,fl:0,al:1,cdt:1,b:{n:''},m:warModel(side,ut)};return capEn(e)};
+      WAR={b:{fac:'banditi'}};X.war.u.aldoria={};for(const ut of UTK)X.war.u.aldoria[ut]=unit(0,ut);X.war.b.aldoria=[capB(0,0),capB(0,1)];
+      for(const id in BATS){const B=BATS[id];WAR={b:B};const o={};for(const ut of B.eu)o[ut]=unit(1,ut);if(B.gen)o.gen=unit(1,'gen');X.war.u[B.fac]=o;X.war.b[B.fac]=[capB(1,0),capB(1,1)]}
+      WAR=w0}catch(err){console.error('war',String(err).slice(0,200))}
     return X}
   window.__VX={capZone,capEn,capNpc,capHero,capX,MODELS,col};return 1}})()`;
 setTimeout(()=>{try{
-  ev('begin(1,null)');ev(JS);
-  const skip=/^(neo_|pl82_|cuore80|dim_|mare$|arrembaggio|stiva|bat_|mare_|vecchia_viva|torre\d|cava43|abissi46|vx2|vxr)/;
+  ev('try{SET.xmas=0}catch(_){}');ev('begin(1,null)');ev('try{SET.xmas=0;if(typeof xmSyncZone===\'function\')xmSyncZone()}catch(_){}');ev(JS);
+  const skip=/^(neo_|pl82_|cuore80|dim_|vecchia_viva|torre\d|cava43|abissi46|vx2|vxr)/;
   const zones=ev('Object.keys(Z)').filter(k=>!skip.test(k));
   const dgs=ev('Object.keys(DG).map(k=>[k,DG[k].fls])');
   const list=[];for(const k of zones)list.push([k,0]);for(const[d,f]of dgs)for(let fl=1;fl<=f;fl++)for(let run=0;run<2;run++)list.push([d+'@'+fl,run]);
   const meta={};let tot=0;
-  for(let f=1;f<=4;f++)list.push(['town#f'+f,f]);
+  for(let f=1;f<=6;f++)list.push(['town#f'+f,f]);
+  // 3DS 1.10: Aldoria in guerra (f5) e dopo la guerra (f6); le zone dell'Atto III con la guerra in corso
+  const VVF='P.vv={fin:1,p:{ciamb:1,pietra:1,thal:1,occhi:1},c:{}}';
+  const A3ST={5:VVF+';P.a3={s:3,kc:0,got:[],dead:{}}',6:VVF+';P.a3={s:23,kc:0,got:[],dead:{tommaso:1,aldric:1,ugo:1},fin:1,ph:{g:7,v:0,sh:1}}'};
   for(const[k,run]of list){const d=k.includes('@')?k.split('@')[0]:null;
     const tf=k.startsWith('town#f');
-    try{if(d)ev(`P.runs[${JSON.stringify(d)}]=${run}`);if(tf)ev(`P.st=${run>=2?5:3};P.te=${run>=3?2:0};P.a88={s:${run>=4?7:0}}`);
-      const z=ev(`__VX.capZone(${JSON.stringify(tf?'town':k)})`);if(tf)ev('P.st=0;P.te=0;P.a88={s:0}');const name=(tf?'town_f'+run:k+(d?'#'+run:'')).replace(/[@#]/g,'_');
+    const a3z=/^a3/.test(k);
+    try{if(d)ev(`P.runs[${JSON.stringify(d)}]=${run}`);if(tf)ev(`P.st=${run>=2?5:3};P.te=${run>=3?2:0};P.a88={s:${run>=4?7:0}};${A3ST[run]||''}`);
+      if(a3z)ev(`P.st=5;P.te=2;P.a88={s:7};${A3ST[5]}`);
+      const z=ev(`__VX.capZone(${JSON.stringify(tf?'town':k)})`);if(tf||a3z)ev('P.st=0;P.te=0;P.a88={s:0};P.vv={};delete P.a3');const name=(tf?'town_f'+run:k+(d?'#'+run:'')).replace(/[@#]/g,'_');
       writeZone(path.join(OUT,'z_'+name+'.bin'),z);delete z.grid;delete z.occ;delete z.boxes;
       fs.writeFileSync(path.join(OUT,'z_'+name+'.json'),JSON.stringify(z));if(!tf)meta[k+(d?'#'+run:'')]={n:z.n,N:z.N};tot++}
     catch(e){console.error('zona',k,run,String(e).slice(0,150))}}
@@ -149,6 +171,22 @@ setTimeout(()=>{try{
       KDI,KDP,KDTEO,KDC,KDOB,CRIM,CRIM0,KDVOCE,ALN,ALCAMP,ALST,ALT,ALLIB,A502,
       CBW:Object.fromEntries(Object.entries(CBW).map(([k,v])=>[k,v])),STW,ARM8N}})()))`);
   data.X9=X9;
+  // 3DS 1.10: il Voxeliaverse (9.1-9.2), l'Atto III (10.0), le missioni della 9.0.4
+  const X10=ev(`JSON.parse(JSON.stringify((()=>{try{SET.lang='it'}catch(_){}
+    const S=A1C.find(c=>c.id==='c2'),M=S&&S.passi.find(p=>p.who==='moreau');const u0=P.unl;P.unl=Object.assign({},u0||{},{rovine:1});const MO2=M?M.tx:'';P.unl=u0;
+    const te0=P.te;P.te=2;const MO4=QT.mo4?QT.mo4.tx:'';P.te=te0;const nm=P.nm;P.nm='@';const TIT=A3TIT();P.nm=nm;
+    return{VVPORTE,VVPOS,VVS,VVSF,VVSFN,VVFIN,VVGUERRA,VVCHI,VVGEN,VVPOSTO,VVRM,
+      A3S,A3ZN,A3GRIDO,A3CADUTI,A3ROSA,A3VOCI,A3TIT:TIT,A3FASI,A3COMP,A3PORTA,
+      MSDG:msDungeon(),MSOLD:[...MSOLD],MO2,MO4}})()))`);
+  data.X10=X10;
+  // 3DS 1.11: la pesca (7.3), le uscite in mare con Stefano, la battaglia navale, le battaglie di Ryan, la Perla e le Tavolette (7.48)
+  const X11=ev(`JSON.parse(JSON.stringify((()=>{try{SET.lang='it'}catch(_){}
+    const F=FISHT.map(f=>({id:f.id,n:f.n,w:f.w||0,p:f.p,d:f.d,r:f.r||0,kg:f.kg,nt:f.nt?1:0,sea:f.sea?1:0,leg:f.leg?1:0}));
+    const me=mkShip('galeone',10,15,'y'),en=mkShip('pirata',29,15,'y');
+    return{FISHT:F,FGR,SEAG,ROD,FRN,BATS,UT,UTK,ABL,TAV48,PERS,
+      STORM:STORMC.map(c=>c.tx),BOARD:BOARDC.map(c=>c.tx),TREAS:TREASC.map(c=>c.tx),
+      NAV:{me:[me.px,me.py,me.ex,me.ey],en:[en.px,en.py,en.ex,en.ey]},WA,WE}})()))`);
+  data.X11=X11;
 
   data.zones=meta;data.XM=XM;data.HERO={nc:HR.nc,nh:HR.nh,nw:HR.nw,ns:HR.ns,EQT:HR.EQT};fs.writeFileSync(path.join(OUT,'data.json'),JSON.stringify(data));
   console.log('zone',tot,'modelli',models.length,'eroe',hero.length);process.exit(0)}catch(e){console.error(e);process.exit(1)}},2500);

@@ -46,6 +46,8 @@ typedef struct {
 	u8 a2s, a2b, a2insR, a2ann; u16 a2ins;
 	// spazio per le versioni dopo
 	u8 future[64];
+	// 3DS 1.11 (story14.c): pesca, battaglie, la Perla e le Tavolette
+	u8 future2[256];
 } HeroX;
 extern HeroX X;
 

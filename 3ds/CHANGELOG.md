@@ -3,6 +3,58 @@
 Il port ha una versione sua. In ogni versione è indicata anche la versione di Voxelia (il gioco per browser)
 da cui arrivano mappe, modelli, nemici, personaggi e missioni.
 
+## 1.11 · contenuti di Voxelia 10.1.3
+
+**Le parti della Storia che mancavano ancora: la pesca con le uscite in mare, la battaglia navale, le battaglie della
+caserma, la Perla rubata e le Tavolette di Giada.**
+- **La pesca (7.3).** Gino vende la canna (poi la canna di quercia); i punti di pesca sono i galleggianti rossi sui
+  moli del Porto e sulla spiaggia di Thalassa. Si tiene premuto A per caricare il lancio (nella zona dorata è perfetto),
+  si guardano le ombre sotto l'acqua, si aspetta il vero morso (le prime toccate sono assaggi) e si ferra; poi la lotta:
+  tieni il pesce dentro la zona dorata finché la barra di recupero è piena. Salti, scatti e, per i leggendari, le
+  discese a fondo. 28 specie, il **diario del pescatore** con i record, il pescato si vende a Nella e Ida.
+- **Le uscite in mare con Stefano «il Cavallo Pazzo».** Dal Porto la Puledra porta alla Scogliera dei Gabbiani, al
+  Banco dei Tonni, alla Fossa Profonda, alla Grotta Marina e alla Punta del Naufragio, ognuna con i suoi pesci e la sua
+  leggenda. Le sei missioni di Stefano aprono una rotta alla volta; il Tonno Rosso dà la canna del Cavallo Pazzo.
+- **La battaglia navale (7.3).** L'Ammiraglio Corvo (dal livello 4) salpa con la Sfida nella tempesta contro la Vedova
+  Nera: forza del colpo, manovra per schivare, palla incatenata, barili di rum, fulmini. Poi l'arrembaggio, la stiva e
+  il Capitano Scarlatto, il bottino e la Sciabola di Scarlatto. Le missioni dell'Ammiraglio contano.
+- **Le battaglie di Ryan il Pelato (caserma).** Cinque campi (Guado dei Salici, Ponte di Pietra, Colle, Forte, Piana
+  delle Spade), tre corsie, cinque tipi di truppe con i loro vantaggi, gli ordini (avanza, difendi, ritirata), le
+  abilità (carica, pioggia di frecce, rinforzi), torri e accampamenti, il Generale Varg. Si comanda dal touch; l'eroe
+  combatte con i tasti di sempre. Le cinque missioni di Ryan e l'Elmo del Pelato.
+- **La Perla rubata (7.48).** Dopo la Regina Nerea: i pescatori di Thalassa, il relitto dalla vela arancione, Zefiro,
+  la capanna di Scirocco nella giungla, l'altare. Se avevi risparmiato Quetzal, la sua benedizione (+5% di vita).
+  Ricompensa: 2500 oro, lo Scudo della Perla e il titolo «Custode della Perla».
+- **Le sei Tavolette di Giada** a Thalassa, nella giungla e nel tempio: la storia di Thalassa (titolo «Storico di
+  Thalassa»). Tutto si rilegge dal menu di pausa.
+- Il **Viaggio nelle dimensioni** non c'è: nel browser è stato tolto dal menu nella 8.4 (resta solo nel pannello
+  sviluppatore).
+- Nuove zone esportate: il mare della battaglia, l'arrembaggio, la stiva, i cinque mari di Stefano e i cinque campi
+  di battaglia.
+- Le partite della 1.10 si aprono ancora: i dati nuovi stanno in uno spazio nuovo in fondo al salvataggio.
+
+## 1.10 · contenuti di Voxelia 10.1.3
+
+**Aggiornato alla 10.1.3: il Voxeliaverse, la Guerra dei mondi, l'Atto III e il Natale a Voxelia.**
+- **Il Voxeliaverse (10.0).** Le porte della Riva portano in quattro realtà che non sono andate come la nostra (Il trono
+  del Ciambellano, La Regina di Pietra, Thalassa sommersa, La città degli occhi chiusi), ognuna con i suoi passi
+  (parlare, andare, raccogliere, sconfiggere, guardare, il boss e la pagina da trovare). Alla fine la **Guerra dei mondi**: Aldoria in guerra, il muro, il generale e il finale
+  (+5000 oro, +3000 esperienza). Se cadi nel Voxeliaverse ti risvegli sulla Riva.
+- **L'Atto III (10.1).** Aldoria grigia, le ondate intorno alla fontana e nelle rovine, i ponti e il vuoto; i
+  **compagni** che combattono con te (Re Malakar, Aldric, Lia, Ugo e fino a tre boss risparmiati), l'Ombra in tre
+  fasi, i portali, i filmati, le voci dei caduti e Rosa. Il finale: **il potere di Phobes** (titolo «Portatore di
+  Phobes»: un'onda che ferisce i nemici intorno, una volta ogni 30 secondi, dal tasto **Phobes** sul touch), i titoli
+  di coda con la loro musica, Aldoria dopo la guerra e il trono.
+- **Natale a Voxelia (10.1.x).** A dicembre neve nelle zone aperte di Aldoria, l'albero, i regali (uno al giorno:
+  oro ed esperienza), le renne, i pupazzi di neve, il cappello di Natale ai personaggi e (se vuoi) all'eroe, le
+  musiche di Natale. I titoli nuovi: Eroe dal 20XX, Veterano, quelli delle feste con l'anno, Veterano e Leggenda del
+  Natale, Elfo di Babbo Natale, Amico delle renne. Si accende e si spegne dal menu di pausa, «Natale a Voxelia».
+- **Le braccia dell'eroe oscillano** quando cammina (9.0.5).
+- **Le missioni della 9.0.4:** le missioni dei dungeon non ancora aperti non vengono più proposte, la missione del
+  Moreau del capitolo 2 e quella della Corona dopo il vero finale non restano bloccate.
+- Dati riesportati dalla 10.1.3 (185 zone, 436 modelli, 185 pezzi dell'eroe, 89 brani e 23 musiche generate).
+- Le partite della 1.9 si aprono ancora: i dati nuovi stanno nello spazio libero del salvataggio.
+
 ## 1.9 · contenuti di Voxelia 9.0.3
 
 **Aggiornato alla 9.0.3: l'Atto I, il Killer Dragon, l'armeria e Aldoria che cambia con la storia.**

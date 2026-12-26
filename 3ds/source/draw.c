@@ -22,6 +22,23 @@ static void shadowAt(float x, float y, float r) {
 }
 
 float gMS = 1;   // grandezza dei modelli (il boss del mondo è più grande)
+// 1.10: la testa di un fotogramma (i pezzi più in alto al centro), per il cappellino di Natale (xmHat del browser)
+static bool frameHead(const QBox *B, int n, float *cx, float *cy, float *top, float *w) {
+	float t = -1e9f;
+	for (int i = 0; i < n; i++) { const QBox *q = &B[i]; float x = q->x / 256.f, y = q->y / 256.f, bw = q->w / 256.f, bd = q->d / 256.f;
+		if (fabsf(x + bw / 2) < .2f && fabsf(y + bd / 2) < .22f && bw < .6f && bd < .6f) t = fmaxf(t, (q->z + q->h) / 8.f); }
+	if (t < 10) return false;
+	float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
+	for (int i = 0; i < n; i++) { const QBox *q = &B[i]; float x = q->x / 256.f, y = q->y / 256.f, bw = q->w / 256.f, bd = q->d / 256.f;
+		if (fabsf(x + bw / 2) < .2f && fabsf(y + bd / 2) < .22f && bw < .6f && bd < .6f && (q->z + q->h) / 8.f >= t - .6f) { x0 = fminf(x0, x); x1 = fmaxf(x1, x + bw); y0 = fminf(y0, y); y1 = fmaxf(y1, y + bd); } }
+	*cx = (x0 + x1) / 2; *cy = (y0 + y1) / 2; *top = t; *w = fmaxf(.2f, fminf(.44f, fminf(x1 - x0, y1 - y0)));
+	return true;
+}
+static void modelHat(int mdl, int frame, float px, float py, float zo) {
+	extern void t13HatAt(float, float, float, float);
+	if (mdl < 0 || mdl >= NMDL) return; AModel *m = &MDL[mdl]; if (!m->nfr) return; if (frame < 0 || frame >= m->nfr) frame = 0;
+	float cx, cy, t, w; if (frameHead(m->fr[frame], m->nb[frame], &cx, &cy, &t, &w)) t13HatAt(px + cx, py + cy, t + zo, w);
+}
 void drawModelFrame(int mdl, int frame, float px, float py, float zo, int white, u8 alpha) {
 	if (mdl < 0 || mdl >= NMDL) return;
 	AModel *m = &MDL[mdl];
@@ -61,7 +78,13 @@ void drawHeroModel(float px, float py, float zo, int fc, int c, int h, int w, in
 			col = r >= 0 ? RC[clampi(r, 0, 4)] : 0x3a6ea5;
 		}
 		// passo: le gambe si alzano a turno (walkLegs dell'originale)
-		if (walk && z < .5f && bh > 3) { float lift = x + bw / 2 < 0 ? la : lb; z += lift; bh = fmaxf(1, bh - lift); }
+		if (walk) {
+			float cx = x + bw / 2;
+			if (z < .5f && bh > 3) { float lift = cx < 0 ? la : lb; z += lift; bh = fmaxf(1, bh - lift); }
+			// 9.0.5: le braccia (con l'arma e lo scudo) oscillano in avanti e indietro, al contrario delle gambe
+			else if (cx > .18f && z > 5) { y += sn * .22f; z += fmaxf(0, sn) * 1.6f; }
+			else if (cx < -.25f && z >= 5 && z <= 22) { y -= sn * .22f; z += fmaxf(0, -sn) * 1.6f; }
+		}
 		for (int r2 = 0; r2 < rot; r2++) { float nx = -(y + bd), ny = x, nw = bd, nd = bw; x = nx; y = ny; bw = nw; bd = nd; }
 		if (odd) boxR(px, py, x, y, z + zo, bw, bd, bh, col, 1, alpha);
 		else boxA(px + x, py + y, z + zo, bw, bd, bh, col, 1, alpha);
@@ -77,6 +100,7 @@ void heroEqPack(int *c, int *h, int *w, int *s, int *tw, int *th, int *tc, int *
 }
 
 void drawHero(void) {
+	{ extern bool t14HideHero(void); if (t14HideHero()) return; }   // 1.11: in mare c'è la nave
 	if (TITLE_MODE) return;
 	if (P.hp <= 0 && MODE_DEAD) return;
 	shadowAt(P.px, P.py, .33f);
@@ -85,6 +109,9 @@ void drawHero(void) {
 	if (P.dmk == 1) z += 3;
 	if (cavOn()) { xDrawHeroHorse(); z = xHeroZ(); }   // in sella (7.46)
 	drawHeroModel(P.px, P.py, z, P.face, c, h, w, s, tw, th, tc, ts, P.moving, gtime * 17, P.sw > 0, P.fl > 0 ? 200 : 255);
+	{ extern bool t13HatHero(void); extern void t13HatAt(float, float, float, float);   // 1.10: il cappellino di Natale, se scelto (al posto dell'elmo)
+	  int hp = c < 0 ? 0 : clampi(tc, 0, HNC - 2) + 1; hp = hp * HNH + (h < 0 ? 0 : clampi(th, 0, HNH - 2) + 1);
+	  float cx, cy, t, hw; if (t13HatHero() && HERO[hp] && frameHead(HERO[hp], HERON[hp], &cx, &cy, &t, &hw)) t13HatAt(P.px + cx, P.py + cy, t + z, hw); }
 	if (P.bA > 0 || P.bD > 0) { rStream(2); flatRing(P.px, P.py, .5f, .42f, .42f, .06f, P.bA > 0 ? 0xff7a3a : 0x9a9aaa, 140); rStream(1); }
 }
 
@@ -198,6 +225,7 @@ void drawEntity(Ent *e) {
 		gMS = sc;
 		drawModelFrame(e->model, (e->face & 7) * 4 + fr, e->px, e->py, 0, e->fl > 0 ? 1 : 0, 255);
 		gMS = 1;
+		{ extern void t13DrawEnemy(Ent *); t13DrawEnemy(e); }   // 1.10: l'occhio dell'ombra
 		if (e->enr && boss) { rStream(2); EMIT(1, boxA(e->px - .7f, e->py - .7f, 0, 1.4f, 1.4f, 1, 0xff3a2a, 1, 60 + (u8)(sinf(gtime * 6) * 30))); rStream(1); }
 		return;
 	}
@@ -206,6 +234,7 @@ void drawEntity(Ent *e) {
 		bool mv = e->pn > e->pi;
 		int fr = mv ? 1 + ((int)(gtime * 5) & 1) : 0;
 		drawModelFrame(e->model, (e->face & 7) * 3 + fr, e->px, e->py, 0, 0, 255);
+		{ extern bool t13HatNpc(const Ent *); if (t13HatNpc(e)) modelHat(e->model, (e->face & 7) * 3 + fr, e->px, e->py, 0); }   // 1.10: Natale
 		if (e->nid >= 0 && !strcmp(NPCS[e->nid].id, "re") && P.st >= 3) EMIT(1, box(e->px - .2f, e->py - .17f, 47, .4f, .34f, 3, 0xffd84a, 1.2f));
 		return;
 	}

@@ -60,7 +60,16 @@ static inline void quad(float ax, float ay, float az, float bx, float by, float 
 }
 // Un parallelepipedo voxel: si vedono solo il tetto e le due facce rivolte verso lo spettatore
 // (+y in basso a sinistra, ombra 0,78; +x in basso a destra, ombra 0,58), come nell'originale.
+// 1.10: dopo la guerra Aldoria perde colore (il filtro saturate(.38) brightness(.9) sepia(.12) del browser)
+bool gGray = false;
+static inline u32 grayC(u32 c) {
+	float r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255, l = r * .3f + g * .59f + b * .11f;
+	r = (l + (r - l) * .38f) * .9f + 6; g = (l + (g - l) * .38f) * .9f + 2; b = (l + (b - l) * .38f) * .9f - 5;
+	int R = r < 0 ? 0 : r > 255 ? 255 : (int)r, G = g < 0 ? 0 : g > 255 ? 255 : (int)g, Bb = b < 0 ? 0 : b > 255 ? 255 : (int)b;
+	return (R << 16) | (G << 8) | Bb;
+}
 void boxA(float x, float y, float z, float w, float d, float h, u32 c, float f, u8 a) {
+	if (gGray) c = grayC(c);
 	float T = z + h;
 	if (curStream == 0 && T > curZmax) curZmax = T;
 	if (h > 0) {
@@ -73,6 +82,7 @@ void box(float x, float y, float z, float w, float d, float h, u32 c, float f) {
 // come rbox() dell'originale: il box (x,y,w,d) in coordinate locali, girato di 45° attorno a (ox,oy)
 void boxR(float ox, float oy, float x, float y, float z, float w, float d, float h, u32 c, float f, u8 a) {
 	const float k = .70710678f;
+	if (gGray) c = grayC(c);
 	float U[4] = {x, x + w, x + w, x}, V[4] = {y, y, y + d, y + d}, QX[4], QY[4];
 	for (int i = 0; i < 4; i++) { QX[i] = ox + U[i] * k - V[i] * k; QY[i] = oy + U[i] * k + V[i] * k; }
 	float T = z + h;
@@ -88,6 +98,7 @@ void boxR(float ox, float oy, float x, float y, float z, float w, float d, float
 }
 // solo il tetto (pavimenti interni, senza lati)
 static void topOnly(float x, float y, float z, float w, float d, u32 c) {
+	if (gGray) c = grayC(c);
 	if (curStream == 0 && z > curZmax) curZmax = z;
 	quad(x, y, z, x + w, y, z, x + w, y + d, z, x, y + d, z, c, 255);
 }
@@ -485,7 +496,7 @@ static void drawWorld(float ar, float ag, float ab, bool dark) {
 }
 
 static u32 bgColor(void) {
-	u32 c = ZBG;
+	u32 c = gGray ? grayC(ZBG) : ZBG;
 	float nk = NK;
 	int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
 	r = (int)(r * (1 - nk) + 10 * nk); g = (int)(g * (1 - nk) + 14 * nk); b = (int)(b * (1 - nk) + 40 * nk);

@@ -15,7 +15,7 @@ Ent ents[MAXE];
 int NENT = 0;
 float NK = 0, DK = 0;
 static JArena ZA;
-static float spX = 1.5f, spY = 1.5f;
+float spX = 1.5f, spY = 1.5f;   // il punto di partenza della zona (lo usa anche story13.c)
 
 bool WK(int c) { return c == 0 || c == 4 || c == 8; }
 bool blk(float x, float y) {
@@ -287,6 +287,7 @@ void loadZone(const char *k, const char *from) {
 	hardZone();
 	xZoneLoad();
 	npcMarks();
+	{ extern void t13Boxes(QBox *, int); extern bool t13Gray(void); extern bool gGray; t13Boxes(ZBOX, ZNB); gGray = t13Gray(); }   // 1.10: la neve di dicembre, Aldoria grigia dopo la guerra
 	rBuildZone(ZBOX, ZNB);
 	uiMinimapDirty();
 	music(ZMUS);

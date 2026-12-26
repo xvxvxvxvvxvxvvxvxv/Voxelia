@@ -21,6 +21,7 @@
 #define XK_ABO 36
 #define XK_HOLE 37
 #define XK_MKG 38
+#define XK_VESTE 39
 enum { XP_QA = 40, XP_VER = 42 };
 
 extern J *dataRoot(void);
@@ -48,10 +49,11 @@ static bool truthDone(void) { return NSEC > 0 && secN() >= NSEC; }
 static int npcModel88(const char *id) { tData(); return (int)jgn(XNPC, id, -1); }
 
 /* ================= pagine di testo una dopo l'altra (filmati, racconti lunghi) ================= */
-#define SEQN 28
+#define SEQN 44
 typedef struct { char ti[64], sub[72], tx[600]; } Pg;
 static Pg SEQ[SEQN]; static int SEQn, SEQi; static int SEQend;   // SEQend: che cosa fare alla fine
-enum { SE_NONE, SE_CELLA, SE_FINALE, SE_A2GO, SE_A2ELDORA, SE_A2ALBA, SE_PANEL };
+enum { SE_NONE, SE_CELLA, SE_FINALE, SE_A2GO, SE_A2ELDORA, SE_A2ALBA, SE_PANEL, SE_CB };
+static void (*SEQcb)(void);
 static void seqReset(void) { SEQn = SEQi = 0; SEQend = SE_NONE; }
 // una pagina per paragrafo (o più paragrafi brevi insieme): sul touch ci stanno circa 560 caratteri
 static void seqAdd(const char *ti, const char *sub, const char *tx) {
@@ -95,6 +97,12 @@ static void filmAdd(const char *id) {
 		if (tx[0]) seqAdd(n, sub, tx);
 	}
 }
+// 1.9: le stesse pagine per story12.c (Atto I, Killer Dragon, Aldoria che cambia); alla fine, se c'è, la funzione cb
+void sqReset(void) { seqReset(); }
+void sqAdd(const char *ti, const char *sub, const char *tx) { seqAdd(ti, sub, tx); }
+void sqFilm(const char *id) { filmAdd(id); }
+int sqN(void) { return SEQn; }
+void sqPlay(void (*cb)(void)) { SEQcb = cb; seqPlay(cb ? SE_CB : SE_NONE); }
 // i filmati visti (X.film): 0 ricordo, 1 verita, 2 settimo, 3 arresto, 4 verofinale, 5 a88_inizio, 6 a88_eldora, 7 a88_alba
 static bool filmSeen(int i) { return X.film & (1u << i); }
 static void filmMark(int i) { X.film |= 1u << i; }
@@ -212,6 +220,7 @@ static struct {
 	bool on; int ph, arms; float t, nx, sw, sm, bm, cl, vm, gz, tp, ms, fz, R, win, fr, closed, mks, mkf; bool elb, enr, frOn;
 	float gzA; int gzDir, gzN; float gzK; bool gzOn;
 	Pool pool[12]; int npool; Job job[24]; int njob;
+	u8 ci, dev, p6; float o6v, o6c, o6s;   // 1.9: il Ciambellano e il culto (fase 4), divorato, la fase segreta (6)
 } OC;
 bool t10Occ(void) { return OC.on && !strcmp(Zk, "occhio"); }
 static float abAt(void) { return (ZLV * .1f + 1) * DFS[P.df].dm; }
@@ -247,6 +256,20 @@ static void abPhase(int n) {
 		msg("Malakar: «Elara... È lei. L'Abominio l'ha presa quella notte. Liberala, eroe: non è più lei.»");
 	}
 	if (n == 4) { abPart("abo_testa", 14, 12.6f); banner("L'Occhio si apre", "La testa si abbassa: colpiscila, e non restare davanti allo sguardo"); msg("Malakar: «Lo sguardo gira! Corrigli dietro, non davanti!»"); }
+	if (n == 4 && !OC.ci) {   // 1.9 (8.18): entrano il Ciambellano Orsino e cinque membri del Culto dell'Occhio
+		OC.ci = 1; static const float CP[5][2] = {{6, 18}, {22, 18}, {9, 21}, {19, 21}, {14, 22}};
+		for (int i = 0; i < 5; i++) { int t = enemyIdx(i % 2 ? "cult_veggente" : "cult_adepto"), x, y; if (t < 0) continue; nearFree((int)CP[i][0], (int)CP[i][1], &x, &y); Ent *m = mkEn(t, x, y); if (m) m->al = 1; }
+		int t = enemyIdx("ciamb_occ"), x, y; if (t >= 0) { nearFree(14, 20, &x, &y); Ent *c = mkEn(t, x, y); if (c) { c->al = 1; c->t1.shd = gtime + 3; } }
+		banner("Il Culto dell'Occhio", "Il Ciambellano Orsino e i suoi incappucciati scendono nella stanza");
+		msg("Orsino: «Vent'anni ad aspettare questa notte. Inginocchiati davanti all'Occhio, eroe: lui ricorda tutto, anche te.»");
+	}
+	if (n == 6) {   // 1.9: la fase segreta, il Ciambellano dell'Occhio
+		int t = enemyIdx("abo_orsino"), x, y; nearFree(14, 14, &x, &y);
+		if (t >= 0) { Ent *b = mkEn(t, x, y); if (b) { b->px = x + .5f; b->py = y + .5f; b->al = 1; b->t1.shd = gtime + 2.5f; } }
+		OC.o6v = 4; OC.o6c = 6; OC.o6s = 9; OC.R = 14;
+		banner("Il Ciambellano dell'Occhio", "L'Abominio si rialza con il volto di Orsino");
+		msg("«Credevi di avermi vinto? Io sono tutti quelli che ho mangiato. E adesso sono anche lui.»");
+	}
 	if (n == 5) {
 		abPart("abo_cuore", 14, 12.6f); OC.R = 14;
 		banner("Il cuore dell'Abominio", "La nebbia si stringe: distruggi il cuore prima che ti soffochi");
@@ -255,6 +278,23 @@ static void abPhase(int n) {
 	}
 }
 static void trueEnding(void);
+// 1.9: gli attacchi del Ciambellano dell'Occhio: la voce (cerchi), le catene (linee), gli adepti del culto
+static void o6Tick(float dt, float A) {
+	Ent *b = partFirst("abo_orsino");
+	if (!b) {
+		if (OC.t > 1 && OC.win <= 0) {
+			OC.win = 2.4f; shake = 2; tone(30, 2, W_SAW, .1f);
+			for (int i = 0; i < NENT; i++) if (ents[i].k == K_EN) killEnemy(&ents[i]);
+			for (int i = 0; i < NENT; i++) if (ents[i].k == K_X && ents[i].xk == XK_MKG) entDel(&ents[i]);
+			int x, y; nearFree(14, 15, &x, &y); Ent *v = xEntNew(XK_VESTE, x + .5f, y + .5f); if (v) snprintf(v->name, sizeof v->name, "La veste del Ciambellano");
+			extern void t12Veste(void); t12Veste();
+		}
+		return;
+	}
+	if ((OC.o6v -= dt) <= 0) { OC.o6v = 3.4f; for (int i = 0; i < 3; i++) abWarn(P.px + fri(-2, 2), P.py + fri(-2, 2), 1.4f, .9f + i * .25f, 230 * A); flt(b->px, b->py, "«Inginocchiati!»", 0xff5a5a); }
+	if ((OC.o6c -= dt) <= 0) { OC.o6c = 6.5f; float a0 = atan2f(P.py - b->py, P.px - b->px); for (int k = -1; k <= 1; k++) abRay(b->px, b->py, a0 + k * .5f, 10, 1.1f, .6f, 210 * A, .7f, .04f); flt(P.px, P.py, "Le catene!", 0xd4af37); }
+	if ((OC.o6s -= dt) <= 0) { OC.o6s = 10; int t = enemyIdx("cult_adepto"); if (t >= 0 && partN("cult_adepto") < 4) for (int i = 0; i < 2; i++) { int x, y; nearFree((int)b->px + fri(-3, 3), (int)b->py + fri(-3, 3), &x, &y); Ent *m = mkEn(t, x, y); if (m) m->al = 1; } }
+}
 static void occTick(float dt) {
 	if (!t10Occ()) return;
 	OC.t += dt;
@@ -265,6 +305,12 @@ static void occTick(float dt) {
 		if (j->k == 1 && OC.npool < 12) OC.pool[OC.npool++] = (Pool){j->x, j->y, OC.ph == 5 ? 1 : 1.1f, OC.ph == 5 ? 5 : 6, 40 * A, 0};
 		if (j->k == 2 && OC.ph == 1) abWarn(P.px + P.dr[0] * 1.8f, P.py + P.dr[1] * 1.8f, 1.5f, .95f, 230 * A);
 		if (j->k == 3) msg("Elara: «I bambini sono al sicuro... Di' a Malakar che gli ho sempre creduto.»");
+		if (j->k == 4) {   // il Ciambellano divorato
+			Ent *c = partFirst("ciamb_occ"); if (c) { sparks(c->px, c->py, 40, 0x5a0000, 90); entDel(c); }
+			shake = 1.4f; tone(36, 1.4f, W_SAW, .09f);
+			banner("L'Occhio ha fame", "L'Abominio ha divorato il Ciambellano");
+			msg("Malakar: «L'ha mangiato vivo... Attento, eroe: adesso ha anche la sua voce.»");
+		}
 		OC.job[i--] = OC.job[--OC.njob];
 	}
 	// le parti stanno ferme al loro posto
@@ -273,12 +319,22 @@ static void occTick(float dt) {
 	if (OC.win > 0) { OC.win -= dt; if (OC.win <= 0) { OC.on = false; trueEnding(); } return; }
 	float A = abAt();
 	int arms = partN("abo_braccio"), ven = partN("abo_ventre"), ela = partN("elara_ombra"), tes = partN("abo_testa"), cuo = partN("abo_cuore");
+	// 1.9: caduti gli incappucciati, Orsino si getta verso l'Abominio, che lo divora
+	if (OC.ci && !OC.dev && OC.ph >= 4 && !partN("cult_adepto") && !partN("cult_veggente")) {
+		OC.dev = 1; if (partFirst("ciamb_occ")) { msg("Orsino: «No... no! Ti ho servito! Ti ho portato i nomi, le candele, i...»"); abLater(1.6f, 4, 0, 0); tone(60, 1, W_SAW, .07f); }
+	}
+	if (OC.ph == 6) { o6Tick(dt, A); return; }
 	if (arms < OC.arms) { OC.arms = arms; shake = .9f; tone(50, .5f, W_SAW, .07f); }
 	if (OC.ph == 1 && !arms) { abPhase(2); return; }
 	if (OC.ph == 2 && !ven && OC.t > 1) { abPhase(3); return; }
 	if (OC.ph == 3 && !ela && !OC.elb && OC.t > 3) { OC.elb = true; OC.frOn = true; OC.fr = .6f; }
 	if (OC.ph == 3 && OC.frOn) { OC.fr -= dt; if (OC.fr <= 0) { OC.frOn = false; abPhase(4); return; } }
 	if (OC.ph == 4 && !tes && OC.t > 1) { abPhase(5); return; }
+	if (OC.ph == 5 && !cuo && OC.t > 1 && !OC.p6) {   // 1.9: dopo il cuore la battaglia non finisce
+		OC.p6 = 1; if (!OC.dev) { OC.dev = 1; Ent *c = partFirst("ciamb_occ"); if (c) entDel(c); }
+		for (int i = 0; i < NENT; i++) if (ents[i].k == K_EN && ents[i].hp > 0 && ents[i].t == enemyIdx("anima")) entDel(&ents[i]);
+		abPhase(6); return;
+	}
 	if (OC.ph == 5 && !cuo && OC.t > 1) {
 		OC.win = 2.4f; shake = 2; tone(30, 2, W_SAW, .1f);
 		for (int i = 0; i < NENT; i++) if (ents[i].k == K_EN) killEnemy(&ents[i]);
@@ -344,7 +400,7 @@ static void trueEnding(void) {
 	snprintf(a.n, sizeof a.n, "Lama dell'Alba"); a.cr = 20; snprintf(b.n, sizeof b.n, "Diadema della Verità"); b.hp = 150;
 	gain(a); gain(b); saveGame();
 	seqReset();
-	if (!filmSeen(4)) { filmMark(4); filmAdd("verofinale"); }
+	if (!filmSeen(4)) { filmMark(4); filmAdd("verofinale_a"); extern void t12News(void); if (SEQn) { t12News(); filmAdd("verofinale_b"); } else filmAdd("verofinale"); }
 	if (!SEQn) JFOR(c, jget(TRU, "ENDC")) seqAdd("Il vero finale", NULL, jstr(c, ""));
 	seqPlay(SE_FINALE);
 }
@@ -468,6 +524,7 @@ static void a2BossDown(Ent *dead) {
 
 /* ================= fine delle pagine ================= */
 static void seqDone(int what) {
+	if (what == SE_CB) { void (*c)(void) = SEQcb; SEQcb = NULL; if (c) c(); return; }
 	if (what == SE_CELLA) {
 		loadZone("cella", "in_castle");
 		seqReset(); seqAdd("Le prigioni del castello", NULL, "Ti hanno tolto il settimo frammento e ti hanno gettato in una cella. Fuori è notte. Il freddo arriva prima della luce."); seqPlay(SE_NONE);
@@ -505,6 +562,7 @@ void t10ZonePre(void) {
 		if (!strcmp(NPCS[e->nid].id, "re")) { e->nid = npcIdx("malakar_re"); int m = npcModel88("malakar_re"); if (m >= 0) e->model = m; snprintf(e->name, sizeof e->name, "Re Malakar"); }
 		else if (!strcmp(NPCS[e->nid].id, "ciambellano")) entDel(e);
 	}
+	extern void t12ZonePre(void); t12ZonePre();
 }
 void t10Zone(void) {
 	OC.on = false; NBJ = 0;
@@ -520,11 +578,12 @@ void t10Zone(void) {
 	}
 	if (!strcmp(Zk, "eldora88")) {   // il Palazzo si apre con i tre Custodi
 		for (int i = 0; i < NENT; i++) if (ents[i].k == K_PO && !strcmp(ents[i].lock, "trono88") && hasUnl("trono88")) ents[i].lock[0] = 0;
-	}
+	}	extern void t12Zone(void); t12Zone();
 }
 // le entità nuove dei file delle zone
 bool t10Json(const char *k, J *e, float x, float y) {
 	tData();
+	extern bool t12Json(const char *, J *, float, float); if (t12Json(k, e, x, y)) return true;
 	Ent *q = NULL;
 	if (!strcmp(k, "secret") || !strcmp(k, "portac")) {
 		const char *sid = jgs(e, "sid", ""); int i = secIdx(sid); if (i < 0) return true;
@@ -551,8 +610,10 @@ static int qaList(const char *id, const char **Q, const char **A, int max) {
 	if (!strcmp(id, "re")) { ADDQ(jget(QA, "re")); if (P.st >= 5) ADDQ(jget(QA, "re5")); }
 	else if (!strcmp(id, "malakar_g")) { ADDQ(jget(QA, "malakar")); ADDQ(jget(QA, "malakar_g")); }
 	else if (!strcmp(id, "malakar_re")) { ADDQ(jget(QA, "malakar")); ADDQ(jget(QA, "malakar_re")); }
-	else if (!strcmp(id, "aldric_p")) ADDQ(jget(QA, "aldric_p"));
+	else if (!strcmp(id, "aldric_p")) { ADDQ(jget(QA, "aldric_p")); }
+	else if (!strcmp(id, "carlo")) { ADDQ(jget(QA, "carlo")); }   // 8.19.4
 	#undef ADDQ
+	extern int t12Qa(const char *, const char **, const char **, int, int); n = t12Qa(id, Q, A, n, max);   // 8.18: le leggende dell'Atto I
 	if (a2On()) JFOR(q, jget(jget(A88, "QA88"), id)) {
 		if (n >= max) break; int from = (int)jnum(jat(q, 2), 0); const char *c = jstr(jat(q, 3), "");
 		if (X.a2s < from) continue;
@@ -576,6 +637,7 @@ bool t10Npc(const char *nid) {
 		char k[4]; snprintf(k, sizeof k, "%d", X.a2s);
 		if (w && !strcmp(w, nid) && jget(jget(A88, "A88T"), k)) { char l[96]; snprintf(l, sizeof l, "Ascolta · %s", jstr(jat(jget(jget(A88, "A88T"), k), 0), "")); uiXOpt(l, "", XARG(202, 0), C_GOLD, false); any = true; }
 	}
+	extern bool t12Npc(const char *); if (t12Npc(nid)) any = true;
 	const char *Q[24], *A[24];
 	if (qaList(nid, Q, A, 24)) { char l[64]; snprintf(l, sizeof l, "Domande (%d)", qaList(nid, Q, A, 24)); snprintf(QID, sizeof QID, "%s", nid); uiXOpt(l, "", XARG(203, 0), C_TXT, false); any = true; }
 	return any;
@@ -611,6 +673,7 @@ int t10Build(int page) {
 		uiXOpt("Chiudi", "", XARG(1, 0), 0, false);
 		return 1;
 	}
+	extern int t12Build(int page); if (t12Build(page)) return 1;
 	extern int thBuild(int page); return thBuild(page);
 }
 int t10Act(int a, int i) {
@@ -623,9 +686,10 @@ int t10Act(int a, int i) {
 	case 205: { uiClose(); seqReset(); seqAdd("La verità su Aldoria Vecchia", NULL, jgs(TRU, "TRUTHT", "")); seqPlay(SE_NONE); return 1; }
 	case 206: { J *d = secAt(i); uiClose(); seqReset(); seqAdd(jstr(jat(d, 4), ""), "Segreto di Aldoria", jstr(jat(d, 5), "")); seqPlay(SE_NONE); return 1; }
 	}
+	extern int t12Act(int a, int i); { int r = t12Act(a, i); if (r >= 0) return r; }
 	extern int thAct(int a, int i); return thAct(a, i);
 }
-void t10Pause(void) { if (X.sec || X.te || X.vcult) uiXOpt("La verità su Aldoria Vecchia", "", XARG(XA_GO, XP_VER), C_GOLD, false); }
+void t10Pause(void) { extern void t12Pause(void); t12Pause(); if (X.sec || X.te || X.vcult) uiXOpt("La verità su Aldoria Vecchia", "", XARG(XA_GO, XP_VER), C_GOLD, false); }
 // l'obiettivo sotto il nome della zona
 bool t10Obj(char *out, int n) {
 	if (a2On() && X.a2s < 8) { char ob[160]; a2Obj(ob, sizeof ob); snprintf(out, n, "Atto II · %s", ob); return true; }
@@ -636,14 +700,17 @@ bool t10Obj(char *out, int n) {
 }
 
 /* ================= interazione e disegno ================= */
-bool t10Interactable(Ent *e) { return e->xk == XK_SECRET || e->xk == XK_RELIQ || e->xk == XK_BOTOLA || e->xk == XK_PORTAP || e->xk == XK_SHARD7 || e->xk == XK_INS || e->xk == XK_HOLE; }
+bool t10Interactable(Ent *e) { extern bool t12Interactable(Ent *); if (t12Interactable(e)) return true; return e->xk == XK_VESTE || e->xk == XK_SECRET || e->xk == XK_RELIQ || e->xk == XK_BOTOLA || e->xk == XK_PORTAP || e->xk == XK_SHARD7 || e->xk == XK_INS || e->xk == XK_HOLE; }
 const char *t10Verb(Ent *e) {
-	switch (e->xk) { case XK_SECRET: return "Esamina"; case XK_RELIQ: return "Raccogli"; case XK_BOTOLA: return "Scendi dalla"; case XK_PORTAP: return "Esamina la";
+	extern const char *t12Verb(Ent *); const char *v12 = t12Verb(e); if (v12) return v12;
+	switch (e->xk) { case XK_VESTE: return "Esamina"; case XK_SECRET: return "Esamina"; case XK_RELIQ: return "Raccogli"; case XK_BOTOLA: return "Scendi dalla"; case XK_PORTAP: return "Esamina la";
 	case XK_SHARD7: return "Prendi"; case XK_INS: return "Leggi la"; case XK_HOLE: return X.vdp ? "Continua a scavare il" : "Scava il"; }
 	return NULL;
 }
 bool t10ActEnt(Ent *e) {
+	extern bool t12ActEnt(Ent *); if (t12ActEnt(e)) return true;
 	switch (e->xk) {
+	case XK_VESTE: uiOpenText("La veste del Ciambellano", "Una veste viola, intera, senza un graffio. Dentro non c'è niente: niente ossa, niente sangue. Sul colletto, ricamato in filo nero, un occhio aperto.\n\nNessuno saprà mai se Orsino è morto qui sotto, o se è stato lui a lasciarla.", NULL); return true;
 	case XK_SECRET: secretFind(e->res); return true;
 	case XK_RELIQ: reliqTake(e); return true;
 	case XK_BOTOLA: tone(90, .6f, W_SAW, .06f); loadZone("culto", "vecchia"); return true;
@@ -658,7 +725,9 @@ static void boxes(const float (*L)[7], int n, float x, float y, float zo, const 
 	for (int i = 0; i < n; i++) boxA(x + L[i][0], y + L[i][1], L[i][2] + zo, L[i][3], L[i][4], L[i][5], col[i], lit[i], 255);
 }
 bool t10Draw(Ent *e) {
+	extern bool t12Draw(Ent *); if (t12Draw(e)) return true;
 	switch (e->xk) {
+	case XK_VESTE: boxA(e->px - .3f, e->py - .2f, 0, .6f, .4f, 2, 0x5a2a6a, 1, 255); boxA(e->px - .2f, e->py - .12f, 2, .4f, .24f, 1.5f, 0x6a3a7a, 1, 255); boxA(e->px - .05f, e->py - .02f, 3.5f, .1f, .04f, .6f, 0x1a0a0a, 1.2f, 255); return true;
 	case XK_RELIQ: { float u = sinf(gtime * 2 + e->px);
 		boxA(e->px - .14f, e->py - .1f, 0, .28f, .2f, 3, 0x5a4a3a, 1, 255); boxA(e->px - .08f, e->py - .06f, 3, .16f, .12f, 3, RELC[e->xs % 5], 1, 255); boxA(e->px - .03f, e->py - .03f, 7 + u, .06f, .06f, 2, 0xfff2c0, 1.5f, 255); return true; }
 	case XK_SHARD7: { float u = sinf(gtime * 2) * 1.5f; boxA(e->px - .1f, e->py - .1f, 2 + u, .2f, .2f, 8, 0x8a1020, 1.2f, 255); boxA(e->px - .05f, e->py - .05f, 10 + u, .1f, .1f, 3, 0xffd0d0, 1.5f, 255); return true; }
@@ -686,7 +755,7 @@ bool t10Draw(Ent *e) {
 #endif
 		tData(); if (X.te >= 2 && !OC.on) { drawModelFrame((int)jgn(XABO, "b0", -1), 0, e->px, e->py, 0, 0, 255); return true; }
 		int ph = OC.on ? OC.ph : 1;
-		const char *b = ph == 1 ? "b1" : ph <= 3 ? (OC.closed > gtime ? "b2c" : "b2") : ph == 4 ? "b4" : "b5";
+		const char *b = ph == 1 ? "b1" : ph == 6 ? "b2" : ph <= 3 ? (OC.closed > gtime ? "b2c" : "b2") : ph == 4 ? "b4" : "b5";
 		drawModelFrame((int)jgn(XABO, b, -1), 0, e->px, e->py, 0, 0, 255);
 		if (ph == 1) for (int i = 0; i < NENT; i++) if (ents[i].k == K_EN && ents[i].t1.anc && ents[i].xs < 4 && ents[i].t == enemyIdx("abo_braccio")) { char k[4] = {'a', (char)('0' + ents[i].xs), 0}; drawModelFrame((int)jgn(XABO, k, -1), 0, e->px, e->py, 0, ents[i].fl > 0, 255); }
 		// le pozze di acido e la nebbia della fase 5
@@ -704,6 +773,7 @@ bool t10Draw(Ent *e) {
 int t10Hit(Ent *e, int d) {
 	if (e->t1.shd > gtime) { flt(e->px, e->py, "Immune", 0x9adcff); return 0; }
 	if (e->t1.vul && !(e->bshd > gtime)) d = (int)roundf(d * 1.4f);
+	if (e->t1.vlT > gtime) d = (int)roundf(d * 1.25f);   // 8.19: corazza spezzata
 	if (e->t1.mir && e->hp > 0) { sparks(e->px, e->py, 14, 0x9affd8, 60); return (int)e->hp + 1; }
 	return d;
 }
@@ -711,11 +781,13 @@ int t10Hit(Ent *e, int d) {
 void t10Kill(Ent *dead) {
 	if (dead->t >= 0 && !strcmp(E[dead->t].id, "elara_ombra") && t10Occ()) elaraFree(dead);
 	a2BossDown(dead);
+	extern void t12Kill(Ent *); t12Kill(dead);
 }
 // la camera guarda anche il mostro: è troppo grande per stare nello schermo
 void t10Cam(float *x, float *y) { if (!strcmp(Zk, "occhio") && X.te == 1) { *x += (BX - *x) * .4f - 2; *y += (BY + 1 - *y) * .4f - 2; } }
 void t10Tick(float dt) {
 	occTick(dt); boss88Tick(dt);
+	extern void t12Tick(float); t12Tick(dt);
 #ifdef VOX_TEST
 	if (VOX_TEST == 37 && t10Occ() && PM == PM_NONE) { static float k; if ((k += dt) > 4) { k = 0; for (int i = 0; i < NENT; i++) if (ents[i].k == K_EN && ents[i].hp > 0) killEnemy(&ents[i]); } }
 #endif

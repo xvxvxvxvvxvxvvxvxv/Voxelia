@@ -18,7 +18,7 @@ ogni versione. Non ci sono più branch separati per i singoli port: questo è l'
 | Console | Versione | Contenuti | Cartella | Scarica |
 |---|---|---|---|---|
 | **Nintendo 3DS** / New 3DS / 2DS | 1.8 | Voxelia 8.12.1 | [`3ds/`](3ds) | [`voxelia_3ds_v1.8.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/3ds/releases/voxelia_3ds_v1.8.zip) |
-| **Nintendo DS** / DS Lite / DSi | 1.4 | Voxelia 8.12.1 | [`nds/`](nds) | [`voxelia_nds_v1.4.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/nds/releases/voxelia_nds_v1.4.zip) |
+| **Nintendo DS** / DS Lite / DSi | 1.5 | Voxelia 10.1.3 | [`nds/`](nds) | [`voxelia_nds_v1.5.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/nds/releases/voxelia_nds_v1.5.zip) |
 | **PlayStation Vita** / PS TV | 1.0.6 | Voxelia 8.5 | [`psvita/`](psvita) | [`voxelia_psvita_v1.0.6.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/psvita/releases/voxelia_psvita_v1.0.6.zip) |
 | **PlayStation 4** | 1.0 | Voxelia 8.5 | [`ps4/`](ps4) | [`voxelia_ps4_v1.0.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/ps4/releases/voxelia_ps4_v1.0.zip) |
 | **PlayStation Portable** | — | Voxelia 7.50 | [`psp/`](psp) | [`voxelia_v7.50_psp.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/psp/releases/voxelia_v7.50_psp.zip) |

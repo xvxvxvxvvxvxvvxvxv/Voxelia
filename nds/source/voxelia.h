@@ -14,8 +14,8 @@
 #include <stdarg.h>
 #include "json.h"
 
-#define PORT_VER "1.4"            // versione del port per DS
-#define DATA_VER "8.12.1"          // versione di Voxelia da cui arrivano mappe, modelli e testi
+#define PORT_VER "1.5"            // versione del port per DS
+#define DATA_VER "10.1.3"          // versione di Voxelia da cui arrivano mappe, modelli e testi
 #define GAME_VER "DS " PORT_VER
 #define DATADIR "nitro:/"
 // colori come citro2d (r, g, b, a in un u32): l'interfaccia del 3DS si usa così com'è
@@ -31,7 +31,7 @@ u64 osGetTime(void);   // millisecondi, come sul 3DS
 #define KEY_ZL 0
 #define KEY_ZR 0
 #define MAXN 96
-#define MAXE 640
+#define MAXE 480              // DS 1.5: 640 sul 3DS; la zona più piena (Aldoria dopo la guerra) ne ha 285, e così restano 107 KB di RAM
 #define INV 24
 #define MAXQ 5
 #define PI_F 3.14159265f
@@ -151,6 +151,7 @@ enum { PO_DOOR, PO_EXIT, PO_GATE, PO_DUN, PO_DOWN, PO_UP, PO_VOID, PO_OTHER };
 typedef struct {
 	float gd, gb, gn, dg, cn, kp, kt, wu, ds, vp, fu, bt, bx, ph, n88, inkT, shd, ax, ay, wdx, wdy, wlen;
 	u16 bar, bmx; u8 gh, hv, wk, af, brf, ev, role, lv, lb, p88, i88, ink, mir, vul, anc, nt, iv;
+	float vlT, rxT, rxW, rxX, rxY, rxR, rxS;   // 3DS 1.9: corazza spezzata (8.19), l'avviso e il barcollare (8.13)
 } T86;
 typedef struct {
 	u8 k;

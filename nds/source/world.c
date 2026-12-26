@@ -16,7 +16,7 @@ Ent ents[MAXE];
 int NENT = 0;
 float NK = 0, DK = 0;
 static JArena ZA;
-static float spX = 1.5f, spY = 1.5f;
+float spX = 1.5f, spY = 1.5f;   // il punto di partenza della zona (lo usa anche story13.c)
 
 bool WK(int c) { return c == 0 || c == 4 || c == 8; }
 bool blk(float x, float y) {
@@ -143,10 +143,32 @@ static void fileName(const char *k, int run, char *out, int n) {
 	char b[48]; int j = 0;
 	for (const char *p = k; *p && j < 46; p++) b[j++] = (*p == '@' || *p == '#') ? '_' : *p;
 	b[j] = 0;
+	{ extern int t12TownF(void); int f = !strcmp(k, "town") && started ? t12TownF() : 0; if (f > 0) { snprintf(out, n, DATADIR "z_town_f%d", f); return; } }   // 9.0: Aldoria cambia con la storia
 	if (strchr(k, '@')) snprintf(out, n, DATADIR "z_%s_%d", b, run & 1); else snprintf(out, n, DATADIR "z_%s", b);
 }
 // la Torre della Corona: la sala la costruisce story6.c
 void worldAdoptDS(int n, const u8 *recs, float sx, float sy) { N = n; spX = sx; spY = sy; rBuildZone(recs, n); }
+static u8 *PENDR = NULL; static int PENDN = 0;
+// 10.1.3 sul DS: le caselle al posto dei box. A dicembre il prato basso si mescola con il bianco (0,62, a scacchi come
+// nel browser); dopo la guerra Aldoria è grigia.
+static u16 c24to15(u32 c) { return ((c >> 19) & 31) | (((c >> 11) & 31) << 5) | (((c >> 3) & 31) << 10); }
+static u32 c15to24w(u16 c) { return ((u32)(c & 31) << 19) | ((u32)((c >> 5) & 31) << 11) | ((u32)((c >> 10) & 31) << 3); }
+static void dsTint(u8 *recs, int n, bool snow, bool gray) {
+	extern u32 grayC(u32 c);
+	for (int i = 0; i < n * n; i++) {
+		u8 *r = recs + 12 * i;
+		u16 fc = r[0] | r[1] << 8, tc = r[8] | r[9] << 8, sc = r[10] | r[11] << 8;
+		if (snow && (s8)r[2] * 2 <= 8) {
+			u32 c = c15to24w(fc); int R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255;
+			if (G > R + 6 && G >= B) {
+				bool alt = ((i % n) + i / n) & 1; int tr = alt ? 0xe4 : 0xee, tg = alt ? 0xeb : 0xf3, tb = alt ? 0xf2 : 0xf8;
+				R += (tr - R) * .62f; G += (tg - G) * .62f; B += (tb - B) * .62f; fc = c24to15((u32)R << 16 | (u32)G << 8 | (u32)B);
+			}
+		}
+		if (gray) { fc = c24to15(grayC(c15to24w(fc))); tc = c24to15(grayC(c15to24w(tc))); sc = c24to15(grayC(c15to24w(sc))); }
+		r[0] = fc; r[1] = fc >> 8; r[8] = tc; r[9] = tc >> 8; r[10] = sc; r[11] = sc >> 8;
+	}
+}
 static bool loadFiles(const char *k, int run) {
 	char base[80], fn[96];
 	fileName(k, run, base, sizeof base);
@@ -170,8 +192,7 @@ static bool loadFiles(const char *k, int run) {
 		addSLight(x / 256.f, y / 256.f, z, fmaxf(1.2f, r / 45.f), (l[8] << 16) | (l[9] << 8) | l[10], l[11] / 255.f);
 	}
 	fclose(f);
-	rBuildZone(recs, n);
-	free(recs);
+	free(PENDR); PENDR = recs; PENDN = n;   // DS 1.5: le caselle si costruiscono in loadZone, dopo la neve e il grigio della 10.1.3
 	// metadati ed entità
 	snprintf(fn, sizeof fn, "%s.json", base);
 	f = fopen(fn, "rb"); if (!f) return false;
@@ -240,6 +261,7 @@ static bool loadFiles(const char *k, int run) {
 	return true;
 }
 
+char ZFROM[32];
 void loadZone(const char *k, const char *from) {
 	float relx = P.px / (N ? N : 1), rely = P.py / (N ? N : 1);
 	char key[32]; snprintf(key, sizeof key, "%s", k);
@@ -256,6 +278,7 @@ void loadZone(const char *k, const char *from) {
 	NENT = 0; eidN = 0;
 	NFX = NPOP = NPJ = NPARTS = 0;
 	IT = NULL; TGT = NULL;
+	snprintf(ZFROM, sizeof ZFROM, "%s", from ? from : ""); { char *a = strchr(ZFROM, '@'); if (a) *a = 0; }
 	snprintf(Zk, sizeof Zk, "%s", key);
 	if (gen) { extern void torGen(const char *k); NSLIGHT = 0; torGen(key); }
 	else if (!loadFiles(key, ZRUN)) { msg("Errore nel caricare %s", key); return; }
@@ -280,6 +303,9 @@ void loadZone(const char *k, const char *from) {
 	hardZone();
 	xZoneLoad();
 	npcMarks();
+	{ extern void t13Boxes(void *, int); extern bool t13Gray(void), t13SnowZ(void); extern bool gGray;   // 1.10 del 3DS: la neve di dicembre, Aldoria grigia dopo la guerra
+	  t13Boxes(NULL, 0); gGray = t13Gray();
+	  if (PENDR) { dsTint(PENDR, PENDN, t13SnowZ(), gGray); rBuildZone(PENDR, PENDN); free(PENDR); PENDR = NULL; } }
 	{ extern void sprZone(void); sprZone(); }   // sprite dei personaggi e dei nemici di questa zona
 	uiMinimapDirty();
 	music(ZMUS);

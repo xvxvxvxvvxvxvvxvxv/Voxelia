@@ -43,7 +43,7 @@ typedef struct { const char *n, *d; } WSpec;
 static const WSpec WPN43[4] = {{"Lama del vento", "un fendente d'aria che taglia tutto davanti a te"}, {"Terremoto", "il suolo trema intorno a te e i nemici restano storditi"},
 	{"Mulinello", "un giro completo che respinge chi ti sta intorno"}, {"Nova arcana", "un'onda di magia che colpisce lontano"}};
 extern int itemType(const Item *it);
-static int wpnKind(const Item *w) { int t = itemType(w); return t == 2 || t == 3 ? 1 : t == 4 || t == 7 ? 2 : t == 6 ? 3 : 0; }
+static int wpnKind(const Item *w) { int t = itemType(w); return t == 2 || t == 3 || t == 10 || t == 11 || t == 15 || t == 16 ? 1 : t == 4 || t == 7 || t == 12 || t == 18 || t == 19 ? 2 : t == 6 || t == 17 ? 3 : 0; }
 static u32 wmKey(const Item *w) { return hs(w->n) ^ ((u32)w->v * 2654435761u) ^ ((u32)w->r << 28); }
 static int wmSlot(const Item *w, bool make) {
 	if (!w->used || w->s != SL_W) return -1;

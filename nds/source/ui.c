@@ -174,6 +174,7 @@ void uiOpenText(const char *ti, const char *tx, const char *sub) {
 static const char *npcLineText(Ent *e) {
 	static char b[300];
 	int id = e->nid;
+	{ extern const char *t12Line(Ent *); const char *o = t12Line(e); if (o) return o; }   // 1.9: Atto I, Killer Dragon, Aldoria che cambia
 	if (id < 0) return NVLINES ? VLINES[npcLine % NVLINES] : "...";
 	const NpcDef *d = &NPCS[id];
 	if (!strcmp(d->id, "re")) {
@@ -243,7 +244,7 @@ static void buildNpc(void) {
 		case R_CASINO: opt("Gioca al casinò", A_OPEN, PM_CASINO); break;
 		case R_SAGE: opt("Diario e frammenti", A_OPEN, PM_DIARY); break;
 		case R_ARENA: opt("Negozio dell'Arena", A_OPEN, PM_ARENA); opt("Giocatori e classifica", A_WHO, 0); break;
-		case R_BUYER: opt("Vendi i raccolti", A_OPEN, PM_SELLRES); break;
+		case R_BUYER: if (!d->buy || strcmp(d->buy, "fish")) opt("Vendi i raccolti", A_OPEN, PM_SELLRES); break;   // 1.11: chi compra il pesce lo vende da story14.c
 		case R_FISHER: case R_NAVAL: case R_DIM: case R_MOTEL: case R_MASTER: break;
 		}
 	}
@@ -381,6 +382,7 @@ static void buildQuest(void) {
 	snprintf(PT, sizeof PT, "Missioni");
 	char so[200]; storyObj(so, sizeof so);
 	snprintf(PB, sizeof PB, "Storia: %s", so);
+	{ extern void t12QuestNote(char *, int); t12QuestNote(PB, sizeof PB); }   // 8.20: il Killer Dragon
 	if (!P.nq) opt("Nessuna missione secondaria: cerca chi ha il ! sopra la testa", A_NOP, 0)->col = C_MU;
 	for (int i = 0; i < P.nq; i++) {
 		const QuestDef *T = &QT[P.q[i].id]; char pr[48], b[96];
@@ -793,8 +795,10 @@ static void drawHud(void) {
 		else txt(6, 195, .42f, C_MU, G_PAD " muovi · START pausa · SELECT mappa");
 	}
 	// pulsanti della storia: compagni, doma (quando c'è un mostro da domare), sella (con un cavallo)
-	{ int n = 0; const char *L[3]; L[n++] = "Comp."; if (domNear() && X.seal > 0) L[n++] = "Doma"; if (X.cavOwn) L[n++] = cavOn() ? "Scendi" : "Sella";
-	  for (int i = 0; i < n; i++) { float x = 318 - (n - i) * 36; bool hi = !strcmp(L[i], "Doma"); rect(x, 193, 34, 17, hi ? C2D_Color32(110, 86, 30, 255) : C2D_Color32(42, 51, 80, 255)); txtC(x + 17, 194, .38f, hi ? C2D_Color32(255, 226, 138, 255) : C_TXT, L[i]); } }
+	// 1.10: il cristallo Phobes, dopo l'Atto III (con i secondi di ricarica)
+	{ extern int t13PhobesCd(void); int pc = t13PhobesCd(); char pb[12]; if (pc > 0) snprintf(pb, sizeof pb, "%ds", pc); else snprintf(pb, sizeof pb, "Phobes");
+	  int n = 0; const char *L[4]; L[n++] = "Comp."; if (domNear() && X.seal > 0) L[n++] = "Doma"; if (X.cavOwn) L[n++] = cavOn() ? "Scendi" : "Sella"; if (pc >= 0) L[n++] = pb;
+	  for (int i = 0; i < n; i++) { float x = 318 - (n - i) * 36; bool hi = !strcmp(L[i], "Doma") || (L[i] == pb && pc == 0); rect(x, 193, 34, 17, hi ? C2D_Color32(110, 86, 30, 255) : C2D_Color32(42, 51, 80, 255)); txtC(x + 17, 194, .38f, hi ? C2D_Color32(255, 226, 138, 255) : C_TXT, L[i]); } }
 	for (int i = 0; i < 6; i++) {
 		const Btn *bt = &BTN[i];
 		rect(bt->x, bt->y, bt->w, bt->h, C2D_Color32(42, 51, 80, 255));
@@ -810,7 +814,7 @@ void uiDrawBottom(void) {
 	snprintf(lastSt, sizeof lastSt, "%s", netStatus); lastOk = netOk;
 	// il pannello dei plugin si aggiorna da solo (gruppo, chat)
 	{ static int fr = 0; if (PM == PM_PLUG && ++fr % 30 == 0) { int sel = SEL, scr = SCR; buildPanel(); SEL = sel < NOPT ? sel : NOPT - 1; SCR = scr; } }
-	if (PM == PM_NONE && started) drawHud();
+	if (PM == PM_NONE && started) { extern bool t14Bottom(void); if (!t14Bottom()) drawHud(); }   // 1.11: pesca, cannoni, battaglie
 	else if (PM == PM_NONE) { rect(0, 0, 320, 240, C_PANEL); }
 	else drawPanel();
 }
@@ -954,6 +958,7 @@ static int rptT = 0;
 void uiInput(u32 kd, u32 kh, touchPosition *tp, bool touched, bool tdown) {
 	if (PM == PM_NONE) {
 		if (!started) return;
+		{ extern bool t14Input(u32, u32, touchPosition *, bool, bool); if (t14Input(kd, kh, tp, touched, tdown)) return; }   // 1.11
 		if (tdown) {
 			{ const char *ti, *tx, *si, *no; if (plCard(&ti, &tx, &si, &no) && tp->py >= 130 && tp->py < 160) { if (tp->px >= 122 && tp->px < 214) { plCardAnswer(true); return; } if (tp->px >= 220 && tp->px < 312) { plCardAnswer(false); return; } } }
 			for (int i = 0; i < 6; i++) {
@@ -972,10 +977,11 @@ void uiInput(u32 kd, u32 kh, touchPosition *tp, bool touched, bool tdown) {
 				if (k == 0) dodge(); else if (k == 1) lunge(); else if (k == 2) areaAtk(); else potion();
 				return;
 			}
-			if (tp->py >= 192 && tp->py < 211 && tp->px >= 210) {
-				int n = 0; int K[3]; K[n++] = 0; if (domNear() && X.seal > 0) K[n++] = 1; if (X.cavOwn) K[n++] = 2;
+			if (tp->py >= 192 && tp->py < 211 && tp->px >= 170) {
+				extern int t13PhobesCd(void); extern void t13Phobes(void);
+				int n = 0; int K[4]; K[n++] = 0; if (domNear() && X.seal > 0) K[n++] = 1; if (X.cavOwn) K[n++] = 2; if (t13PhobesCd() >= 0) K[n++] = 3;
 				int i = n - 1 - (int)((318 - tp->px) / 36);
-				if (i >= 0 && i < n) { if (K[i] == 0) xOpen(XP_PETS); else if (K[i] == 1) domTry(); else cavToggle(); return; }
+				if (i >= 0 && i < n && tp->px >= 318 - n * 36) { if (K[i] == 0) xOpen(XP_PETS); else if (K[i] == 1) domTry(); else if (K[i] == 2) cavToggle(); else t13Phobes(); return; }
 			}
 			if (tp->py >= 192 && tp->py < 210 && IT) { act(IT); return; }
 		}

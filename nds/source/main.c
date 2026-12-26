@@ -143,7 +143,8 @@ int main(int argc, char **argv) {
 
 		// movimento: D-pad (otto direzioni)
 		stickX = stickY = 0; attackHeld = false;
-		if (started && !panel && !uiBlocking()) {
+		extern bool t14Lock(void);
+		if (started && !panel && !uiBlocking() && !t14Lock()) {
 			float cx = 0, cy = 0;
 			if (kh & KEY_LEFT) cx = -1; if (kh & KEY_RIGHT) cx = 1;
 			if (kh & KEY_UP) cy = -1; if (kh & KEY_DOWN) cy = 1;

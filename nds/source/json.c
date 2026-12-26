@@ -28,7 +28,8 @@ static char *pstr(P_ *p) {
 	p->s++;   // "
 	const char *st = p->s; size_t n = 0;
 	while (p->s < p->e && *p->s != '"') { if (*p->s == '\\') p->s++; p->s++; n++; }
-	char *out = jaAlloc(p->a, n * 3 + 1), *o = out;
+	// n conta ogni byte e ogni sequenza \uXXXX come almeno 5: il testo decodificato non è mai più lungo di n
+	char *out = jaAlloc(p->a, n + 1), *o = out;
 	if (!out) { p->err = 1; return NULL; }
 	const char *q = st;
 	while (q < p->s) {

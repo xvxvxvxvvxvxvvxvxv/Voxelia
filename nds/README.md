@@ -1,15 +1,15 @@
-# Voxelia DS 1.4 — Il Regno Perduto
+# Voxelia DS 1.5 — Il Regno Perduto
 
-Versione del port: **1.4** (contenuti di Voxelia **8.12.1**).
+Versione del port: **1.5** (contenuti di Voxelia **10.1.3**).
 
-Port per **Nintendo DS / DS Lite / DSi** di *Voxelia 8.12.1 – Il Regno Perduto*. Usa la stessa base del port
+Port per **Nintendo DS / DS Lite / DSi** di *Voxelia 10.1.3 – Il Regno Perduto*. Usa la stessa base del port
 per 3DS (cartella [`3ds/`](../3ds)):
 - **in comune con il 3DS:** logica del gioco, mondo, missioni e storia, interfaccia, rete e plugin del server;
 - **riscritti per il DS:** grafica, testo, audio e comandi.
 
 | | |
 |---|---|
-| **Scarica** | [`releases/voxelia_nds_v1.4.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/nds/releases/voxelia_nds_v1.4.zip): `voxelia.nds`, README, CHANGELOG e PLUGIN |
+| **Scarica** | [`releases/voxelia_nds_v1.5.zip`](https://github.com/xvxvxvxvvxvxvvxvxv/Voxelia/raw/ports/nds/releases/voxelia_nds_v1.5.zip): `voxelia.nds`, README, CHANGELOG e PLUGIN |
 | **Novità** | [CHANGELOG.md](CHANGELOG.md) · **Plugin del server:** [PLUGIN.md](PLUGIN.md) |
 | **In questa cartella** | il port DS: il codice (`source/`), i dati per la ROM (`nitro/`, ricavati da quelli del 3DS), mbedtls per l'ARM9 (`libs/`), gli strumenti (`tools/`) e gli zip di ogni versione (`releases/`) |
 | **Gli altri port** | nelle cartelle accanto di questo branch: 3DS in [`3ds/`](../3ds), PS Vita in [`psvita/`](../psvita), PS4 in [`ps4/`](../ps4), PSP in [`psp/`](../psp); il gioco per browser e il server sul branch `main` |
@@ -80,11 +80,12 @@ Il gioco cifra comunque i dati verso il server con TLS, anche su una rete aperta
 Il DS ha 4 MB di RAM, un processore a 67 MHz senza virgola mobile e disegna al massimo 1.536 quadrilateri per
 fotogramma. Il 3DS disegna decine di migliaia di voxel. Quindi:
 - **Mondo a blocchi.** Ogni casella è un pavimento più al massimo un blocco (tetto e lati colorati), ricavato dai
-  voxel della 8.12.1 da `tools/dsassets.py`. Gli edifici si riconoscono, i dettagli piccoli no.
+  voxel della 10.1.3 da `tools/dsassets.py`. Gli edifici si riconoscono, i dettagli piccoli no.
 - **Personaggi come sprite.** Nemici, personaggi ed eroe sono sprite a 16 colori ricavati dai modelli animati,
   in 5 direzioni (le altre 3 sono specchiate).
-  - L'eroe mostra il tipo di arma, la corazza, l'elmo e lo scudo, con i colori della rarità.
-  - Il tipo di elmo e di scudo non si vede.
+  - L'eroe è fatto di tre sprite uno sull'altro, come l'eroe a pezzi del 3DS: il corpo con la corazza e l'elmo, lo
+    scudo e l'arma, ognuno del suo tipo (11 corazze, 12 elmi, 9 scudi, 20 armi) e con i colori della rarità.
+  - Le braccia non oscillano quando cammina (sul 3DS sì, dalla 9.0.5).
 - **Effetti semplificati:** niente 3D stereoscopico, acqua e fiamme ferme, meno particelle.
 - **Niente zoom:** la telecamera è fissa.
 - **Audio:** la stessa musica del browser e del 3DS: brani scritti (città, menu, zone, taverne, notte, boss…) e
@@ -95,13 +96,17 @@ fotogramma. Il 3DS disegna decine di migliaia di voxel. Quindi:
 - **Varianti dei compagni:** sul DS i compagni sono sprite già colorati, quindi la variante si vede nel nome ma
   non cambia i colori.
 
-Contenuti, missioni, storia e meccaniche sono quelli del port **3DS 1.8** (Voxelia 8.12.1): nemici condivisi in rete,
+Contenuti, missioni, storia e meccaniche sono quelli del port **3DS 1.11** (Voxelia 10.1.3): nemici condivisi in rete,
 cavalli, animali, compagni con Serraglio e incroci, elementi, scelte e titoli, il regno oltre il mare, boss a fasi,
 armi che crescono, maledizioni, scavi, eventi a orario, scoperte, Bottega dei mestieri, Torre della Corona (le sale
 si costruiscono sul DS), carte, la difficoltà della 8.3, e dalla 1.4 Aldoria Vecchia con i segreti e il vero
 finale (l'Abominio in cinque fasi, disegnato a blocchi), la Minaccia del Regno con le notti e le invasioni, e
-l'Atto II · La città sepolta (Eldora, i tre Custodi, il Re di Pietra). Sul touch ci sono **Comp.**, **Doma** e **Sella**.
-Restano fuori le stesse cose del 3DS (pesca, miniere, Tomorrow…).
+l'Atto II · La città sepolta (Eldora, i tre Custodi, il Re di Pietra), e dalla 1.5 il combattimento con i colpi
+annunciati, l'Atto I, Tolomino, la Gazzetta, il Killer Dragon, l'armeria, Aldoria che cambia con la storia, il
+Voxeliaverse con la Guerra dei mondi, l'Atto III (Aldoria grigia, i compagni in battaglia, Phobes), il Natale a
+Voxelia, la pesca con le uscite in mare, la battaglia navale, le battaglie della caserma, la Perla rubata e le Tavolette
+di Giada. Sul touch ci sono **Comp.**, **Doma**, **Sella** e, dopo l'Atto III, **Phobes**.
+Restano fuori le stesse cose del 3DS (miniere, Tomorrow…).
 
 ## Compilare
 
@@ -130,5 +135,5 @@ Codice (`source/`):
 | `music.c` | sequencer dei brani del browser (`nitro/music.json`), lo stesso del port 3DS |
 | `net.c` | Wi-Fi, TLS (mbedtls), WebSocket e protocollo di `server.js`, in un thread calico |
 | `game.c`, `world.c`, `data.c`, `ui.c`, `plugins.c`, `json.c` | dal port 3DS, con poche modifiche |
-| `story.c` … `story9.c`, `sync.c` | le meccaniche della Storia e i nemici condivisi, uguali al port 3DS (la Torre costruisce le sale nel formato a caselle del DS) |
-| `tools/dsassets.py` | dai dati del 3DS: zone a caselle (`.dsz`), sprite dei modelli (`spr.pak`) e dell'eroe (`hero.pak`) |
+| `story.c` … `story13.c`, `react.c`, `sync.c` | le meccaniche della Storia, il combattimento della 8.13 e i nemici condivisi, uguali al port 3DS (la Torre costruisce le sale nel formato a caselle del DS; neve e Aldoria grigia sulle caselle in `world.c`) |
+| `tools/dsassets.py` | dai dati del 3DS: zone a caselle (`.dsz`), sprite dei modelli (`spr.pak`) e dei pezzi dell'eroe (`hero.pak`: corpi, armi, scudi) |

@@ -1,6 +1,6 @@
 // Voxelia DS - entità: personaggi e nemici come sprite (nitro:/spr.pak, ricavati dai modelli animati della 7.50),
-// l'eroe e gli altri giocatori con corazza, elmo, scudo e arma (nitro:/hero.pak, colori della rarità nella
-// tavolozza), forzieri, leve, portali, oggetti a terra ed effetti come piccoli box, come sul 3DS.
+// l'eroe e gli altri giocatori a pezzi: corpo con corazza ed elmo, arma e scudo (nitro:/hero.pak, colori della
+// rarità nella tavolozza), forzieri, leve, portali, oggetti a terra ed effetti come piccoli box, come sul 3DS.
 #include "voxelia.h"
 
 #define EMIT(v, stmt) do { float _e = gEmit; gEmit = (v); stmt; gEmit = _e; } while (0)
@@ -19,11 +19,11 @@ int faceOf(float dx, float dy) {
 static const u8 FI[8] = {0, 1, 2, 3, 2, 1, 0, 4}, FM[8] = {0, 0, 0, 0, 1, 1, 1, 0};
 
 /* ---------------- sprite dei modelli ---------------- */
-typedef struct { u32 off; u8 lw, lh, nfr, fpd; s8 ax, ay; u8 sc; u8 tried; int *tex; } Spr;
+typedef struct { u32 off; u8 lw, lh, nfr, fpd; s8 ax, ay; u8 sc; u8 tried; u8 head; int *tex; } Spr;   // head: alto della testa a mezze unità
 static Spr *SP = NULL;
 int NMDL = 0;
 static FILE *SPF = NULL, *HPF = NULL;
-static int HN = 0; static u8 HLW, HLH, HSC; static s8 HAX, HAY; static u32 *HOFF = NULL;
+static int HN = 0, HNC = 1, HNH = 1, HNW = 1, HNS = 1; static u8 HLW, HLH, HSC, PLW, PLH; static s8 HAX, HAY, PAX, PAY; static u32 *HOFF = NULL;   // H: corpi, P: armi e scudi
 void modelsLoad(void) {
 	SPF = fopen(DATADIR "spr.pak", "rb");
 	if (SPF) {
@@ -35,16 +35,19 @@ void modelsLoad(void) {
 			for (int i = 0; i < NMDL; i++) {
 				SP[i].off = offs[i]; if (!offs[i]) continue;
 				u8 h[8]; fseek(SPF, offs[i], SEEK_SET); fread(h, 1, 8, SPF);
-				SP[i].lw = h[0]; SP[i].lh = h[1]; SP[i].nfr = h[2]; SP[i].fpd = h[3]; SP[i].ax = (s8)h[4]; SP[i].ay = (s8)h[5]; SP[i].sc = h[6] ? h[6] : 100;
+				SP[i].lw = h[0]; SP[i].lh = h[1]; SP[i].nfr = h[2]; SP[i].fpd = h[3]; SP[i].ax = (s8)h[4]; SP[i].ay = (s8)h[5]; SP[i].sc = h[6] ? h[6] : 100; SP[i].head = h[7];
 			}
 			free(offs);
 		}
 	}
+	// DS 1.5: l'eroe a pezzi (VXE2): un corpo per corazza ed elmo, poi le armi e gli scudi, come il 3DS 1.9
 	HPF = fopen(DATADIR "hero.pak", "rb");
 	if (HPF) {
-		u8 hd[11]; fread(hd, 1, 11, HPF);
-		if (!memcmp(hd, "VXE1", 4)) {
-			HN = hd[4] | hd[5] << 8; HLW = hd[6]; HLH = hd[7]; HAX = (s8)hd[8]; HAY = (s8)hd[9]; HSC = hd[10] ? hd[10] : 100;
+		u8 hd[19]; fread(hd, 1, 19, HPF);
+		if (!memcmp(hd, "VXE2", 4)) {
+			HN = hd[4] | hd[5] << 8; HLW = hd[6]; HLH = hd[7]; HAX = (s8)hd[8]; HAY = (s8)hd[9];
+			PLW = hd[10]; PLH = hd[11]; PAX = (s8)hd[12]; PAY = (s8)hd[13]; HSC = hd[14] ? hd[14] : 100;
+			HNC = hd[15] ? hd[15] : 1; HNH = hd[16] ? hd[16] : 1; HNW = hd[17] ? hd[17] : 1; HNS = hd[18] ? hd[18] : 1;
 			HOFF = malloc(4 * HN); fread(HOFF, 4, HN, HPF);
 		}
 	}
@@ -97,46 +100,57 @@ void drawModelFrame(int mdl, int frame, float px, float py, float zo, int white,
 	drawModel(mdl, frame / fpd, frame % fpd, px, py, zo, gMS, tintAt(px, py, white == 1), alpha >= 250 ? 31 : alpha * 31 / 255);
 }
 
-/* ---------------- eroi: varianti di equipaggiamento in una piccola cache ---------------- */
-typedef struct { u32 key; int tex[15]; int n; u32 used; } HCache;
-static HCache HC[8]; static u32 hcClock = 0;
+/* ---------------- eroi: i pezzi (corpo, arma, scudo) in una piccola cache ---------------- */
+typedef struct { u32 key; int tex[15]; int n; u32 used; float ht, hw; } HCache;   // ht, hw: la testa del corpo
+#define NHC 12
+static HCache HC[NHC]; static u32 hcClock = 0;
 static void heroCacheClear(void) { memset(HC, 0, sizeof HC); }
 static u16 rar15(int r, float f) { u32 c = r >= 0 ? RC[clampi(r, 0, 4)] : 0x3a6ea5; c = shade(c, f); return RGB15((c >> 19) & 31, (c >> 11) & 31, (c >> 3) & 31); }
-static HCache *heroVariant(int c, int h, int w, int s, int tw, int tc, bool sw) {
-	if (!HPF || !HN) return NULL;
-	int ci = c < 0 ? 0 : clampi(tc, 0, 2) + 1, hp = h >= 0, sp = s >= 0;
-	int v = ((((ci * 2 + hp) * 2 + sp) * 8 + clampi(tw, 0, 7)) * 2 + (sw ? 1 : 0));
-	if (v >= HN) return NULL;
-	u32 key = (u32)v << 16 | (u32)((c + 1) & 7) << 9 | (u32)((h + 1) & 7) << 6 | (u32)((w + 1) & 7) << 3 | (u32)((s + 1) & 7);
-	key |= 0x80000000u;
+// pezzo v del file, con i colori della rarità: ra per gli indici 1-3 (corazza), rb per 4-6 (arma), rc per 7-9 (elmo o scudo)
+static HCache *heroPart(int v, int ra, int rb, int rc) {
+	if (!HPF || !HN || v < 0 || v >= HN) return NULL;
+	u32 key = 0x80000000u | (u32)v << 12 | (u32)((ra + 1) & 15) << 8 | (u32)((rb + 1) & 15) << 4 | (u32)((rc + 1) & 15);
 	HCache *best = &HC[0];
-	for (int i = 0; i < 8; i++) { if (HC[i].key == key) { HC[i].used = ++hcClock; return &HC[i]; } if (HC[i].used < best->used) best = &HC[i]; }
-	// carica la variante nella voce meno usata
+	for (int i = 0; i < NHC; i++) { if (HC[i].key == key) { HC[i].used = ++hcClock; return &HC[i]; } if (HC[i].used < best->used) best = &HC[i]; }
+	// carica il pezzo nella voce meno usata
 	if (best->key) { for (int f = 0; f < best->n; f++) if (best->tex[f]) glDeleteTextures(1, &best->tex[f]); }
 	memset(best, 0, sizeof *best);
-	int W = 8 << HLW, H = 8 << HLH, sz = W * H / 2, n = sw ? 5 : 15;
+	bool body = v < HNC * HNH; int lw = body ? HLW : PLW, lh = body ? HLH : PLH;
+	int W = 8 << lw, H = 8 << lh, sz = W * H / 2, n = body ? 15 : 5;
 	fseek(HPF, HOFF[v], SEEK_SET);
 	fread(TEXBUF, 1, 32 + sz * n, HPF);
 	u16 *pal = (u16 *)TEXBUF;
-	// segnaposto: 1-3 corazza, 4-6 arma, 7-9 elmo o scudo (come sul 3DS, «niente» è azzurro)
-	int hs = h >= 0 ? h : s;
-	for (int k = 0; k < 3; k++) { float f = k == 0 ? 1 : k == 1 ? .78f : .58f; pal[1 + k] = rar15(c, f); pal[4 + k] = rar15(w, f); pal[7 + k] = rar15(hs, f); }
+	float ht = pal[1] / 4.f, hw = pal[2] / 100.f;   // la testa, prima che i colori della rarità prendano il suo posto
+	for (int k = 0; k < 3; k++) { float f = k == 0 ? 1 : k == 1 ? .78f : .58f; pal[1 + k] = rar15(ra, f); pal[4 + k] = rar15(rb, f); pal[7 + k] = rar15(rc, f); }
 	for (int f = 0; f < n; f++) {
 		int t = 0; glGenTextures(1, &t); glBindTexture(0, t);
-		if (!glTexImage2D(0, 0, GL_RGB16, HLW, HLH, 0, TEXGEN_TEXCOORD | GL_TEXTURE_COLOR0_TRANSPARENT, TEXBUF + 32 + f * sz)) { glDeleteTextures(1, &t); break; }
+		if (!glTexImage2D(0, 0, GL_RGB16, lw, lh, 0, TEXGEN_TEXCOORD | GL_TEXTURE_COLOR0_TRANSPARENT, TEXBUF + 32 + f * sz)) { glDeleteTextures(1, &t); break; }
 		if (f == 0) glColorTableEXT(0, 0, 16, 0, 0, pal); else glAssignColorTable(0, best->tex[0]);
 		best->tex[f] = t; best->n = f + 1;
 	}
 	glBindTexture(0, 0);
-	best->key = key; best->used = ++hcClock;
+	best->key = key; best->used = ++hcClock; best->ht = ht; best->hw = hw;
 	return best;
 }
-static void drawHeroSprite(float x, float y, float zo, int face, int c, int h, int w, int s, int tw, int tc, bool walk, float ph, bool sw, u16 tint, int alpha) {
-	HCache *v = heroVariant(c, h, w, s, tw, tc, sw);
-	if (!v || !v->n) return;
-	int fi = FI[face & 7], fr = sw ? fi : fi * 3 + (walk ? 1 + (sinf(ph) > 0) : 0);
-	if (fr >= v->n) fr = 0;
-	spriteQuad(v->tex[fr], 8 << HLW, 8 << HLH, HAX, HAY, 100.f / HSC, x, y, zo, FM[face & 7], tint, alpha);
+extern float gSprBias;
+// corpo (corazza ed elmo), scudo e arma uno sull'altro; i pixel coperti dal corpo sono già tolti da tools/dsassets.py
+static bool hatOn = false;
+static void drawHeroSprite(float x, float y, float zo, int face, int c, int h, int w, int s, int tw, int th, int tc, int ts, bool walk, float ph, u16 tint, int alpha) {
+	int fi = FI[face & 7];
+	int ci = c < 0 ? 0 : clampi(tc, 0, HNC - 2) + 1, hi = h < 0 ? 0 : clampi(th, 0, HNH - 2) + 1;
+	HCache *b = heroPart(ci * HNH + hi, c, -1, h);
+	if (!b || !b->n) return;
+	int fr = fi * 3 + (walk ? 1 + (sinf(ph) > 0) : 0); if (fr >= b->n) fr = 0;
+	float k = 100.f / HSC; int W = 8 << PLW, H = 8 << PLH;
+	spriteQuad(b->tex[fr], 8 << HLW, 8 << HLH, HAX, HAY, k, x, y, zo, FM[face & 7], tint, alpha);
+	if (hatOn && b->ht > 0) { extern void t13HatAt(float, float, float, float); t13HatAt(x, y, b->ht + zo, b->hw > 0 ? b->hw : .3f); }   // 1.10: il cappellino di Natale
+	HCache *sp = s >= 0 ? heroPart(HNC * HNH + HNW + clampi(ts, 0, HNS - 1), -1, -1, s) : NULL;
+	HCache *wp = heroPart(HNC * HNH + clampi(tw, 0, HNW - 1), -1, w, -1);
+	gSprBias = .015f;
+	if (sp && fi < sp->n && sp->tex[fi]) spriteQuad(sp->tex[fi], W, H, PAX, PAY, k, x, y, zo, FM[face & 7], tint, alpha);
+	gSprBias = .03f;
+	if (wp && fi < wp->n && wp->tex[fi]) spriteQuad(wp->tex[fi], W, H, PAX, PAY, k, x, y, zo, FM[face & 7], tint, alpha);
+	gSprBias = 0;
 }
 void heroEqPack(int *c, int *h, int *w, int *s, int *tw, int *th, int *tc, int *ts) {
 	*c = P.eq[SL_C].used ? P.eq[SL_C].r : -1; *h = P.eq[SL_H].used ? P.eq[SL_H].r : -1;
@@ -152,6 +166,7 @@ static u16 tintAt(float x, float y, bool flash) {
 static void shadowAt(float x, float y, float r) { if (SET.shad) flatEllipse(x, y, .5f, r, r * .8f, 0x000000, 80); }
 
 void drawHero(void) {
+	{ extern bool t14HideHero(void); if (t14HideHero()) return; }   // 1.11 del 3DS: in mare c'è la nave
 	if (TITLE_MODE) return;
 	if (P.hp <= 0 && MODE_DEAD) return;
 	shadowAt(P.px, P.py, .3f);
@@ -159,7 +174,9 @@ void drawHero(void) {
 	float z = P.moving ? fabsf(sinf(gtime * 17)) * 2 : 0;
 	if (P.dmk == 1) z += 3;
 	if (cavOn()) { xDrawHeroHorse(); z = xHeroZ(); }   // in sella (7.46)
-	drawHeroSprite(P.px, P.py, z, P.face, c, h, w, s, tw, tc, P.moving, gtime * 9, P.sw > 0, tintAt(P.px, P.py, P.fl > 0), P.iv > 0 ? 18 : 31);
+	{ extern bool t13HatHero(void); hatOn = t13HatHero(); }
+	drawHeroSprite(P.px, P.py, z, P.face, c, h, w, s, tw, th, tc, ts, P.moving, gtime * 9, tintAt(P.px, P.py, P.fl > 0), P.iv > 0 ? 18 : 31);
+	hatOn = false;
 }
 void drawPeers(void) {
 	if (!netOk || TITLE_MODE) return;
@@ -172,13 +189,13 @@ void drawPeers(void) {
 		bool mv = p->mv > 0;
 		xDrawPeerExtras(p, i);
 		if (xPeerMounted(p)) xDrawPeerHorse(p, mv, gtime * 13 + i);
-		drawHeroSprite(p->x, p->y, xPeerMounted(p) ? 16 : mv ? fabsf(sinf(gtime * 17 + i)) * 2 : 0, p->fa & 7, p->c, p->h, p->w, p->s, p->tw, p->tc, mv, gtime * 9 + i, p->sw > 0, tintAt(p->x, p->y, p->fl > 0), 31);
+		drawHeroSprite(p->x, p->y, xPeerMounted(p) ? 16 : mv ? fabsf(sinf(gtime * 17 + i)) * 2 : 0, p->fa & 7, p->c, p->h, p->w, p->s, p->tw, p->th, p->tc, p->ts, mv, gtime * 9 + i, tintAt(p->x, p->y, p->fl > 0), 31);
 	}
 }
 
 void drawEntity(Ent *e) {
 	float u;
-	if (e->k == K_EN) thDraw(e);   // 8.6: la guardia, lo scudo dei Campioni, la carica che si prepara
+	if (e->k == K_EN) { thDraw(e); rxDraw(e); }   // 8.6: la guardia, lo scudo dei Campioni, la carica che si prepara
 	switch (e->k) {
 	case K_X: xDraw(e); return;
 	case K_TC: {
@@ -255,6 +272,7 @@ void drawEntity(Ent *e) {
 		else fr = (e->mvT > gtime - .2f) ? ((int)(gtime * 6 + e->id) % 3) : 0;
 		if (e->model >= 0 && e->model < NMDL && SP[e->model].fpd < 4 && fr == 3) fr = 0;
 		drawModel(e->model, e->face, fr, e->px, e->py, 0, sc, tintAt(e->px, e->py, e->fl > 0), 31);
+		{ extern void t13DrawEnemy(Ent *); t13DrawEnemy(e); }   // 1.10: l'occhio dell'ombra
 		if (e->enr && boss) flatEllipse(e->px, e->py, .8f, .8f * sc, .8f * sc, 0xff3a2a, 60 + (u8)(sinf(gtime * 6) * 30));
 		return;
 	}
@@ -263,6 +281,8 @@ void drawEntity(Ent *e) {
 		bool mv = e->pn > e->pi;
 		int fr = mv ? 1 + ((int)(gtime * 5) & 1) : 0;
 		drawModel(e->model, e->face, fr, e->px, e->py, 0, 1, tintAt(e->px, e->py, false), 31);
+		{ extern bool t13HatNpc(const Ent *); extern void t13HatAt(float, float, float, float);   // 1.10: Natale
+		  if (e->model >= 0 && e->model < NMDL && SP[e->model].head && t13HatNpc(e)) t13HatAt(e->px, e->py, SP[e->model].head / 2.f, .3f); }
 		return;
 	}
 	}

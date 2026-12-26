@@ -46,6 +46,8 @@ typedef struct {
 	u8 a2s, a2b, a2insR, a2ann; u16 a2ins;
 	// spazio per le versioni dopo
 	u8 future[64];
+	// 3DS 1.11 (story14.c): pesca, battaglie, la Perla e le Tavolette
+	u8 future2[256];
 } HeroX;
 extern HeroX X;
 
@@ -168,6 +170,9 @@ bool t10Npc(const char *nid); int t10Build(int page); int t10Act(int a, int i); 
 void thMk(Ent *e); int thHit(Ent *e, int d); bool thAI(Ent *e, float d, float dt); void thShoot(Ent *e); void thKill(Ent *dead); void thDraw(Ent *e); void thZone(void); void thTick(float dt);
 const char *thHud(u32 *col); float thPriceMul(void); void thPause(void); int thLevel(void);
 int lv83(const char *k, int lv0); void hardMk(Ent *e); void hardZone(void); void hardTick(float dt); float mer83(void); extern int ZLV0;
+// react.c: il combattimento della 8.13
+float rxScale(float dt); void rxHitstop(float t, Ent *e); void rxStagger(Ent *e); bool rxStaggered(Ent *e); void rxOnDodge(void); float rxCounterMul(void);
+bool rxWind(Ent *e); bool rxBusy(Ent *e); void rxTick(float dt); void rxDraw(Ent *e);
 // ui.c
 void uiXTitle(const char *ti, const char *body);
 void uiXOpt(const char *l, const char *r, int arg, u32 col, bool dis);

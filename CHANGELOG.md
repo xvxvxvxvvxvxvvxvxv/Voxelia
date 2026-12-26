@@ -6,6 +6,16 @@ in Italian in [CHANGELOG.it.md](CHANGELOG.it.md) (in the game: switch the langua
 
 ---
 
+## 10.1.4 — A typo no longer locks out the admin (December 26, 2026)
+
+- **Old wrong passwords are forgotten.** The server remembered forever the wrong passwords typed in the admin panel and
+  in the developer panel: after 5 mistakes, even weeks later, a single typo locked that address again for minutes, and
+  meanwhile even the right password was refused. Now an address that hasn't made mistakes for an hour starts again from
+  zero (the protection against repeated attempts works as before), and the expired developer panel permissions are also
+  cleared every hour. Nothing changes for players or saves.
+
+---
+
 ## 10.1.3 — The "Test every area" check goes all the way (December 23, 2026)
 
 - **The developer panel tests every area again.** In a fresh test game, "Test every area" stopped by itself at 30 areas

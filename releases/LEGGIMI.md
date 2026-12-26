@@ -17,10 +17,11 @@ version, in [CHANGELOG.it.md](../CHANGELOG.it.md)).
 
 ## List
 
-174 versions, newest first.
+175 versions, newest first.
 
 | Version | Date | What's new | Size |
 |---|---|---|---|
+| [10.1.4](voxelia_v10.1.4.html) | December 26, 2026 | The server forgets old wrong admin passwords: a single typo no longer locks the admin out again | 4,926 KB |
 | [10.1.3](voxelia_v10.1.3.html) | December 23, 2026 | The developer panel's "Test every area" check no longer stops at 30 areas out of 167 | 4,925 KB |
 | [10.1.2](voxelia_v10.1.2.html) | December 22, 2026 | The casino sign no longer floats in the dungeons; the server clears expired arena pairs and admin sessions | 4,923 KB |
 | [10.1.1](voxelia_v10.1.1.html) | December 17, 2026 | Update Christmas decorations and tree collision live without reloading the area. | 4,922 KB |

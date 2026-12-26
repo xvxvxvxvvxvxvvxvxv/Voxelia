@@ -1,4 +1,4 @@
-// Server di Voxelia 10.1.3: serve il gioco e fa da ponte WebSocket tra i giocatori.
+// Server di Voxelia 10.1.4: serve il gioco e fa da ponte WebSocket tra i giocatori.
 // Gestisce anche: arena PvP (vittorie verificate), punti arena e negozio, classifica, scambi,
 // rigenerazione condivisa dei dungeon, il PANNELLO ADMIN (http://localhost:3000/admin)
 // i PLUGIN: all'avvio carica i moduli della cartella plugins/ (la crea se manca; istruzioni in plugins/LEGGIMI.md)
@@ -9,7 +9,7 @@
 // All'avvio chiede la password del pannello admin (oppure la legge da ADMIN_PASSWORD).
 // I dati (classifica, punti arena, cicli dei dungeon, impostazioni, ban) vengono salvati in voxelia-data.json.
 const http = require('http'), https = require('https'), fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os'), zlib = require('zlib');
-const VER = '10.1.3';
+const VER = '10.1.4';
 const PORT = process.env.PORT || 3000;
 // certificato e chiave in formato PEM: se ci sono entrambi il server parla solo https/wss
 const TLS = (() => {
@@ -255,7 +255,7 @@ function adminApi(req, res, u) {
     if (f.until > Date.now()) return json(res, 429, { err: 'Troppi tentativi: riprova tra ' + Math.ceil((f.until - Date.now()) / 1000) + ' secondi' });
     return body(req, j => {
       if (!checkPw(j.pw)) {
-        f.n++; if (f.n >= 5) { f.until = Date.now() + 60000 * Math.min(10, f.n - 4); }
+        f.n++; f.at = Date.now(); if (f.n >= 5) { f.until = Date.now() + 60000 * Math.min(10, f.n - 4); }
         FAILS.set(ip, f); log('admin', 'Accesso al pannello fallito da ' + ip);
         return json(res, 401, { err: 'Password errata' });
       }
@@ -568,7 +568,11 @@ function parse(c) {
 const inArena = c => typeof c.p.rm === 'string' && c.p.rm.endsWith('-arena');
 const cool = {}; // coppie vincitore>sconfitto premiate di recente (anti-farm)
 // 10.1.2: ogni ora si tolgono le coppie scadute e le sessioni admin scadute, che prima restavano in memoria per sempre
-setInterval(() => { const now = Date.now(); for (const k in cool) if (!(cool[k] > now)) delete cool[k]; for (const [t, e] of SESS) if (e < now) SESS.delete(t); }, 3600e3);
+// 10.1.4: anche i tentativi di password sbagliati (fermi da più di un'ora e senza blocco in corso) e i permessi del pannello
+//         sviluppatore scaduti. Prima i tentativi restavano per sempre: dopo 5 errori, anche settimane dopo, un solo errore
+//         di battitura bloccava di nuovo l'indirizzo, e ogni indirizzo che sbagliava restava in memoria
+setInterval(() => { const now = Date.now(); for (const k in cool) if (!(cool[k] > now)) delete cool[k]; for (const [t, e] of SESS) if (e < now) SESS.delete(t);
+  for (const [ip, f] of FAILS) if (!(f.until > now) && now - (f.at || 0) > 3600e3) FAILS.delete(ip); for (const [k, d] of DEVT) if (d.exp < now) DEVT.delete(k); }, 3600e3);
 const pubCfg = () => ({ pvp: CFG.pvp, trade: CFG.trade, chat: CFG.chat, xpm: CFG.xpm, gm: CFG.gm });
 function applyCfg(c) {
   if (!c || typeof c !== 'object') return;
@@ -714,7 +718,7 @@ function onMsg(c, j) {
     case 'devauth': { // (non passa dai plugin: contiene la password)
       const ip = c.ip, f = FAILS.get(ip) || { n: 0, until: 0 }, n = str(j.n, 14) || c.name || '';
       if (f.until > Date.now()) { send(c, { t: 'devno', s: 'Troppi tentativi: riprova tra ' + Math.ceil((f.until - Date.now()) / 1000) + ' secondi' }); return; }
-      if (!checkPw(j.pw)) { f.n++; if (f.n >= 5) f.until = Date.now() + 60000 * Math.min(10, f.n - 4); FAILS.set(ip, f); log('admin', 'Pannello sviluppatore: password errata da ' + (n || '?') + ' (' + ip + ')'); send(c, { t: 'devno', s: 'Password errata' }); return; }
+      if (!checkPw(j.pw)) { f.n++; f.at = Date.now(); if (f.n >= 5) f.until = Date.now() + 60000 * Math.min(10, f.n - 4); FAILS.set(ip, f); log('admin', 'Pannello sviluppatore: password errata da ' + (n || '?') + ' (' + ip + ')'); send(c, { t: 'devno', s: 'Password errata' }); return; }
       FAILS.delete(ip);
       for (const [k, d] of DEVT) if (d.exp < Date.now()) DEVT.delete(k);
       const tok = crypto.randomBytes(24).toString('hex'), exp = Date.now() + 12 * 3600e3; DEVT.set(tok, { n, ip, exp });

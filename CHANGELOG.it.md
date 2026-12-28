@@ -5,6 +5,16 @@ I numeri delle versioni precedenti alla 4.0 sono stati assegnati a posteriori, s
 
 ---
 
+## 10.1.4 — Un errore di battitura non blocca più l'admin (26 dicembre 2026)
+
+- **I vecchi errori di password si dimenticano.** Il server ricordava per sempre le password sbagliate scritte nel
+  pannello admin e nel pannello sviluppatore: dopo 5 errori, anche settimane dopo, un solo errore di battitura bloccava
+  di nuovo quell'indirizzo per qualche minuto, e intanto veniva rifiutata anche la password giusta. Ora un indirizzo che
+  non sbaglia da un'ora riparte da zero (la protezione contro i tentativi ripetuti funziona come prima), e ogni ora si
+  tolgono anche i permessi scaduti del pannello sviluppatore. Per i giocatori e i salvataggi non cambia niente.
+
+---
+
 ## 10.1.3 — La «Prova tutte le zone» arriva fino in fondo (23 dicembre 2026)
 
 - **Il pannello sviluppatore prova di nuovo tutte le zone.** In una partita di prova appena avviata, «Prova tutte le zone»
